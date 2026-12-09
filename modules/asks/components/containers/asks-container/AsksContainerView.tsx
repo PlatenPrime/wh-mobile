@@ -1,0 +1,70 @@
+import { ThemedText } from "@/components/themed/themed-text";
+import { ThemedBox, ThemedHStack } from "@/components/themed";
+import { ThemedIcon } from "@/components/themed";
+import { SemanticColors } from "@/constants/theme";
+import type { GetAsksByDateResponse } from "@/modules/asks/api/types/dto";
+import { AsksList } from "@/modules/asks/components/lists/asks-list/AsksList";
+import { formatDate } from "@/modules/asks/utils/format-date";
+import { ScrollView, TouchableOpacity, View, RefreshControl } from "react-native";
+
+interface AsksContainerViewProps {
+  selectedDate: Date;
+  data: GetAsksByDateResponse;
+  isFetching: boolean;
+  onPreviousDay: () => void;
+  onNextDay: () => void;
+  onDateSelect: (date: Date | undefined) => void;
+  refreshing?: boolean;
+  onRefresh?: () => void;
+}
+
+export function AsksContainerView({
+  selectedDate,
+  data,
+  isFetching,
+  onPreviousDay,
+  onNextDay,
+  refreshing = false,
+  onRefresh,
+}: AsksContainerViewProps) {
+  const formattedDate = formatDate(selectedDate);
+
+  return (
+    <>
+      <ScrollView
+        className="flex-1"
+        contentContainerClassName="gap-4 p-4"
+        refreshControl={
+          onRefresh ? (
+            <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+          ) : undefined
+        }
+      >
+        <View className="gap-2">
+          <ThemedHStack className="items-center justify-between">
+            <TouchableOpacity onPress={onPreviousDay}>
+              <ThemedIcon family="MaterialIcons" name="chevron-left" size={32} color={SemanticColors.iconColors.indigo} />
+            </TouchableOpacity>
+            <ThemedText type="title" className="text-lg ">
+              {formattedDate}
+            </ThemedText>
+            <TouchableOpacity onPress={onNextDay}>
+              <ThemedIcon family="MaterialIcons" name="chevron-right" size={32} color={SemanticColors.iconColors.indigo} />
+            </TouchableOpacity>
+          </ThemedHStack>
+          <ThemedBox className="border-b border-outline-50" />
+
+         {data.count > 0 && <ThemedHStack className="items-center justify-center">
+            <ThemedText type="default" className="text-lg font-semibold">
+              {data.completedCount + data.rejectedCount}/{data.count}
+            </ThemedText>
+          </ThemedHStack>}
+        </View>
+
+        <View style={{ opacity: isFetching ? 0.5 : 1 }}>
+          <AsksList asks={data.data} />
+        </View>
+      </ScrollView>
+    </>
+  );
+}

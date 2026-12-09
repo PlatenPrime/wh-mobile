@@ -1,0 +1,68 @@
+{
+  "expo": {
+    "name": "BTW App",
+    "slug": "btw-mobile",
+    "version": "2.2.10",
+    "orientation": "portrait",
+    "icon": "./assets/images/logo-btw.png",
+    "scheme": "mobile",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/images/logo-btw.png",
+        "backgroundImage": "./assets/images/logo-btw.png",
+        "monochromeImage": "./assets/images/logo-btw.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "com.platenprime.btwmobile",
+      "versionCode": 230
+    },
+    "web": {
+      "output": "static",
+      "favicon": "./assets/images/logo-btw.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/logo-btw.png",
+          "imageWidth": 200,
+          "resizeMode": "contain",
+          "backgroundColor": "#ffffff",
+          "dark": {
+            "backgroundColor": "#000000"
+          }
+        }
+      ],
+      "expo-font",
+      "expo-image",
+      "expo-secure-store",
+      "expo-status-bar",
+      "expo-web-browser",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "enableMinifyInReleaseBuilds": true,
+            "enableShrinkResourcesInReleaseBuilds": true
+          }
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "51e775a3-3664-4456-ac58-b768b246f618"
+      }
+    }
+  }
+}
