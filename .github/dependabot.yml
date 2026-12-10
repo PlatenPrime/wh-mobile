@@ -5,14 +5,21 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    ignore:
+      # typescript-eslint (via eslint-config-expo) does not support TS 7 yet
+      - dependency-name: typescript
+        update-types:
+          - version-update:semver-major
     groups:
       npm-patch-minor:
         patterns:
           - "*"
         exclude-patterns:
           - expo
-          - react-native
+          - expo-*
           - react
+          - react-native
+          - react-native-*
         update-types:
           - patch
           - minor
