@@ -14,11 +14,11 @@ export function ArtsByZoneContainerView({
 }: ArtsByZoneContainerViewProps) {
   return (
     <ThemedVStack className="gap-2">
-      <ThemedText type="defaultSemiBold" className="text-lg text-center">
+      <ThemedText type="defaultSemiBold" className="text-center text-lg">
         Артикули
       </ThemedText>
       {data.length === 0 ? (
-        <ThemedBox className="justify-center items-center py-8">
+        <ThemedBox className="items-center justify-center py-8">
           <ThemedText type="default" className="text-center opacity-70">
             Немає артикулів
           </ThemedText>
@@ -35,4 +35,3 @@ export function ArtsByZoneContainerView({
     </ThemedVStack>
   );
 }
-

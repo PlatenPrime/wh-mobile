@@ -1,2 +1,1 @@
 export { PalletContainer } from "./PalletContainer";
-

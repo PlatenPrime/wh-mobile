@@ -51,4 +51,3 @@ export interface DeleteZoneResponse {
   message: string;
   data: ZoneDto;
 }
-

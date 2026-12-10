@@ -1,5 +1,9 @@
 import type { ButtonProps } from "@/components/types";
-import { ThemedButton, ThemedHStack, ThemedText as ThemedTextButton } from "@/components/themed";
+import {
+  ThemedButton,
+  ThemedHStack,
+  ThemedText as ThemedTextButton,
+} from "@/components/themed";
 import { SemanticColors } from "@/constants/theme";
 import { ActivityIndicator } from "react-native";
 
@@ -44,7 +48,9 @@ export function DialogActions({
           variant="outline"
           className="flex-1"
         >
-          <ThemedTextButton className="font-semibold">{cancelText}</ThemedTextButton>
+          <ThemedTextButton className="font-semibold">
+            {cancelText}
+          </ThemedTextButton>
         </ThemedButton>
       )}
       <ThemedButton
@@ -57,7 +63,9 @@ export function DialogActions({
         {isSubmitting ? (
           <ActivityIndicator color={SemanticColors.white} />
         ) : (
-          <ThemedTextButton className="text-white font-semibold">{submitText}</ThemedTextButton>
+          <ThemedTextButton className="font-semibold text-white">
+            {submitText}
+          </ThemedTextButton>
         )}
       </ThemedButton>
     </ThemedHStack>

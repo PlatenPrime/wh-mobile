@@ -4,12 +4,12 @@
 
 ## RowDto
 
-| Поле | Тип | Смысл |
-| --- | --- | --- |
-| `_id` | string | ObjectId |
-| `title` | string | название ряда |
-| `pallets` | `PalletShortDto[]` | краткие паллеты |
-| `createdAt` / `updatedAt` | string | ISO |
+| Поле                      | Тип                | Смысл           |
+| ------------------------- | ------------------ | --------------- |
+| `_id`                     | string             | ObjectId        |
+| `title`                   | string             | название ряда   |
+| `pallets`                 | `PalletShortDto[]` | краткие паллеты |
+| `createdAt` / `updatedAt` | string             | ISO             |
 
 ### PalletShortDto (в rows)
 
@@ -24,16 +24,16 @@
 
 ## IPallet
 
-| Поле | Тип | Смысл |
-| --- | --- | --- |
-| `_id` | string | ObjectId |
-| `title` | string | уникальное имя паллеты |
-| `row` | string | Row ObjectId |
-| `rowData` | `{ _id, title }` | кэш |
-| `poses` | `IPos[]` | позиции (полный get by id) |
-| `sector?` | string | сектор для сортировки pulls |
-| `isDef` | boolean | дефицитная паллета (defs) |
-| `createdAt?` / `updatedAt?` | string | ISO |
+| Поле                        | Тип              | Смысл                       |
+| --------------------------- | ---------------- | --------------------------- |
+| `_id`                       | string           | ObjectId                    |
+| `title`                     | string           | уникальное имя паллеты      |
+| `row`                       | string           | Row ObjectId                |
+| `rowData`                   | `{ _id, title }` | кэш                         |
+| `poses`                     | `IPos[]`         | позиции (полный get by id)  |
+| `sector?`                   | string           | сектор для сортировки pulls |
+| `isDef`                     | boolean          | дефицитная паллета (defs)   |
+| `createdAt?` / `updatedAt?` | string           | ISO                         |
 
 ### PalletShortDto (pallets module)
 
@@ -41,35 +41,35 @@
 
 ### Envelopes / mutations
 
-| Shape | Использование |
-| --- | --- |
-| `PalletResponse` `{ data: IPallet }` | get by id/title, create/update |
-| `PalletListResponse` = `IPallet[]` | empty |
-| `PalletShortListResponse` | by-row |
-| `CreatePalletDto` | `title`, `rowData`, `isDef`, `sector?` |
-| `UpdatePalletDto` | `title?`, `row?`, `sector?`, `isDef?` |
-| `ClearPalletResponse` / `DeletePalletResponse` | `{ message }` |
-| `MovePalletPosesResponse` | `{ message, targetPallet? }` |
-| `DeletePalletEmptyPosesResponse` | `{ message }` |
+| Shape                                          | Использование                          |
+| ---------------------------------------------- | -------------------------------------- |
+| `PalletResponse` `{ data: IPallet }`           | get by id/title, create/update         |
+| `PalletListResponse` = `IPallet[]`             | empty                                  |
+| `PalletShortListResponse`                      | by-row                                 |
+| `CreatePalletDto`                              | `title`, `rowData`, `isDef`, `sector?` |
+| `UpdatePalletDto`                              | `title?`, `row?`, `sector?`, `isDef?`  |
+| `ClearPalletResponse` / `DeletePalletResponse` | `{ message }`                          |
+| `MovePalletPosesResponse`                      | `{ message, targetPallet? }`           |
+| `DeletePalletEmptyPosesResponse`               | `{ message }`                          |
 
 ## IPos
 
-| Поле | Тип | Смысл |
-| --- | --- | --- |
-| `_id` | string | ObjectId |
-| `pallet` / `row` | string | ObjectIds |
-| `palletData` | `{ _id, title, sector? }` | кэш |
-| `rowData` | `{ _id, title }` | кэш |
-| `palletTitle` / `rowTitle` | string | дубли кэша |
-| `artikul` | string | → Art |
-| `nameukr?` | string | название |
-| `quant` | number | количество |
-| `boxes` | number | коробки |
-| `date?` | string | дата партии/учёта |
-| `sklad` | string | склад |
-| `comment` | string | комментарий |
-| `limit?` | number | иногда прокидывается |
-| `createdAt?` / `updatedAt?` | string | ISO |
+| Поле                        | Тип                       | Смысл                |
+| --------------------------- | ------------------------- | -------------------- |
+| `_id`                       | string                    | ObjectId             |
+| `pallet` / `row`            | string                    | ObjectIds            |
+| `palletData`                | `{ _id, title, sector? }` | кэш                  |
+| `rowData`                   | `{ _id, title }`          | кэш                  |
+| `palletTitle` / `rowTitle`  | string                    | дубли кэша           |
+| `artikul`                   | string                    | → Art                |
+| `nameukr?`                  | string                    | название             |
+| `quant`                     | number                    | количество           |
+| `boxes`                     | number                    | коробки              |
+| `date?`                     | string                    | дата партии/учёта    |
+| `sklad`                     | string                    | склад                |
+| `comment`                   | string                    | комментарий          |
+| `limit?`                    | number                    | иногда прокидывается |
+| `createdAt?` / `updatedAt?` | string                    | ISO                  |
 
 ### CreatePosDto / UpdatePosDto
 

@@ -8,4 +8,3 @@ interface AsksListProps {
 export function AsksList({ asks }: AsksListProps) {
   return <AsksListView asks={asks} />;
 }
-

@@ -15,4 +15,3 @@ export function useAskPullQuery({ id, enabled = true }: UseAskPullQueryParams) {
     staleTime: 2 * 60 * 1000, // 2 минуты
   });
 }
-

@@ -32,14 +32,14 @@ export function ArtImageModal({
     >
       <TouchableWithoutFeedback onPress={onClose}>
         <View
-          className="flex-1 justify-center items-center"
+          className="flex-1 items-center justify-center"
           style={{ backgroundColor: SemanticColors.shadow.backdropDark }}
         >
           <TouchableWithoutFeedback>
             <View className="relative w-full max-w-md p-4">
               <TouchableOpacity
                 onPress={onClose}
-                className="absolute top-2 right-2 z-10 p-2 rounded-full"
+                className="absolute right-2 top-2 z-10 rounded-full p-2"
                 style={{ backgroundColor: SemanticColors.shadow.backdrop }}
                 activeOpacity={0.7}
               >

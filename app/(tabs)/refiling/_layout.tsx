@@ -1,4 +1,4 @@
-import { Stack } from 'expo-router';
+import { Stack } from "expo-router";
 
 export default function RefilingLayout() {
   return (
@@ -11,4 +11,3 @@ export default function RefilingLayout() {
     </Stack>
   );
 }
-

@@ -39,11 +39,11 @@ export function FormDialogView({
       className="items-center justify-center"
     >
       <ThemedModalBackdrop
-        className="flex-1 justify-center items-center"
+        className="flex-1 items-center justify-center"
         style={{ backgroundColor: SemanticColors.shadow.backdrop }}
       />
       <ThemedModalContent
-        className="w-full max-w-md mx-4 rounded-lg p-6 border gap-4"
+        className="mx-4 w-full max-w-md gap-4 rounded-lg border p-6"
         style={{
           backgroundColor: bgColor,
           borderColor: borderColor,
@@ -62,17 +62,17 @@ export function FormDialogView({
           }),
         }}
       >
-        <ThemedModalHeader className="flex-col gap-2 shrink-0">
-          <View className="flex-row items-center justify-between relative">
+        <ThemedModalHeader className="shrink-0 flex-col gap-2">
+          <View className="relative flex-row items-center justify-between">
             <ThemedText
               type="defaultSemiBold"
-              className="text-lg text-center flex-1"
+              className="flex-1 text-center text-lg"
             >
               {title}
             </ThemedText>
             <TouchableOpacity
               onPress={onClose}
-              className="absolute top-4 right-4"
+              className="absolute right-4 top-4"
               activeOpacity={0.7}
               style={{ opacity: 0.7 }}
             >
@@ -87,7 +87,7 @@ export function FormDialogView({
           </View>
         </ThemedModalHeader>
         <ThemedModalBody
-          className="flex-none min-h-0"
+          className="min-h-0 flex-none"
           scrollable
           style={{
             maxHeight: Dimensions.get("window").height * 0.7,

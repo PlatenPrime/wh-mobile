@@ -147,7 +147,7 @@ export const ThemedInputField = React.forwardRef<
     style,
     ...props
   },
-  ref
+  ref,
 ) {
   const { resolvedTheme } = useTheme();
   const context = useInputContext();
@@ -196,7 +196,7 @@ export const ThemedInputField = React.forwardRef<
       // Если массив, объединяем все объекты, но наш color последний
       const mergedStyle = Object.assign(
         {},
-        ...style.filter((s) => s && typeof s === "object")
+        ...style.filter((s) => s && typeof s === "object"),
       );
       Object.assign(finalStyle, mergedStyle, { color: textColor });
     } else if (typeof style === "object") {

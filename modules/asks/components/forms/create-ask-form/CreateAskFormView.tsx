@@ -17,14 +17,8 @@ import { SharikImage } from "@/components/shared/sharik-image";
 import type { ArtDto } from "@/modules/arts/api/types/dto";
 import type { CreateAskFormData } from "@/modules/asks/components/forms/create-ask-form/schema";
 import { useTheme } from "@/providers/theme-provider";
-import {
-  filterArtikulInput,
-  formatArtikulInput,
-} from "@/utils/artikul-input";
-import {
-  filterDigitsInput,
-  normalizeDigitsInput,
-} from "@/utils/quant-input";
+import { filterArtikulInput, formatArtikulInput } from "@/utils/artikul-input";
+import { filterDigitsInput, normalizeDigitsInput } from "@/utils/quant-input";
 import type { UseFormReturn } from "react-hook-form";
 import { Controller } from "react-hook-form";
 import { ActivityIndicator } from "react-native";
@@ -212,7 +206,7 @@ export function CreateAskFormView({
                     onPress={() =>
                       !isSubmitting && onChange(key as "pogrebi" | "merezhi")
                     }
-                    className={`flex-row items-center justify-between p-3 rounded-lg border ${
+                    className={`flex-row items-center justify-between rounded-lg border p-3 ${
                       isSelected
                         ? "border-info-500 bg-info-50"
                         : "border-outline-50 bg-background-0"
@@ -252,7 +246,7 @@ export function CreateAskFormView({
       </ThemedBox>
 
       {errors.root && (
-        <ThemedView className="rounded-lg p-3 border border-error-500 bg-error-50">
+        <ThemedView className="rounded-lg border border-error-500 bg-error-50 p-3">
           <ThemedText type="default" className="text-xs text-error-700">
             {errors.root.message}
           </ThemedText>
@@ -279,7 +273,7 @@ export function CreateAskFormView({
           {isSubmitting ? (
             <ActivityIndicator color={SemanticColors.white} />
           ) : (
-            <ThemedText className="text-white font-semibold">
+            <ThemedText className="font-semibold text-white">
               Створити
             </ThemedText>
           )}

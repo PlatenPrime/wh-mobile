@@ -17,28 +17,31 @@ export interface TokenPayload {
  */
 function base64Decode(str: string): string {
   // Заменяем символы для корректного декодирования
-  const base64 = str.replace(/-/g, '+').replace(/_/g, '/');
-  
+  const base64 = str.replace(/-/g, "+").replace(/_/g, "/");
+
   // Добавляем padding если нужно
   const padding = base64.length % 4;
-  const paddedBase64 = padding ? base64 + '='.repeat(4 - padding) : base64;
-  
+  const paddedBase64 = padding ? base64 + "=".repeat(4 - padding) : base64;
+
   // Декодируем используя доступные функции
   try {
     // Для веб-версии используем atob
-    if (typeof atob !== 'undefined') {
+    if (typeof atob !== "undefined") {
       return atob(paddedBase64);
     }
     // Для React Native используем простую реализацию base64 декодирования
     // Используем встроенную функцию из expo или полифилл
     // В большинстве случаев atob доступен через глобальный объект
-    if (typeof globalThis !== "undefined" && (globalThis as { atob?: typeof atob }).atob) {
+    if (
+      typeof globalThis !== "undefined" &&
+      (globalThis as { atob?: typeof atob }).atob
+    ) {
       return (globalThis as { atob: typeof atob }).atob(paddedBase64);
     }
     // Если ничего не доступно, используем полифилл
     return atobPolyfill(paddedBase64);
   } catch (error) {
-    console.error('Ошибка декодирования base64:', error);
+    console.error("Ошибка декодирования base64:", error);
     throw error;
   }
 }
@@ -47,24 +50,25 @@ function base64Decode(str: string): string {
  * Простой полифилл для atob (если недоступен)
  */
 function atobPolyfill(base64: string): string {
-  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=';
-  let str = '';
+  const chars =
+    "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=";
+  let str = "";
   let i = 0;
-  
-  base64 = base64.replace(/[^A-Za-z0-9\+\/\=]/g, '');
-  
+
+  base64 = base64.replace(/[^A-Za-z0-9\+\/\=]/g, "");
+
   while (i < base64.length) {
     const enc1 = chars.indexOf(base64.charAt(i++));
     const enc2 = chars.indexOf(base64.charAt(i++));
     const enc3 = chars.indexOf(base64.charAt(i++));
     const enc4 = chars.indexOf(base64.charAt(i++));
-    
+
     const chr1 = (enc1 << 2) | (enc2 >> 4);
     const chr2 = ((enc2 & 15) << 4) | (enc3 >> 2);
     const chr3 = ((enc3 & 3) << 6) | enc4;
-    
+
     str += String.fromCharCode(chr1);
-    
+
     if (enc3 !== 64) {
       str += String.fromCharCode(chr2);
     }
@@ -72,7 +76,7 @@ function atobPolyfill(base64: string): string {
       str += String.fromCharCode(chr3);
     }
   }
-  
+
   return str;
 }
 
@@ -241,4 +245,3 @@ export function isValidTokenStructure(token: string): boolean {
   // Проверяем обязательные поля
   return !!(payload.id && payload.role && payload.exp && payload.iat);
 }
-

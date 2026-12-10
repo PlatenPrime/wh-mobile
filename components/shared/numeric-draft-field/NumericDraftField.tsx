@@ -1,7 +1,4 @@
-import {
-  ThemedInput,
-  ThemedInputField,
-} from "@/components/themed";
+import { ThemedInput, ThemedInputField } from "@/components/themed";
 import { useState } from "react";
 
 interface NumericDraftFieldProps {

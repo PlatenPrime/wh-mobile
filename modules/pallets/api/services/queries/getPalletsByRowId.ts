@@ -39,4 +39,3 @@ export const getPalletsByRowId = async (
 
   return data as PalletShortListResponse;
 };
-

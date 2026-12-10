@@ -92,7 +92,16 @@ export function ProtectedRoute({
         return;
       }
     }
-  }, [user, isLoading, isAuthenticated, allowedRoles, exactMatch, hasAnyRole, router, segments]);
+  }, [
+    user,
+    isLoading,
+    isAuthenticated,
+    allowedRoles,
+    exactMatch,
+    hasAnyRole,
+    router,
+    segments,
+  ]);
 
   // Показываем загрузку пока проверяем авторизацию
   if (isLoading) {
@@ -129,4 +138,3 @@ export function ProtectedRoute({
 
   return <>{children}</>;
 }
-

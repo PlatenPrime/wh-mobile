@@ -16,7 +16,12 @@ export function AskZone({ zone }: AskZoneProps) {
 
   return (
     <View className="flex-row items-center gap-2">
-      <ThemedIcon family="MaterialIcons" name="place" size={16} color={iconColor} />
+      <ThemedIcon
+        family="MaterialIcons"
+        name="place"
+        size={16}
+        color={iconColor}
+      />
       <ThemedText type="default" className="text-sm">
         {zone}
       </ThemedText>

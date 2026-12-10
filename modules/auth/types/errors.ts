@@ -106,4 +106,3 @@ export function isRoleError(code: string): code is RoleErrorCode {
   ];
   return roleErrors.includes(code as RoleErrorCode);
 }
-

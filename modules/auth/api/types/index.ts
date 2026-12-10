@@ -58,4 +58,3 @@ export interface UpdateUserData {
   telegram?: string;
   photo?: string;
 }
-

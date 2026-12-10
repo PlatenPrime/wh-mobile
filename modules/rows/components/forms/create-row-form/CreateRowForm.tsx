@@ -2,7 +2,10 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useCreateRowMutation } from "@/modules/rows/api/hooks/mutations/useCreateRowMutation";
 import type { CreateRowDto } from "@/modules/rows/api/types/dto";
-import { rowSchema, type RowFormValues } from "@/modules/rows/components/forms/schema";
+import {
+  rowSchema,
+  type RowFormValues,
+} from "@/modules/rows/components/forms/schema";
 import { CreateRowFormView } from "./CreateRowFormView";
 
 interface CreateRowFormProps {
@@ -47,4 +50,3 @@ export function CreateRowForm({ onSuccess, onCancel }: CreateRowFormProps) {
     />
   );
 }
-

@@ -12,7 +12,9 @@ export default function HomeTab() {
         contentContainerClassName="p-6 gap-6"
         showsVerticalScrollIndicator={false}
       >
-        <Animated.View entering={FadeInDown.springify().damping(20).stiffness(300)}>
+        <Animated.View
+          entering={FadeInDown.springify().damping(20).stiffness(300)}
+        >
           <HomeLogo />
         </Animated.View>
         <Animated.View

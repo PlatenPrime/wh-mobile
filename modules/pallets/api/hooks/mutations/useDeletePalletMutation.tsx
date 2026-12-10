@@ -23,14 +23,14 @@ export function useDeletePalletMutation(
         });
       }
       queryClient.invalidateQueries({ queryKey: ["pallets"] });
-      queryClient.invalidateQueries({ queryKey: ["pallets", { by: "row", rowId }] });
+      queryClient.invalidateQueries({
+        queryKey: ["pallets", { by: "row", rowId }],
+      });
       queryClient.invalidateQueries({ queryKey: ["row", { rowId }] });
       if (rowTitle) {
         queryClient.invalidateQueries({ queryKey: ["row", { rowTitle }] });
       }
     },
-    onError: () => {
-    },
+    onError: () => {},
   });
 }
-

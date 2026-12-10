@@ -13,8 +13,8 @@ export function BtradeArtDataContainer({
 }: BtradeArtDataContainerProps) {
   if (!exists) {
     return (
-      <ThemedView className="p-3 rounded-lg border border-dashed">
-        <ThemedText type="defaultSemiBold" className="text-center mb-1">
+      <ThemedView className="rounded-lg border border-dashed p-3">
+        <ThemedText type="defaultSemiBold" className="mb-1 text-center">
           Дані про товар не знайдені
         </ThemedText>
         <ThemedText type="default" className="text-center text-sm opacity-70">
@@ -34,4 +34,3 @@ export function BtradeArtDataContainer({
 
   return <BtradeArtDataContainerView data={data} />;
 }
-

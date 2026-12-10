@@ -26,8 +26,8 @@ export function AsksByArtikulFetcher({
 
   if (asksQuery.error) {
     return (
-      <ThemedView className="p-4 rounded-lg border border-outline-50">
-        <ThemedText type="defaultSemiBold" className="text-center mb-2">
+      <ThemedView className="rounded-lg border border-outline-50 p-4">
+        <ThemedText type="defaultSemiBold" className="mb-2 text-center">
           Помилка завантаження запитів
         </ThemedText>
         <ThemedText type="default" className="text-center text-xs opacity-70">
@@ -41,7 +41,7 @@ export function AsksByArtikulFetcher({
 
   if (!asksQuery.data) {
     return (
-      <ThemedView className="p-4 rounded-lg border border-outline-50">
+      <ThemedView className="rounded-lg border border-outline-50 p-4">
         <ThemedText type="default" className="text-center">
           Немає даних для відображення
         </ThemedText>

@@ -15,11 +15,15 @@ export function AskSklad({ sklad }: AskSkladProps) {
 
   return (
     <ThemedHStack className="items-center gap-2">
-      <ThemedIcon family="MaterialIcons" name="warehouse" size={16} color={iconColor} />
+      <ThemedIcon
+        family="MaterialIcons"
+        name="warehouse"
+        size={16}
+        color={iconColor}
+      />
       <ThemedText className="text-sm">
         {sklads[sklad as keyof ISklads] || sklad}
       </ThemedText>
     </ThemedHStack>
   );
 }
-

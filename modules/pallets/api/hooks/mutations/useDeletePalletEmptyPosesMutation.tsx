@@ -41,8 +41,6 @@ export function useDeletePalletEmptyPosesMutation({
         });
       }
     },
-    onError: () => {
-    },
+    onError: () => {},
   });
 }
-

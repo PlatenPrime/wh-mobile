@@ -38,4 +38,3 @@ export const getAsksPulls = async (
 
   return data as GetAsksPullsResponse;
 };
-

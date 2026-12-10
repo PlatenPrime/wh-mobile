@@ -10,7 +10,7 @@ export function AskEventsPullInfo({
   totalBoxes,
 }: AskEventsPullInfoProps) {
   return (
-    <ThemedText type="defaultSemiBold" className="text-base text-center">
+    <ThemedText type="defaultSemiBold" className="text-center text-base">
       Знято: {totalQuant} шт. / {totalBoxes} кор.
     </ThemedText>
   );

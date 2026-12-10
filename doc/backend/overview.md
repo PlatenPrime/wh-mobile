@@ -35,11 +35,11 @@ https://btw-wh-s.up.railway.app/api/
 Authorization: Bearer <token>
 ```
 
-| Сервисы | Поведение |
-| --- | --- |
-| `login`, `register` | без Bearer |
-| `getMe`, `updateUser` | token **обязателен** (передаётся аргументом) |
-| Остальные | token из SecureStore; header добавляется **только если** token есть |
+| Сервисы               | Поведение                                                           |
+| --------------------- | ------------------------------------------------------------------- |
+| `login`, `register`   | без Bearer                                                          |
+| `getMe`, `updateUser` | token **обязателен** (передаётся аргументом)                        |
+| Остальные             | token из SecureStore; header добавляется **только если** token есть |
 
 Центрального 401-interceptor нет. Истёкший токен чистится при старте / `fetchCurrentUser` → logout.
 
@@ -55,17 +55,17 @@ Authorization: Bearer <token>
 
 Бэкенд **не** унифицирован. Mobile типы фиксируют реальность:
 
-| Паттерн | Примеры |
-| --- | --- |
-| Raw array | `GET rows` → `RowDto[]`; `GET poses/by-pallet/:id` → `IPos[]`; `GET pallets/empty` → `IPallet[]` |
-| `{ data }` | `GET pallets/:id`, `POST/PUT poses`, часть pallet responses |
-| `{ exists, message, data }` | `GET arts/artikul/:a`, blocks/segs one/list, `GET defs/latest` |
-| Paginated custom | `GET arts?…` → `{ data, total, page, totalPages }` |
-| Paginated standard | `GET zones?…` → `{ message, data, pagination: { page, limit, total, totalPages, hasNext, hasPrev } }` |
-| Stats + list | `GET asks/by-date`, `asks/by-artikul` → `{ message, data, count, newCount, … }` |
-| Nested data | `GET asks/pulls` → `{ message, data: { positionsBySector } }`; `GET asks/:id/pull` → `{ data: GetAskPullResponse }` |
-| Message only | многие DELETE → `{ message }` |
-| Auth pair | login/me/update → `{ user, token? }` |
+| Паттерн                     | Примеры                                                                                                             |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Raw array                   | `GET rows` → `RowDto[]`; `GET poses/by-pallet/:id` → `IPos[]`; `GET pallets/empty` → `IPallet[]`                    |
+| `{ data }`                  | `GET pallets/:id`, `POST/PUT poses`, часть pallet responses                                                         |
+| `{ exists, message, data }` | `GET arts/artikul/:a`, blocks/segs one/list, `GET defs/latest`                                                      |
+| Paginated custom            | `GET arts?…` → `{ data, total, page, totalPages }`                                                                  |
+| Paginated standard          | `GET zones?…` → `{ message, data, pagination: { page, limit, total, totalPages, hasNext, hasPrev } }`               |
+| Stats + list                | `GET asks/by-date`, `asks/by-artikul` → `{ message, data, count, newCount, … }`                                     |
+| Nested data                 | `GET asks/pulls` → `{ message, data: { positionsBySector } }`; `GET asks/:id/pull` → `{ data: GetAskPullResponse }` |
+| Message only                | многие DELETE → `{ message }`                                                                                       |
+| Auth pair                   | login/me/update → `{ user, token? }`                                                                                |
 
 Сервисы иногда **разворачивают** envelope сами (например create zone может вернуть `.data`; poses by artikul может развернуть `{ success, data }`). Смотри service-файл и DTO.
 
@@ -80,14 +80,14 @@ Authorization: Bearer <token>
 }
 ```
 
-| Код | Смысл |
-| --- | --- |
-| 400 | валидация / невалидный id или query |
-| 401 | нет/битый JWT |
-| 403 | роль ниже минимума или ownership fail |
+| Код | Смысл                                                     |
+| --- | --------------------------------------------------------- |
+| 400 | валидация / невалидный id или query                       |
+| 401 | нет/битый JWT                                             |
+| 403 | роль ниже минимума или ownership fail                     |
 | 404 | ресурс не найден (не везде: иногда 200 + `exists: false`) |
-| 409 | конфликт |
-| 500 | сервер |
+| 409 | конфликт                                                  |
+| 500 | сервер                                                    |
 
 ## Query keys (React Query)
 

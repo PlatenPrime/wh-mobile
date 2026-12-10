@@ -1,5 +1,5 @@
-import * as SecureStore from 'expo-secure-store';
-import type { User } from '@/modules/auth/api/types';
+import * as SecureStore from "expo-secure-store";
+import type { User } from "@/modules/auth/api/types";
 
 /**
  * Схема типов для всех ключей secure store
@@ -72,7 +72,9 @@ export const setItem = async <K extends StorageKey>(
  * @template K - ключ из схемы secure store
  * @param key - ключ для удаления
  */
-export const removeItem = async <K extends StorageKey>(key: K): Promise<void> => {
+export const removeItem = async <K extends StorageKey>(
+  key: K,
+): Promise<void> => {
   try {
     await SecureStore.deleteItemAsync(key);
   } catch (error) {
@@ -85,10 +87,9 @@ export const removeItem = async <K extends StorageKey>(key: K): Promise<void> =>
  */
 export const clear = async (): Promise<void> => {
   try {
-    const keys: StorageKey[] = ['auth_token', 'auth_user'];
-    await Promise.all(keys.map(key => SecureStore.deleteItemAsync(key)));
+    const keys: StorageKey[] = ["auth_token", "auth_user"];
+    await Promise.all(keys.map((key) => SecureStore.deleteItemAsync(key)));
   } catch (error) {
     console.error("Ошибка очистки secure store:", error);
   }
 };
-

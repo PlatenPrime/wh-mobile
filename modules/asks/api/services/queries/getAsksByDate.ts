@@ -48,4 +48,3 @@ export const getAsksByDate = async ({
 
   return data as GetAsksByDateResponse;
 };
-

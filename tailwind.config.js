@@ -12,7 +12,7 @@ const deprecatedColors = new Set([
 const modernColors = Object.fromEntries(
   Object.keys(colors)
     .filter((key) => !deprecatedColors.has(key))
-    .map((key) => [key, colors[key]])
+    .map((key) => [key, colors[key]]),
 );
 
 /** @type {import('tailwindcss').Config} */

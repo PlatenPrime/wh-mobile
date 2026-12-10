@@ -67,4 +67,3 @@ export interface GetPosesByArtikulResponse {
   totalQuant: number;
   totalBoxes: number;
 }
-

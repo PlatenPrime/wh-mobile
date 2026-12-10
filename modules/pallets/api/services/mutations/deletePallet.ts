@@ -41,4 +41,3 @@ export const deletePallet = async (
 
   return responseData as DeletePalletResponse;
 };
-

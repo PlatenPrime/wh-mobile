@@ -41,4 +41,3 @@ export const deleteRow = async (
 
   return responseData as DeleteRowResponse;
 };
-

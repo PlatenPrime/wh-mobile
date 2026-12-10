@@ -10,10 +10,7 @@ import { NumericDraftField } from "@/components/shared/numeric-draft-field";
 import { SemanticColors } from "@/constants/theme";
 import type { PosResponse } from "@/modules/poses/api/types";
 import { useTheme } from "@/providers/theme-provider";
-import {
-  filterQuantInput,
-  normalizeQuantInput,
-} from "@/utils/quant-input";
+import { filterQuantInput, normalizeQuantInput } from "@/utils/quant-input";
 import { Controller, type UseFormReturn } from "react-hook-form";
 import { ActivityIndicator } from "react-native";
 import type { AskPosEditFormData } from "./schema";
@@ -52,7 +49,7 @@ export function AskPosEditFormView({
 
   return (
     <ThemedVStack className="gap-4">
-      <ThemedView className="rounded-lg p-3 border bg-background-0 border-outline-100">
+      <ThemedView className="rounded-lg border border-outline-100 bg-background-0 p-3">
         <ThemedVStack className="gap-2">
           <ThemedText type="defaultSemiBold" className="text-sm">
             Поточні залишки:
@@ -173,7 +170,7 @@ export function AskPosEditFormView({
       </ThemedView>
 
       {errors.root && (
-        <ThemedView className="rounded-lg p-3 border border-error-500 bg-error-50">
+        <ThemedView className="rounded-lg border border-error-500 bg-error-50 p-3">
           <ThemedText type="default" className="text-xs text-error-700">
             {errors.root.message}
           </ThemedText>
@@ -199,7 +196,7 @@ export function AskPosEditFormView({
           {isSubmitting ? (
             <ActivityIndicator color={SemanticColors.white} />
           ) : (
-            <ThemedText className="text-white font-semibold">
+            <ThemedText className="font-semibold text-white">
               Підтвердити
             </ThemedText>
           )}

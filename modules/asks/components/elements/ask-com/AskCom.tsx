@@ -14,9 +14,13 @@ export function AskCom({ com }: AskComProps) {
 
   return (
     <ThemedHStack className="items-center gap-2">
-      <ThemedIcon family="MaterialIcons" name="comment" size={16} color={iconColor} />
+      <ThemedIcon
+        family="MaterialIcons"
+        name="comment"
+        size={16}
+        color={iconColor}
+      />
       <ThemedText className="text-sm italic">{com}</ThemedText>
     </ThemedHStack>
   );
 }
-

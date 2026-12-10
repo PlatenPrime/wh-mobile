@@ -43,4 +43,3 @@ export const completeAskById = async (
 
   return responseData as AskDto;
 };
-

@@ -22,7 +22,10 @@ export function useZonesQuery({
   const debouncedSearch = useDebounce(search, 500);
 
   return useQuery({
-    queryKey: ["zones", { page, limit, search: debouncedSearch, sortBy, sortOrder }],
+    queryKey: [
+      "zones",
+      { page, limit, search: debouncedSearch, sortBy, sortOrder },
+    ],
     queryFn: ({ signal }) =>
       getZones({
         page,
@@ -37,4 +40,3 @@ export function useZonesQuery({
     staleTime: 5 * 60 * 1000,
   });
 }
-

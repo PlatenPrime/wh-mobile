@@ -31,4 +31,3 @@ export interface UpdateRowDto {
 export interface DeleteRowResponse {
   message: string;
 }
-

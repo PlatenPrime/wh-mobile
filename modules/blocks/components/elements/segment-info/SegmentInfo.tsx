@@ -15,4 +15,3 @@ export function SegmentInfo({ segment }: SegmentInfoProps) {
     />
   );
 }
-

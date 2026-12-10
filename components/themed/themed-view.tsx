@@ -23,7 +23,11 @@ export function ThemedView({
   // Используем кастомные цвета только если они предоставлены
   const customStyle =
     lightColor || darkColor
-      ? { backgroundColor: isDark ? darkColor || lightColor : lightColor || darkColor }
+      ? {
+          backgroundColor: isDark
+            ? darkColor || lightColor
+            : lightColor || darkColor,
+        }
       : undefined;
 
   return (

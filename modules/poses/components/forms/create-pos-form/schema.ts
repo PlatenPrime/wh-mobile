@@ -25,4 +25,3 @@ export const createPosFormDefaultValues: CreatePosFormData = {
   date: "",
   comment: "",
 };
-

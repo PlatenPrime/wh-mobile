@@ -14,4 +14,3 @@ export interface ButtonProps extends PressableProps {
   size?: "default" | "sm" | "lg" | "icon";
   className?: string;
 }
-

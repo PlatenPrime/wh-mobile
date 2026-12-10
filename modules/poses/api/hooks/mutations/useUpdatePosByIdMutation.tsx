@@ -10,7 +10,7 @@ export function useUpdatePosByIdMutation() {
     onSuccess: (response) => {
       queryClient.invalidateQueries({ queryKey: ["poses"] });
       queryClient.invalidateQueries({ queryKey: ["pallets"] });
-      
+
       // Инвалидируем pallet и row на основе данных из ответа
       if (response.data) {
         const pos = response.data;
@@ -33,8 +33,6 @@ export function useUpdatePosByIdMutation() {
         queryClient.invalidateQueries({ queryKey: ["row"] });
       }
     },
-    onError: () => {
-    },
+    onError: () => {},
   });
 }
-

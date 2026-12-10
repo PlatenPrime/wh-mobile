@@ -11,10 +11,7 @@ import { NumericDraftField } from "@/components/shared/numeric-draft-field";
 import { SemanticColors } from "@/constants/theme";
 import type { CreateZoneFormValues } from "@/modules/zones/components/forms/schema";
 import { useTheme } from "@/providers/theme-provider";
-import {
-  filterDigitsInput,
-  normalizeDigitsInput,
-} from "@/utils/quant-input";
+import { filterDigitsInput, normalizeDigitsInput } from "@/utils/quant-input";
 import type { UseFormReturn } from "react-hook-form";
 import { Controller } from "react-hook-form";
 import { ActivityIndicator } from "react-native";
@@ -147,7 +144,7 @@ export function CreateZoneFormView({
       </ThemedBox>
 
       {errors.root && (
-        <ThemedView className="rounded-lg p-3 border border-error-500 bg-error-50">
+        <ThemedView className="rounded-lg border border-error-500 bg-error-50 p-3">
           <ThemedText type="default" className="text-xs text-error-700">
             {errors.root.message}
           </ThemedText>
@@ -174,7 +171,7 @@ export function CreateZoneFormView({
           {isSubmitting ? (
             <ActivityIndicator color={SemanticColors.white} />
           ) : (
-            <ThemedText className="text-white font-semibold">
+            <ThemedText className="font-semibold text-white">
               Створити
             </ThemedText>
           )}

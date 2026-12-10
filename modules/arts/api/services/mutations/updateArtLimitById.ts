@@ -45,4 +45,3 @@ export const updateArtLimitById = async (
 
   return responseData as ArtDto;
 };
-

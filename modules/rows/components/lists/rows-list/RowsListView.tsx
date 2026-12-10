@@ -17,7 +17,7 @@ export function RowsListView({
 }: RowsListViewProps) {
   if (!rows || rows.length === 0) {
     return (
-      <ThemedBox className="flex-1 justify-center items-center py-8">
+      <ThemedBox className="flex-1 items-center justify-center py-8">
         <ThemedText type="default" className="text-center">
           Немає рядів для відображення
         </ThemedText>
@@ -44,4 +44,3 @@ export function RowsListView({
     />
   );
 }
-

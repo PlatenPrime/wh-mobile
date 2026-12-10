@@ -10,4 +10,3 @@ export const palletSchema = z.object({
 });
 
 export type PalletFormValues = z.infer<typeof palletSchema>;
-

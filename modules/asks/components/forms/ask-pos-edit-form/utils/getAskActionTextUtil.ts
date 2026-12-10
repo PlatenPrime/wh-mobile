@@ -16,4 +16,3 @@ export const getAskActionTextUtil = ({
   }
   return `Додано товару: ${Math.abs(removedQuant)} шт., коробок: ${Math.abs(removedBoxes)} шт. до палети ${pos.data?.palletData?.title || "невідома паллета"}`;
 };
-

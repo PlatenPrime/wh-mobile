@@ -1,6 +1,9 @@
 import { ThemedText } from "@/components/themed/themed-text";
 import { ThemedView } from "@/components/themed/themed-view";
-import { ThemedButton, ThemedText as ThemedTextButton } from "@/components/themed";
+import {
+  ThemedButton,
+  ThemedText as ThemedTextButton,
+} from "@/components/themed";
 import { useAskPullQuery } from "@/modules/asks/api/hooks/queries/useAskPullQuery";
 import type { GetAskPullResponse } from "@/modules/asks/api/types/dto";
 import type { ComponentType } from "react";
@@ -29,12 +32,12 @@ export function AskPullPositionsFetcher({
   if (askPullQuery.error) {
     return (
       <ThemedView className="p-4">
-        <ThemedText type="default" className="text-center mb-4">
+        <ThemedText type="default" className="mb-4 text-center">
           Помилка завантаження позицій для зняття
         </ThemedText>
         <ThemedText
           type="default"
-          className="text-center text-xs opacity-70 mb-4"
+          className="mb-4 text-center text-xs opacity-70"
         >
           Не вдалося завантажити позиції для зняття
         </ThemedText>

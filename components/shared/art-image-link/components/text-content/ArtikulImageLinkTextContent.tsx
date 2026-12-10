@@ -13,12 +13,12 @@ export function ArtikulImageLinkTextContent({
 }: ArtikulImageLinkTextContentProps) {
   return (
     <View style={{ flex: 1, minWidth: 0 }}>
-      <ThemedText type="defaultSemiBold" className="text-base mb-1">
+      <ThemedText type="defaultSemiBold" className="mb-1 text-base">
         {artikul}
       </ThemedText>
       {nameukr && (
         <ThemedText type="default" className="text-sm text-typography-700">
-          {nameukr.slice(10)} 
+          {nameukr.slice(10)}
         </ThemedText>
       )}
     </View>

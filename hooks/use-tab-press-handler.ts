@@ -73,6 +73,6 @@ export function useTabPressHandler(tabName: string) {
       // Если мы не на этой вкладке, React Navigation сам переключит вкладку
       // Если мы уже на index этой вкладки, ничего не делаем (React Navigation обработает)
     },
-    [router, tabName]
+    [router, tabName],
   );
 }

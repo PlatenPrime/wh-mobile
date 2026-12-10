@@ -34,7 +34,10 @@ export function PullsContainerView({
     >
       <ThemedVStack className="gap-2">
         <ThemedHStack className="items-center gap-2">
-          <ThemedText type="defaultSemiBold" className="text-lg text-center w-full">
+          <ThemedText
+            type="defaultSemiBold"
+            className="w-full text-center text-lg"
+          >
             Позиції для зняття
           </ThemedText>
           {isFetching && <ActivityIndicator size="small" />}
@@ -42,7 +45,7 @@ export function PullsContainerView({
       </ThemedVStack>
 
       {allPositions.length === 0 ? (
-        <ThemedText type="default" className="text-center py-8 opacity-70">
+        <ThemedText type="default" className="py-8 text-center opacity-70">
           Немає позицій для зняття
         </ThemedText>
       ) : (
@@ -61,4 +64,3 @@ export function PullsContainerView({
     </ScrollView>
   );
 }
-

@@ -72,7 +72,7 @@ export function CreateRowFormView({
       </ThemedBox>
 
       {errors.root && (
-        <ThemedView className="rounded-lg p-3 border border-error-500 bg-error-50">
+        <ThemedView className="rounded-lg border border-error-500 bg-error-50 p-3">
           <ThemedText type="default" className="text-xs text-error-700">
             {errors.root.message}
           </ThemedText>
@@ -99,7 +99,7 @@ export function CreateRowFormView({
           {isSubmitting ? (
             <ActivityIndicator color={SemanticColors.white} />
           ) : (
-            <ThemedText className="text-white font-semibold">
+            <ThemedText className="font-semibold text-white">
               Створити
             </ThemedText>
           )}

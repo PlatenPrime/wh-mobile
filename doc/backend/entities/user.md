@@ -4,16 +4,16 @@
 
 ## User
 
-| Поле | Тип | Смысл |
-| --- | --- | --- |
-| `_id` | string | ObjectId |
-| `username` | string | логин |
-| `fullname` | string | отображаемое имя |
-| `role` | `RoleType` | `PRIME` \| `ADMIN` \| `EDITOR` \| `USER` |
-| `telegram?` | string | контакт (уведомления asks) |
-| `photo?` | string | URL/путь аватара |
-| `createdAt` | string | ISO |
-| `updatedAt` | string | ISO |
+| Поле        | Тип        | Смысл                                    |
+| ----------- | ---------- | ---------------------------------------- |
+| `_id`       | string     | ObjectId                                 |
+| `username`  | string     | логин                                    |
+| `fullname`  | string     | отображаемое имя                         |
+| `role`      | `RoleType` | `PRIME` \| `ADMIN` \| `EDITOR` \| `USER` |
+| `telegram?` | string     | контакт (уведомления asks)               |
+| `photo?`    | string     | URL/путь аватара                         |
+| `createdAt` | string     | ISO                                      |
+| `updatedAt` | string     | ISO                                      |
 
 ## Request DTOs
 

@@ -43,18 +43,18 @@ flowchart TB
 
 ## Глоссарий
 
-| Термин | Значение |
-| --- | --- |
-| **artikul** | Строковый код товара Btrade. Связь Pos/Ask/Art/Media — по строке, не по ObjectId Art. |
-| **Art.zone** | **Строка** (название/код зоны хранения), не обязательно ObjectId Zone. Не путать с entity Zone. |
-| **sklad** | Склад: `"pogrebi"` \| `"merezhi"` (asks/poses). |
-| **pull** | Фиксация снятия товара по заявке с конкретной паллеты (`PATCH asks/:id/pull`). |
-| **isDef** | Флаг паллеты: участвует в расчёте дефицитов (def poses). |
-| **sector (pallet)** | Строка/число для группировки позиций на экране pulls. |
-| **Defs** | Не коллекция Mongo: live-снимок `GET defs/latest`. |
-| **critical / limited** | Статусы дефицита: critical = sharikQuant ≤ stock quant; limited = в пределах art.limit. |
-| **asker / solver** | Создатель заявки / исполнитель (склад). Данные кэшируются в `askerData` / `solverData`. |
-| **ObjectId** | MongoDB id строкой в JSON (`_id`). |
+| Термин                 | Значение                                                                                        |
+| ---------------------- | ----------------------------------------------------------------------------------------------- |
+| **artikul**            | Строковый код товара Btrade. Связь Pos/Ask/Art/Media — по строке, не по ObjectId Art.           |
+| **Art.zone**           | **Строка** (название/код зоны хранения), не обязательно ObjectId Zone. Не путать с entity Zone. |
+| **sklad**              | Склад: `"pogrebi"` \| `"merezhi"` (asks/poses).                                                 |
+| **pull**               | Фиксация снятия товара по заявке с конкретной паллеты (`PATCH asks/:id/pull`).                  |
+| **isDef**              | Флаг паллеты: участвует в расчёте дефицитов (def poses).                                        |
+| **sector (pallet)**    | Строка/число для группировки позиций на экране pulls.                                           |
+| **Defs**               | Не коллекция Mongo: live-снимок `GET defs/latest`.                                              |
+| **critical / limited** | Статусы дефицита: critical = sharikQuant ≤ stock quant; limited = в пределах art.limit.         |
+| **asker / solver**     | Создатель заявки / исполнитель (склад). Данные кэшируются в `askerData` / `solverData`.         |
+| **ObjectId**           | MongoDB id строкой в JSON (`_id`).                                                              |
 
 ## Связи, важные для UI
 

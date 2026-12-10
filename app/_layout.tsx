@@ -27,10 +27,10 @@ console.warn = (...args: unknown[]) => {
   if (
     typeof message === "string" &&
     (message.includes(
-      "[Reanimated] Reading from `value` during component render"
+      "[Reanimated] Reading from `value` during component render",
     ) ||
       message.includes(
-        "[Reanimated] Writing to `value` during component render"
+        "[Reanimated] Writing to `value` during component render",
       ))
   ) {
     return; // Игнорируем эти предупреждения

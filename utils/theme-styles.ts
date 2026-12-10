@@ -1,4 +1,4 @@
-import { ViewStyle, TextStyle } from 'react-native';
+import { ViewStyle, TextStyle } from "react-native";
 
 /**
  * Утилиты для безопасного комбинирования стилей темы с кастомными
@@ -7,11 +7,11 @@ import { ViewStyle, TextStyle } from 'react-native';
 /**
  * Комбинирует базовые стили темы с кастомными стилями
  * Кастомные стили имеют приоритет над базовыми
- * 
+ *
  * @param baseStyles - Базовые стили из темы
  * @param customStyles - Кастомные стили (опционально)
  * @returns Объединенные стили
- * 
+ *
  * @example
  * const baseStyles = { backgroundColor: card.bg, borderColor: card.border };
  * const customStyles = { padding: 16 };
@@ -19,7 +19,7 @@ import { ViewStyle, TextStyle } from 'react-native';
  */
 export function combineThemeStyles<T extends ViewStyle | TextStyle>(
   baseStyles: T,
-  customStyles?: Partial<T>
+  customStyles?: Partial<T>,
 ): T {
   if (!customStyles) {
     return baseStyles;
@@ -33,7 +33,7 @@ export function combineThemeStyles<T extends ViewStyle | TextStyle>(
 
 /**
  * Создает объект стилей для карточки с поддержкой темы
- * 
+ *
  * @param bgColor - Цвет фона
  * @param borderColor - Цвет границы (опционально)
  * @param additionalStyles - Дополнительные стили (опционально)
@@ -42,7 +42,7 @@ export function combineThemeStyles<T extends ViewStyle | TextStyle>(
 export function createCardStyles(
   bgColor: string,
   borderColor?: string,
-  additionalStyles?: ViewStyle
+  additionalStyles?: ViewStyle,
 ): ViewStyle {
   return {
     backgroundColor: bgColor,
@@ -50,4 +50,3 @@ export function createCardStyles(
     ...additionalStyles,
   };
 }
-

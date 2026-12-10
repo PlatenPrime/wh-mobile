@@ -10,7 +10,7 @@ export function DefsContent() {
 
   if (defsQuery.error) {
     return (
-      <View className="flex-1 justify-center items-center p-4 gap-2">
+      <View className="flex-1 items-center justify-center gap-2 p-4">
         <ThemedText type="default" className="text-center">
           Помилка завантаження дефіцитів
         </ThemedText>
@@ -42,7 +42,7 @@ export function DefsContent() {
 
   if (!defsQuery.data?.data) {
     return (
-      <View className="flex-1 justify-center items-center p-4 gap-2">
+      <View className="flex-1 items-center justify-center gap-2 p-4">
         <ThemedText type="default" className="text-center">
           Помилка завантаження дефіцитів
         </ThemedText>

@@ -11,13 +11,9 @@ type IBoxProps = ViewProps &
 const ThemedBox = React.forwardRef<React.ComponentRef<typeof View>, IBoxProps>(
   function Box({ className, ...props }, ref) {
     return (
-      <View
-        ref={ref}
-        {...props}
-        className={cn(themedBoxStyle(), className)}
-      />
+      <View ref={ref} {...props} className={cn(themedBoxStyle(), className)} />
     );
-  }
+  },
 );
 
 ThemedBox.displayName = "ThemedBox";

@@ -14,11 +14,15 @@ export function ArtLimit({ limit }: ArtLimitProps) {
 
   return (
     <View className="flex-row items-center gap-2">
-      <ThemedIcon family="MaterialIcons" name="swap-horiz" size={16} color={iconColor} />
+      <ThemedIcon
+        family="MaterialIcons"
+        name="swap-horiz"
+        size={16}
+        color={iconColor}
+      />
       <ThemedText type="default" className="text-sm">
         {limit}
       </ThemedText>
     </View>
   );
 }
-

@@ -1,20 +1,20 @@
-'use client';
-import React from 'react';
+"use client";
+import React from "react";
 import {
   Pressable as RNPressable,
   type PressableProps as RNPressableProps,
   type PressableStateCallbackType,
   StyleSheet,
-} from 'react-native';
-import { tva, type VariantProps } from '@/lib/tv';
-import { useTheme } from '@/providers/theme-provider';
+} from "react-native";
+import { tva, type VariantProps } from "@/lib/tv";
+import { useTheme } from "@/providers/theme-provider";
 
 const pressableStyle = tva({
-  base: 'data-[focus-visible=true]:outline-none data-[focus-visible=true]:ring-indicator-info data-[focus-visible=true]:ring-2 data-[disabled=true]:opacity-40',
+  base: "data-[focus-visible=true]:outline-none data-[focus-visible=true]:ring-indicator-info data-[focus-visible=true]:ring-2 data-[disabled=true]:opacity-40",
 });
 
 export type ThemedPressableProps = RNPressableProps &
-  VariantProps<typeof pressableStyle> & { 
+  VariantProps<typeof pressableStyle> & {
     className?: string;
     lightColor?: string;
     darkColor?: string;
@@ -23,22 +23,30 @@ export type ThemedPressableProps = RNPressableProps &
 const ThemedPressable = React.forwardRef<
   React.ComponentRef<typeof RNPressable>,
   ThemedPressableProps
->(function ThemedPressable({ className, style, lightColor, darkColor, ...props }, ref) {
+>(function ThemedPressable(
+  { className, style, lightColor, darkColor, ...props },
+  ref,
+) {
   const { resolvedTheme } = useTheme();
-  const isDark = resolvedTheme === 'dark';
-  
+  const isDark = resolvedTheme === "dark";
+
   // Используем кастомные цвета только если они предоставлены
-  const customStyle = (lightColor || darkColor) 
-    ? { backgroundColor: isDark ? (darkColor || lightColor) : (lightColor || darkColor) }
-    : undefined;
+  const customStyle =
+    lightColor || darkColor
+      ? {
+          backgroundColor: isDark
+            ? darkColor || lightColor
+            : lightColor || darkColor,
+        }
+      : undefined;
 
   const resolvedStyle =
     customStyle && style
-      ? typeof style === 'function'
+      ? typeof style === "function"
         ? (state: PressableStateCallbackType) =>
             StyleSheet.flatten([customStyle, style(state)])
         : [customStyle, style]
-      : customStyle ?? style;
+      : (customStyle ?? style);
 
   return (
     <RNPressable
@@ -52,6 +60,5 @@ const ThemedPressable = React.forwardRef<
   );
 });
 
-ThemedPressable.displayName = 'ThemedPressable';
+ThemedPressable.displayName = "ThemedPressable";
 export { ThemedPressable, pressableStyle };
-

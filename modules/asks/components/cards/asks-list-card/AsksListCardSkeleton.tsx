@@ -4,7 +4,7 @@ import { View } from "react-native";
 
 export function AsksListCardSkeleton() {
   return (
-    <ThemedView className="p-3 rounded-2xl border border-outline-100 bg-background-0 shadow-hard-2">
+    <ThemedView className="rounded-2xl border border-outline-100 bg-background-0 p-3 shadow-hard-2">
       <View className="gap-2">
         <View className="flex-row items-start justify-between">
           <View className="flex-1 flex-row items-start gap-3">

@@ -1,7 +1,5 @@
 export type HeaderActionVariant =
-  | "default"
-  | "destructive"
-  | "super-destructive";
+  "default" | "destructive" | "super-destructive";
 
 export type HeaderActionIconColor =
   | "red"

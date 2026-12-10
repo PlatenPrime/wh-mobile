@@ -14,7 +14,7 @@ export function ArtDetailCardView({ artData }: ArtDetailCardViewProps) {
   return (
     <GlassCard className="p-4">
       <View className="gap-3">
-        <ArtImageLink artikul={artData.artikul} nameukr={artData.nameukr}  />
+        <ArtImageLink artikul={artData.artikul} nameukr={artData.nameukr} />
 
         <View className="gap-2">
           <ArtZone artData={artData} />
@@ -25,4 +25,3 @@ export function ArtDetailCardView({ artData }: ArtDetailCardViewProps) {
     </GlassCard>
   );
 }
-

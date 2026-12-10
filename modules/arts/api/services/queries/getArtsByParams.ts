@@ -22,7 +22,7 @@ export const getArtsByParams = async ({
     limit: String(limit),
     search,
     ...Object.fromEntries(
-      Object.entries(filters).map(([k, v]) => [k, String(v)])
+      Object.entries(filters).map(([k, v]) => [k, String(v)]),
     ),
   });
 

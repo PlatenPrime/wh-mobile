@@ -40,4 +40,3 @@ export const getRows = async ({
 
   return data as RowDto[];
 };
-

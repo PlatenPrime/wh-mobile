@@ -39,4 +39,3 @@ export const getOneArtByArtikul = async (
 
   return data as ArtResponse;
 };
-

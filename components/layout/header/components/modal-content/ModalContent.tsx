@@ -27,7 +27,7 @@ export function HeaderActionsModalContent({
       onRequestClose={() => setModalVisible(false)}
     >
       <TouchableWithoutFeedback onPress={() => setModalVisible(false)}>
-        <ThemedBox className="flex-1 bg-black/50 items-center justify-center">
+        <ThemedBox className="flex-1 items-center justify-center bg-black/50">
           <TouchableWithoutFeedback>
             <ThemedBox className="min-w-[200px] rounded-xl border border-outline-50 bg-background-0 p-2 shadow-lg">
               {defaultActions.map((action) => (
@@ -40,7 +40,7 @@ export function HeaderActionsModalContent({
               ))}
 
               {destructiveActions.length > 0 && defaultActions.length > 0 && (
-                <ThemedBox className="h-px bg-outline-200 my-1" />
+                <ThemedBox className="my-1 h-px bg-outline-200" />
               )}
 
               {destructiveActions.map((action) => (
@@ -55,7 +55,7 @@ export function HeaderActionsModalContent({
               {superDestructiveActions.length > 0 &&
                 (defaultActions.length > 0 ||
                   destructiveActions.length > 0) && (
-                  <ThemedBox className="h-px bg-outline-200 my-1" />
+                  <ThemedBox className="my-1 h-px bg-outline-200" />
                 )}
 
               {superDestructiveActions.map((action) => (

@@ -76,7 +76,12 @@ export function PalletHeaderActions({ pallet }: PalletHeaderActionsProps) {
         onClick: openDeleteDialog,
       },
     ],
-    [openClearDialog, openDeleteDialog, openDeleteEmptyPosesDialog, openMoveDialog],
+    [
+      openClearDialog,
+      openDeleteDialog,
+      openDeleteEmptyPosesDialog,
+      openMoveDialog,
+    ],
   );
 
   useRegisterHeaderActions(headerActions);
@@ -96,4 +101,3 @@ export function PalletHeaderActions({ pallet }: PalletHeaderActionsProps) {
     />
   );
 }
-

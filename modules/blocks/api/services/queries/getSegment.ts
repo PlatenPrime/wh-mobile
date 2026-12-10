@@ -39,4 +39,3 @@ export const getSegment = async (
 
   return data as SegmentResponse;
 };
-

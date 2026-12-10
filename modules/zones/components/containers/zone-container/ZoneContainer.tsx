@@ -16,8 +16,11 @@ export function ZoneContainer({
   return (
     <>
       <ZoneDetailHeaderActions zone={zone} />
-      <ZoneContainerView zone={zone} refreshing={refreshing} onRefresh={onRefresh} />
+      <ZoneContainerView
+        zone={zone}
+        refreshing={refreshing}
+        onRefresh={onRefresh}
+      />
     </>
   );
 }
-

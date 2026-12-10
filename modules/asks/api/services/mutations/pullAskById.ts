@@ -56,4 +56,3 @@ export const pullAskById = async (
 
   return responseData as AskDto;
 };
-

@@ -42,4 +42,3 @@ export const createRow = async (
 
   return responseData as RowDto;
 };
-

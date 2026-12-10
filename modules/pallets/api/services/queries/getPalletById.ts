@@ -39,4 +39,3 @@ export const getPalletById = async (
 
   return data as PalletResponse;
 };
-

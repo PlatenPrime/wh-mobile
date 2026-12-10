@@ -59,12 +59,12 @@ export function PalletSortControlsView({
   sortOrderOptions,
 }: PalletSortControlsViewProps) {
   const iconColor = useIconColor();
-  
+
   return (
     <>
       <ThemedPressable
         onPress={() => onModalVisibleChange(true)}
-        className="flex-row items-center gap-2 px-3 py-2 p-2 rounded-lg border border-outline-50 bg-background-0"
+        className="flex-row items-center gap-2 rounded-lg border border-outline-50 bg-background-0 p-2 px-3 py-2"
       >
         <ThemedIcon
           family="MaterialIcons"
@@ -83,15 +83,20 @@ export function PalletSortControlsView({
         />
       </ThemedPressable>
 
-      <ThemedModal isOpen={modalVisible} onClose={() => onModalVisibleChange(false)}>
+      <ThemedModal
+        isOpen={modalVisible}
+        onClose={() => onModalVisibleChange(false)}
+      >
         <ThemedModalBackdrop />
-        <ThemedModalContent className="w-full max-w-md mx-4 rounded-xl border border-outline-50 bg-background-0 p-6">
+        <ThemedModalContent className="mx-4 w-full max-w-md rounded-xl border border-outline-50 bg-background-0 p-6">
           <ThemedModalHeader>
             <ThemedHStack className="items-center justify-between">
               <ThemedText type="defaultSemiBold" className="text-lg">
                 Сортування
               </ThemedText>
-              <ThemedModalCloseButton onPress={() => onModalVisibleChange(false)}>
+              <ThemedModalCloseButton
+                onPress={() => onModalVisibleChange(false)}
+              >
                 <ThemedIcon
                   family="MaterialIcons"
                   name="close"
@@ -103,7 +108,10 @@ export function PalletSortControlsView({
           </ThemedModalHeader>
           <ThemedVStack className="gap-4">
             <ThemedVStack className="gap-2">
-              <ThemedText type="default" className="text-sm mb-1 text-typography-900">
+              <ThemedText
+                type="default"
+                className="mb-1 text-sm text-typography-900"
+              >
                 Сортувати по:
               </ThemedText>
               {sortByOptions.map((option) => {
@@ -116,7 +124,7 @@ export function PalletSortControlsView({
                       onSortByChange(option.value);
                       onModalVisibleChange(false);
                     }}
-                    className={`flex-row items-center gap-3 p-3 rounded-lg ${
+                    className={`flex-row items-center gap-3 rounded-lg p-3 ${
                       isSelected ? "bg-background-200" : "bg-background-50"
                     }`}
                   >
@@ -126,10 +134,7 @@ export function PalletSortControlsView({
                       size={22}
                       color={iconColor}
                     />
-                    <ThemedText
-                      type="default"
-                      className="flex-1 text-base"
-                    >
+                    <ThemedText type="default" className="flex-1 text-base">
                       {option.label}
                     </ThemedText>
                     {isSelected && (
@@ -146,7 +151,10 @@ export function PalletSortControlsView({
             </ThemedVStack>
 
             <ThemedVStack className="gap-2">
-              <ThemedText type="default" className="text-sm mb-1 text-typography-900">
+              <ThemedText
+                type="default"
+                className="mb-1 text-sm text-typography-900"
+              >
                 Порядок:
               </ThemedText>
               {sortOrderOptions.map((option) => {
@@ -159,7 +167,7 @@ export function PalletSortControlsView({
                       onSortOrderChange(option.value);
                       onModalVisibleChange(false);
                     }}
-                    className={`flex-row items-center gap-3 p-3 rounded-lg ${
+                    className={`flex-row items-center gap-3 rounded-lg p-3 ${
                       isSelected ? "bg-background-200" : "bg-background-50"
                     }`}
                   >
@@ -169,10 +177,7 @@ export function PalletSortControlsView({
                       size={22}
                       color={iconColor}
                     />
-                    <ThemedText
-                      type="default"
-                      className="flex-1 text-base"
-                    >
+                    <ThemedText type="default" className="flex-1 text-base">
                       {option.label}
                     </ThemedText>
                     {isSelected && (

@@ -41,4 +41,3 @@ export const deletePos = async (
 
   return responseData as DeletePosResponse;
 };
-

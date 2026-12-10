@@ -44,4 +44,3 @@ export const updateZone = async (
   const zoneResponse = responseData as { data: ZoneDto };
   return zoneResponse.data;
 };
-

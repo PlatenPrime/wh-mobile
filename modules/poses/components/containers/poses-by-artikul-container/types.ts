@@ -21,4 +21,3 @@ export interface PosesByArtikulContainerViewProps {
   ) => ReactNode;
   additionalProps?: Record<string, unknown>;
 }
-

@@ -10,4 +10,3 @@ export function useBlocksQuery(enabled = true) {
     staleTime: 5 * 60 * 1000,
   });
 }
-

@@ -3,7 +3,7 @@ import { ThemedBox, ThemedVStack } from "@/components/themed";
 export function BlockContainerSkeleton() {
   return (
     <ThemedVStack className="gap-4 p-2">
-      <ThemedBox className="p-4 rounded-lg border border-outline-50 bg-background-0">
+      <ThemedBox className="rounded-lg border border-outline-50 bg-background-0 p-4">
         <ThemedVStack className="gap-2">
           <ThemedBox
             className="rounded bg-secondary-300"

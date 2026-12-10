@@ -38,4 +38,3 @@ export const getBlocks = async (
 
   return data as BlocksResponseDto;
 };
-

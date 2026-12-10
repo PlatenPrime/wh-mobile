@@ -7,22 +7,22 @@ Mobile: только чтение. Mutations layout на бэке есть — *
 
 ### GET `blocks`
 
-| | |
-| --- | --- |
-| **Min role** | ≥ ADMIN |
-| **Request** | — |
+|                  |                                                              |
+| ---------------- | ------------------------------------------------------------ |
+| **Min role**     | ≥ ADMIN                                                      |
+| **Request**      | —                                                            |
 | **Response 200** | `BlocksResponseDto`: `{ exists, message, data: BlockDto[] }` |
-| **Errors** | 401, 403, 500 |
-| **Mobile** | `getBlocks.ts` · `useBlocksQuery` · Key: `["blocks"]` |
+| **Errors**       | 401, 403, 500                                                |
+| **Mobile**       | `getBlocks.ts` · `useBlocksQuery` · Key: `["blocks"]`        |
 
 ---
 
 ### GET `blocks/:id`
 
-| | |
-| --- | --- |
-| **Min role** | ≥ ADMIN |
-| **Request** | Path: `id` |
+|                  |                                                                |
+| ---------------- | -------------------------------------------------------------- |
+| **Min role**     | ≥ ADMIN                                                        |
+| **Request**      | Path: `id`                                                     |
 | **Response 200** | `BlockResponse`: `{ exists, message, data: BlockDto \| null }` |
-| **Errors** | 400, 401, 403, 500 |
-| **Mobile** | `getBlock.ts` · `useBlockQuery` · Key: `["blocks", id]` |
+| **Errors**       | 400, 401, 403, 500                                             |
+| **Mobile**       | `getBlock.ts` · `useBlockQuery` · Key: `["blocks", id]`        |

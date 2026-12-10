@@ -48,4 +48,3 @@ export const movePalletPoses = async (
 
   return responseData as MovePalletPosesResponse;
 };
-

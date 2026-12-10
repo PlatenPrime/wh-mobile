@@ -1,8 +1,14 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useUpdatePalletMutation } from "@/modules/pallets/api/hooks/mutations/useUpdatePalletMutation";
-import type { PalletShortDto, UpdatePalletDto } from "@/modules/pallets/api/types";
-import { palletSchema, type PalletFormValues } from "@/modules/pallets/components/forms/schema";
+import type {
+  PalletShortDto,
+  UpdatePalletDto,
+} from "@/modules/pallets/api/types";
+import {
+  palletSchema,
+  type PalletFormValues,
+} from "@/modules/pallets/components/forms/schema";
 import { UpdatePalletFormView } from "./UpdatePalletFormView";
 
 interface UpdatePalletFormProps {
@@ -59,4 +65,3 @@ export function UpdatePalletForm({
     />
   );
 }
-

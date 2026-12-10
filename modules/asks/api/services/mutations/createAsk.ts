@@ -52,4 +52,3 @@ export const createAsk = async (
 
   return responseData as AskDto;
 };
-

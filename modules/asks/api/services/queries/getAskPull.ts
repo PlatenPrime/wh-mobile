@@ -39,4 +39,3 @@ export const getAskPull = async (
 
   return data as GetAskPullByIdResponse;
 };
-

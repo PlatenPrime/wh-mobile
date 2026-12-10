@@ -34,12 +34,14 @@ export function ArtFetcher({
 
   if (error) {
     return (
-      <ThemedView className="flex-1 justify-center items-center p-4">
-        <ThemedText type="defaultSemiBold" className="text-center mb-2">
+      <ThemedView className="flex-1 items-center justify-center p-4">
+        <ThemedText type="defaultSemiBold" className="mb-2 text-center">
           Помилка завантаження артикулу
         </ThemedText>
         <ThemedText type="default" className="text-center">
-          {error instanceof Error ? error.message : "Не вдалося завантажити артикул"}
+          {error instanceof Error
+            ? error.message
+            : "Не вдалося завантажити артикул"}
         </ThemedText>
       </ThemedView>
     );
@@ -47,8 +49,8 @@ export function ArtFetcher({
 
   if (!artResponse || !artResponse.exists) {
     return (
-      <ThemedView className="flex-1 justify-center items-center p-4">
-        <ThemedText type="defaultSemiBold" className="text-center mb-2">
+      <ThemedView className="flex-1 items-center justify-center p-4">
+        <ThemedText type="defaultSemiBold" className="mb-2 text-center">
           Артикул не знайдено
         </ThemedText>
         <ThemedText type="default" className="text-center opacity-70">
@@ -66,4 +68,3 @@ export function ArtFetcher({
     />
   );
 }
-

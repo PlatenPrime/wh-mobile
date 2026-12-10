@@ -6,10 +6,6 @@ interface ArtsByZoneContainerProps {
   total: number;
 }
 
-export function ArtsByZoneContainer({
-  data,
-  total,
-}: ArtsByZoneContainerProps) {
+export function ArtsByZoneContainer({ data, total }: ArtsByZoneContainerProps) {
   return <ArtsByZoneContainerView data={data} total={total} />;
 }
-

@@ -42,4 +42,3 @@ export const createPos = async (
 
   return responseData as PosResponse;
 };
-

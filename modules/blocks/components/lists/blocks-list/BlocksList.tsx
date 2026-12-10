@@ -7,11 +7,7 @@ interface BlocksListProps {
   onRefresh?: () => void;
 }
 
-export function BlocksList({
-  blocks,
-  refreshing,
-  onRefresh,
-}: BlocksListProps) {
+export function BlocksList({ blocks, refreshing, onRefresh }: BlocksListProps) {
   return (
     <BlocksListView
       blocks={blocks}
@@ -20,4 +16,3 @@ export function BlocksList({
     />
   );
 }
-

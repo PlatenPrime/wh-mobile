@@ -41,4 +41,3 @@ export const clearPallet = async (
 
   return responseData as ClearPalletResponse;
 };
-

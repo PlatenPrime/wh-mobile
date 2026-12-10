@@ -79,31 +79,34 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
     saveAuthData();
   }, [token, user]);
 
-  const login = useCallback(async (username: string, password: string) => {
-    setIsLoading(true);
-    setError(null);
-    try {
-      const data = await api.login(username, password);
-      if (isAuthApiResponse(data)) {
-        setUser(data.user);
-        setToken(data.token);
-        // Редирект на tabs после успешного входа
-        router.replace("/(tabs)");
-      } else {
-        throw new Error("Невірна відповідь сервера при вході");
+  const login = useCallback(
+    async (username: string, password: string) => {
+      setIsLoading(true);
+      setError(null);
+      try {
+        const data = await api.login(username, password);
+        if (isAuthApiResponse(data)) {
+          setUser(data.user);
+          setToken(data.token);
+          // Редирект на tabs после успешного входа
+          router.replace("/(tabs)");
+        } else {
+          throw new Error("Невірна відповідь сервера при вході");
+        }
+      } catch (err: unknown) {
+        if (err instanceof Error) {
+          setError(err.message);
+        } else {
+          setError("Сталася невідома помилка");
+        }
+        setUser(null);
+        setToken(null);
+      } finally {
+        setIsLoading(false);
       }
-    } catch (err: unknown) {
-      if (err instanceof Error) {
-        setError(err.message);
-      } else {
-        setError("Сталася невідома помилка");
-      }
-      setUser(null);
-      setToken(null);
-    } finally {
-      setIsLoading(false);
-    }
-  }, [router]);
+    },
+    [router],
+  );
 
   const register = useCallback(
     async (data: RegisterData) => {
@@ -250,4 +253,3 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
     </AuthContext.Provider>
   );
 };
-

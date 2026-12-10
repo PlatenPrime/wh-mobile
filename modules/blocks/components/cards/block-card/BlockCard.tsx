@@ -22,4 +22,3 @@ export function BlockCard({ block }: BlockCardProps) {
     />
   );
 }
-

@@ -78,7 +78,7 @@ export const ThemedButton = React.forwardRef<
       children,
       ...props
     },
-    ref
+    ref,
   ) => {
     const { resolvedTheme } = useTheme();
     const isDark = resolvedTheme === "dark";
@@ -113,7 +113,7 @@ export const ThemedButton = React.forwardRef<
         {children}
       </Pressable>
     );
-  }
+  },
 );
 
 ThemedButton.displayName = "ThemedButton";

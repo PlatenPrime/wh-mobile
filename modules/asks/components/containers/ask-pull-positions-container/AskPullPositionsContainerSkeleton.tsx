@@ -3,7 +3,7 @@ import { ThemedView } from "@/components/themed/themed-view";
 
 export function AskPullPositionsContainerSkeleton() {
   return (
-    <ThemedView className="p-4 rounded-2xl border border-outline-100 bg-background-0 shadow-hard-2">
+    <ThemedView className="rounded-2xl border border-outline-100 bg-background-0 p-4 shadow-hard-2">
       <ThemedVStack className="gap-4">
         <ThemedBox
           className="rounded bg-secondary-300"

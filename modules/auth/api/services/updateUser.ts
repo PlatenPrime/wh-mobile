@@ -30,4 +30,3 @@ export async function updateUser(
   }
   return result;
 }
-

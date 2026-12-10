@@ -1,5 +1,10 @@
 import { GlassCard } from "@/components/shared/glass-card";
-import { ThemedBox, ThemedHStack, ThemedText, ThemedVStack } from "@/components/themed";
+import {
+  ThemedBox,
+  ThemedHStack,
+  ThemedText,
+  ThemedVStack,
+} from "@/components/themed";
 
 interface SegmentInfoViewProps {
   order: number;
@@ -17,7 +22,7 @@ export function SegmentInfoView({
   return (
     <GlassCard className="p-4">
       <ThemedVStack className="gap-2">
-        <ThemedText type="title" className="text-lg text-center">
+        <ThemedText type="title" className="text-center text-lg">
           Сегмент {order}
         </ThemedText>
         <ThemedBox className="gap-1">
@@ -61,4 +66,3 @@ export function SegmentInfoView({
     </GlassCard>
   );
 }
-

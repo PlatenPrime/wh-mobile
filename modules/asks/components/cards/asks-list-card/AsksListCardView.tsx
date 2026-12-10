@@ -22,38 +22,41 @@ export function AsksListCardView({ ask }: AsksListCardViewProps) {
       <View className="gap-2">
         <View className="flex-row items-start justify-between">
           <View className="flex-1">
-            <ArtImageLink artikul={ask.artikul} nameukr={ask.nameukr} link={`/(tabs)/refiling/asks/${ask._id}`} />
+            <ArtImageLink
+              artikul={ask.artikul}
+              nameukr={ask.nameukr}
+              link={`/(tabs)/refiling/asks/${ask._id}`}
+            />
           </View>
-            <View style={{ alignSelf: 'flex-start' }}>
-              <AskStatusBadge status={ask.status} />
-            </View>
-          </View>
-
-          <View className="gap-2 pl-0">
-            <AskQuant quant={ask.quant} />
-            <AskCom com={ask.com} />
-            <AskSklad sklad={ask.sklad} />
-
-            {ask.askerData && (
-              <View className="flex-row items-center gap-2">
-                {ask.askerData.photo ? (
-                  <Image
-                    source={{ uri: ask.askerData.photo }}
-                    style={{ width: 20, height: 20, borderRadius: 10 }}
-                  />
-                ) : null}
-                <ThemedText className="text-sm">
-                  {ask.askerData.fullname}
-                </ThemedText>
-              </View>
-            )}
-
-            <ThemedText className="text-sm opacity-70">
-              {formattedDate}
-            </ThemedText>
+          <View style={{ alignSelf: "flex-start" }}>
+            <AskStatusBadge status={ask.status} />
           </View>
         </View>
+
+        <View className="gap-2 pl-0">
+          <AskQuant quant={ask.quant} />
+          <AskCom com={ask.com} />
+          <AskSklad sklad={ask.sklad} />
+
+          {ask.askerData && (
+            <View className="flex-row items-center gap-2">
+              {ask.askerData.photo ? (
+                <Image
+                  source={{ uri: ask.askerData.photo }}
+                  style={{ width: 20, height: 20, borderRadius: 10 }}
+                />
+              ) : null}
+              <ThemedText className="text-sm">
+                {ask.askerData.fullname}
+              </ThemedText>
+            </View>
+          )}
+
+          <ThemedText className="text-sm opacity-70">
+            {formattedDate}
+          </ThemedText>
+        </View>
+      </View>
     </GlassCard>
   );
 }
-

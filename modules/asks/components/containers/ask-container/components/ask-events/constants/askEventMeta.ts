@@ -1,10 +1,7 @@
 import type { AskEvent, AskEventName } from "@/modules/asks/api/types/dto";
 
 export type AskEventIconName =
-  | "add-circle"
-  | "download"
-  | "check-circle"
-  | "cancel";
+  "add-circle" | "download" | "check-circle" | "cancel";
 
 export const ASK_EVENT_META: Record<
   AskEventName,
@@ -66,4 +63,3 @@ export const ASK_EVENT_META: Record<
       `${event.userData?.fullname ?? "користувач"} відхилив запит.`,
   },
 };
-

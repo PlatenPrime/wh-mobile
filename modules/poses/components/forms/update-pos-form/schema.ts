@@ -29,4 +29,3 @@ export const createUpdatePosFormDefaultValues = (pos: {
   boxes: pos.boxes.toString(),
   sklad: pos.sklad,
 });
-

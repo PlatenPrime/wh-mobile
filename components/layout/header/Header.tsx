@@ -23,15 +23,15 @@ export function Header({ title }: HeaderProps) {
 
   return (
     <ThemedBox
-      className="absolute top-0 left-0 right-0 z-[1000] bg-background-0 border-b border-outline-50 shadow-sm"
+      className="absolute left-0 right-0 top-0 z-[1000] border-b border-outline-50 bg-background-0 shadow-sm"
       style={{
         paddingTop: insets.top,
         height: headerHeight,
       }}
     >
-      <ThemedHStack className="items-center justify-between  p-2">
+      <ThemedHStack className="items-center justify-between p-2">
         {/* Левая секция - триггер сайдбара */}
-        <ThemedPressable onPress={toggleSidebar} className="p-2 min-w-[40px]">
+        <ThemedPressable onPress={toggleSidebar} className="min-w-[40px] p-2">
           <ThemedIcon
             family="MaterialIcons"
             name="menu"
@@ -42,7 +42,7 @@ export function Header({ title }: HeaderProps) {
 
         {/* Центральная секция - заголовок */}
         <ThemedBox className="flex-1 items-center justify-center px-2">
-          <ThemedText type="defaultSemiBold" className="text-xl text-center ">
+          <ThemedText type="defaultSemiBold" className="text-center text-xl">
             {title}
           </ThemedText>
         </ThemedBox>

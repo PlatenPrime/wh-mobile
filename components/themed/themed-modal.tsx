@@ -50,7 +50,7 @@ export function ThemedModal({
       <ModalContext.Provider value={{ onClose }}>
         <KeyboardAvoidingView
           behavior={Platform.OS === "ios" ? "padding" : "height"}
-          className={cn("flex-1 justify-center items-center", className)}
+          className={cn("flex-1 items-center justify-center", className)}
         >
           {children}
         </KeyboardAvoidingView>
@@ -80,7 +80,7 @@ export function ThemedModalBackdrop({
       <ThemedView
         lightColor={lightColor}
         darkColor={darkColor}
-        className={cn("absolute left-0 top-0 right-0 bottom-0", className)}
+        className={cn("absolute bottom-0 left-0 right-0 top-0", className)}
         style={style}
       >
         {children}
@@ -110,7 +110,7 @@ export function ThemedModalContent({
 
   const baseClassName = cn(
     "rounded-2xl overflow-hidden border border-outline-100/80 shadow-hard-2 p-6",
-    className
+    className,
   );
 
   if (glass && Platform.OS !== "web") {
@@ -118,8 +118,8 @@ export function ThemedModalContent({
       <TouchableWithoutFeedback>
         <ThemedView
           className={cn(
-            "flex flex-col max-w-md w-full mx-4 min-w-[280px]",
-            baseClassName
+            "mx-4 flex w-full min-w-[280px] max-w-md flex-col",
+            baseClassName,
           )}
           style={[{ maxHeight: "90%" }, style]}
           {...viewProps}
@@ -129,7 +129,7 @@ export function ThemedModalContent({
             tint={tint}
             style={StyleSheet.absoluteFill}
           />
-          <ThemedView className="z-10 flex-1 flex flex-col gap-4">
+          <ThemedView className="z-10 flex flex-1 flex-col gap-4">
             {children}
           </ThemedView>
         </ThemedView>
@@ -144,9 +144,9 @@ export function ThemedModalContent({
           lightColor={lightColor}
           darkColor={darkColor}
           className={cn(
-            "flex flex-col gap-4 min-w-[280px]",
+            "flex min-w-[280px] flex-col gap-4",
             baseClassName,
-            "bg-background-0/90"
+            "bg-background-0/90",
           )}
           style={[
             {
@@ -171,8 +171,8 @@ export function ThemedModalContent({
         lightColor={lightColor}
         darkColor={darkColor}
         className={cn(
-          "flex flex-col bg-background-0 rounded-md overflow-hidden border border-outline-50 shadow-hard-2 p-6",
-          className
+          "flex flex-col overflow-hidden rounded-md border border-outline-50 bg-background-0 p-6 shadow-hard-2",
+          className,
         )}
         style={style}
         {...viewProps}
@@ -198,7 +198,7 @@ export function ThemedModalHeader({
     <ThemedView
       lightColor={lightColor}
       darkColor={darkColor}
-      className={cn("justify-between items-center flex-row", className)}
+      className={cn("flex-row items-center justify-between", className)}
     >
       {children}
     </ThemedView>
@@ -223,7 +223,7 @@ export function ThemedModalBody({
       <ThemedView
         lightColor={lightColor}
         darkColor={darkColor}
-        className={cn("mt-2 mb-6", className)}
+        className={cn("mb-6 mt-2", className)}
         style={style}
       >
         {children}
@@ -237,7 +237,7 @@ export function ThemedModalBody({
       darkColor={darkColor}
       keyboardShouldPersistTaps="handled"
       showsVerticalScrollIndicator={true}
-      className={cn("flex-1 min-h-0 mt-2 mb-6", className)}
+      className={cn("mb-6 mt-2 min-h-0 flex-1", className)}
       style={style}
     >
       {children}
@@ -261,8 +261,8 @@ export function ThemedModalFooter({
       lightColor={lightColor}
       darkColor={darkColor}
       className={cn(
-        "flex-row justify-end items-center gap-2 shrink-0",
-        className
+        "shrink-0 flex-row items-center justify-end gap-2",
+        className,
       )}
     >
       {children}

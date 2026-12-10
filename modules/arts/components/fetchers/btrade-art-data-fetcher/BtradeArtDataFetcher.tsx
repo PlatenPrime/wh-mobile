@@ -35,7 +35,7 @@ export function BtradeArtDataFetcher({
   if (!artikul) {
     return (
       <ThemedView className="p-3">
-        <ThemedText type="default" className="text-sm opacity-70 text-center">
+        <ThemedText type="default" className="text-center text-sm opacity-70">
           Артикул не передан для завантаження даних
         </ThemedText>
       </ThemedView>
@@ -47,7 +47,7 @@ export function BtradeArtDataFetcher({
   if (error) {
     return (
       <ThemedView className="p-3">
-        <ThemedText type="defaultSemiBold" className="text-center mb-1">
+        <ThemedText type="defaultSemiBold" className="mb-1 text-center">
           Помилка завантаження даних з sharik.ua
         </ThemedText>
         <ThemedText type="default" className="text-center text-xs opacity-70">
@@ -62,7 +62,7 @@ export function BtradeArtDataFetcher({
   if (!btradeArtResponse) {
     return (
       <ThemedView className="p-3">
-        <ThemedText type="default" className="text-xs opacity-70 text-center">
+        <ThemedText type="default" className="text-center text-xs opacity-70">
           Немає даних для відображення
         </ThemedText>
       </ThemedView>

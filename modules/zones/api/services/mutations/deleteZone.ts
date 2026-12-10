@@ -41,4 +41,3 @@ export const deleteZone = async (
 
   return responseData as DeleteZoneResponse;
 };
-

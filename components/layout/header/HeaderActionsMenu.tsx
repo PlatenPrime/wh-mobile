@@ -19,13 +19,14 @@ export function HeaderActionsMenu({ trigger }: HeaderActionsMenuProps) {
 
   const defaultActions = actions.filter(
     (action) =>
-      action.variant !== "destructive" && action.variant !== "super-destructive"
+      action.variant !== "destructive" &&
+      action.variant !== "super-destructive",
   );
   const destructiveActions = actions.filter(
-    (action) => action.variant === "destructive"
+    (action) => action.variant === "destructive",
   );
   const superDestructiveActions = actions.filter(
-    (action) => action.variant === "super-destructive"
+    (action) => action.variant === "super-destructive",
   );
 
   if (trigger) {

@@ -11,4 +11,3 @@ export interface QuickAccessTrigger {
   color: QuickAccessTriggerColor;
   onPress?: () => void;
 }
-

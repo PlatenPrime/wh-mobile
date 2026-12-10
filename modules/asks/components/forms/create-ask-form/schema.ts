@@ -24,4 +24,3 @@ export const createAskFormDefaultValues: CreateAskFormData = {
   com: "",
   sklad: "pogrebi",
 };
-

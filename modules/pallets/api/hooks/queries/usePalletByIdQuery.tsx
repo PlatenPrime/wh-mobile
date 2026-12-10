@@ -13,4 +13,3 @@ export function usePalletByIdQuery(palletId?: string) {
     staleTime: 5 * 60 * 1000,
   });
 }
-

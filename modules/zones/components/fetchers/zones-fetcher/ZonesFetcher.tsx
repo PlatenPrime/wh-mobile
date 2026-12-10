@@ -7,7 +7,9 @@ export function ZonesFetcher() {
   const [page, setPage] = useState(1);
   const [limit] = useState(20);
   const [search, setSearch] = useState("");
-  const [sortBy, setSortBy] = useState<"title" | "bar" | "sector" | "createdAt">("title");
+  const [sortBy, setSortBy] = useState<
+    "title" | "bar" | "sector" | "createdAt"
+  >("title");
   const [sortOrder, setSortOrder] = useState<"asc" | "desc">("asc");
 
   const { data, isLoading, refetch, isRefetching } = useZonesQuery({
@@ -27,7 +29,9 @@ export function ZonesFetcher() {
     setPage(1); // Сбрасываем на первую страницу при поиске
   };
 
-  const handleSortByChange = (newSortBy: "title" | "bar" | "sector" | "createdAt") => {
+  const handleSortByChange = (
+    newSortBy: "title" | "bar" | "sector" | "createdAt",
+  ) => {
     setSortBy(newSortBy);
     setPage(1); // Сбрасываем на первую страницу при изменении сортировки
   };
@@ -57,4 +61,3 @@ export function ZonesFetcher() {
     />
   );
 }
-

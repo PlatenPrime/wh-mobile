@@ -27,11 +27,11 @@ export function AppSidebar() {
   return (
     <>
       <Pressable
-        className="absolute inset-0 bg-black/50 z-[998]"
+        className="absolute inset-0 z-[998] bg-black/50"
         onPress={() => setIsOpen(false)}
       />
       <View
-        className="absolute left-0 bottom-0 w-[280px] z-[999] shadow-lg bg-background-0"
+        className="absolute bottom-0 left-0 z-[999] w-[280px] bg-background-0 shadow-lg"
         style={{
           paddingTop: insets.top,
           paddingBottom: insets.bottom,
@@ -39,10 +39,10 @@ export function AppSidebar() {
           top: 0,
         }}
       >
-        <View className="flex-row items-center justify-end p-4 border-b border-black/10">
+        <View className="flex-row items-center justify-end border-b border-black/10 p-4">
           <TouchableOpacity
             onPress={() => setIsOpen(false)}
-            className="p-2 rounded-full active:bg-black/10 dark:active:bg-white/10"
+            className="rounded-full p-2 active:bg-black/10 dark:active:bg-white/10"
             activeOpacity={0.7}
           >
             <ThemedIcon

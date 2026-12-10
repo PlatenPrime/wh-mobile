@@ -25,17 +25,15 @@ export function PalletCardView({
 }: PalletCardViewProps) {
   return (
     <Pressable onPress={onPress}>
-      <GlassCard
-        className={cn("p-4", isEmpty && "border-rose-500/25")}
-      >
+      <GlassCard className={cn("p-4", isEmpty && "border-rose-500/25")}>
         <ThemedBox className="gap-2">
           <ThemedHStack className="items-center justify-between">
-            <ThemedText type="title" className="text-lg flex-1">
+            <ThemedText type="title" className="flex-1 text-lg">
               {title}
             </ThemedText>
             <ThemedHStack className="items-center gap-2">
               {isEmpty && (
-                <ThemedBox className="rounded-md px-2 py-1 bg-background-100">
+                <ThemedBox className="rounded-md bg-background-100 px-2 py-1">
                   <ThemedText type="default" className="text-sm">
                     порожня
                   </ThemedText>

@@ -36,7 +36,10 @@ export function useMovePalletPosesMutation({
       // Инвалидируем target pallet и его row, если данные доступны
       if (data.targetPallet) {
         queryClient.invalidateQueries({
-          queryKey: ["poses", { by: "pallet", palletId: data.targetPallet._id }],
+          queryKey: [
+            "poses",
+            { by: "pallet", palletId: data.targetPallet._id },
+          ],
         });
         queryClient.invalidateQueries({
           queryKey: ["pallet", { id: data.targetPallet._id }],
@@ -54,8 +57,6 @@ export function useMovePalletPosesMutation({
         }
       }
     },
-    onError: () => {
-    },
+    onError: () => {},
   });
 }
-

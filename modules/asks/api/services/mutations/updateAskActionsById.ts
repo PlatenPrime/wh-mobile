@@ -48,4 +48,3 @@ export const updateAskActionsById = async (
 
   return responseData as AskDto;
 };
-

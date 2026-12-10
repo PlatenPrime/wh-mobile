@@ -13,14 +13,14 @@ export function PalletInfoView({
   totalBoxes,
 }: PalletInfoViewProps) {
   const iconColor = useIconColor();
-  
+
   return (
     <ThemedHStack className="items-center justify-center gap-4">
       <ThemedHStack className="items-center gap-1">
-        <ThemedIcon 
-          family="MaterialIcons" 
-          name="description" 
-          size={16} 
+        <ThemedIcon
+          family="MaterialIcons"
+          name="description"
+          size={16}
           color={iconColor}
         />
         <ThemedText type="defaultSemiBold" className="text-base">
@@ -29,12 +29,7 @@ export function PalletInfoView({
       </ThemedHStack>
 
       <ThemedHStack className="items-center gap-1">
-        <ThemedIcon 
-          family="Feather" 
-          name="box" 
-          size={16} 
-          color={iconColor}
-        />
+        <ThemedIcon family="Feather" name="box" size={16} color={iconColor} />
         <ThemedText type="defaultSemiBold" className="text-base">
           {totalBoxes}
         </ThemedText>
@@ -42,4 +37,3 @@ export function PalletInfoView({
     </ThemedHStack>
   );
 }
-

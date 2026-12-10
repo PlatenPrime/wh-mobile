@@ -44,4 +44,3 @@ export const getArtsByZone = async (
 
   return data as ArtsByZoneResponse;
 };
-

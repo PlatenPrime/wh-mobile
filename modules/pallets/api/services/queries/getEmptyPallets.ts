@@ -38,4 +38,3 @@ export const getEmptyPallets = async (
 
   return data as PalletListResponse;
 };
-
