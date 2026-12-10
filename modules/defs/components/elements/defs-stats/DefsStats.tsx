@@ -1,5 +1,6 @@
-import type { Def, DeficitItem } from "@/modules/defs/api/types/dto";
+import type { Def } from "@/modules/defs/api/types/dto";
 import { formatDateTime } from "@/modules/asks/utils/format-date";
+import { getDeficitStatus } from "@/modules/defs/logic/get-deficit-status";
 import { DefsStatsView, type DeficitFilter } from "./DefsStatsView";
 import { useMemo, useState } from "react";
 
@@ -12,18 +13,6 @@ export function DefsStats({ defsData, onFilterChange }: DefsStatsProps) {
   const [activeFilter, setActiveFilter] = useState<DeficitFilter>("all");
   const stats = useMemo(() => {
     const result = Object.values(defsData.result);
-
-    const getDeficitStatus = (item: DeficitItem): "limited" | "critical" => {
-      if (item.status) {
-        return item.status;
-      }
-      if (item.sharikQuant <= item.quant) {
-        return "critical";
-      } else if (item.sharikQuant <= item.defLimit) {
-        return "limited";
-      }
-      return "limited";
-    };
 
     const criticalFromStatus = result.filter(
       (item) => getDeficitStatus(item) === "critical",

@@ -6,6 +6,7 @@ import {
   createAskPosEditFormDefaultValues,
   type AskPosEditFormData,
 } from "@/modules/asks/components/forms/ask-pos-edit-form/schema";
+import { pullQuantities } from "@/modules/asks/logic/pull-quantities";
 import { useAuth } from "@/modules/auth/api/hooks/useAuth";
 import { useUpdatePosByIdMutation } from "@/modules/poses/api/hooks/mutations/useUpdatePosByIdMutation";
 import type { PosResponse } from "@/modules/poses/api/types";
@@ -126,9 +127,10 @@ export function AskPosEditForm({
 
       // Фіксуємо подію підтягування до оновлення складу
       const palletData = pos.data?.palletData;
-      const pullQuant = Math.max(removedQuantNum, 0);
-      const pullBoxes = Math.max(removedBoxesNum, 0);
-      const shouldCreatePull = pullQuant > 0 || pullBoxes > 0;
+      const { pullQuant, pullBoxes, shouldCreatePull } = pullQuantities({
+        removedQuant: removedQuantNum,
+        removedBoxes: removedBoxesNum,
+      });
 
       if (shouldCreatePull) {
         if (!palletData?._id || !palletData?.title) {
