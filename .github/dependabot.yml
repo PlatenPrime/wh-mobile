@@ -10,6 +10,14 @@ updates:
       - dependency-name: typescript
         update-types:
           - version-update:semver-major
+      # eslint-plugin-react via eslint-config-expo breaks on ESLint 10
+      - dependency-name: eslint
+        update-types:
+          - version-update:semver-major
+      # lib/tv.ts types break on tailwind-variants 4 without a migration
+      - dependency-name: tailwind-variants
+        update-types:
+          - version-update:semver-major
     groups:
       npm-patch-minor:
         patterns:
