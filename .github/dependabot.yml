@@ -18,6 +18,10 @@ updates:
       - dependency-name: tailwind-variants
         update-types:
           - version-update:semver-major
+      # Tailwind CSS 4 needs a NativeWind / PostCSS migration
+      - dependency-name: tailwindcss
+        update-types:
+          - version-update:semver-major
     groups:
       npm-patch-minor:
         patterns:
