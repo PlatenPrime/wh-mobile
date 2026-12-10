@@ -37,7 +37,8 @@ export function useTabPressHandler(tabName: string) {
     (e: any) => {
       // Используем актуальное значение из ref вместо замыканного pathname
       const currentPath = pathnameRef.current;
-      const currentSegments = segmentsRef.current;
+      // Without generated .expo router types (CI), useSegments is a 1-tuple.
+      const currentSegments = segmentsRef.current as readonly string[];
       const tabPath = `/(tabs)/${tabName}`;
 
       // Проверяем двумя способами для надежности:
