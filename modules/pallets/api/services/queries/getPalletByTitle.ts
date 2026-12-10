@@ -15,11 +15,14 @@ export const getPalletByTitle = async (
     headers.Authorization = `Bearer ${token}`;
   }
 
-  const res = await fetch(`${SERVER_URL}pallets/by-title/${encodeURIComponent(title)}`, {
-    method: "GET",
-    headers,
-    signal,
-  });
+  const res = await fetch(
+    `${SERVER_URL}pallets/by-title/${encodeURIComponent(title)}`,
+    {
+      method: "GET",
+      headers,
+      signal,
+    },
+  );
 
   const text = await res.text();
   let data: unknown = null;
@@ -39,4 +42,3 @@ export const getPalletByTitle = async (
 
   return data as PalletResponse;
 };
-

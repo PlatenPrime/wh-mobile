@@ -22,7 +22,7 @@ export function ProfileSidebarCard({
 
   return (
     <View className="mt-auto border-t border-outline-50 p-4">
-      <View className="flex-col items-center gap-2 ">
+      <View className="flex-col items-center gap-2">
         {user.photo && (
           <Image
             source={{ uri: user.photo }}
@@ -38,7 +38,7 @@ export function ProfileSidebarCard({
         </ThemedText>
         <TouchableOpacity
           onPress={handleLogout}
-          className="w-full p-3 flex-row items-center justify-center mt-2 bg-error-500 border border-error-500 rounded-lg"
+          className="mt-2 w-full flex-row items-center justify-center rounded-lg border border-error-500 bg-error-500 p-3"
         >
           <ThemedIcon
             family="MaterialIcons"

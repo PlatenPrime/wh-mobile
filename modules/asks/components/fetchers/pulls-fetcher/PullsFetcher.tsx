@@ -13,7 +13,7 @@ export function PullsFetcher() {
 
   if (pullsQuery.error) {
     return (
-      <View className="flex-1 justify-center items-center p-4">
+      <View className="flex-1 items-center justify-center p-4">
         <ThemedText type="default" className="text-center">
           Помилка завантаження позицій для зняття
         </ThemedText>
@@ -23,7 +23,7 @@ export function PullsFetcher() {
 
   if (!pullsQuery.data) {
     return (
-      <View className="flex-1 justify-center items-center p-4">
+      <View className="flex-1 items-center justify-center p-4">
         <ThemedText type="default" className="text-center">
           Немає даних для відображення
         </ThemedText>
@@ -40,4 +40,3 @@ export function PullsFetcher() {
     />
   );
 }
-

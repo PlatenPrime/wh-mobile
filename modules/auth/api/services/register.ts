@@ -23,4 +23,3 @@ export async function register(data: RegisterData) {
   }
   return result;
 }
-

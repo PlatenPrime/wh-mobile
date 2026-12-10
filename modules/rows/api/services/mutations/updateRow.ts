@@ -43,4 +43,3 @@ export const updateRow = async (
 
   return responseData as RowDto;
 };
-

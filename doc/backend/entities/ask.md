@@ -4,25 +4,25 @@
 
 ## AskDto
 
-| Поле | Тип | Смысл |
-| --- | --- | --- |
-| `_id` | string | ObjectId |
-| `artikul` | string | запрашиваемый товар |
-| `nameukr?` | string | название |
-| `quant?` | number | сколько нужно |
-| `com?` | string | комментарий |
-| `sklad?` | `"pogrebi"` \| `"merezhi"` | склад |
-| `zone?` | string | зона (строка) |
-| `asker` | string | User ObjectId |
-| `askerData` | `AskUserData` | кэш создателя |
-| `solver?` | string | User ObjectId исполнителя |
-| `solverData?` | `AskUserData` | кэш исполнителя |
-| `status` | `AskStatus` | см. ниже |
-| `pullQuant?` | number | суммарно снято |
-| `pullBox?` / `pullBoxes?` | number | снятые коробки (legacy + current) |
-| `events` | `AskEvent[]` | история |
-| `actions?` | string[] | чеклист действий |
-| `createdAt` / `updatedAt` | string | ISO |
+| Поле                      | Тип                        | Смысл                             |
+| ------------------------- | -------------------------- | --------------------------------- |
+| `_id`                     | string                     | ObjectId                          |
+| `artikul`                 | string                     | запрашиваемый товар               |
+| `nameukr?`                | string                     | название                          |
+| `quant?`                  | number                     | сколько нужно                     |
+| `com?`                    | string                     | комментарий                       |
+| `sklad?`                  | `"pogrebi"` \| `"merezhi"` | склад                             |
+| `zone?`                   | string                     | зона (строка)                     |
+| `asker`                   | string                     | User ObjectId                     |
+| `askerData`               | `AskUserData`              | кэш создателя                     |
+| `solver?`                 | string                     | User ObjectId исполнителя         |
+| `solverData?`             | `AskUserData`              | кэш исполнителя                   |
+| `status`                  | `AskStatus`                | см. ниже                          |
+| `pullQuant?`              | number                     | суммарно снято                    |
+| `pullBox?` / `pullBoxes?` | number                     | снятые коробки (legacy + current) |
+| `events`                  | `AskEvent[]`               | история                           |
+| `actions?`                | string[]                   | чеклист действий                  |
+| `createdAt` / `updatedAt` | string                     | ISO                               |
 
 ### AskStatus
 
@@ -32,11 +32,11 @@
 
 ### AskEvent
 
-| Поле | Тип |
-| --- | --- |
-| `eventName` | `"create" \| "pull" \| "complete" \| "reject"` |
-| `date` | string |
-| `userData` | `AskUserData` |
+| Поле           | Тип                                            |
+| -------------- | ---------------------------------------------- |
+| `eventName`    | `"create" \| "pull" \| "complete" \| "reject"` |
+| `date`         | string                                         |
+| `userData`     | `AskUserData`                                  |
 | `pullDetails?` | `{ palletData: { _id, title }, quant, boxes }` |
 
 ## Pull planning (не Ask document)

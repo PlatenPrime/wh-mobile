@@ -24,7 +24,7 @@ export function AskPullStatusMessage({
     success: {
       borderColor: SemanticColors.iconColors.emerald,
       // Используем hexToRgba для создания полупрозрачного фона из hex цвета
-      bgColor: hexToRgba(SemanticColors.iconColors.emerald, 0.10),
+      bgColor: hexToRgba(SemanticColors.iconColors.emerald, 0.1),
       iconColor: SemanticColors.iconColors.emerald,
     },
     warning: {
@@ -43,7 +43,7 @@ export function AskPullStatusMessage({
 
   return (
     <View
-      className="rounded-lg  p-2"
+      className="rounded-lg p-2"
       style={{
         backgroundColor: variant.bgColor,
         borderColor: variant.borderColor,
@@ -56,7 +56,7 @@ export function AskPullStatusMessage({
           size={20}
           color={variant.iconColor}
         />
-        <ThemedText type="default" className="text-sm flex-1">
+        <ThemedText type="default" className="flex-1 text-sm">
           {statusMessage.message}
         </ThemedText>
       </ThemedHStack>

@@ -14,14 +14,23 @@ interface PageLayoutProps {
   useHeroGradient?: boolean;
 }
 
-export function PageLayout({ title, children, useHeroGradient = false }: PageLayoutProps) {
+export function PageLayout({
+  title,
+  children,
+  useHeroGradient = false,
+}: PageLayoutProps) {
   const insets = useSafeAreaInsets();
   const headerHeight = 56 + insets.top;
   const theme = useThemeValue();
 
   return (
     <HeaderActionsProvider>
-      <ThemedView className={cn("flex-1", theme === "dark" ? "bg-neutral-950" : "bg-neutral-100")}>
+      <ThemedView
+        className={cn(
+          "flex-1",
+          theme === "dark" ? "bg-neutral-950" : "bg-neutral-100",
+        )}
+      >
         <PageBackground />
         <Header title={title} />
         <ThemedBox className="flex-1" style={{ paddingTop: headerHeight }}>

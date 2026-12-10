@@ -23,7 +23,7 @@ export function AskPullPositionCardView({
   return (
     <ThemedVStack className="gap-1.5">
       <ThemedHStack className="flex-wrap items-center gap-3 px-1">
-        <ThemedHStack className="items-center gap-1.5 flex-1 min-w-0">
+        <ThemedHStack className="min-w-0 flex-1 items-center gap-1.5">
           <ThemedIcon
             family="MaterialIcons"
             name="place"
@@ -32,7 +32,7 @@ export function AskPullPositionCardView({
           />
           <ThemedText
             type="default"
-            className="text-xs flex-1"
+            className="flex-1 text-xs"
             numberOfLines={1}
           >
             {zoneLabel}

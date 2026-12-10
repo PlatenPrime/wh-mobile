@@ -1,6 +1,6 @@
-import React from 'react';
-import { View, ViewProps, ViewStyle } from 'react-native';
-import type { VariantProps } from '@/lib/tv';
+import React from "react";
+import { View, ViewProps, ViewStyle } from "react-native";
+import type { VariantProps } from "@/lib/tv";
 import { isWeb, tva } from "@/lib/tv";
 import { cn } from "@/lib/utils";
 import { GlassCard } from "@/components/shared/glass-card";
@@ -24,22 +24,19 @@ const cardStyle = tva({
   },
 });
 
-export interface CardProps extends Omit<ViewProps, 'style'>, Omit<VariantProps<typeof cardStyle>, 'variant'> {
+export interface CardProps
+  extends
+    Omit<ViewProps, "style">,
+    Omit<VariantProps<typeof cardStyle>, "variant"> {
   className?: string;
-  variant?: 'default' | 'outlined' | 'elevated' | 'glass';
+  variant?: "default" | "outlined" | "elevated" | "glass";
   style?: ViewStyle;
 }
 
 const ThemedCard = React.forwardRef<React.ComponentRef<typeof View>, CardProps>(
-  function Card({ className, variant = 'default', style, ...props }, ref) {
-    if (variant === 'glass') {
-      return (
-        <GlassCard
-          className={className}
-          style={style}
-          {...props}
-        />
-      );
+  function Card({ className, variant = "default", style, ...props }, ref) {
+    if (variant === "glass") {
+      return <GlassCard className={className} style={style} {...props} />;
     }
     return (
       <View
@@ -49,9 +46,9 @@ const ThemedCard = React.forwardRef<React.ComponentRef<typeof View>, CardProps>(
         className={cn(cardStyle({ variant }), className)}
       />
     );
-  }
+  },
 );
 
-ThemedCard.displayName = 'ThemedCard';
+ThemedCard.displayName = "ThemedCard";
 
 export { ThemedCard, cardStyle };

@@ -7,13 +7,12 @@ interface PosesListProps {
   onRefresh?: () => void;
 }
 
-export function PosesList({
-  poses,
-  refreshing,
-  onRefresh,
-}: PosesListProps) {
+export function PosesList({ poses, refreshing, onRefresh }: PosesListProps) {
   return (
-    <PosesListView poses={poses} refreshing={refreshing} onRefresh={onRefresh} />
+    <PosesListView
+      poses={poses}
+      refreshing={refreshing}
+      onRefresh={onRefresh}
+    />
   );
 }
-

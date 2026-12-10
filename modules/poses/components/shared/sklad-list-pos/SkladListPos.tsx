@@ -13,4 +13,3 @@ export function SkladListPos({ pos, onClick }: SkladListPosProps) {
 
   return <SkladListPosView pos={pos.data} onPress={onClick} />;
 }
-

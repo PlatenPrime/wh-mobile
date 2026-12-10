@@ -1,5 +1,8 @@
 import { SERVER_URL } from "@/constants/server";
-import type { GetZonesParams, ZonesResponseDto } from "@/modules/zones/api/types/dto";
+import type {
+  GetZonesParams,
+  ZonesResponseDto,
+} from "@/modules/zones/api/types/dto";
 import { getItem } from "@/modules/auth/utils/storage";
 
 export const getZones = async ({
@@ -51,4 +54,3 @@ export const getZones = async ({
 
   return data as ZonesResponseDto;
 };
-

@@ -5,8 +5,6 @@ export interface AsksByArtikulContainerProps {
   data: GetAsksByArtikulResponse;
 }
 
-export function AsksByArtikulContainer({
-  data,
-}: AsksByArtikulContainerProps) {
+export function AsksByArtikulContainer({ data }: AsksByArtikulContainerProps) {
   return <AsksByArtikulContainerView data={data} />;
 }

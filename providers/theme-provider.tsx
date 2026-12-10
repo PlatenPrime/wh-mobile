@@ -1,8 +1,14 @@
-import { createContext, useContext, useEffect, useState, ReactNode } from 'react';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { useColorScheme as useRNColorScheme } from 'react-native';
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+  ReactNode,
+} from "react";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { useColorScheme as useRNColorScheme } from "react-native";
 
-type Theme = 'dark' | 'light' | 'system';
+type Theme = "dark" | "light" | "system";
 
 type ThemeProviderProps = {
   children: ReactNode;
@@ -13,21 +19,23 @@ type ThemeProviderProps = {
 type ThemeProviderState = {
   theme: Theme;
   setTheme: (theme: Theme) => void;
-  resolvedTheme: 'dark' | 'light';
+  resolvedTheme: "dark" | "light";
 };
 
 const initialState: ThemeProviderState = {
-  theme: 'system',
+  theme: "system",
   setTheme: () => null,
-  resolvedTheme: 'light',
+  resolvedTheme: "light",
 };
 
-export const ThemeProviderContext = createContext<ThemeProviderState | undefined>(undefined);
+export const ThemeProviderContext = createContext<
+  ThemeProviderState | undefined
+>(undefined);
 
 export function ThemeProvider({
   children,
-  defaultTheme = 'system',
-  storageKey = 'mobile-ui-theme',
+  defaultTheme = "system",
+  storageKey = "mobile-ui-theme",
   ...props
 }: ThemeProviderProps) {
   const systemColorScheme = useRNColorScheme();
@@ -39,11 +47,16 @@ export function ThemeProvider({
     const loadTheme = async () => {
       try {
         const savedTheme = await AsyncStorage.getItem(storageKey);
-        if (savedTheme && (savedTheme === 'light' || savedTheme === 'dark' || savedTheme === 'system')) {
+        if (
+          savedTheme &&
+          (savedTheme === "light" ||
+            savedTheme === "dark" ||
+            savedTheme === "system")
+        ) {
           setThemeState(savedTheme as Theme);
         }
       } catch (error) {
-        console.error('Ошибка загрузки темы:', error);
+        console.error("Ошибка загрузки темы:", error);
       } finally {
         setIsLoaded(true);
       }
@@ -58,13 +71,17 @@ export function ThemeProvider({
       await AsyncStorage.setItem(storageKey, newTheme);
       setThemeState(newTheme);
     } catch (error) {
-      console.error('Ошибка сохранения темы:', error);
+      console.error("Ошибка сохранения темы:", error);
     }
   };
 
   // Определяем разрешенную тему (с учетом системной)
-  const resolvedTheme: 'dark' | 'light' =
-    theme === 'system' ? (systemColorScheme === 'dark' ? 'dark' : 'light') : theme;
+  const resolvedTheme: "dark" | "light" =
+    theme === "system"
+      ? systemColorScheme === "dark"
+        ? "dark"
+        : "light"
+      : theme;
 
   const value: ThemeProviderState = {
     theme,
@@ -88,9 +105,8 @@ export const useTheme = () => {
   const context = useContext(ThemeProviderContext);
 
   if (context === undefined) {
-    throw new Error('useTheme должен использоваться в пределах ThemeProvider');
+    throw new Error("useTheme должен использоваться в пределах ThemeProvider");
   }
 
   return context;
 };
-

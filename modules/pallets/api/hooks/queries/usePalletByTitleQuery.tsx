@@ -13,4 +13,3 @@ export function usePalletByTitleQuery(palletTitle?: string) {
     staleTime: 5 * 60 * 1000,
   });
 }
-

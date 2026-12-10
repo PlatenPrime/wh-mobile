@@ -42,7 +42,7 @@ export default function RefilingList() {
   return (
     <PageLayout title="Поповнення" useHeroGradient>
       <ThemedScrollView className="flex-1 px-4">
-        <ThemedVStack className="gap-3 py-4 px-4">
+        <ThemedVStack className="gap-3 px-4 py-4">
           {navigationItems.map((item, index) => (
             <GlassCard
               key={item.route}
@@ -53,7 +53,7 @@ export default function RefilingList() {
             >
               <ThemedPressable
                 onPress={() => handleNavigation(item.route)}
-                className="flex-row items-center p-5 rounded-xl"
+                className="flex-row items-center rounded-xl p-5"
               >
                 <ThemedIcon
                   family="MaterialIcons"
@@ -63,7 +63,7 @@ export default function RefilingList() {
                 />
                 <ThemedText
                   type="defaultSemiBold"
-                  className="ml-3 text-base flex-1"
+                  className="ml-3 flex-1 text-base"
                 >
                   {item.title}
                 </ThemedText>

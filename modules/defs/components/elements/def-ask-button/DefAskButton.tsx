@@ -1,6 +1,9 @@
 import { useState } from "react";
 import { CreateAskDialog } from "@/modules/asks/components/dialogs/create-ask-dialog/CreateAskDialog";
-import { ThemedButton, ThemedText as ThemedTextButton } from "@/components/themed";
+import {
+  ThemedButton,
+  ThemedText as ThemedTextButton,
+} from "@/components/themed";
 
 interface DefAskButtonProps {
   artikul: string;
@@ -19,11 +22,7 @@ export function DefAskButton({ artikul }: DefAskButtonProps) {
 
   return (
     <>
-      <ThemedButton
-        variant="outline"
-        onPress={handlePress}
-        className="w-full"
-      >
+      <ThemedButton variant="outline" onPress={handlePress} className="w-full">
         <ThemedTextButton className="font-semibold">+ запит</ThemedTextButton>
       </ThemedButton>
 

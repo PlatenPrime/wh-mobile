@@ -36,10 +36,10 @@ export function PalletSortControls({
   const [modalVisible, setModalVisible] = useState(false);
 
   const currentSortBy = sortByOptions.find(
-    (opt) => opt.value === (sortParams.sortBy || "updatedAt")
+    (opt) => opt.value === (sortParams.sortBy || "updatedAt"),
   );
   const currentSortOrder = sortOrderOptions.find(
-    (opt) => opt.value === (sortParams.sortOrder || "desc")
+    (opt) => opt.value === (sortParams.sortOrder || "desc"),
   );
 
   const handleSortByChange = (value: "artikul" | "updatedAt") => {

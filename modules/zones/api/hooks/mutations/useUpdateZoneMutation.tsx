@@ -10,20 +10,21 @@ export function useUpdateZoneMutation() {
       updateZone(zoneId, data),
     onSuccess: (updatedZone) => {
       queryClient.invalidateQueries({ queryKey: ["zones"] });
-      
+
       // Обновляем кеш для конкретной зоны
-      queryClient.setQueryData(["zones"], (oldData: { data: ZoneDto[] } | undefined) => {
-        if (!oldData) return oldData;
-        return {
-          ...oldData,
-          data: oldData.data.map((zone) =>
-            zone._id === updatedZone._id ? updatedZone : zone,
-          ),
-        };
-      });
+      queryClient.setQueryData(
+        ["zones"],
+        (oldData: { data: ZoneDto[] } | undefined) => {
+          if (!oldData) return oldData;
+          return {
+            ...oldData,
+            data: oldData.data.map((zone) =>
+              zone._id === updatedZone._id ? updatedZone : zone,
+            ),
+          };
+        },
+      );
     },
-    onError: () => {
-    },
+    onError: () => {},
   });
 }
-

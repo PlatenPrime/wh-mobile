@@ -24,7 +24,8 @@ export function SharikImage({
   contentFit = "cover",
   ...props
 }: SharikImageProps) {
-  const uri = size === "big" ? getBigImageUrl(artikul) : getSmallImageUrl(artikul);
+  const uri =
+    size === "big" ? getBigImageUrl(artikul) : getSmallImageUrl(artikul);
 
   if (!uri) {
     return null;

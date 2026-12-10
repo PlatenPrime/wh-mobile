@@ -6,7 +6,7 @@ export function PosesByArtikulContainerSkeleton() {
       {/* Позиции по складам */}
       <ThemedVStack className="gap-4">
         {/* Погреби */}
-        <ThemedBox className="p-4 rounded-lg border border-outline-50 bg-background-0">
+        <ThemedBox className="rounded-lg border border-outline-50 bg-background-0 p-4">
           <ThemedVStack className="gap-2">
             <ThemedHStack className="items-center">
               <ThemedBox className="flex-1">
@@ -41,7 +41,7 @@ export function PosesByArtikulContainerSkeleton() {
         </ThemedBox>
 
         {/* Мережі */}
-        <ThemedBox className="p-4 rounded-lg border border-outline-50 bg-background-0">
+        <ThemedBox className="rounded-lg border border-outline-50 bg-background-0 p-4">
           <ThemedVStack className="gap-2">
             <ThemedHStack className="items-center">
               <ThemedBox className="flex-1">
@@ -78,4 +78,3 @@ export function PosesByArtikulContainerSkeleton() {
     </ThemedVStack>
   );
 }
-

@@ -13,4 +13,3 @@ export function useRowByTitleQuery(rowTitle?: string) {
     staleTime: 5 * 60 * 1000,
   });
 }
-

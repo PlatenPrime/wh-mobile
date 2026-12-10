@@ -34,4 +34,3 @@ export function AskPos({ pos, askId, initialRemovedQuant }: AskPosProps) {
     </>
   );
 }
-

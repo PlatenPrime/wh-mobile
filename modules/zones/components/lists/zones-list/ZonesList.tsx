@@ -7,13 +7,12 @@ interface ZonesListProps {
   onRefresh?: () => void;
 }
 
-export function ZonesList({
-  zones,
-  refreshing,
-  onRefresh,
-}: ZonesListProps) {
+export function ZonesList({ zones, refreshing, onRefresh }: ZonesListProps) {
   return (
-    <ZonesListView zones={zones} refreshing={refreshing} onRefresh={onRefresh} />
+    <ZonesListView
+      zones={zones}
+      refreshing={refreshing}
+      onRefresh={onRefresh}
+    />
   );
 }
-

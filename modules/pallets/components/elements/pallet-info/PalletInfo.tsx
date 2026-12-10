@@ -14,10 +14,6 @@ export function PalletInfo({ pallet }: PalletInfoProps) {
   );
 
   return (
-    <PalletInfoView
-      totalPositions={totalPositions}
-      totalBoxes={totalBoxes}
-    />
+    <PalletInfoView totalPositions={totalPositions} totalBoxes={totalBoxes} />
   );
 }
-

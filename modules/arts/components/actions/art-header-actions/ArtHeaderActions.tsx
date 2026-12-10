@@ -56,4 +56,3 @@ export function ArtHeaderActions({ artData }: ArtHeaderActionsProps) {
     />
   );
 }
-

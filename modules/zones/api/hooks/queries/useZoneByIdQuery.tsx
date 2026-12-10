@@ -13,4 +13,3 @@ export function useZoneByIdQuery(zoneId?: string) {
     staleTime: 5 * 60 * 1000,
   });
 }
-

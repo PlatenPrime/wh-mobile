@@ -39,4 +39,3 @@ export const getRowById = async (
 
   return data as RowResponse;
 };
-

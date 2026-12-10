@@ -5,7 +5,12 @@ import { SemanticColors } from "@/constants/theme";
 import type { GetAsksByDateResponse } from "@/modules/asks/api/types/dto";
 import { AsksList } from "@/modules/asks/components/lists/asks-list/AsksList";
 import { formatDate } from "@/modules/asks/utils/format-date";
-import { ScrollView, TouchableOpacity, View, RefreshControl } from "react-native";
+import {
+  ScrollView,
+  TouchableOpacity,
+  View,
+  RefreshControl,
+} from "react-native";
 
 interface AsksContainerViewProps {
   selectedDate: Date;
@@ -43,22 +48,34 @@ export function AsksContainerView({
         <View className="gap-2">
           <ThemedHStack className="items-center justify-between">
             <TouchableOpacity onPress={onPreviousDay}>
-              <ThemedIcon family="MaterialIcons" name="chevron-left" size={32} color={SemanticColors.iconColors.indigo} />
+              <ThemedIcon
+                family="MaterialIcons"
+                name="chevron-left"
+                size={32}
+                color={SemanticColors.iconColors.indigo}
+              />
             </TouchableOpacity>
-            <ThemedText type="title" className="text-lg ">
+            <ThemedText type="title" className="text-lg">
               {formattedDate}
             </ThemedText>
             <TouchableOpacity onPress={onNextDay}>
-              <ThemedIcon family="MaterialIcons" name="chevron-right" size={32} color={SemanticColors.iconColors.indigo} />
+              <ThemedIcon
+                family="MaterialIcons"
+                name="chevron-right"
+                size={32}
+                color={SemanticColors.iconColors.indigo}
+              />
             </TouchableOpacity>
           </ThemedHStack>
           <ThemedBox className="border-b border-outline-50" />
 
-         {data.count > 0 && <ThemedHStack className="items-center justify-center">
-            <ThemedText type="default" className="text-lg font-semibold">
-              {data.completedCount + data.rejectedCount}/{data.count}
-            </ThemedText>
-          </ThemedHStack>}
+          {data.count > 0 && (
+            <ThemedHStack className="items-center justify-center">
+              <ThemedText type="default" className="text-lg font-semibold">
+                {data.completedCount + data.rejectedCount}/{data.count}
+              </ThemedText>
+            </ThemedHStack>
+          )}
         </View>
 
         <View style={{ opacity: isFetching ? 0.5 : 1 }}>

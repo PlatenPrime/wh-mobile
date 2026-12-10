@@ -39,4 +39,3 @@ export const getZonesBySegment = async (
 
   return data as ZonesBySegmentResponse;
 };
-

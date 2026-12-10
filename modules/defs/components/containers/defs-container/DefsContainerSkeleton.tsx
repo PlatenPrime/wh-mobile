@@ -6,7 +6,7 @@ import { DefsGridSkeleton } from "@/modules/defs/components/lists/defs-grid/Defs
 export function DefsContainerSkeleton() {
   return (
     <View className="gap-2">
-      <ThemedText type="default" className="text-center opacity-70 py-2">
+      <ThemedText type="default" className="py-2 text-center opacity-70">
         Триває розрахунок дефіцитів…
       </ThemedText>
       <DefsStatsSkeleton />

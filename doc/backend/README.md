@@ -13,18 +13,18 @@
 
 ## Scope
 
-| Префикс `/api/` | Mobile module | Детали |
-| --- | --- | --- |
-| `auth/*` | `modules/auth` | login, register, me, update user |
-| `arts/*` | `modules/arts` | list, zone, artikul, btrade, limit |
-| `asks/*` | `modules/asks` | CRUD lifecycle + pull |
-| `blocks/*`, `segs/*` | `modules/blocks` | чтение layout |
-| `zones/*` | `modules/zones` | CRUD зон |
-| `rows/*` | `modules/rows` | ряды |
-| `pallets/*` | `modules/pallets` | паллеты + move/clear |
-| `poses/*` | `modules/poses` | позиции |
-| `defs/latest` | `modules/defs` | живой расчёт дефицитов |
-| `media/sharik/:artikul` | `modules/arts/constants/art-image-url.ts` | JPEG proxy |
+| Префикс `/api/`         | Mobile module                             | Детали                             |
+| ----------------------- | ----------------------------------------- | ---------------------------------- |
+| `auth/*`                | `modules/auth`                            | login, register, me, update user   |
+| `arts/*`                | `modules/arts`                            | list, zone, artikul, btrade, limit |
+| `asks/*`                | `modules/asks`                            | CRUD lifecycle + pull              |
+| `blocks/*`, `segs/*`    | `modules/blocks`                          | чтение layout                      |
+| `zones/*`               | `modules/zones`                           | CRUD зон                           |
+| `rows/*`                | `modules/rows`                            | ряды                               |
+| `pallets/*`             | `modules/pallets`                         | паллеты + move/clear               |
+| `poses/*`               | `modules/poses`                           | позиции                            |
+| `defs/latest`           | `modules/defs`                            | живой расчёт дефицитов             |
+| `media/sharik/:artikul` | `modules/arts/constants/art-image-url.ts` | JPEG proxy                         |
 
 ## OUT OF SCOPE
 
@@ -32,12 +32,12 @@
 
 ## Источник истины
 
-| Вопрос | Приоритет |
-| --- | --- |
-| Какой URL бьёт приложение | код `modules/*/api/services/**` |
-| Форма ответа / поля | `modules/*/api/types/**` (DTO) |
-| Min role | [access-matrix.md](./access-matrix.md) (вырезка из backend access-matrix) |
-| Смысл домена | [entities/](./entities/) + [domain-model.md](./domain-model.md) |
+| Вопрос                    | Приоритет                                                                 |
+| ------------------------- | ------------------------------------------------------------------------- |
+| Какой URL бьёт приложение | код `modules/*/api/services/**`                                           |
+| Форма ответа / поля       | `modules/*/api/types/**` (DTO)                                            |
+| Min role                  | [access-matrix.md](./access-matrix.md) (вырезка из backend access-matrix) |
+| Смысл домена              | [entities/](./entities/) + [domain-model.md](./domain-model.md)           |
 
 При конфликте описаний с устаревшими markdown монорепо — **код mobile services/types**.
 

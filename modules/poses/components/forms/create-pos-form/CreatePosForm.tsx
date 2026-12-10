@@ -9,10 +9,7 @@ import {
   createPosFormSchema,
   type CreatePosFormData,
 } from "@/modules/poses/components/forms/create-pos-form/schema";
-import {
-  formatArtikulInput,
-  isCompleteArtikul,
-} from "@/utils/artikul-input";
+import { formatArtikulInput, isCompleteArtikul } from "@/utils/artikul-input";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 

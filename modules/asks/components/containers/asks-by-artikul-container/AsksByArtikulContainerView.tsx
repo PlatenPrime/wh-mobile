@@ -12,7 +12,7 @@ export function AsksByArtikulContainerView({
 }: AsksByArtikulContainerViewProps) {
   return (
     <ThemedVStack className="gap-4">
-      <ThemedText type="title" className="text-lg text-center">
+      <ThemedText type="title" className="text-center text-lg">
         Запити
       </ThemedText>
 

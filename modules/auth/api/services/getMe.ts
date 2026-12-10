@@ -20,4 +20,3 @@ export async function getMe(id: string, token: string) {
   }
   return data;
 }
-

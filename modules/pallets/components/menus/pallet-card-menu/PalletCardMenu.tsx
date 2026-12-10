@@ -72,7 +72,7 @@ export function PalletCardMenu({
         onRequestClose={() => setModalVisible(false)}
       >
         <TouchableWithoutFeedback onPress={() => setModalVisible(false)}>
-          <ThemedBox className="flex-1 bg-black/50 items-center justify-center">
+          <ThemedBox className="flex-1 items-center justify-center bg-black/50">
             <TouchableWithoutFeedback>
               <ThemedBox className="min-w-[200px] rounded-xl border border-outline-50 bg-background-0 p-2 shadow-lg">
                 <ThemedPressable
@@ -85,12 +85,12 @@ export function PalletCardMenu({
                     size="md"
                     color={SemanticColors.iconColors.sky}
                   />
-                  <ThemedText type="default" className="text-sm ">
+                  <ThemedText type="default" className="text-sm">
                     Редагувати
                   </ThemedText>
                 </ThemedPressable>
 
-                <ThemedBox className="h-px bg-outline-200 my-1" />
+                <ThemedBox className="my-1 h-px bg-outline-200" />
 
                 <ThemedPressable
                   onPress={handleDelete}

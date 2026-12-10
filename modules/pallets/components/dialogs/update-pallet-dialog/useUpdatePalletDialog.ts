@@ -3,7 +3,10 @@ import {
   palletSchema,
   type PalletFormValues,
 } from "@/modules/pallets/components/forms/schema";
-import type { PalletShortDto, UpdatePalletDto } from "@/modules/pallets/api/types";
+import type {
+  PalletShortDto,
+  UpdatePalletDto,
+} from "@/modules/pallets/api/types";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 
@@ -47,7 +50,10 @@ export function useUpdatePalletDialog({
         sector: data.sector?.trim() || undefined,
         isDef: data.isDef,
       };
-      await updatePalletMutation.mutateAsync({ id: pallet._id, data: updateData });
+      await updatePalletMutation.mutateAsync({
+        id: pallet._id,
+        data: updateData,
+      });
       form.reset();
       onOpenChange?.(false);
       onSuccess?.();
@@ -81,4 +87,3 @@ export function useUpdatePalletDialog({
     handleOpenChange,
   };
 }
-

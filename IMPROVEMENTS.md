@@ -8,7 +8,7 @@
 
 ## Что есть сейчас
 
-Артикул открывается по бизнес-ключу `artikul` на маршруте [app/(tabs)/arts/[artikul].tsx](app/(tabs)/arts/[artikul].tsx). Список ищет текст через `GET arts?search=` в [modules/arts/api/services/queries/getArtsByParams.ts](modules/arts/api/services/queries/getArtsByParams.ts). Поле ввода — [modules/arts/components/shared/search-panel/SearchPanel.tsx](modules/arts/components/shared/search-panel/SearchPanel.tsx).
+Артикул открывается по бизнес-ключу `artikul` на маршруте [app/(tabs)/arts/[artikul].tsx](<app/(tabs)/arts/[artikul].tsx>). Список ищет текст через `GET arts?search=` в [modules/arts/api/services/queries/getArtsByParams.ts](modules/arts/api/services/queries/getArtsByParams.ts). Поле ввода — [modules/arts/components/shared/search-panel/SearchPanel.tsx](modules/arts/components/shared/search-panel/SearchPanel.tsx).
 
 В [modules/arts/api/types/dto.ts](modules/arts/api/types/dto.ts) у `ArtDto` есть `artikul`, `nameukr`, `namerus`, строка `zone`, опциональные `limit` и `marker`, снимок `btradeStock`. Поля `bar` нет. Штрихкод `bar` уже есть у зоны: число в [modules/zones/api/types/dto.ts](modules/zones/api/types/dto.ts), карточка и сортировка по нему. Это другой объект. Сканер камеры в зависимостях не подключён, в [app.json](app.json) нет разрешения камеры. Scheme deep link уже есть: `mobile`.
 
@@ -101,7 +101,7 @@ flowchart LR
 
 ### 12. Убрать `as any` у переходов
 
-Переходы склада идут строкой с приведением, например `router.push(\`/(tabs)/warehouse/${route}\` as any)` в [app/(tabs)/warehouse/index.tsx](app/(tabs)/warehouse/index.tsx) и такой же приём в [modules/blocks/components/cards/zone-by-segment-card/ZoneBySegmentCardView.tsx](modules/blocks/components/cards/zone-by-segment-card/ZoneBySegmentCardView.tsx). `typedRoutes` в [app.json](app.json) уже включены.
+Переходы склада идут строкой с приведением, например `router.push(\`/(tabs)/warehouse/${route}\` as any)`в [app/(tabs)/warehouse/index.tsx](app/(tabs)/warehouse/index.tsx) и такой же приём в [modules/blocks/components/cards/zone-by-segment-card/ZoneBySegmentCardView.tsx](modules/blocks/components/cards/zone-by-segment-card/ZoneBySegmentCardView.tsx).`typedRoutes` в [app.json](app.json) уже включены.
 
 Зачем: маршрут `/arts/bar/[bar]` сразу попадает в типы, и опечатка в пути ловится до сборки.
 
@@ -125,7 +125,7 @@ flowchart LR
 
 ### 15. Маршрут штрихкода в адресной строке
 
-Экран `app/(tabs)/arts/bar/[bar].tsx` и регистрация в стеке [app/(tabs)/arts/_layout.tsx](app/(tabs)/arts/_layout.tsx) рядом с `[artikul]`. На web путь `/arts/bar/<код>` открывается из адресной строки браузера. На телефоне тот же путь — deep link `mobile://arts/bar/<код>`: scheme `mobile` уже задан в [app.json](app.json). Параметр читать через `useLocalSearchParams`, как артикул на [app/(tabs)/arts/[artikul].tsx](app/(tabs)/arts/[artikul].tsx).
+Экран `app/(tabs)/arts/bar/[bar].tsx` и регистрация в стеке [app/(tabs)/arts/_layout.tsx](<app/(tabs)/arts/_layout.tsx>) рядом с `[artikul]`. На web путь `/arts/bar/<код>` открывается из адресной строки браузера. На телефоне тот же путь — deep link `mobile://arts/bar/<код>`: scheme `mobile` уже задан в [app.json](app.json). Параметр читать через `useLocalSearchParams`, как артикул на [app/(tabs)/arts/[artikul].tsx](<app/(tabs)/arts/[artikul].tsx>).
 
 Зачем: ссылку на этикетку можно вставить, отправить смене и открыть без поиска по списку.
 
@@ -191,7 +191,7 @@ flowchart LR
 
 ### 25. Глобальный поиск с главной
 
-Одна строка на [app/(tabs)/index.tsx](app/(tabs)/index.tsx): артикул открывает карточку, штрихкод идёт на маршрут шага 15, название ищет каталог, название паллеты и ряда — свои экраны. Сейчас главная — логотип и [QuickAccessPanel](components/shared/quick-access-panel/QuickAccessPanel.tsx).
+Одна строка на [app/(tabs)/index.tsx](<app/(tabs)/index.tsx>): артикул открывает карточку, штрихкод идёт на маршрут шага 15, название ищет каталог, название паллеты и ряда — свои экраны. Сейчас главная — логотип и [QuickAccessPanel](components/shared/quick-access-panel/QuickAccessPanel.tsx).
 
 Зачем: смена не выбирает таб до того, как поняла, что именно у неё в руках.
 
@@ -203,13 +203,13 @@ flowchart LR
 
 ### 27. Хлебные крошки двух иерархий
 
-Ряд → паллета → позиция и блок → сегмент → зона в шапке стеков [app/(tabs)/warehouse/_layout.tsx](app/(tabs)/warehouse/_layout.tsx). Сейчас у экранов свой `PageLayout` и заголовок без пути наверх по смыслу, хотя жест назад есть.
+Ряд → паллета → позиция и блок → сегмент → зона в шапке стеков [app/(tabs)/warehouse/_layout.tsx](<app/(tabs)/warehouse/_layout.tsx>). Сейчас у экранов свой `PageLayout` и заголовок без пути наверх по смыслу, хотя жест назад есть.
 
 Зачем: с паллеты видно, в каком ряду она лежит, без запоминания стека.
 
 ### 28. Убрать пустые экраны артикулов
 
-[app/(tabs)/arts/dashboard.tsx](app/(tabs)/arts/dashboard.tsx) и [app/(tabs)/arts/utils.tsx](app/(tabs)/arts/utils.tsx) показывают заглушку, у utils заголовок на английском «Arts Utils». Либо удалить маршруты из [app/(tabs)/arts/_layout.tsx](app/(tabs)/arts/_layout.tsx), либо наполнить их реальным содержимым. Пустой экран в стеке не оставлять.
+[app/(tabs)/arts/dashboard.tsx](<app/(tabs)/arts/dashboard.tsx>) и [app/(tabs)/arts/utils.tsx](<app/(tabs)/arts/utils.tsx>) показывают заглушку, у utils заголовок на английском «Arts Utils». Либо удалить маршруты из [app/(tabs)/arts/_layout.tsx](<app/(tabs)/arts/_layout.tsx>), либо наполнить их реальным содержимым. Пустой экран в стеке не оставлять.
 
 Зачем: deep link и кнопка «назад» не выбрасывают на пустую страницу.
 
@@ -221,7 +221,7 @@ flowchart LR
 
 ### 30. Deep links на артикул, паллету и заявку
 
-Тем же scheme `mobile`, что и штрихкод: карточка артикула, паллета `warehouse/pallets/[palletId]`, заявка `refiling/asks/[id]`. Ссылки собирать из идентификаторов, которые уже в маршрутах [app/(tabs)/warehouse/_layout.tsx](app/(tabs)/warehouse/_layout.tsx) и [app/(tabs)/refiling/asks/[id].tsx](app/(tabs)/refiling/asks/[id].tsx).
+Тем же scheme `mobile`, что и штрихкод: карточка артикула, паллета `warehouse/pallets/[palletId]`, заявка `refiling/asks/[id]`. Ссылки собирать из идентификаторов, которые уже в маршрутах [app/(tabs)/warehouse/_layout.tsx](<app/(tabs)/warehouse/_layout.tsx>) и [app/(tabs)/refiling/asks/[id].tsx](<app/(tabs)/refiling/asks/[id].tsx>).
 
 Зачем: сменщик отправляет коллеге конкретную паллету, а не путь «таб Склад, потом ряды».
 
@@ -233,19 +233,19 @@ flowchart LR
 
 ### 32. Sidebar перекрывает tab bar, а не схлопывает его
 
-В [app/(tabs)/_layout.tsx](app/(tabs)/_layout.tsx) открытый sidebar ставит tab bar в `height: 0` и `overflow: hidden`. Заменить на перекрытие контента, чтобы высота экрана не прыгала. Состояние sidebar — [components/layout/sidebar/SidebarProvider](components/layout/sidebar/SidebarProvider).
+В [app/(tabs)/_layout.tsx](<app/(tabs)/_layout.tsx>) открытый sidebar ставит tab bar в `height: 0` и `overflow: hidden`. Заменить на перекрытие контента, чтобы высота экрана не прыгала. Состояние sidebar — [components/layout/sidebar/SidebarProvider](components/layout/sidebar/SidebarProvider).
 
 Зачем: открытие меню не дёргает список и не сбрасывает жест скролла.
 
 ### 33. Пустой склад для роли без пунктов
 
-На [app/(tabs)/warehouse/index.tsx](app/(tabs)/warehouse/index.tsx) ряды видны роли USER, зоны и блоки — только ADMIN. Если после фильтра пунктов не осталось, показать текст, какая роль нужна, а не пустую колонку. Роли: `PRIME > ADMIN > EDITOR > USER` в [doc/backend/overview.md](doc/backend/overview.md).
+На [app/(tabs)/warehouse/index.tsx](<app/(tabs)/warehouse/index.tsx>) ряды видны роли USER, зоны и блоки — только ADMIN. Если после фильтра пунктов не осталось, показать текст, какая роль нужна, а не пустую колонку. Роли: `PRIME > ADMIN > EDITOR > USER` в [doc/backend/overview.md](doc/backend/overview.md).
 
 Зачем: новый пользователь не думает, что склад пуст.
 
 ### 34. Возврат на таб сохраняет скролл
 
-Повторное нажатие на таб уже обрабатывается `useTabPressHandler` в [app/(tabs)/_layout.tsx](app/(tabs)/_layout.tsx). Дополнить сохранением смещения списка артикулов, рядов и заявок. Уход в карточку и назад не поднимает список в начало.
+Повторное нажатие на таб уже обрабатывается `useTabPressHandler` в [app/(tabs)/_layout.tsx](<app/(tabs)/_layout.tsx>). Дополнить сохранением смещения списка артикулов, рядов и заявок. Уход в карточку и назад не поднимает список в начало.
 
 Зачем: после просмотра артикула человек продолжает список с того же места.
 
@@ -381,7 +381,7 @@ flowchart LR
 
 ### 55. Сегмент: переход к артикулам без простыни на карточке
 
-Маршрут [app/(tabs)/warehouse/blocks/[id]/segments/[segId].tsx](app/(tabs)/warehouse/blocks/[id]/segments/[segId].tsx) тонкий и уже отдаёт данные в `SegmentFetcher`. Карточка зоны на сегменте показывает штрихкод зоны, сектор и сразу монтирует артикулы через `ArtsByZoneFetcher` в [ZoneBySegmentCardView](modules/blocks/components/cards/zone-by-segment-card/ZoneBySegmentCardView.tsx). Шаг: артикулы открывать переходом, а не длинным списком внутри каждой зоны сегмента; переход на зону без `as any` (шаг 12); подпись штрихкода на этой карточке явно «штрихкод зоны».
+Маршрут [app/(tabs)/warehouse/blocks/[id]/segments/[segId].tsx](<app/(tabs)/warehouse/blocks/[id]/segments/[segId].tsx>) тонкий и уже отдаёт данные в `SegmentFetcher`. Карточка зоны на сегменте показывает штрихкод зоны, сектор и сразу монтирует артикулы через `ArtsByZoneFetcher` в [ZoneBySegmentCardView](modules/blocks/components/cards/zone-by-segment-card/ZoneBySegmentCardView.tsx). Шаг: артикулы открывать переходом, а не длинным списком внутри каждой зоны сегмента; переход на зону без `as any` (шаг 12); подпись штрихкода на этой карточке явно «штрихкод зоны».
 
 Зачем: сегмент с десятком зон не грузит десяток списков артикулов сразу и не путает два `bar`.
 
@@ -409,7 +409,7 @@ flowchart LR
 
 ### 59. Один список заявок с фильтрами
 
-Статус, дата, артикул и склад на экране [app/(tabs)/refiling/asks.tsx](app/(tabs)/refiling/asks.tsx). Сейчас дата, артикул и общий список разъехались по сервисам `getAsksByDate`, `getAsksByArtikul`, `getAskById` в `modules/asks/api/services/queries`.
+Статус, дата, артикул и склад на экране [app/(tabs)/refiling/asks.tsx](<app/(tabs)/refiling/asks.tsx>). Сейчас дата, артикул и общий список разъехались по сервисам `getAsksByDate`, `getAsksByArtikul`, `getAskById` в `modules/asks/api/services/queries`.
 
 Зачем: «открытые за сегодня по этому артикулу» — один экран, не три входа.
 
@@ -427,7 +427,7 @@ flowchart LR
 
 ### 62. Очередь pulls по маршруту обхода
 
-Группы `positionsBySector` в ответе `GET asks/pulls` сортировать по сектору так, как ходят по складу, а не по алфавиту названия. Экран — [app/(tabs)/refiling/pulls.tsx](app/(tabs)/refiling/pulls.tsx), карточка — [modules/asks/components/cards/pulls-position-card/PullsPositionCardView.tsx](modules/asks/components/cards/pulls-position-card/PullsPositionCardView.tsx).
+Группы `positionsBySector` в ответе `GET asks/pulls` сортировать по сектору так, как ходят по складу, а не по алфавиту названия. Экран — [app/(tabs)/refiling/pulls.tsx](<app/(tabs)/refiling/pulls.tsx>), карточка — [modules/asks/components/cards/pulls-position-card/PullsPositionCardView.tsx](modules/asks/components/cards/pulls-position-card/PullsPositionCardView.tsx).
 
 Зачем: список ведёт по рядам, а не заставляет возвращаться в начало склада.
 
@@ -451,7 +451,7 @@ flowchart LR
 
 ### 66. Легенда critical и limited
 
-На экране [app/(tabs)/refiling/defs.tsx](app/(tabs)/refiling/defs.tsx) короткая легенда двух статусов теми же цветами, что бейдж карточки. Формулировки совпадают с шагом 41.
+На экране [app/(tabs)/refiling/defs.tsx](<app/(tabs)/refiling/defs.tsx>) короткая легенда двух статусов теми же цветами, что бейдж карточки. Формулировки совпадают с шагом 41.
 
 Зачем: цвет без легенды на первом выходе смены ничего не значит.
 
@@ -479,7 +479,7 @@ flowchart LR
 
 ### 70. Тёмная тема на складе, в модалке и в tab bar
 
-Пройти карточки ряда, паллеты и зоны, [ArtImageModal](components/shared/art-image-modal/ArtImageModal.tsx) и фон tab bar. Tab bar уже берёт `SemanticColors.card.bg` в [app/(tabs)/_layout.tsx](app/(tabs)/_layout.tsx), модалка и стекло карточек — отдельно. Тема переключается в [providers/theme-provider.tsx](providers/theme-provider.tsx).
+Пройти карточки ряда, паллеты и зоны, [ArtImageModal](components/shared/art-image-modal/ArtImageModal.tsx) и фон tab bar. Tab bar уже берёт `SemanticColors.card.bg` в [app/(tabs)/_layout.tsx](<app/(tabs)/_layout.tsx>), модалка и стекло карточек — отдельно. Тема переключается в [providers/theme-provider.tsx](providers/theme-provider.tsx).
 
 Зачем: ночная смена не получает белую простыню поверх тёмного приложения.
 
@@ -491,7 +491,7 @@ flowchart LR
 
 ### 72. Иконка таба берёт цвет из props
 
-В [app/(tabs)/_layout.tsx](app/(tabs)/_layout.tsx) у иконок захардкожен `SemanticColors.iconColors.*`, аргумент `color` от таб-бара не используется. Активная и неактивная иконка начинают отличаться. `tabBarActiveTintColor` уже задан и сейчас влияет только на подпись.
+В [app/(tabs)/_layout.tsx](<app/(tabs)/_layout.tsx>) у иконок захардкожен `SemanticColors.iconColors.*`, аргумент `color` от таб-бара не используется. Активная и неактивная иконка начинают отличаться. `tabBarActiveTintColor` уже задан и сейчас влияет только на подпись.
 
 Зачем: неактивный таб выглядит неактивным.
 
@@ -625,7 +625,7 @@ flowchart LR
 
 ### 93. Токены темы один раз на переключение
 
-`SemanticColors` для текущего режима считать при смене темы в [providers/theme-provider.tsx](providers/theme-provider.tsx), не собирать объекты цветов внутри каждого рендера карточки. Tab bar в [app/(tabs)/_layout.tsx](app/(tabs)/_layout.tsx) подписан на `resolvedTheme` и не должен пересчитывать стили чаще смены темы.
+`SemanticColors` для текущего режима считать при смене темы в [providers/theme-provider.tsx](providers/theme-provider.tsx), не собирать объекты цветов внутри каждого рендера карточки. Tab bar в [app/(tabs)/_layout.tsx](<app/(tabs)/_layout.tsx>) подписан на `resolvedTheme` и не должен пересчитывать стили чаще смены темы.
 
 Зачем: прокрутка длинного списка не тратит кадр на одни и те же цвета.
 

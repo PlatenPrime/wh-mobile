@@ -21,7 +21,7 @@ export type AskPosEditFormData = z.infer<typeof askPosEditFormSchema>;
 export const createAskPosEditFormDefaultValues = (
   initialRemovedQuant?: number,
 ): AskPosEditFormData => ({
-  removedQuant: initialRemovedQuant !== undefined ? String(initialRemovedQuant) : "",
+  removedQuant:
+    initialRemovedQuant !== undefined ? String(initialRemovedQuant) : "",
   removedBoxes: "",
 });
-

@@ -39,4 +39,3 @@ export const getBtradeArtDataByArtikul = async (
 
   return data as BtradeArtInfoResponse;
 };
-

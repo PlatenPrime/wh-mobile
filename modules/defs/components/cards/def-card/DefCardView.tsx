@@ -29,11 +29,11 @@ export function DefCardView({ artikul, defItem }: DefCardViewProps) {
           </View>
         </View>
 
-        <View className="flex-row gap-3 items-start">
-          <View className="flex-1 min-w-0">
+        <View className="flex-row items-start gap-3">
+          <View className="min-w-0 flex-1">
             <DefCardQuants defItem={defItem} />
           </View>
-          <View className="flex-1 min-w-0">
+          <View className="min-w-0 flex-1">
             {defItem.existingAsk ? (
               <DefCardAskBid ask={defItem.existingAsk} />
             ) : (

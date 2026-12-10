@@ -54,6 +54,7 @@ mobile/
 **Формат**: `{property}-{category}-{shade}`
 
 **Примеры**:
+
 ```tsx
 // ✅ Правильно - статический цвет
 <View className="bg-background-0 border border-outline-50" />
@@ -62,6 +63,7 @@ mobile/
 ```
 
 **Когда использовать**:
+
 - Для стандартных элементов с фиксированными цветами
 - Когда цвет не зависит от props или состояния
 - Для большинства стандартных компонентов
@@ -75,16 +77,18 @@ mobile/
 Возвращает объект с цветами для текущей темы.
 
 ```tsx
-import { useThemeColors } from '@/hooks/use-theme-colors';
+import { useThemeColors } from "@/hooks/use-theme-colors";
 
 function MyComponent() {
   const { card, dialog, text, error, success } = useThemeColors();
 
   return (
-    <View style={{
-      backgroundColor: card.bg,
-      borderColor: card.border,
-    }}>
+    <View
+      style={{
+        backgroundColor: card.bg,
+        borderColor: card.border,
+      }}
+    >
       <Text style={{ color: text.primary }}>Текст</Text>
     </View>
   );
@@ -92,6 +96,7 @@ function MyComponent() {
 ```
 
 **Доступные цвета**:
+
 - `card.bg`, `card.border` - цвета для карточек
 - `dialog.bg`, `dialog.border` - цвета для диалогов
 - `error.bg`, `error.border`, `error.text` - цвета для ошибок
@@ -108,25 +113,25 @@ function MyComponent() {
 Для получения токенов программно.
 
 ```tsx
-import { 
+import {
   useThemeToken,
   useThemeTokenHex,
   useThemeTokenWithOpacity,
-  useThemeTokenClassName 
-} from '@/hooks/use-theme-token';
+  useThemeTokenClassName,
+} from "@/hooks/use-theme-token";
 
 function MyComponent() {
   // Получить токен
-  const token = useThemeToken('card.bg'); // 'background-0'
-  
+  const token = useThemeToken("card.bg"); // 'background-0'
+
   // Получить hex цвет
-  const hex = useThemeTokenHex('primary-500'); // '#333333'
-  
+  const hex = useThemeTokenHex("primary-500"); // '#333333'
+
   // Получить цвет с opacity
-  const color = useThemeTokenWithOpacity('primary-500', 0.15); // 'rgba(51, 51, 51, 0.15)'
-  
+  const color = useThemeTokenWithOpacity("primary-500", 0.15); // 'rgba(51, 51, 51, 0.15)'
+
   // Получить Tailwind класс
-  const className = useThemeTokenClassName('card.bg', 'bg'); // 'bg-background-0'
+  const className = useThemeTokenClassName("card.bg", "bg"); // 'bg-background-0'
 }
 ```
 
@@ -135,14 +140,14 @@ function MyComponent() {
 #### Работа с opacity
 
 ```tsx
-import { hexToRgba } from '@/utils/color-utils';
-import { getTokenColorWithOpacity } from '@/utils/color-tokens';
+import { hexToRgba } from "@/utils/color-utils";
+import { getTokenColorWithOpacity } from "@/utils/color-tokens";
 
 // Для hex цветов (например, из iconColors)
-const bgColor = hexToRgba('#a855f7', 0.15); // 'rgba(168, 85, 247, 0.15)'
+const bgColor = hexToRgba("#a855f7", 0.15); // 'rgba(168, 85, 247, 0.15)'
 
 // Для токенов
-const bgColor = getTokenColorWithOpacity('primary-500', 0.15, 'light');
+const bgColor = getTokenColorWithOpacity("primary-500", 0.15, "light");
 ```
 
 ---
@@ -153,11 +158,11 @@ const bgColor = getTokenColorWithOpacity('primary-500', 0.15, 'light');
 
 ```tsx
 // ✅ Правильно
-<View className="bg-background-0 border border-outline-50" />
+<View className="border border-outline-50 bg-background-0" />;
 
 // ❌ Неправильно - использование style для статического цвета
 const { card } = useThemeColors();
-<View style={{ backgroundColor: card.bg }} />
+<View style={{ backgroundColor: card.bg }} />;
 ```
 
 ### Правило 2: Хуки для динамических цветов
@@ -165,11 +170,11 @@ const { card } = useThemeColors();
 ```tsx
 // ✅ Правильно - цвет зависит от props
 const { card } = useThemeColors();
-<View style={{ backgroundColor: card.bg }} />
+<View style={{ backgroundColor: card.bg }} />;
 
 // ✅ Правильно - цвет вычисляется динамически
-const bgColor = variant === 'error' ? colors.error.bg : colors.card.bg;
-<View style={{ backgroundColor: bgColor }} />
+const bgColor = variant === "error" ? colors.error.bg : colors.card.bg;
+<View style={{ backgroundColor: bgColor }} />;
 ```
 
 ### Правило 3: Не смешивать style и className для одного свойства
@@ -189,8 +194,8 @@ const bgColor = variant === 'error' ? colors.error.bg : colors.card.bg;
 `iconColors` - это статические hex цвета, не представленные в Tailwind токенах. Используйте их напрямую:
 
 ```tsx
-import { SemanticColors } from '@/constants/theme';
-import { hexToRgba } from '@/utils/color-utils';
+import { SemanticColors } from "@/constants/theme";
+import { hexToRgba } from "@/utils/color-utils";
 
 const iconColor = SemanticColors.iconColors.purple;
 const bgColor = hexToRgba(iconColor, 0.15);
@@ -218,7 +223,7 @@ Tailwind не поддерживает динамическую генераци
 
 ```tsx
 // ✅ Используем Tailwind классы
-<View className="p-4 rounded-lg border border-outline-50 bg-background-0">
+<View className="rounded-lg border border-outline-50 bg-background-0 p-4">
   <Text className="text-typography-900">Заголовок</Text>
   <Text className="text-typography-600">Описание</Text>
 </View>
@@ -227,14 +232,14 @@ Tailwind не поддерживает динамическую генераци
 ### Пример 2: Карточка с динамическим цветом
 
 ```tsx
-function StatusCard({ variant }: { variant: 'success' | 'error' }) {
+function StatusCard({ variant }: { variant: "success" | "error" }) {
   const { success, error } = useThemeColors();
-  
-  const colors = variant === 'success' ? success : error;
-  
+
+  const colors = variant === "success" ? success : error;
+
   return (
     <View
-      className="p-4 rounded-lg border"
+      className="rounded-lg border p-4"
       style={{
         backgroundColor: colors.bg,
         borderColor: colors.border,
@@ -249,14 +254,18 @@ function StatusCard({ variant }: { variant: 'success' | 'error' }) {
 ### Пример 3: Цвет с opacity
 
 ```tsx
-import { SemanticColors } from '@/constants/theme';
-import { hexToRgba } from '@/utils/color-utils';
+import { SemanticColors } from "@/constants/theme";
+import { hexToRgba } from "@/utils/color-utils";
 
-function ColoredButton({ color }: { color: keyof typeof SemanticColors.iconColors }) {
+function ColoredButton({
+  color,
+}: {
+  color: keyof typeof SemanticColors.iconColors;
+}) {
   const iconColor = SemanticColors.iconColors[color];
   const bgColor = hexToRgba(iconColor, 0.15);
   const borderColor = hexToRgba(iconColor, 0.9);
-  
+
   return (
     <Pressable
       style={{
@@ -294,21 +303,21 @@ import { ThemedView, ThemedText, ThemedCard } from '@/components/themed';
 ### Было (старая система)
 
 ```tsx
-import { SemanticColors } from '@/constants/theme';
-import { useTheme } from '@/providers/theme-provider';
+import { SemanticColors } from "@/constants/theme";
+import { useTheme } from "@/providers/theme-provider";
 
 function OldComponent() {
   const { resolvedTheme } = useTheme();
-  const theme = resolvedTheme === 'dark' ? 'dark' : 'light';
-  
+  const theme = resolvedTheme === "dark" ? "dark" : "light";
+
   return (
-    <View style={{
-      backgroundColor: SemanticColors.card.bg[theme],
-      borderColor: SemanticColors.card.border[theme],
-    }}>
-      <Text style={{ color: SemanticColors.error.text }}>
-        Текст
-      </Text>
+    <View
+      style={{
+        backgroundColor: SemanticColors.card.bg[theme],
+        borderColor: SemanticColors.card.border[theme],
+      }}
+    >
+      <Text style={{ color: SemanticColors.error.text }}>Текст</Text>
     </View>
   );
 }
@@ -317,24 +326,26 @@ function OldComponent() {
 ### Стало (новая система)
 
 ```tsx
-import { useThemeColors } from '@/hooks/use-theme-colors';
+import { useThemeColors } from "@/hooks/use-theme-colors";
 
 function NewComponent() {
   const { card, error } = useThemeColors();
-  
+
   // Вариант 1: Используем Tailwind классы (для статических цветов)
   return (
-    <View className="bg-background-0 border border-outline-50">
+    <View className="border border-outline-50 bg-background-0">
       <Text className="text-error-500">Текст</Text>
     </View>
   );
-  
+
   // Вариант 2: Используем хуки (для динамических цветов)
   return (
-    <View style={{
-      backgroundColor: card.bg,
-      borderColor: card.border,
-    }}>
+    <View
+      style={{
+        backgroundColor: card.bg,
+        borderColor: card.border,
+      }}
+    >
       <Text style={{ color: error.text }}>Текст</Text>
     </View>
   );
@@ -365,4 +376,3 @@ function NewComponent() {
 ---
 
 _Последнее обновление: 2025-01-27_
-

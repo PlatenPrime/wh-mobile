@@ -25,7 +25,7 @@ export function AsksFetcher({ initialDate = new Date() }: AsksFetcherProps) {
 
   if (asksQuery.error) {
     return (
-      <View className="flex-1 justify-center items-center p-4">
+      <View className="flex-1 items-center justify-center p-4">
         <ThemedText type="default" className="text-center">
           Помилка завантаження запитів
         </ThemedText>
@@ -35,7 +35,7 @@ export function AsksFetcher({ initialDate = new Date() }: AsksFetcherProps) {
 
   if (!asksQuery.data) {
     return (
-      <View className="flex-1 justify-center items-center p-4">
+      <View className="flex-1 items-center justify-center p-4">
         <ThemedText type="default" className="text-center">
           Немає даних для відображення
         </ThemedText>
@@ -54,4 +54,3 @@ export function AsksFetcher({ initialDate = new Date() }: AsksFetcherProps) {
     />
   );
 }
-

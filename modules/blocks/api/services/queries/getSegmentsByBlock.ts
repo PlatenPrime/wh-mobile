@@ -39,4 +39,3 @@ export const getSegmentsByBlock = async (
 
   return data as SegmentsResponseDto;
 };
-

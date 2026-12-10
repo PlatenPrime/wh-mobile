@@ -13,4 +13,3 @@ export function useBtradeArtDataQuery(artikul: string | undefined) {
     staleTime: 5 * 60 * 1000, // 5 minutes
   });
 }
-

@@ -24,11 +24,9 @@ export function SegmentsListView({
     return (
       <ThemedBox className="flex-1">
         {headerComponent && (
-          <ThemedBox className="p-2">
-            {headerComponent}
-          </ThemedBox>
+          <ThemedBox className="p-2">{headerComponent}</ThemedBox>
         )}
-        <ThemedBox className="flex-1 justify-center items-center py-8">
+        <ThemedBox className="flex-1 items-center justify-center py-8">
           <ThemedText type="default" className="text-center">
             Немає сегментів для відображення
           </ThemedText>
@@ -50,9 +48,7 @@ export function SegmentsListView({
       showsVerticalScrollIndicator={false}
       ListHeaderComponent={
         headerComponent ? (
-          <ThemedBox className="mb-4">
-            {headerComponent}
-          </ThemedBox>
+          <ThemedBox className="mb-4">{headerComponent}</ThemedBox>
         ) : undefined
       }
       refreshControl={
@@ -63,4 +59,3 @@ export function SegmentsListView({
     />
   );
 }
-

@@ -2,7 +2,10 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useUpdateRowMutation } from "@/modules/rows/api/hooks/mutations/useUpdateRowMutation";
 import type { RowDto, UpdateRowDto } from "@/modules/rows/api/types/dto";
-import { rowSchema, type RowFormValues } from "@/modules/rows/components/forms/schema";
+import {
+  rowSchema,
+  type RowFormValues,
+} from "@/modules/rows/components/forms/schema";
 import { UpdateRowFormView } from "./UpdateRowFormView";
 
 interface UpdateRowFormProps {
@@ -51,4 +54,3 @@ export function UpdateRowForm({
     />
   );
 }
-

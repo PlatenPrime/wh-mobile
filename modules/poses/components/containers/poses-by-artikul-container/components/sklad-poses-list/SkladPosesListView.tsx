@@ -1,5 +1,10 @@
 import { ThemedText } from "@/components/themed/themed-text";
-import { ThemedBox, ThemedHStack, ThemedVStack, ThemedIcon } from "@/components/themed";
+import {
+  ThemedBox,
+  ThemedHStack,
+  ThemedVStack,
+  ThemedIcon,
+} from "@/components/themed";
 import { GlassCard } from "@/components/shared/glass-card";
 import { useIconColor } from "@/hooks/use-icon-color";
 import type { WarehouseData } from "@/modules/poses/api/types";
@@ -10,7 +15,7 @@ interface SkladPosesListViewProps {
   title: string;
   renderPos: (
     pos: { exists: boolean; message: string; data: WarehouseData["poses"][0] },
-    additionalProps?: Record<string, unknown>
+    additionalProps?: Record<string, unknown>,
   ) => ReactNode;
   additionalProps?: Record<string, unknown>;
 }
@@ -44,7 +49,12 @@ export function SkladPosesListView({
           {/* Количество коробок по центру */}
           <ThemedBox className="flex-1 items-center">
             <ThemedHStack className="items-center gap-1">
-              <ThemedIcon family="Feather" name="box" size={14} color={iconColor} />
+              <ThemedIcon
+                family="Feather"
+                name="box"
+                size={14}
+                color={iconColor}
+              />
               <ThemedText type="default" className="font-semibold">
                 {skladData.boxes || 0}
               </ThemedText>
@@ -72,7 +82,7 @@ export function SkladPosesListView({
               <ThemedBox key={pos._id}>
                 {renderPos(
                   { exists: true, message: "", data: pos },
-                  additionalProps
+                  additionalProps,
                 )}
               </ThemedBox>
             ))}

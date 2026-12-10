@@ -34,7 +34,9 @@ function GlassCardInner({
         className={cardClassName}
         style={[
           {
-            backgroundColor: isDark ? "rgba(18, 18, 18, 0.85)" : "rgba(255, 255, 255, 0.85)",
+            backgroundColor: isDark
+              ? "rgba(18, 18, 18, 0.85)"
+              : "rgba(255, 255, 255, 0.85)",
           },
           style,
         ]}

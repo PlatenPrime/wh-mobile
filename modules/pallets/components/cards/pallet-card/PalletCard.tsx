@@ -26,8 +26,8 @@ export function PalletCard({ pallet, rowId }: PalletCardProps) {
     pallet.isEmpty !== undefined
       ? pallet.isEmpty
       : Array.isArray(pallet.poses)
-      ? pallet.poses.length === 0
-      : false;
+        ? pallet.poses.length === 0
+        : false;
 
   return (
     <PalletCardView

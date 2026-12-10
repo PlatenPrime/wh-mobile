@@ -1,12 +1,12 @@
-'use client';
-import { ActivityIndicator, type ActivityIndicatorProps } from 'react-native';
-import React from 'react';
-import { tva } from '@/lib/tv';
-import { cssInterop } from 'nativewind';
-import { useTheme } from '@/providers/theme-provider';
+"use client";
+import { ActivityIndicator, type ActivityIndicatorProps } from "react-native";
+import React from "react";
+import { tva } from "@/lib/tv";
+import { cssInterop } from "nativewind";
+import { useTheme } from "@/providers/theme-provider";
 
 cssInterop(ActivityIndicator, {
-  className: { target: 'style', nativeStyleToProp: { color: true } },
+  className: { target: "style", nativeStyleToProp: { color: true } },
 });
 
 const spinnerStyle = tva({});
@@ -15,7 +15,7 @@ export type ThemedSpinnerProps = ActivityIndicatorProps & {
   lightColor?: string;
   darkColor?: string;
   className?: string;
-  'aria-label'?: string;
+  "aria-label"?: string;
 };
 
 const ThemedSpinner = React.forwardRef<
@@ -28,18 +28,21 @@ const ThemedSpinner = React.forwardRef<
     lightColor,
     darkColor,
     focusable = false,
-    'aria-label': ariaLabel = 'loading',
+    "aria-label": ariaLabel = "loading",
     ...props
   },
-  ref
+  ref,
 ) {
   const { resolvedTheme } = useTheme();
-  const isDark = resolvedTheme === 'dark';
-  
+  const isDark = resolvedTheme === "dark";
+
   // Используем кастомные цвета только если они предоставлены
-  const spinnerColor = (lightColor || darkColor) 
-    ? (isDark ? (darkColor || lightColor) : (lightColor || darkColor))
-    : color;
+  const spinnerColor =
+    lightColor || darkColor
+      ? isDark
+        ? darkColor || lightColor
+        : lightColor || darkColor
+      : color;
 
   return (
     <ActivityIndicator
@@ -53,7 +56,6 @@ const ThemedSpinner = React.forwardRef<
   );
 });
 
-ThemedSpinner.displayName = 'ThemedSpinner';
+ThemedSpinner.displayName = "ThemedSpinner";
 
 export { ThemedSpinner, spinnerStyle };
-

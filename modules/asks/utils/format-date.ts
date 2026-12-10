@@ -49,4 +49,3 @@ export function subDays(date: Date, days: number): Date {
   result.setDate(result.getDate() - days);
   return result;
 }
-

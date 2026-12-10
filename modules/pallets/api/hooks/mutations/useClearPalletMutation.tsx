@@ -41,8 +41,6 @@ export function useClearPalletMutation({
         });
       }
     },
-    onError: () => {
-    },
+    onError: () => {},
   });
 }
-

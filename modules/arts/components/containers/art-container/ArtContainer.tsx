@@ -17,7 +17,11 @@ export function ArtContainer({
   return (
     <>
       <ArtHeaderActions artData={artData} />
-      <ArtContainerView artData={artData} refreshing={refreshing} onRefresh={onRefresh} />
+      <ArtContainerView
+        artData={artData}
+        refreshing={refreshing}
+        onRefresh={onRefresh}
+      />
     </>
   );
 }

@@ -15,4 +15,3 @@ export function useAskQuery({ id, enabled = true }: UseAskQueryParams) {
     staleTime: 5 * 60 * 1000, // 5 минут
   });
 }
-

@@ -1,5 +1,10 @@
 import { GlassCard } from "@/components/shared/glass-card";
-import { ThemedHStack, ThemedIcon, ThemedText, ThemedVStack } from "@/components/themed";
+import {
+  ThemedHStack,
+  ThemedIcon,
+  ThemedText,
+  ThemedVStack,
+} from "@/components/themed";
 import type { GetAskPullResponse } from "@/modules/asks/api/types/dto";
 import { getAskPullStatusMessage } from "@/modules/asks/utils/get-ask-pull-status-message/getAskPullStatusMessage";
 import { ActivityIndicator } from "react-native";
@@ -26,7 +31,7 @@ export function AskPullPositionsContainerView({
           <ThemedHStack className="items-center justify-center gap-2">
             <ThemedText
               type="defaultSemiBold"
-              className="text-base text-center"
+              className="text-center text-base"
             >
               Позиції для зняття
             </ThemedText>

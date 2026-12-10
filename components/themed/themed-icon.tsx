@@ -7,7 +7,7 @@ import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 import { cssInterop } from "nativewind";
 import React from "react";
 import Svg, { Path, type SvgProps } from "react-native-svg";
-import { useTheme } from '@/providers/theme-provider';
+import { useTheme } from "@/providers/theme-provider";
 
 const iconStyle = tva({
   base: "text-typography-950 fill-none pointer-events-none",
@@ -37,11 +37,7 @@ cssInterop(Svg, {
 });
 
 export type IconFamily =
-  | "MaterialIcons"
-  | "AntDesign"
-  | "Feather"
-  | "Ionicons"
-  | "FontAwesome5";
+  "MaterialIcons" | "AntDesign" | "Feather" | "Ionicons" | "FontAwesome5";
 
 export type ThemedIconProps = VariantProps<typeof iconStyle> & {
   className?: string;
@@ -70,95 +66,109 @@ const getSizeValue = (size: string | number | undefined): number => {
   return sizeMap[size || "md"] || 18;
 };
 
-const ThemedIcon = React.forwardRef<React.ComponentRef<typeof Svg>, ThemedIconProps>(
-  function ThemedIcon(
-    { size = "md", className, family, name, color, lightColor, darkColor, children, ...props },
-    ref
-  ) {
-    const { resolvedTheme } = useTheme();
-    
-    // Use custom colors if provided, otherwise use the color prop
-    const iconColor = (lightColor || darkColor) 
-      ? (resolvedTheme === 'dark' ? (darkColor || lightColor) : (lightColor || darkColor))
+const ThemedIcon = React.forwardRef<
+  React.ComponentRef<typeof Svg>,
+  ThemedIconProps
+>(function ThemedIcon(
+  {
+    size = "md",
+    className,
+    family,
+    name,
+    color,
+    lightColor,
+    darkColor,
+    children,
+    ...props
+  },
+  ref,
+) {
+  const { resolvedTheme } = useTheme();
+
+  // Use custom colors if provided, otherwise use the color prop
+  const iconColor =
+    lightColor || darkColor
+      ? resolvedTheme === "dark"
+        ? darkColor || lightColor
+        : lightColor || darkColor
       : color;
 
-    // Если указан family и name, используем иконки из expo-vector-icons
-    if (family && name) {
-      const iconSize = getSizeValue(size);
+  // Если указан family и name, используем иконки из expo-vector-icons
+  if (family && name) {
+    const iconSize = getSizeValue(size);
 
-      if (family === "MaterialIcons") {
-        return (
-          <MaterialIcons
-            name={name as keyof typeof MaterialIcons.glyphMap}
-            size={iconSize}
-            color={iconColor}
-          />
-        );
-      }
-
-      if (family === "AntDesign") {
-        return (
-          <AntDesign
-            name={name as keyof typeof AntDesign.glyphMap}
-            size={iconSize}
-            color={iconColor}
-          />
-        );
-      }
-
-      if (family === "Feather") {
-        return (
-          <Feather
-            name={name as keyof typeof Feather.glyphMap}
-            size={iconSize}
-            color={iconColor}
-          />
-        );
-      }
-
-      if (family === "Ionicons") {
-        return (
-          <Ionicons
-            name={name as keyof typeof Ionicons.glyphMap}
-            size={iconSize}
-            color={iconColor}
-          />
-        );
-      }
-
-      if (family === "FontAwesome5") {
-        return (
-          <FontAwesome5
-            name={name as keyof typeof FontAwesome5.glyphMap}
-            size={iconSize}
-            color={iconColor}
-          />
-        );
-      }
+    if (family === "MaterialIcons") {
+      return (
+        <MaterialIcons
+          name={name as keyof typeof MaterialIcons.glyphMap}
+          size={iconSize}
+          color={iconColor}
+        />
+      );
     }
 
-    // Иначе используем SVG иконки
-    const sizeValue = typeof size === "number" ? size : getSizeValue(size);
-    const width = props.width ?? sizeValue;
-    const height = props.height ?? sizeValue;
+    if (family === "AntDesign") {
+      return (
+        <AntDesign
+          name={name as keyof typeof AntDesign.glyphMap}
+          size={iconSize}
+          color={iconColor}
+        />
+      );
+    }
 
-    return (
-      <Svg
-        ref={ref}
-        {...props}
-        width={width}
-        height={height}
-        viewBox={props.viewBox || "0 0 24 24"}
-        className={iconStyle({ size, class: className })}
-        color={iconColor}
-      >
-        {children}
-      </Svg>
-    );
+    if (family === "Feather") {
+      return (
+        <Feather
+          name={name as keyof typeof Feather.glyphMap}
+          size={iconSize}
+          color={iconColor}
+        />
+      );
+    }
+
+    if (family === "Ionicons") {
+      return (
+        <Ionicons
+          name={name as keyof typeof Ionicons.glyphMap}
+          size={iconSize}
+          color={iconColor}
+        />
+      );
+    }
+
+    if (family === "FontAwesome5") {
+      return (
+        <FontAwesome5
+          name={name as keyof typeof FontAwesome5.glyphMap}
+          size={iconSize}
+          color={iconColor}
+        />
+      );
+    }
   }
-);
 
-ThemedIcon.displayName = 'ThemedIcon';
+  // Иначе используем SVG иконки
+  const sizeValue = typeof size === "number" ? size : getSizeValue(size);
+  const width = props.width ?? sizeValue;
+  const height = props.height ?? sizeValue;
+
+  return (
+    <Svg
+      ref={ref}
+      {...props}
+      width={width}
+      height={height}
+      viewBox={props.viewBox || "0 0 24 24"}
+      className={iconStyle({ size, class: className })}
+      color={iconColor}
+    >
+      {children}
+    </Svg>
+  );
+});
+
+ThemedIcon.displayName = "ThemedIcon";
 
 export { ThemedIcon, iconStyle };
 
@@ -172,7 +182,10 @@ type CreateIconProps = {
 const createIcon = ({ viewBox = "0 0 24 24", path, d }: CreateIconProps) => {
   const IconComponent = React.forwardRef<
     React.ComponentRef<typeof Svg>,
-    Omit<ThemedIconProps, "viewBox" | "children" | "lightColor" | "darkColor"> & { className?: string }
+    Omit<
+      ThemedIconProps,
+      "viewBox" | "children" | "lightColor" | "darkColor"
+    > & { className?: string }
   >(function CreatedIcon({ className, size, ...props }, ref) {
     const sizeValue = typeof size === "number" ? size : getSizeValue(size);
     const width = props.width ?? sizeValue;
@@ -1567,4 +1580,3 @@ const UnlockIcon = createIcon({
 
 UnlockIcon.displayName = "UnlockIcon";
 export { UnlockIcon };
-

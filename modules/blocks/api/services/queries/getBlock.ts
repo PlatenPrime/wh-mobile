@@ -39,4 +39,3 @@ export const getBlock = async (
 
   return data as BlockResponse;
 };
-

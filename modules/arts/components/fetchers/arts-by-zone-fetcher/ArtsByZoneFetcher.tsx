@@ -23,8 +23,8 @@ export function ArtsByZoneFetcher({
 
   if (artsQuery.error) {
     return (
-      <View className="justify-center items-center p-4">
-        <ThemedText type="defaultSemiBold" className="text-center mb-2">
+      <View className="items-center justify-center p-4">
+        <ThemedText type="defaultSemiBold" className="mb-2 text-center">
           Помилка завантаження артикулів
         </ThemedText>
         <ThemedText type="default" className="text-center">
@@ -36,9 +36,13 @@ export function ArtsByZoneFetcher({
     );
   }
 
-  if (!artsQuery.data || !artsQuery.data.data || artsQuery.data.data.length === 0) {
+  if (
+    !artsQuery.data ||
+    !artsQuery.data.data ||
+    artsQuery.data.data.length === 0
+  ) {
     return (
-      <View className="justify-center items-center p-4">
+      <View className="items-center justify-center p-4">
         <ThemedText type="default" className="text-center">
           Ця зона не має артикулів
         </ThemedText>
@@ -46,6 +50,10 @@ export function ArtsByZoneFetcher({
     );
   }
 
-  return <ContainerComponent data={artsQuery.data.data} total={artsQuery.data.total} />;
+  return (
+    <ContainerComponent
+      data={artsQuery.data.data}
+      total={artsQuery.data.total}
+    />
+  );
 }
-

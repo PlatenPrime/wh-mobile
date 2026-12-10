@@ -15,14 +15,8 @@ import { useIconColor } from "@/hooks/use-icon-color";
 import type { ArtDto } from "@/modules/arts/api/types/dto";
 import type { IPos } from "@/modules/poses/api/types";
 import { useTheme } from "@/providers/theme-provider";
-import {
-  filterArtikulInput,
-  formatArtikulInput,
-} from "@/utils/artikul-input";
-import {
-  filterDigitsInput,
-  normalizeDigitsInput,
-} from "@/utils/quant-input";
+import { filterArtikulInput, formatArtikulInput } from "@/utils/artikul-input";
+import { filterDigitsInput, normalizeDigitsInput } from "@/utils/quant-input";
 import type { UseFormReturn } from "react-hook-form";
 import { Controller } from "react-hook-form";
 import { ActivityIndicator } from "react-native";
@@ -284,7 +278,7 @@ export function CreatePosFormView({
                   <ThemedPressable
                     key={key}
                     onPress={() => !isSubmitting && onChange(key)}
-                    className={`flex-row items-center justify-between p-3 rounded-lg border ${
+                    className={`flex-row items-center justify-between rounded-lg border p-3 ${
                       isSelected
                         ? "border-info-500 bg-info-50/25"
                         : "border-outline-50 bg-background-0"
@@ -325,7 +319,7 @@ export function CreatePosFormView({
 
       {/* Уведомление о существующей позиции */}
       {existingPos && (
-        <ThemedView className="rounded-lg p-3 border border-info-500 bg-info-50">
+        <ThemedView className="rounded-lg border border-info-500 bg-info-50 p-3">
           <ThemedText type="default" className="text-xs text-info-700">
             Такий артикул вже є на палеті. При повній відповідності кількість
             буде об&apos;єднана
@@ -335,7 +329,7 @@ export function CreatePosFormView({
 
       {/* Ошибки формы */}
       {errors.root && (
-        <ThemedView className="rounded-lg p-3 border border-error-500 bg-error-50">
+        <ThemedView className="rounded-lg border border-error-500 bg-error-50 p-3">
           <ThemedText type="default" className="text-xs text-error-700">
             {errors.root.message}
           </ThemedText>
@@ -364,7 +358,7 @@ export function CreatePosFormView({
             {isSubmitting ? (
               <ActivityIndicator color={SemanticColors.white} />
             ) : (
-              <ThemedText className="text-white font-semibold">
+              <ThemedText className="font-semibold text-white">
                 Створити
               </ThemedText>
             )}

@@ -83,8 +83,8 @@ export function DefsStatsView({
         className="flex-1"
       >
         <ThemedView
-          className={`flex-row justify-between p-2 rounded-lg border  ${
-            !isActive ? "bg-background-0 border-outline-400" : ""
+          className={`flex-row justify-between rounded-lg border p-2 ${
+            !isActive ? "border-outline-400 bg-background-0" : ""
           }`}
           style={cardStyle}
         >

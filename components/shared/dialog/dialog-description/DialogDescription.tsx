@@ -10,9 +10,11 @@ export function DialogDescription({
   className,
 }: DialogDescriptionProps) {
   return (
-    <ThemedText type="default" className={`text-sm opacity-70 ${className || ""}`}>
+    <ThemedText
+      type="default"
+      className={`text-sm opacity-70 ${className || ""}`}
+    >
       {children}
     </ThemedText>
   );
 }
-

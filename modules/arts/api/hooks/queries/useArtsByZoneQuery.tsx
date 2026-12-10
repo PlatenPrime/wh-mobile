@@ -13,4 +13,3 @@ export function useArtsByZoneQuery(zone?: string) {
     staleTime: 5 * 60 * 1000,
   });
 }
-

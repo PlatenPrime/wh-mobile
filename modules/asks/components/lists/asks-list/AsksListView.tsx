@@ -27,4 +27,3 @@ export function AsksListView({ asks }: AsksListViewProps) {
     </View>
   );
 }
-

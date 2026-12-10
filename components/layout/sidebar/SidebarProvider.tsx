@@ -1,4 +1,10 @@
-import React, { createContext, useContext, useState, useCallback, ReactNode } from 'react';
+import React, {
+  createContext,
+  useContext,
+  useState,
+  useCallback,
+  ReactNode,
+} from "react";
 
 type SidebarContextType = {
   isOpen: boolean;
@@ -11,9 +17,12 @@ const SidebarContext = createContext<SidebarContextType | undefined>(undefined);
 export function SidebarProvider({ children }: { children: ReactNode }) {
   const [isOpen, setIsOpenState] = useState(false);
 
-  const setIsOpen = useCallback((open: boolean | ((prev: boolean) => boolean)) => {
-    setIsOpenState(open);
-  }, []);
+  const setIsOpen = useCallback(
+    (open: boolean | ((prev: boolean) => boolean)) => {
+      setIsOpenState(open);
+    },
+    [],
+  );
 
   const toggleSidebar = useCallback(() => {
     setIsOpenState((prev) => !prev);
@@ -29,8 +38,7 @@ export function SidebarProvider({ children }: { children: ReactNode }) {
 export function useSidebar() {
   const context = useContext(SidebarContext);
   if (!context) {
-    throw new Error('useSidebar must be used within SidebarProvider');
+    throw new Error("useSidebar must be used within SidebarProvider");
   }
   return context;
 }
-

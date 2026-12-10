@@ -8,4 +8,3 @@ export const updateArtLimitSchema = z.object({
 });
 
 export type UpdateArtLimitFormData = z.infer<typeof updateArtLimitSchema>;
-

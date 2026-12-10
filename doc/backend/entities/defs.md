@@ -16,25 +16,25 @@
 
 ## Def
 
-| Поле | Тип | Смысл |
-| --- | --- | --- |
-| `result` | `Record<artikul, DeficitItem>` | карта дефицитов |
-| `total` | number | всего артикулов в результате |
-| `totalCriticalDefs` | number | critical |
-| `totalLimitDefs` | number | limited |
-| `calculatedAt` | string | момент расчёта |
+| Поле                | Тип                            | Смысл                        |
+| ------------------- | ------------------------------ | ---------------------------- |
+| `result`            | `Record<artikul, DeficitItem>` | карта дефицитов              |
+| `total`             | number                         | всего артикулов в результате |
+| `totalCriticalDefs` | number                         | critical                     |
+| `totalLimitDefs`    | number                         | limited                      |
+| `calculatedAt`      | string                         | момент расчёта               |
 
 ## DeficitItem
 
-| Поле | Тип | Смысл |
-| --- | --- | --- |
-| `nameukr` | string | из poses |
-| `quant` | number | складской остаток (def poses pogrebi) |
-| `sharikQuant` | number | актуальный остаток sharik |
-| `difQuant` | number | разница |
-| `defLimit` | number | `quant + art.limit` |
-| `status` | `"limited"` \| `"critical"` | см. ниже |
-| `existingAsk` | `ExistingAsk \| null` | открытая заявка |
+| Поле          | Тип                         | Смысл                                 |
+| ------------- | --------------------------- | ------------------------------------- |
+| `nameukr`     | string                      | из poses                              |
+| `quant`       | number                      | складской остаток (def poses pogrebi) |
+| `sharikQuant` | number                      | актуальный остаток sharik             |
+| `difQuant`    | number                      | разница                               |
+| `defLimit`    | number                      | `quant + art.limit`                   |
+| `status`      | `"limited"` \| `"critical"` | см. ниже                              |
+| `existingAsk` | `ExistingAsk \| null`       | открытая заявка                       |
 
 ### ExistingAsk
 

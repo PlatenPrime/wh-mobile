@@ -1,6 +1,12 @@
 import { PageLayout } from "@/components/layout/page-layout";
 import { GlassCard } from "@/components/shared/glass-card";
-import { ThemedIcon, ThemedPressable, ThemedScrollView, ThemedText, ThemedVStack } from "@/components/themed";
+import {
+  ThemedIcon,
+  ThemedPressable,
+  ThemedScrollView,
+  ThemedText,
+  ThemedVStack,
+} from "@/components/themed";
 import { RoleType } from "@/constants/roles";
 import { SemanticColors } from "@/constants/theme";
 import { useAuth } from "@/modules/auth/api/hooks/useAuth";
@@ -46,15 +52,18 @@ export default function WarehouseList() {
   return (
     <PageLayout title="Склад" useHeroGradient>
       <ThemedScrollView className="flex-1 px-4">
-        <ThemedVStack className="gap-3 py-4 px-4">
+        <ThemedVStack className="gap-3 px-4 py-4">
           {navigationItems.map((item, index) => (
             <GlassCard
               key={item.route}
-              entering={FadeInDown.springify().damping(20).stiffness(300).delay(index * 50)}
+              entering={FadeInDown.springify()
+                .damping(20)
+                .stiffness(300)
+                .delay(index * 50)}
             >
               <ThemedPressable
                 onPress={() => handleNavigation(item.route)}
-                className="flex-row items-center p-5 rounded-xl"
+                className="flex-row items-center rounded-xl p-5"
               >
                 <ThemedIcon
                   family="MaterialIcons"
@@ -62,7 +71,10 @@ export default function WarehouseList() {
                   size={24}
                   color={item.iconColor}
                 />
-                <ThemedText type="defaultSemiBold" className="ml-3 text-base flex-1">
+                <ThemedText
+                  type="defaultSemiBold"
+                  className="ml-3 flex-1 text-base"
+                >
                   {item.title}
                 </ThemedText>
               </ThemedPressable>

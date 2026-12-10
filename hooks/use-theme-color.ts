@@ -30,7 +30,7 @@ export type ThemeColorName = keyof typeof themeColors.light;
 
 export function useThemeColor(
   props: { light?: string; dark?: string },
-  colorName: ThemeColorName
+  colorName: ThemeColorName,
 ) {
   const theme = useColorScheme() ?? "light";
   const colorFromProps = props[theme];

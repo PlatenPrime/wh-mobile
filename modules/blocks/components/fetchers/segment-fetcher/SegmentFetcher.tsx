@@ -30,8 +30,8 @@ export function SegmentFetcher({ segId }: SegmentFetcherProps) {
 
   if (!segmentData?.exists || !segmentData?.data) {
     return (
-      <View className="flex-1 justify-center items-center p-4">
-        <ThemedText type="defaultSemiBold" className="text-center mb-2">
+      <View className="flex-1 items-center justify-center p-4">
+        <ThemedText type="defaultSemiBold" className="mb-2 text-center">
           Сегмент не знайдено
         </ThemedText>
         <ThemedText type="default" className="text-center">
@@ -60,4 +60,3 @@ export function SegmentFetcher({ segId }: SegmentFetcherProps) {
     />
   );
 }
-

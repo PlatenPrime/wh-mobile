@@ -49,4 +49,3 @@ export const getPosesByArtikul = async (
 
   return data as GetPosesByArtikulResponse;
 };
-

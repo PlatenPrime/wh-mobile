@@ -1,5 +1,8 @@
 import { SERVER_URL } from "@/constants/server";
-import type { PalletResponse, UpdatePalletDto } from "@/modules/pallets/api/types";
+import type {
+  PalletResponse,
+  UpdatePalletDto,
+} from "@/modules/pallets/api/types";
 import { getItem } from "@/modules/auth/utils/storage";
 
 export const updatePallet = async (
@@ -43,4 +46,3 @@ export const updatePallet = async (
 
   return responseData as PalletResponse;
 };
-

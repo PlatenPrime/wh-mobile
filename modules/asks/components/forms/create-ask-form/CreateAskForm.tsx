@@ -66,9 +66,8 @@ export function CreateAskForm({
   const isArtLoading = artQuery.isPending;
 
   const artikulDigitCount = artikulDigits(artikul).length;
-  const [previousArtikulDigitCount, setPreviousArtikulDigitCount] = useState(
-    artikulDigitCount,
-  );
+  const [previousArtikulDigitCount, setPreviousArtikulDigitCount] =
+    useState(artikulDigitCount);
   const [currentArtData, setCurrentArtData] = useState(artData);
 
   useEffect(() => {
@@ -86,12 +85,7 @@ export function CreateAskForm({
     }
 
     setPreviousArtikulDigitCount(artikulDigitCount);
-  }, [
-    artikulDigitCount,
-    artData,
-    previousArtikulDigitCount,
-    shouldSearchArt,
-  ]);
+  }, [artikulDigitCount, artData, previousArtikulDigitCount, shouldSearchArt]);
 
   // Обработка изменения артикула
   const handleArtikulChange = (value: string) => {

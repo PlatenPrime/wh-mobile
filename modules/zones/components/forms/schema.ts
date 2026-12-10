@@ -25,10 +25,7 @@ export const updateZoneSchema = z
     title: z
       .string()
       .min(1, "Назва зони обов'язкова")
-      .regex(
-        zoneTitlePattern,
-        "Назва повинна бути у форматі: 42-1 або 42-5-2",
-      )
+      .regex(zoneTitlePattern, "Назва повинна бути у форматі: 42-1 або 42-5-2")
       .optional(),
     bar: z
       .number()
@@ -58,4 +55,3 @@ export const createZoneDefaultValues: CreateZoneFormValues = {
 };
 
 export const updateZoneDefaultValues: UpdateZoneFormValues = {};
-

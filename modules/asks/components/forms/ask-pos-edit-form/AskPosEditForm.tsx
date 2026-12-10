@@ -6,6 +6,7 @@ import {
   createAskPosEditFormDefaultValues,
   type AskPosEditFormData,
 } from "@/modules/asks/components/forms/ask-pos-edit-form/schema";
+import { pullQuantities } from "@/modules/asks/logic/pull-quantities";
 import { useAuth } from "@/modules/auth/api/hooks/useAuth";
 import { useUpdatePosByIdMutation } from "@/modules/poses/api/hooks/mutations/useUpdatePosByIdMutation";
 import type { PosResponse } from "@/modules/poses/api/types";
@@ -52,7 +53,19 @@ export function AskPosEditForm({
 
   const handleRemovedQuantChange = (value: string) => {
     // #region agent log
-    fetch('http://127.0.0.1:7242/ingest/95c9df87-1dd6-4841-9332-e064e1013b10',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'AskPosEditForm.tsx:53',message:'handleRemovedQuantChange called',data:{value},timestamp:Date.now(),sessionId:'debug-session',runId:'run1',hypothesisId:'A'})}).catch(()=>{});
+    fetch("http://127.0.0.1:7242/ingest/95c9df87-1dd6-4841-9332-e064e1013b10", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        location: "AskPosEditForm.tsx:53",
+        message: "handleRemovedQuantChange called",
+        data: { value },
+        timestamp: Date.now(),
+        sessionId: "debug-session",
+        runId: "run1",
+        hypothesisId: "A",
+      }),
+    }).catch(() => {});
     // #endregion
     handleRemovedQuantChangeUtil({ name: "removedQuant", value, setValue });
   };
@@ -63,7 +76,23 @@ export function AskPosEditForm({
 
   const onSubmit = async (data: AskPosEditFormData) => {
     // #region agent log
-    fetch('http://127.0.0.1:7242/ingest/95c9df87-1dd6-4841-9332-e064e1013b10',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'AskPosEditForm.tsx:61',message:'onSubmit called',data:{removedQuant:data.removedQuant,removedBoxes:data.removedBoxes,hasUser:!!user},timestamp:Date.now(),sessionId:'debug-session',runId:'run1',hypothesisId:'E'})}).catch(()=>{});
+    fetch("http://127.0.0.1:7242/ingest/95c9df87-1dd6-4841-9332-e064e1013b10", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        location: "AskPosEditForm.tsx:61",
+        message: "onSubmit called",
+        data: {
+          removedQuant: data.removedQuant,
+          removedBoxes: data.removedBoxes,
+          hasUser: !!user,
+        },
+        timestamp: Date.now(),
+        sessionId: "debug-session",
+        runId: "run1",
+        hypothesisId: "E",
+      }),
+    }).catch(() => {});
     // #endregion
     if (!user) {
       console.error("User not found");
@@ -98,9 +127,10 @@ export function AskPosEditForm({
 
       // Фіксуємо подію підтягування до оновлення складу
       const palletData = pos.data?.palletData;
-      const pullQuant = Math.max(removedQuantNum, 0);
-      const pullBoxes = Math.max(removedBoxesNum, 0);
-      const shouldCreatePull = pullQuant > 0 || pullBoxes > 0;
+      const { pullQuant, pullBoxes, shouldCreatePull } = pullQuantities({
+        removedQuant: removedQuantNum,
+        removedBoxes: removedBoxesNum,
+      });
 
       if (shouldCreatePull) {
         if (!palletData?._id || !palletData?.title) {
@@ -109,7 +139,22 @@ export function AskPosEditForm({
 
         // Оновлюємо позицію
         // #region agent log
-        fetch('http://127.0.0.1:7242/ingest/95c9df87-1dd6-4841-9332-e064e1013b10',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'AskPosEditForm.tsx:105',message:'Before updatePosMutation',data:{posId:pos.data!._id,newQuant,newBoxes},timestamp:Date.now(),sessionId:'debug-session',runId:'run1',hypothesisId:'E'})}).catch(()=>{});
+        fetch(
+          "http://127.0.0.1:7242/ingest/95c9df87-1dd6-4841-9332-e064e1013b10",
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              location: "AskPosEditForm.tsx:105",
+              message: "Before updatePosMutation",
+              data: { posId: pos.data!._id, newQuant, newBoxes },
+              timestamp: Date.now(),
+              sessionId: "debug-session",
+              runId: "run1",
+              hypothesisId: "E",
+            }),
+          },
+        ).catch(() => {});
         // #endregion
         await updatePosMutation.mutateAsync({
           id: pos.data!._id,
@@ -120,7 +165,22 @@ export function AskPosEditForm({
           },
         });
         // #region agent log
-        fetch('http://127.0.0.1:7242/ingest/95c9df87-1dd6-4841-9332-e064e1013b10',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'AskPosEditForm.tsx:113',message:'After updatePosMutation',data:{success:true},timestamp:Date.now(),sessionId:'debug-session',runId:'run1',hypothesisId:'E'})}).catch(()=>{});
+        fetch(
+          "http://127.0.0.1:7242/ingest/95c9df87-1dd6-4841-9332-e064e1013b10",
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              location: "AskPosEditForm.tsx:113",
+              message: "After updatePosMutation",
+              data: { success: true },
+              timestamp: Date.now(),
+              sessionId: "debug-session",
+              runId: "run1",
+              hypothesisId: "E",
+            }),
+          },
+        ).catch(() => {});
         // #endregion
 
         await pullAskMutation.mutateAsync({
@@ -140,9 +200,7 @@ export function AskPosEditForm({
       console.error("Error updating pos:", error);
       form.setError("root", {
         message:
-          error instanceof Error
-            ? error.message
-            : "Помилка оновлення позиції",
+          error instanceof Error ? error.message : "Помилка оновлення позиції",
       });
     }
   };
@@ -173,4 +231,3 @@ export function AskPosEditForm({
     />
   );
 }
-

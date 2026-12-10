@@ -3,8 +3,8 @@ import { ThemedText } from "@/components/themed/themed-text";
 
 export function DefsGridEmpty() {
   return (
-    <View className="flex-1 justify-center items-center py-12">
-      <ThemedText type="title" className="text-lg font-medium mb-2">
+    <View className="flex-1 items-center justify-center py-12">
+      <ThemedText type="title" className="mb-2 text-lg font-medium">
         Немає дефіцитів
       </ThemedText>
       <ThemedText type="default" className="text-sm opacity-70">

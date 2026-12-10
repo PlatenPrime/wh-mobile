@@ -14,4 +14,3 @@ export function BlockInfo({ block }: BlockInfoProps) {
     />
   );
 }
-

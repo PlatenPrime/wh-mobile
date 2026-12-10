@@ -5,10 +5,7 @@ import { SemanticColors } from "@/constants/theme";
 import { useUpdateArtLimitMutation } from "@/modules/arts/api/hooks/mutations/useUpdateArtLimitMutation";
 import type { ArtDto } from "@/modules/arts/api/types/dto";
 import { useTheme } from "@/providers/theme-provider";
-import {
-  filterDigitsInput,
-  normalizeDigitsInput,
-} from "@/utils/quant-input";
+import { filterDigitsInput, normalizeDigitsInput } from "@/utils/quant-input";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Controller, useForm } from "react-hook-form";
 import { ActivityIndicator, TouchableOpacity, View } from "react-native";
@@ -82,8 +79,7 @@ export function UpdateArtLimitForm({
             <NumericDraftField
               value={limitValue === 0 ? "" : limitValue.toString()}
               onChange={(next) => {
-                const numValue =
-                  next === "" ? 0 : Number.parseInt(next, 10);
+                const numValue = next === "" ? 0 : Number.parseInt(next, 10);
                 if (next !== "" && Number.isNaN(numValue)) return;
                 setValue("limit", numValue, { shouldValidate: true });
                 onChange(numValue);
@@ -107,7 +103,7 @@ export function UpdateArtLimitForm({
       </View>
 
       {errors.root && (
-        <ThemedView className="rounded-lg p-3 border border-error-500 bg-error-50">
+        <ThemedView className="rounded-lg border border-error-500 bg-error-50 p-3">
           <ThemedText type="default" className="text-xs text-error-700">
             {errors.root.message}
           </ThemedText>
@@ -116,14 +112,14 @@ export function UpdateArtLimitForm({
 
       <View className="flex-row gap-2">
         <TouchableOpacity
-          className="flex-1 rounded-lg py-3 items-center justify-center border border-outline-50 bg-background-0"
+          className="flex-1 items-center justify-center rounded-lg border border-outline-50 bg-background-0 py-3"
           onPress={onCancel}
           disabled={isSubmitting}
         >
           <ThemedText type="defaultSemiBold">Скасувати</ThemedText>
         </TouchableOpacity>
         <TouchableOpacity
-          className="flex-1 rounded-lg py-3 items-center justify-center"
+          className="flex-1 items-center justify-center rounded-lg py-3"
           style={{
             backgroundColor: isSubmitting
               ? SemanticColors.disabled

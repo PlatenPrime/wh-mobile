@@ -106,7 +106,7 @@ const ThemedText = React.forwardRef<
     highlight,
     ...props
   },
-  ref
+  ref,
 ) {
   const { resolvedTheme } = useTheme();
   const isDark = resolvedTheme === "dark";

@@ -38,4 +38,3 @@ export const deleteAskById = async (
     throw new Error(message || "Failed to delete ask");
   }
 };
-

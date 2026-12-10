@@ -12,7 +12,7 @@ export function SegmentCard({ segment, blockId }: SegmentCardProps) {
 
   const handlePress = () => {
     router.push(
-      `/(tabs)/warehouse/blocks/${blockId}/segments/${segment._id}` as any
+      `/(tabs)/warehouse/blocks/${blockId}/segments/${segment._id}` as any,
     );
   };
 

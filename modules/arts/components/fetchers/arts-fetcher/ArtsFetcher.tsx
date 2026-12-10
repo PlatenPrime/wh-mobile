@@ -50,12 +50,14 @@ export function ArtsFetcher({
 
   if (error) {
     return (
-      <ThemedView className="flex-1 justify-center items-center p-4">
-        <ThemedText type="defaultSemiBold" className="text-center mb-2">
+      <ThemedView className="flex-1 items-center justify-center p-4">
+        <ThemedText type="defaultSemiBold" className="mb-2 text-center">
           Помилка завантаження артикулів
         </ThemedText>
         <ThemedText type="default" className="text-center">
-          {error instanceof Error ? error.message : "Не вдалося завантажити артикули"}
+          {error instanceof Error
+            ? error.message
+            : "Не вдалося завантажити артикули"}
         </ThemedText>
       </ThemedView>
     );
@@ -63,7 +65,7 @@ export function ArtsFetcher({
 
   if (!data) {
     return (
-      <ThemedView className="flex-1 justify-center items-center p-4">
+      <ThemedView className="flex-1 items-center justify-center p-4">
         <ThemedText type="default" className="text-center">
           Немає даних для відображення
         </ThemedText>

@@ -13,4 +13,3 @@ export function useRowByIdQuery(rowId?: string) {
     staleTime: 5 * 60 * 1000,
   });
 }
-

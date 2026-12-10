@@ -13,7 +13,7 @@ export function DefsStatsSkeleton() {
         {[1, 2, 3].map((i) => (
           <ThemedView
             key={i}
-            className="flex-1 p-2 rounded-lg border bg-background-0 border-outline-100"
+            className="flex-1 rounded-lg border border-outline-100 bg-background-0 p-2"
           >
             <View className="flex-row justify-between">
               <ThemedBox

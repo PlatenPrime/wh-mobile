@@ -44,4 +44,3 @@ export const deletePalletEmptyPoses = async (
 
   return responseData as DeletePalletEmptyPosesResponse;
 };
-

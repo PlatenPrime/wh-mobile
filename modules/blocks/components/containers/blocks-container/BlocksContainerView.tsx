@@ -18,7 +18,7 @@ export function BlocksContainerView({
 }: BlocksContainerViewProps) {
   if (isLoading) {
     return (
-      <ThemedBox className="flex-1 justify-center items-center py-8">
+      <ThemedBox className="flex-1 items-center justify-center py-8">
         <ThemedText type="default" className="text-center">
           Завантаження...
         </ThemedText>
@@ -33,7 +33,6 @@ export function BlocksContainerView({
         refreshing={refreshing}
         onRefresh={onRefresh}
       />
-    </ThemedBox >
+    </ThemedBox>
   );
 }
-

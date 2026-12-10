@@ -7,7 +7,8 @@ interface PalletsByRowFetcherProps {
 }
 
 export function PalletsByRowFetcher({ rowId }: PalletsByRowFetcherProps) {
-  const { data, isLoading, refetch, isRefetching } = usePalletsByRowQuery(rowId);
+  const { data, isLoading, refetch, isRefetching } =
+    usePalletsByRowQuery(rowId);
 
   if (isLoading) {
     return <PalletsByRowContainerSkeleton />;
@@ -23,4 +24,3 @@ export function PalletsByRowFetcher({ rowId }: PalletsByRowFetcherProps) {
     />
   );
 }
-

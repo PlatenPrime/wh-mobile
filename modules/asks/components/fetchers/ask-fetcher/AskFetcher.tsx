@@ -32,13 +32,13 @@ export function AskFetcher({
 
   if (askQuery.error) {
     return (
-      <ThemedView className="flex-1 justify-center items-center p-4">
-        <ThemedText type="default" className="text-center mb-4">
+      <ThemedView className="flex-1 items-center justify-center p-4">
+        <ThemedText type="default" className="mb-4 text-center">
           Помилка завантаження запиту
         </ThemedText>
         <ThemedText
           type="default"
-          className="text-center text-xs opacity-70 mb-4"
+          className="mb-4 text-center text-xs opacity-70"
         >
           Не вдалося завантажити запит
         </ThemedText>
@@ -51,13 +51,13 @@ export function AskFetcher({
 
   if (!askResponse || !askResponse.exists) {
     return (
-      <ThemedView className="flex-1 justify-center items-center p-4">
-        <ThemedText type="default" className="text-center mb-4">
+      <ThemedView className="flex-1 items-center justify-center p-4">
+        <ThemedText type="default" className="mb-4 text-center">
           Запит не знайдено
         </ThemedText>
         <ThemedText
           type="default"
-          className="text-center text-xs opacity-70 mb-4"
+          className="mb-4 text-center text-xs opacity-70"
         >
           Запит з таким ID не існує або був видалений
         </ThemedText>

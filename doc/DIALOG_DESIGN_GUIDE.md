@@ -80,14 +80,14 @@ Modal (isOpen, onClose)
 
 ```typescript
 interface DialogActionsProps {
-  onCancel?: () => void;           // Обработчик отмены
-  onSubmit: () => void;             // Обработчик подтверждения
-  cancelText?: string;              // Текст кнопки отмены (по умолчанию "Скасувати")
-  submitText?: string;              // Текст кнопки подтверждения (по умолчанию "Підтвердити")
-  isSubmitting?: boolean;           // Состояние загрузки
-  isDisabled?: boolean;             // Отключение кнопки
+  onCancel?: () => void; // Обработчик отмены
+  onSubmit: () => void; // Обработчик подтверждения
+  cancelText?: string; // Текст кнопки отмены (по умолчанию "Скасувати")
+  submitText?: string; // Текст кнопки подтверждения (по умолчанию "Підтвердити")
+  isSubmitting?: boolean; // Состояние загрузки
+  isDisabled?: boolean; // Отключение кнопки
   variant?: "default" | "destructive"; // Вариант кнопки (default/info или destructive/error)
-  className?: string;               // Дополнительные классы
+  className?: string; // Дополнительные классы
 }
 ```
 
@@ -96,13 +96,14 @@ interface DialogActionsProps {
 - **Контейнер**: `flex-row gap-2` (8px промежуток, как в веб-версии)
 - **Кнопки**: `flex-1` (равная ширина), `py-3` (высота), `rounded-lg`
 - **Кнопка отмены**: `border border-outline-50 bg-background-0`
-- **Кнопка подтверждения**: 
+- **Кнопка подтверждения**:
   - `default`: `bg-info-500` или `bg-violet-500`
   - `destructive`: `bg-error-500` или `#ef4444` / `#dc2626`
 
 ## Стандартный подход: использование FormDialog
 
 **ВАЖНО**: Все диалоги в мобильной части должны использовать компонент `FormDialog`. Это стандартный подход, который обеспечивает:
+
 - Единообразную структуру всех диалогов
 - Автоматическую обработку клавиатуры
 - Автоматический скролл контента
@@ -116,11 +117,13 @@ interface DialogActionsProps {
 Используется для подтверждения действий (удаление, очистка и т.д.)
 
 **Структура с FormDialog**:
+
 - Заголовок с вопросом в `title` prop
 - Описание действия (DialogDescription) в `children`
 - Кнопки действий (DialogActions) в `footer` prop с `variant="destructive"` для опасных действий
 
 **Пример**:
+
 ```tsx
 import { FormDialog } from "@/components/shared/form-dialog";
 import { DialogActions } from "@/components/shared/dialog-actions/DialogActions";
@@ -150,9 +153,9 @@ export function DeletePalletDialogView({
       }
     >
       <DialogDescription>
-        Ви впевнені, що хочете видалити палету "{pallet.title}"? 
-        Цю дію неможливо скасувати, вона також призведе до видалення всіх
-        пов'язаних позицій.
+        Ви впевнені, що хочете видалити палету "{pallet.title}"? Цю дію
+        неможливо скасувати, вона також призведе до видалення всіх пов'язаних
+        позицій.
       </DialogDescription>
     </FormDialog>
   );
@@ -164,11 +167,13 @@ export function DeletePalletDialogView({
 Используется для ввода данных (создание, редактирование)
 
 **Структура с FormDialog**:
+
 - Заголовок в `title` prop
 - Форма в `children` (автоматически обернута в ScrollView)
 - Кнопки действий в `footer` prop (опционально, если форма сама управляет кнопками)
 
 **Пример с footer**:
+
 ```tsx
 import { FormDialog } from "@/components/shared/form-dialog";
 import { DialogActions } from "@/components/shared/dialog-actions/DialogActions";
@@ -196,13 +201,18 @@ export function CreateRowDialogView({
         />
       }
     >
-      <CreateRowForm onSuccess={onSuccess} onCancel={onClose} hideActions={true} />
+      <CreateRowForm
+        onSuccess={onSuccess}
+        onCancel={onClose}
+        hideActions={true}
+      />
     </FormDialog>
   );
 }
 ```
 
 **Пример без footer (кнопки в форме)**:
+
 ```tsx
 import { FormDialog } from "@/components/shared/form-dialog";
 
@@ -212,11 +222,7 @@ export function CreateRowDialogView({
   onSuccess,
 }: CreateRowDialogViewProps) {
   return (
-    <FormDialog
-      visible={visible}
-      onClose={onClose}
-      title="Створити ряд"
-    >
+    <FormDialog visible={visible} onClose={onClose} title="Створити ряд">
       <CreateRowForm onSuccess={onSuccess} onCancel={onClose} />
     </FormDialog>
   );
@@ -228,11 +234,13 @@ export function CreateRowDialogView({
 Используется когда нужны кастомные кнопки или дополнительная логика в футере
 
 **Структура с FormDialog**:
+
 - Заголовок в `title` prop
 - Контент в `children`
 - Кастомный футер в `footer` prop
 
 **Пример**:
+
 ```tsx
 import { FormDialog } from "@/components/shared/form-dialog";
 import { ThemedButton, ThemedText } from "@/components/themed";
@@ -255,14 +263,26 @@ export function CompleteAskDialogView({
       title={`Виконати запит "${artikul}"?`}
       footer={
         <View className="flex-row gap-2">
-          <ThemedButton onPress={onCancel} disabled={isCompleting} variant="outline" className="flex-1">
+          <ThemedButton
+            onPress={onCancel}
+            disabled={isCompleting}
+            variant="outline"
+            className="flex-1"
+          >
             <ThemedText className="font-semibold">Скасувати</ThemedText>
           </ThemedButton>
-          <ThemedButton onPress={onComplete} disabled={isCompleting} variant="confirm" className="flex-1">
+          <ThemedButton
+            onPress={onComplete}
+            disabled={isCompleting}
+            variant="confirm"
+            className="flex-1"
+          >
             {isCompleting ? (
               <ActivityIndicator color={staticColors.white} />
             ) : (
-              <ThemedText className="text-white font-semibold">Виконати</ThemedText>
+              <ThemedText className="font-semibold text-white">
+                Виконати
+              </ThemedText>
             )}
           </ThemedButton>
         </View>
@@ -282,6 +302,7 @@ export function CompleteAskDialogView({
 ### Назначение
 
 **FormDialog** - стандартный компонент для создания всех диалогов в мобильной части. Он автоматически обрабатывает:
+
 - Скролл контента при большом количестве инпутов
 - Обработку клавиатуры (модальное окно сжимается благодаря `maxHeight: "90%"`)
 - Единообразную структуру с заголовком и футером
@@ -291,11 +312,11 @@ export function CompleteAskDialogView({
 
 ```typescript
 interface FormDialogProps {
-  visible: boolean;              // Видимость диалога
-  onClose: () => void;           // Обработчик закрытия
-  title: string;                 // Заголовок диалога
-  children: React.ReactNode;     // Контент диалога (форма, текст, список и т.д.)
-  footer?: React.ReactNode;      // Футер с кнопками действий (опционально)
+  visible: boolean; // Видимость диалога
+  onClose: () => void; // Обработчик закрытия
+  title: string; // Заголовок диалога
+  children: React.ReactNode; // Контент диалога (форма, текст, список и т.д.)
+  footer?: React.ReactNode; // Футер с кнопками действий (опционально)
 }
 ```
 
@@ -340,6 +361,7 @@ FormDialog
 ## Темная/светлая тема
 
 Все компоненты должны автоматически поддерживать обе темы через:
+
 - `ThemedText` и `ThemedView` для автоматической поддержки темы
 - Цвета из темы через `useTheme()` или `useColorScheme()`
 - Использование темизированных цветов из `constants/theme.ts`
@@ -402,9 +424,9 @@ export function DeletePalletDialogView({
       }
     >
       <DialogDescription>
-        Ви впевнені, що хочете видалити палету "{pallet.title}"? 
-        Цю дію неможливо скасувати, вона також призведе до видалення всіх
-        пов'язаних позицій.
+        Ви впевнені, що хочете видалити палету "{pallet.title}"? Цю дію
+        неможливо скасувати, вона також призведе до видалення всіх пов'язаних
+        позицій.
       </DialogDescription>
     </FormDialog>
   );
@@ -480,4 +502,3 @@ export function CreatePalletDialogView({
 - **Веб**: `gap-2` в DialogActions → **Мобильная**: `gap-2` (одинаково)
 - **Веб**: `flex flex-col gap-2` в DialogHeader → **Мобильная**: `flex flex-col gap-2` (одинаково)
 - **Веб**: `text-center` в DialogTitle → **Мобильная**: `text-center` (одинаково)
-

@@ -1,52 +1,60 @@
-import { type ScrollViewProps } from 'react-native';
-import { ScrollView } from 'react-native';
+import { type ScrollViewProps } from "react-native";
+import { ScrollView } from "react-native";
 
-import { useTheme } from '@/providers/theme-provider';
-import { tva, type VariantProps } from '@/lib/tv';
-import { cn } from '@/lib/utils';
+import { useTheme } from "@/providers/theme-provider";
+import { tva, type VariantProps } from "@/lib/tv";
+import { cn } from "@/lib/utils";
 
 const scrollViewStyle = tva({
-  base: '',
+  base: "",
 });
 
 const scrollViewContentStyle = tva({
-  base: '',
+  base: "",
 });
 
-export type ThemedScrollViewProps = ScrollViewProps & VariantProps<typeof scrollViewStyle> & {
-  lightColor?: string;
-  darkColor?: string;
-  className?: string;
-  contentContainerClassName?: string;
-};
+export type ThemedScrollViewProps = ScrollViewProps &
+  VariantProps<typeof scrollViewStyle> & {
+    lightColor?: string;
+    darkColor?: string;
+    className?: string;
+    contentContainerClassName?: string;
+  };
 
 export { scrollViewStyle, scrollViewContentStyle };
 
-export function ThemedScrollView({ 
-  style, 
-  lightColor, 
-  darkColor, 
+export function ThemedScrollView({
+  style,
+  lightColor,
+  darkColor,
   className,
   contentContainerStyle,
   contentContainerClassName,
-  ...otherProps 
+  ...otherProps
 }: ThemedScrollViewProps) {
   const { resolvedTheme } = useTheme();
-  const isDark = resolvedTheme === 'dark';
-  
+  const isDark = resolvedTheme === "dark";
+
   // Используем кастомные цвета только если они предоставлены
-  const customStyle = (lightColor || darkColor) 
-    ? { backgroundColor: isDark ? (darkColor || lightColor) : (lightColor || darkColor) }
-    : undefined;
+  const customStyle =
+    lightColor || darkColor
+      ? {
+          backgroundColor: isDark
+            ? darkColor || lightColor
+            : lightColor || darkColor,
+        }
+      : undefined;
 
   return (
-    <ScrollView 
+    <ScrollView
       className={cn(scrollViewStyle(), className)}
       style={customStyle ? [customStyle, style] : style}
-      contentContainerClassName={cn(scrollViewContentStyle(), contentContainerClassName)}
+      contentContainerClassName={cn(
+        scrollViewContentStyle(),
+        contentContainerClassName,
+      )}
       contentContainerStyle={contentContainerStyle}
-      {...otherProps} 
+      {...otherProps}
     />
   );
 }
-

@@ -1,6 +1,6 @@
-import { Link } from 'expo-router';
-import { ThemedText } from '@/components/themed/themed-text';
-import { ThemedView } from '@/components/themed/themed-view';
+import { Link } from "expo-router";
+import { ThemedText } from "@/components/themed/themed-text";
+import { ThemedView } from "@/components/themed/themed-view";
 
 export default function ModalScreen() {
   return (

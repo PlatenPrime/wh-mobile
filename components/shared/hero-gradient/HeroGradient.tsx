@@ -23,7 +23,10 @@ export interface HeroGradientProps {
   style?: ViewStyle;
 }
 
-export function HeroGradient({ height = DEFAULT_HEIGHT, style }: HeroGradientProps) {
+export function HeroGradient({
+  height = DEFAULT_HEIGHT,
+  style,
+}: HeroGradientProps) {
   const theme = useThemeValue();
   const colors = theme === "dark" ? GRADIENT_DARK : GRADIENT_LIGHT;
 

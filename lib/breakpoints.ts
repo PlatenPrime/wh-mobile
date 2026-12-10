@@ -1,5 +1,5 @@
-import { useState, useEffect } from 'react';
-import { Dimensions, ScaledSize } from 'react-native';
+import { useState, useEffect } from "react";
+import { Dimensions, ScaledSize } from "react-native";
 
 /**
  * Стандартные breakpoints (в пикселях)
@@ -10,7 +10,7 @@ const BREAKPOINTS = {
   md: 768,
   lg: 1024,
   xl: 1280,
-  '2xl': 1536,
+  "2xl": 1536,
 } as const;
 
 type BreakpointKey = keyof typeof BREAKPOINTS;
@@ -19,12 +19,12 @@ type BreakpointKey = keyof typeof BREAKPOINTS;
  * Получает текущий breakpoint на основе ширины экрана
  */
 export const getCurrentBreakpoint = (width: number): BreakpointKey => {
-  if (width >= BREAKPOINTS['2xl']) return '2xl';
-  if (width >= BREAKPOINTS.xl) return 'xl';
-  if (width >= BREAKPOINTS.lg) return 'lg';
-  if (width >= BREAKPOINTS.md) return 'md';
-  if (width >= BREAKPOINTS.sm) return 'sm';
-  return 'base';
+  if (width >= BREAKPOINTS["2xl"]) return "2xl";
+  if (width >= BREAKPOINTS.xl) return "xl";
+  if (width >= BREAKPOINTS.lg) return "lg";
+  if (width >= BREAKPOINTS.md) return "md";
+  if (width >= BREAKPOINTS.sm) return "sm";
+  return "base";
 };
 
 /**
@@ -33,22 +33,29 @@ export const getCurrentBreakpoint = (width: number): BreakpointKey => {
  */
 export const getBreakPointValue = <T>(
   values: Partial<Record<BreakpointKey, T>> | T,
-  width?: number
+  width?: number,
 ): T | undefined => {
-  if (typeof values !== 'object' || values === null) {
+  if (typeof values !== "object" || values === null) {
     return values as T;
   }
 
-  const screenWidth = width ?? Dimensions.get('window').width;
+  const screenWidth = width ?? Dimensions.get("window").width;
   const currentBreakpoint = getCurrentBreakpoint(screenWidth);
 
   // Ищем значение для текущего breakpoint или ближайшего меньшего
-  const breakpointOrder: BreakpointKey[] = ['2xl', 'xl', 'lg', 'md', 'sm', 'base'];
+  const breakpointOrder: BreakpointKey[] = [
+    "2xl",
+    "xl",
+    "lg",
+    "md",
+    "sm",
+    "base",
+  ];
   const currentIndex = breakpointOrder.indexOf(currentBreakpoint);
 
   for (let i = currentIndex; i < breakpointOrder.length; i++) {
     const key = breakpointOrder[i];
-    if (typeof values === 'object' && values !== null && key in values) {
+    if (typeof values === "object" && values !== null && key in values) {
       const recordValues = values as Partial<Record<BreakpointKey, T>>;
       if (recordValues[key] !== undefined) {
         return recordValues[key] as T;
@@ -57,7 +64,7 @@ export const getBreakPointValue = <T>(
   }
 
   // Если ничего не найдено, возвращаем base или undefined
-  if (typeof values === 'object' && values !== null && 'base' in values) {
+  if (typeof values === "object" && values !== null && "base" in values) {
     return (values as Partial<Record<BreakpointKey, T>>).base as T | undefined;
   }
   return undefined;
@@ -68,10 +75,10 @@ export const getBreakPointValue = <T>(
  * Заменяет useBreakpointValue из @gluestack-ui/utils/hooks
  */
 export const useBreakpointValue = <T>(
-  values: Partial<Record<BreakpointKey, T>> | T
+  values: Partial<Record<BreakpointKey, T>> | T,
 ): T | undefined => {
   const [screenData, setScreenData] = useState<ScaledSize>(
-    Dimensions.get('window')
+    Dimensions.get("window"),
   );
 
   useEffect(() => {
@@ -79,7 +86,7 @@ export const useBreakpointValue = <T>(
       "change",
       ({ window }: { window: ScaledSize }) => {
         setScreenData(window);
-      }
+      },
     );
 
     return () => {
@@ -89,4 +96,3 @@ export const useBreakpointValue = <T>(
 
   return getBreakPointValue(values, screenData.width);
 };
-

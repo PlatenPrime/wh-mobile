@@ -10,4 +10,3 @@ export function useAsksPullsQuery(enabled = true) {
     staleTime: 2 * 60 * 1000, // 2 минуты
   });
 }
-

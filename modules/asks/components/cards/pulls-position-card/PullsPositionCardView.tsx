@@ -37,7 +37,7 @@ export function PullsPositionCardView({
           <ThemedHStack className="items-center justify-between gap-2">
             <ThemedText
               type="defaultSemiBold"
-              className="text-lg flex-1"
+              className="flex-1 text-lg"
               numberOfLines={1}
               ellipsizeMode="tail"
             >
@@ -48,7 +48,7 @@ export function PullsPositionCardView({
               variant="outline"
               size="sm"
             >
-              <ThemedTextButton className="font-semibold text-sm">
+              <ThemedTextButton className="text-sm font-semibold">
                 Зняти товар
               </ThemedTextButton>
             </ThemedButton>
@@ -69,7 +69,7 @@ export function PullsPositionCardView({
             />
             <ThemedText
               type="default"
-              className="text-xs flex-1"
+              className="flex-1 text-xs"
               numberOfLines={1}
             >
               {zoneLabel}

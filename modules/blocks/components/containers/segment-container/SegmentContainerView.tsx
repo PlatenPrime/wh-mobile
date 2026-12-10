@@ -26,7 +26,7 @@ export function SegmentContainerView({
     <ThemedVStack className="flex-1 gap-4 p-2">
       <SegmentInfo segment={segment} />
       {isLoadingZones ? (
-        <ThemedBox className="flex-1 justify-center items-center py-8">
+        <ThemedBox className="flex-1 items-center justify-center py-8">
           <ThemedText type="default" className="text-center">
             Завантаження зон...
           </ThemedText>

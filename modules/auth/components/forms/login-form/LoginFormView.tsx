@@ -49,22 +49,22 @@ export function LoginFormView({
       contentContainerClassName="flex-1 justify-center items-center p-6"
       keyboardShouldPersistTaps="handled"
     >
-      <GlassCard className="w-full max-w-sm p-6 gap-4">
-        <ThemedText className="text-2xl font-semibold text-center text-typography-900">
+      <GlassCard className="w-full max-w-sm gap-4 p-6">
+        <ThemedText className="text-center text-2xl font-semibold text-typography-900">
           Авторизація
         </ThemedText>
 
         {errors.root && (
-          <ThemedBox className="bg-error-100 border border-error-300 rounded-lg p-3">
-            <ThemedText className="text-error-700 text-sm">
+          <ThemedBox className="rounded-lg border border-error-300 bg-error-100 p-3">
+            <ThemedText className="text-sm text-error-700">
               {errors.root.message}
             </ThemedText>
           </ThemedBox>
         )}
 
         {error && (
-          <ThemedBox className="bg-error-100 border border-error-300 rounded-lg p-3">
-            <ThemedText className="text-error-700 text-sm">{error}</ThemedText>
+          <ThemedBox className="rounded-lg border border-error-300 bg-error-100 p-3">
+            <ThemedText className="text-sm text-error-700">{error}</ThemedText>
           </ThemedBox>
         )}
 
@@ -76,7 +76,7 @@ export function LoginFormView({
             control={control}
             name="username"
             render={({ field: { onChange, onBlur, value } }) => (
-              <ThemedInput className="bg-background-50 border border-outline-50 rounded-lg">
+              <ThemedInput className="rounded-lg border border-outline-50 bg-background-50">
                 <ThemedInputField
                   placeholder="Введіть логін"
                   placeholderTextColor={placeholder}
@@ -91,7 +91,7 @@ export function LoginFormView({
             )}
           />
           {errors.username && (
-            <ThemedText className="text-error-600 text-sm">
+            <ThemedText className="text-sm text-error-600">
               {errors.username.message}
             </ThemedText>
           )}
@@ -105,7 +105,7 @@ export function LoginFormView({
             control={control}
             name="password"
             render={({ field: { onChange, onBlur, value } }) => (
-              <ThemedInput className="bg-background-50 border border-outline-50 rounded-lg">
+              <ThemedInput className="rounded-lg border border-outline-50 bg-background-50">
                 <ThemedInputField
                   placeholder="Введіть пароль"
                   placeholderTextColor={placeholder}
@@ -128,7 +128,7 @@ export function LoginFormView({
             )}
           />
           {errors.password && (
-            <ThemedText className="text-error-600 text-sm">
+            <ThemedText className="text-sm text-error-600">
               {errors.password.message}
             </ThemedText>
           )}
@@ -142,7 +142,7 @@ export function LoginFormView({
           {isLoading ? (
             <ActivityIndicator color={SemanticColors.white} />
           ) : (
-            <ThemedText className="text-white font-semibold text-base">
+            <ThemedText className="text-base font-semibold text-white">
               Вхід
             </ThemedText>
           )}

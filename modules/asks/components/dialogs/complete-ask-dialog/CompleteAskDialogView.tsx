@@ -48,7 +48,7 @@ export function CompleteAskDialogView({
             {isCompleting ? (
               <ActivityIndicator color={SemanticColors.white} />
             ) : (
-              <ThemedTextButton className="text-white font-semibold">
+              <ThemedTextButton className="font-semibold text-white">
                 Виконати
               </ThemedTextButton>
             )}

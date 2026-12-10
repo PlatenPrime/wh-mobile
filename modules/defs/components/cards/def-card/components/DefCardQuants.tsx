@@ -20,7 +20,7 @@ export function DefCardQuants({ defItem }: DefCardQuantsProps) {
   return (
     <View className="gap-1 px-2 pb-2">
       <View
-        className="flex-row justify-between border-b border-outline-50 pb-1 items-center"
+        className="flex-row items-center justify-between border-b border-outline-50 pb-1"
         accessibilityLabel={`Сайт: ${defItem.sharikQuant}`}
       >
         <ThemedIcon
@@ -35,7 +35,7 @@ export function DefCardQuants({ defItem }: DefCardQuantsProps) {
         </ThemedText>
       </View>
       <View
-        className="flex-row justify-between border-b border-outline-50 pb-1 items-center"
+        className="flex-row items-center justify-between border-b border-outline-50 pb-1"
         accessibilityLabel={`Запаси: ${defItem.quant}`}
       >
         <ThemedIcon
@@ -53,7 +53,7 @@ export function DefCardQuants({ defItem }: DefCardQuantsProps) {
         </ThemedText>
       </View>
       <View
-        className="flex-row justify-between border-b border-outline-50 pb-1 items-center"
+        className="flex-row items-center justify-between border-b border-outline-50 pb-1"
         accessibilityLabel={`Вітрина: ${defItem.difQuant}`}
       >
         <ThemedIcon

@@ -46,7 +46,7 @@ export function ZonesControls({
     sortOptions.find((opt) => opt.value === sortBy)?.label || "Назва";
 
   return (
-    <ThemedBox className="p-2 gap-2 border-b border-outline-50">
+    <ThemedBox className="gap-2 border-b border-outline-50 p-2">
       <SearchPanel
         search={search}
         onSearchChange={onSearchChange}
@@ -56,7 +56,7 @@ export function ZonesControls({
       <ThemedHStack className="items-center justify-between gap-2">
         <Pressable
           onPress={() => setSortModalVisible(true)}
-          className="flex-row items-center gap-2 flex-1 border border-outline-50 rounded-lg p-3"
+          className="flex-1 flex-row items-center gap-2 rounded-lg border border-outline-50 p-3"
         >
           <ThemedIcon
             family="MaterialIcons"
@@ -64,7 +64,7 @@ export function ZonesControls({
             size={20}
             color={iconColor}
           />
-          <ThemedText type="default" className="text-sm flex-1">
+          <ThemedText type="default" className="flex-1 text-sm">
             Сортування: {currentSortLabel}
           </ThemedText>
           <ThemedIcon
@@ -98,12 +98,12 @@ export function ZonesControls({
         onRequestClose={() => setSortModalVisible(false)}
       >
         <TouchableWithoutFeedback onPress={() => setSortModalVisible(false)}>
-          <View className="flex-1 bg-black/50 items-center justify-center">
+          <View className="flex-1 items-center justify-center bg-black/50">
             <TouchableWithoutFeedback>
               <ThemedBox className="min-w-[250px] rounded-xl border border-outline-50 bg-background-0 p-2 shadow-lg">
                 <ThemedText
                   type="defaultSemiBold"
-                  className="text-sm p-3 border-b border-outline-50"
+                  className="border-b border-outline-50 p-3 text-sm"
                 >
                   Виберіть поле для сортування
                 </ThemedText>
@@ -134,7 +134,7 @@ export function ZonesControls({
                     />
                     <ThemedText
                       type="default"
-                      className={`text-sm ml-2 ${
+                      className={`ml-2 text-sm ${
                         sortBy === option.value ? "font-semibold" : ""
                       }`}
                     >

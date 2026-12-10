@@ -14,4 +14,3 @@ export function PalletLinkView({ pos, onPress }: PalletLinkViewProps) {
     </ThemedBox>
   );
 }
-

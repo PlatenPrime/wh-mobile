@@ -36,10 +36,14 @@ export function ArtsGridCardView({
           activeOpacity={0.7}
           className="ml-3 flex-1"
         >
-          <ThemedText type="defaultSemiBold" className="text-base mb-1">
+          <ThemedText type="defaultSemiBold" className="mb-1 text-base">
             {artikul}
           </ThemedText>
-          <ThemedText type="default" className="text-sm text-typography-700" numberOfLines={2}>
+          <ThemedText
+            type="default"
+            className="text-sm text-typography-700"
+            numberOfLines={2}
+          >
             {nameukr}
           </ThemedText>
         </TouchableOpacity>

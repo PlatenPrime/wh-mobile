@@ -7,7 +7,7 @@ export function useHeaderActions() {
 
   if (!context) {
     throw new Error(
-      "useHeaderActions must be used within HeaderActionsProvider"
+      "useHeaderActions must be used within HeaderActionsProvider",
     );
   }
 

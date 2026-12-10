@@ -9,11 +9,11 @@ export function useUpdatePalletMutation(rowId: string) {
       updatePallet(id, data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["pallets"] });
-      queryClient.invalidateQueries({ queryKey: ["pallets", { by: "row", rowId }] });
+      queryClient.invalidateQueries({
+        queryKey: ["pallets", { by: "row", rowId }],
+      });
       queryClient.invalidateQueries({ queryKey: ["row"] });
     },
-    onError: () => {
-    },
+    onError: () => {},
   });
 }
-

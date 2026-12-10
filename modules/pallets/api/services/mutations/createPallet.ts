@@ -1,5 +1,8 @@
 import { SERVER_URL } from "@/constants/server";
-import type { CreatePalletDto, PalletResponse } from "@/modules/pallets/api/types";
+import type {
+  CreatePalletDto,
+  PalletResponse,
+} from "@/modules/pallets/api/types";
 import { getItem } from "@/modules/auth/utils/storage";
 
 export const createPallet = async (
@@ -42,4 +45,3 @@ export const createPallet = async (
 
   return responseData as PalletResponse;
 };
-

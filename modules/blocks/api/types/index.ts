@@ -41,8 +41,8 @@ export interface SegmentDto {
   sector: number;
   order: number;
   zones: Array<{
-    _id: string;    // Zone ObjectId
-    title: string;   // Zone title (cached)
+    _id: string; // Zone ObjectId
+    title: string; // Zone title (cached)
   }>;
   createdAt: string;
   updatedAt: string;
@@ -91,4 +91,3 @@ export interface ZonesBySegmentResponse {
   message: string;
   data: ZoneWithSegmentDto[];
 }
-

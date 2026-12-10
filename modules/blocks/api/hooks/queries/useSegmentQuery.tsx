@@ -18,4 +18,3 @@ export function useSegmentQuery({ id, enabled = true }: UseSegmentQueryParams) {
     staleTime: 5 * 60 * 1000,
   });
 }
-

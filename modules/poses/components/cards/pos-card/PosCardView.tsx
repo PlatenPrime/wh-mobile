@@ -15,9 +15,13 @@ export function PosCardView({ pos, skladName, menu }: PosCardViewProps) {
   return (
     <GlassCard className="p-2">
       {/* Header with image, title and menu */}
-      <ThemedHStack className="items-start justify-between mb-2">
+      <ThemedHStack className="mb-2 items-start justify-between">
         <ThemedBox className="flex-1">
-          <ArtImageLink artikul={pos.artikul} nameukr={pos.nameukr} link={`/(tabs)/arts/${pos.artikul}`} />
+          <ArtImageLink
+            artikul={pos.artikul}
+            nameukr={pos.nameukr}
+            link={`/(tabs)/arts/${pos.artikul}`}
+          />
         </ThemedBox>
         {menu && <View>{menu}</View>}
       </ThemedHStack>

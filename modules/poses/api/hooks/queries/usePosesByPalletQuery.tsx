@@ -1,4 +1,7 @@
-import { getPosesByPalletId, type GetPosesByPalletIdParams } from "@/modules/poses/api/services/queries/getPosesByPalletId";
+import {
+  getPosesByPalletId,
+  type GetPosesByPalletIdParams,
+} from "@/modules/poses/api/services/queries/getPosesByPalletId";
 import { useQuery } from "@tanstack/react-query";
 import type { IPos } from "@/modules/poses/api/types";
 
@@ -13,4 +16,3 @@ export function usePosesByPalletQuery(
     staleTime: 5 * 60 * 1000,
   });
 }
-

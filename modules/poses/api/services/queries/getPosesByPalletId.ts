@@ -28,11 +28,14 @@ export const getPosesByPalletId = async (
     sortOrder,
   });
 
-  const res = await fetch(`${SERVER_URL}poses/by-pallet/${palletId}?${query.toString()}`, {
-    method: "GET",
-    headers,
-    signal,
-  });
+  const res = await fetch(
+    `${SERVER_URL}poses/by-pallet/${palletId}?${query.toString()}`,
+    {
+      method: "GET",
+      headers,
+      signal,
+    },
+  );
 
   const text = await res.text();
   let data: unknown = null;
@@ -52,4 +55,3 @@ export const getPosesByPalletId = async (
 
   return data as IPos[];
 };
-

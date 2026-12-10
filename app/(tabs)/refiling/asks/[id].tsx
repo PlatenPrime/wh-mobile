@@ -13,7 +13,7 @@ export default function AskScreen() {
   if (!id) {
     return (
       <PageLayout title="Запит" useHeroGradient>
-        <ThemedText type="default" className="text-center p-4">
+        <ThemedText type="default" className="p-4 text-center">
           ID запиту не знайдено
         </ThemedText>
       </PageLayout>
@@ -30,4 +30,3 @@ export default function AskScreen() {
     </PageLayout>
   );
 }
-

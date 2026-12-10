@@ -8,13 +8,15 @@ import { PalletContainer } from "@/modules/pallets/components/containers/pallet-
 export default function PalletDetailScreen() {
   const params = useLocalSearchParams<{ palletId: string }>();
   const palletId =
-    typeof params.palletId === "string" ? params.palletId : params.palletId?.[0];
+    typeof params.palletId === "string"
+      ? params.palletId
+      : params.palletId?.[0];
   const { data, isLoading, refetch } = usePalletByIdQuery(palletId);
 
   if (!palletId) {
     return (
       <PageLayout title="Паллета не знайдено">
-        <View className="flex-1 justify-center items-center">
+        <View className="flex-1 items-center justify-center">
           <ThemedText type="default">ID палети не знайдено</ThemedText>
         </View>
       </PageLayout>
@@ -24,7 +26,7 @@ export default function PalletDetailScreen() {
   if (isLoading) {
     return (
       <PageLayout title="Завантаження...">
-        <View className="flex-1 justify-center items-center">
+        <View className="flex-1 items-center justify-center">
           <ThemedText type="default">Завантаження...</ThemedText>
         </View>
       </PageLayout>
@@ -34,7 +36,7 @@ export default function PalletDetailScreen() {
   if (!data?.data) {
     return (
       <PageLayout title="Паллета не знайдено">
-        <View className="flex-1 justify-center items-center">
+        <View className="flex-1 items-center justify-center">
           <ThemedText type="default">Паллета не знайдено</ThemedText>
         </View>
       </PageLayout>

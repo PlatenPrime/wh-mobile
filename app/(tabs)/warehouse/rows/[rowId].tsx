@@ -23,13 +23,14 @@ function RowDetailContent({ row, rowId }: RowDetailContentProps) {
 
 export default function RowDetailScreen() {
   const params = useLocalSearchParams<{ rowId: string }>();
-  const rowId = typeof params.rowId === "string" ? params.rowId : params.rowId?.[0];
+  const rowId =
+    typeof params.rowId === "string" ? params.rowId : params.rowId?.[0];
   const { data, isLoading } = useRowByIdQuery(rowId);
 
   if (!rowId) {
     return (
       <PageLayout title="Ряд не знайдено">
-        <View className="flex-1 justify-center items-center">
+        <View className="flex-1 items-center justify-center">
           <ThemedText type="default">ID ряду не знайдено</ThemedText>
         </View>
       </PageLayout>
@@ -39,7 +40,7 @@ export default function RowDetailScreen() {
   if (isLoading) {
     return (
       <PageLayout title="Завантаження...">
-        <View className="flex-1 justify-center items-center">
+        <View className="flex-1 items-center justify-center">
           <ThemedText type="default">Завантаження...</ThemedText>
         </View>
       </PageLayout>
@@ -49,7 +50,7 @@ export default function RowDetailScreen() {
   if (!data?.data) {
     return (
       <PageLayout title="Ряд не знайдено">
-        <View className="flex-1 justify-center items-center">
+        <View className="flex-1 items-center justify-center">
           <ThemedText type="default">Ряд не знайдено</ThemedText>
         </View>
       </PageLayout>
@@ -64,4 +65,3 @@ export default function RowDetailScreen() {
     </PageLayout>
   );
 }
-

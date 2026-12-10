@@ -22,7 +22,7 @@ export function BlockContainerView({
   return (
     <ThemedBox className="flex-1">
       {isLoadingSegments ? (
-        <ThemedBox className="flex-1 justify-center items-center py-8">
+        <ThemedBox className="flex-1 items-center justify-center py-8">
           <ThemedText type="default" className="text-center">
             Завантаження сегментів...
           </ThemedText>
@@ -39,4 +39,3 @@ export function BlockContainerView({
     </ThemedBox>
   );
 }
-

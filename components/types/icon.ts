@@ -1,11 +1,7 @@
 import type { SvgProps } from "react-native-svg";
 
 export type IconFamily =
-  | "MaterialIcons"
-  | "AntDesign"
-  | "Feather"
-  | "Ionicons"
-  | "FontAwesome5";
+  "MaterialIcons" | "AntDesign" | "Feather" | "Ionicons" | "FontAwesome5";
 
 export type IconProps = {
   className?: string;
@@ -18,4 +14,3 @@ export type IconProps = {
   viewBox?: string;
   children?: React.ReactNode;
 } & Omit<SvgProps, "children">;
-

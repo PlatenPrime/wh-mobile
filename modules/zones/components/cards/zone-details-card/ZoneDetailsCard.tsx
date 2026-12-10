@@ -22,4 +22,3 @@ export function ZoneDetailsCard({ zone }: ZoneDetailsCardProps) {
     </GlassCard>
   );
 }
-

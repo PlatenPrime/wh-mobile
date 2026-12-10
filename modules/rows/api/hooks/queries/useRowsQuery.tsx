@@ -10,4 +10,3 @@ export function useRowsQuery() {
     staleTime: 5 * 60 * 1000,
   });
 }
-

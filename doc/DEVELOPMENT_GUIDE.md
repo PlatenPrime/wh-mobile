@@ -161,6 +161,7 @@ export function ArtFetcher({
 **Назначение**: Регистрация действий хедера (`useRegisterHeaderActions`) и связанные с ними диалоги/side-effects, чтобы не смешивать это с контентом экрана.
 
 **Правила**:
+
 - `useRegisterHeaderActions` должен жить только в `modules/*/components/actions/*`.
 - Actions-компонент может быть Container/View:
   - `*HeaderActions.tsx` — логика, state, side-effects
@@ -1178,6 +1179,7 @@ SDK 54 по умолчанию target/compile **API 36** — соответст�
 ### Ошибка: "Cannot read property 'displayName' of undefined" при использовании компонента Skeleton
 
 **Проблема**: При использовании компонента `Skeleton` из `@/components/ui` возникает ошибка:
+
 ```
 TypeError: Cannot read property 'displayName' of undefined
 ```
@@ -1227,6 +1229,7 @@ export function MyCardSkeleton() {
 **Примеры правильной реализации**:
 
 Смотри примеры в существующих модулях:
+
 - `mobile/modules/pallets/components/cards/pallet-card/PalletCardSkeleton.tsx`
 - `mobile/modules/defs/components/cards/def-card/DefCardSkeleton.tsx`
 - `mobile/modules/arts/components/cards/art-detail-card/ArtDetailCardSkeleton.tsx`

@@ -1,4 +1,9 @@
-import { ThemedBox, ThemedButton, ThemedHStack, ThemedText as ThemedTextButton } from "@/components/themed";
+import {
+  ThemedBox,
+  ThemedButton,
+  ThemedHStack,
+  ThemedText as ThemedTextButton,
+} from "@/components/themed";
 import type { IPallet } from "@/modules/pallets/api/types";
 import { PalletInfo } from "@/modules/pallets/components/elements/pallet-info";
 import type { GetPosesByPalletIdParams } from "@/modules/poses/api/services/queries/getPosesByPalletId";
@@ -22,8 +27,8 @@ export function PalletContainerView({
 }: PalletContainerViewProps) {
   return (
     <ThemedBox className="flex-1">
-      <ThemedBox className="p-4 gap-4 ">
-        <ThemedHStack className="items-center justify-between gap-4 flex-wrap">
+      <ThemedBox className="gap-4 p-4">
+        <ThemedHStack className="flex-wrap items-center justify-between gap-4">
           <PalletSortControls
             sortParams={sortParams}
             onSortParamsChange={onSortParamsChange}
@@ -33,7 +38,7 @@ export function PalletContainerView({
             className="rounded-lg"
             variant="create"
           >
-            <ThemedTextButton className="text-white font-semibold text-base">
+            <ThemedTextButton className="text-base font-semibold text-white">
               Додати позицію
             </ThemedTextButton>
           </ThemedButton>

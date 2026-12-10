@@ -1,4 +1,7 @@
-import type { SegmentDto, ZoneWithSegmentDto } from "@/modules/blocks/api/types";
+import type {
+  SegmentDto,
+  ZoneWithSegmentDto,
+} from "@/modules/blocks/api/types";
 import { SegmentContainerView } from "./SegmentContainerView";
 
 interface SegmentContainerProps {
@@ -26,4 +29,3 @@ export function SegmentContainer({
     />
   );
 }
-

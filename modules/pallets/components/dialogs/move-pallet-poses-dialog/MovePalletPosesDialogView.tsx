@@ -70,7 +70,7 @@ export function MovePalletPosesDialogView({
       }
     >
       {mutationError && (
-        <ThemedBox className="mb-4 p-3 rounded-lg border border-error-500 bg-error-50">
+        <ThemedBox className="mb-4 rounded-lg border border-error-500 bg-error-50 p-3">
           <ThemedText type="default" className="text-error-700">
             {mutationError}
           </ThemedText>
@@ -78,7 +78,7 @@ export function MovePalletPosesDialogView({
       )}
 
       {isSourceEmpty ? (
-        <ThemedText type="default" className="text-sm mb-4">
+        <ThemedText type="default" className="mb-4 text-sm">
           На цій паллеті немає позицій для переміщення
         </ThemedText>
       ) : (

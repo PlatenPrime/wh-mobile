@@ -4,13 +4,13 @@
 
 ## BlockDto
 
-| Поле | Тип | Смысл |
-| --- | --- | --- |
-| `_id` | string | ObjectId |
-| `title` | string | название блока |
-| `order` | number | порядок |
-| `segs` | string[] | Segment ObjectIds |
-| `createdAt` / `updatedAt` | string | ISO |
+| Поле                      | Тип      | Смысл             |
+| ------------------------- | -------- | ----------------- |
+| `_id`                     | string   | ObjectId          |
+| `title`                   | string   | название блока    |
+| `order`                   | number   | порядок           |
+| `segs`                    | string[] | Segment ObjectIds |
+| `createdAt` / `updatedAt` | string   | ISO               |
 
 Envelope: `BlocksResponseDto` / `BlockResponse` = `{ exists, message, data }`.
 
@@ -18,15 +18,15 @@ Mobile: только GET (`blocks`, `blocks/:id`). Min role **≥ ADMIN**.
 
 ## SegmentDto
 
-| Поле | Тип | Смысл |
-| --- | --- | --- |
-| `_id` | string | ObjectId |
-| `block` | string | Block ObjectId |
-| `blockData` | `{ _id, title }` | кэш |
-| `sector` | number | сектор сегмента |
-| `order` | number | порядок в блоке |
-| `zones` | `{ _id, title }[]` | кэш зон |
-| `createdAt` / `updatedAt` | string | ISO |
+| Поле                      | Тип                | Смысл           |
+| ------------------------- | ------------------ | --------------- |
+| `_id`                     | string             | ObjectId        |
+| `block`                   | string             | Block ObjectId  |
+| `blockData`               | `{ _id, title }`   | кэш             |
+| `sector`                  | number             | сектор сегмента |
+| `order`                   | number             | порядок в блоке |
+| `zones`                   | `{ _id, title }[]` | кэш зон         |
+| `createdAt` / `updatedAt` | string             | ISO             |
 
 Envelope: `SegmentsResponseDto` / `SegmentResponse`.
 
@@ -34,13 +34,13 @@ Mobile GETs: `segs/:id`, `segs/by-block/:blockId`, `segs/:segId/zones`. Отде
 
 ## ZoneDto
 
-| Поле | Тип | Смысл |
-| --- | --- | --- |
-| `_id` | string | ObjectId |
-| `title` | string | название (часто совпадает с Art.zone по смыслу UI) |
-| `bar` | number | штрих/бар-код зоны |
-| `sector` | number | сектор |
-| `createdAt` / `updatedAt` | string | ISO |
+| Поле                      | Тип    | Смысл                                              |
+| ------------------------- | ------ | -------------------------------------------------- |
+| `_id`                     | string | ObjectId                                           |
+| `title`                   | string | название (часто совпадает с Art.zone по смыслу UI) |
+| `bar`                     | number | штрих/бар-код зоны                                 |
+| `sector`                  | number | сектор                                             |
+| `createdAt` / `updatedAt` | string | ISO                                                |
 
 ### ZoneWithSegmentDto
 

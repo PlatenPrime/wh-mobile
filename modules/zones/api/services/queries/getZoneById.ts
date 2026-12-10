@@ -39,4 +39,3 @@ export const getZoneById = async (
 
   return data as ZoneResponse;
 };
-
