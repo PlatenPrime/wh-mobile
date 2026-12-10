@@ -22,26 +22,26 @@ describe("getDeficitStatus", () => {
   });
 
   it("is critical when sharikQuant equals quant", () => {
-    expect(
-      getDeficitStatus({ sharikQuant: 10, quant: 10, defLimit: 20 }),
-    ).toBe("critical");
+    expect(getDeficitStatus({ sharikQuant: 10, quant: 10, defLimit: 20 })).toBe(
+      "critical",
+    );
   });
 
   it("is limited when sharikQuant equals defLimit above quant", () => {
-    expect(
-      getDeficitStatus({ sharikQuant: 20, quant: 10, defLimit: 20 }),
-    ).toBe("limited");
+    expect(getDeficitStatus({ sharikQuant: 20, quant: 10, defLimit: 20 })).toBe(
+      "limited",
+    );
   });
 
   it("is limited when sharikQuant is strictly between quant and defLimit", () => {
-    expect(
-      getDeficitStatus({ sharikQuant: 15, quant: 10, defLimit: 20 }),
-    ).toBe("limited");
+    expect(getDeficitStatus({ sharikQuant: 15, quant: 10, defLimit: 20 })).toBe(
+      "limited",
+    );
   });
 
   it("is limited when sharikQuant is above defLimit", () => {
-    expect(
-      getDeficitStatus({ sharikQuant: 25, quant: 10, defLimit: 20 }),
-    ).toBe("limited");
+    expect(getDeficitStatus({ sharikQuant: 25, quant: 10, defLimit: 20 })).toBe(
+      "limited",
+    );
   });
 });

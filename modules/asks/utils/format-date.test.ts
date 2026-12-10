@@ -15,9 +15,7 @@ describe("formatDate", () => {
 
 describe("formatDateTime", () => {
   it("appends HH:mm", () => {
-    expect(formatDateTime(new Date(2024, 0, 5, 9, 7))).toBe(
-      "05.01.2024 09:07",
-    );
+    expect(formatDateTime(new Date(2024, 0, 5, 9, 7))).toBe("05.01.2024 09:07");
   });
 });
 

@@ -3,9 +3,9 @@ import { createAskFormSchema } from "./schema";
 
 describe("createAskFormSchema artikul", () => {
   it("accepts 12345678 and 1234-5678", () => {
-    expect(
-      createAskFormSchema.safeParse({ artikul: "12345678" }).success,
-    ).toBe(true);
+    expect(createAskFormSchema.safeParse({ artikul: "12345678" }).success).toBe(
+      true,
+    );
     expect(
       createAskFormSchema.safeParse({ artikul: "1234-5678" }).success,
     ).toBe(true);
