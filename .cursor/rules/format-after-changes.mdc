@@ -1,0 +1,14 @@
+---
+description: Always run Prettier after file changes before finishing work
+alwaysApply: true
+---
+
+# Format after every change
+
+After any edit that touches tracked source or config files:
+
+1. Run `npx prettier --write` on the changed paths (or `npm run format` for a full pass).
+2. Confirm with `npm run format:check` before committing, opening a PR, or saying the task is done.
+3. Prefer `npm run ci` when the change belongs to a quality/CI gate — it already includes `format:check`.
+
+Do not leave a working tree that fails `format:check`. Line endings must stay LF (see `.gitattributes`).

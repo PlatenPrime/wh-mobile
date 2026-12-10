@@ -1,2 +1,3 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+# Keep working tree and Prettier aligned on LF (Windows autocrlf otherwise
+# makes format:check fail after every fresh checkout of touched files).
+* text=auto eol=lf
