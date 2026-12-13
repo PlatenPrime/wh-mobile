@@ -4,27 +4,25 @@
 
 Шаги написаны по текущему дереву: Expo 58, React Native 0.88, Expo Router, TanStack Query, React Hook Form, Zod, NativeWind. Домен — каталог артикулов, карта склада (блок → сегмент → зона), физический учёт (ряд → паллета → позиция), заявки, снятие (pull) и живые дефициты. Канон домена: [doc/backend/domain-model.md](doc/backend/domain-model.md).
 
-Как читать шаг: номер, что сделать, зачем это складу, куда смотреть в коде. Порядок внутри группы — от фундамента к экрану. Группы можно брать параллельно, кроме серии штрихкода артикула: шаги 13–24 опираются на контракт `Art.bar` из шага 6 и 13.
+Как читать шаг: номер, что сделать, зачем это складу, куда смотреть в коде. Порядок внутри группы — от фундамента к экрану. Группы можно брать параллельно, кроме серии поиска по этикетке: шаги 13–24 опираются на единый `GET arts?search=` (шаг 13) и поле `bar` в типе артикула (шаг 6).
 
 ## Что есть сейчас
 
-Артикул открывается по бизнес-ключу `artikul` на маршруте [app/(tabs)/arts/[artikul].tsx](<app/(tabs)/arts/[artikul].tsx>). Список ищет текст через `GET arts?search=` в [modules/arts/api/services/queries/getArtsByParams.ts](modules/arts/api/services/queries/getArtsByParams.ts). Поле ввода — [modules/arts/components/shared/search-panel/SearchPanel.tsx](modules/arts/components/shared/search-panel/SearchPanel.tsx).
+Артикул открывается по бизнес-ключу `artikul` на маршруте [app/(tabs)/arts/[artikul].tsx](<app/(tabs)/arts/[artikul].tsx>). Список ищет текст через `GET arts?search=` в [modules/arts/api/services/queries/getArtsByParams.ts](modules/arts/api/services/queries/getArtsByParams.ts). Поле ввода — [modules/arts/components/shared/search-panel/SearchPanel.tsx](modules/arts/components/shared/search-panel/SearchPanel.tsx). Отдельного эндпоинта и инпута «только штрихкод» нет и не планируется: сервер уже матчит название и `Art.bar` тем же `search`.
 
-В [modules/arts/api/types/dto.ts](modules/arts/api/types/dto.ts) у `ArtDto` есть `artikul`, `nameukr`, `namerus`, строка `zone`, опциональные `limit` и `marker`, снимок `btradeStock`. Поля `bar` нет. Штрихкод `bar` уже есть у зоны: число в [modules/zones/api/types/dto.ts](modules/zones/api/types/dto.ts), карточка и сортировка по нему. Это другой объект. Сканер камеры в зависимостях не подключён, в [app.json](app.json) нет разрешения камеры. Scheme deep link уже есть: `mobile`.
+В [modules/arts/api/types/dto.ts](modules/arts/api/types/dto.ts) у `ArtDto` есть `artikul`, `nameukr`, `namerus`, строка `zone`, опциональные `bar`, `limit` и `marker`, снимок `btradeStock`. Штрихкод `bar` у зоны — другое поле: число в [modules/zones/api/types/dto.ts](modules/zones/api/types/dto.ts). Сканер камеры в зависимостях не подключён, в [app.json](app.json) нет разрешения камеры. Scheme deep link уже есть: `mobile`.
 
-На складе этикетка — самый быстрый ключ к товару. Пока `bar` артикула не ищется, человек набирает маску `1234-5678` руками в заявке и в позиции.
+На складе этикетка — самый быстрый ключ к товару. Нужна одна иконка камеры у поля поиска: скан подставляет код в ту же строку, что и ручной ввод.
 
-Три входа штрихкода артикула сходятся в один маршрут:
+Ручной ввод и камера сходятся в один `search`:
 
 ```mermaid
 flowchart LR
-  url["Address bar /arts/bar/:bar"] --> route["Route arts/bar/bar"]
-  typeIn["Search field"] --> route
-  camera["Camera scan"] --> route
-  route --> lookup["GET art by Art.bar"]
-  lookup --> one["Art card by artikul"]
-  lookup --> miss["Not found"]
-  lookup --> many["Pick from list"]
+  typeIn["SearchPanel text"] --> searchApi["GET arts?search="]
+  cameraBtn["Camera icon"] --> scanner["Scanner screen"]
+  scanner --> insert["setSearch normalized code"]
+  insert --> searchApi
+  searchApi --> list["Arts list 0/1/N"]
 ```
 
 ---
@@ -53,7 +51,7 @@ flowchart LR
 
 Один [components/error-view/ErrorView.tsx](components/error-view/ErrorView.tsx) и один [components/empty-view/EmptyView.tsx](components/empty-view/EmptyView.tsx) с кнопкой повтора во всех module fetchers. Паттерн: loading → skeleton → `error` → ErrorView → `exists: false` / пусто → EmptyView → container. Описано в [doc/DEVELOPMENT_GUIDE.md](doc/DEVELOPMENT_GUIDE.md).
 
-Зачем: новый экран штрихкода не изобретает четвёртый способ сказать «не найдено».
+Зачем: пустая выдача поиска по этикетке не изобретает четвёртый способ сказать «не найдено».
 
 ### 5. Один слой конвертов ответа — DONE
 
@@ -63,19 +61,17 @@ flowchart LR
 
 Зачем: экран не должен знать, завернул ли бэкенд артикул. Поиск по `bar` вернёт тот же `ArtDto`, что и поиск по `artikul`.
 
-### 6. Поле `bar` в типе артикула
+### 6. Поле `bar` в типе артикула — DONE
 
-Добавить `bar` в `ArtDto` и в [doc/backend/entities/art.md](doc/backend/entities/art.md), когда контракт бэкенда подтверждён. Тип поля не выдумывать: у зоны `bar` — число, у артикула это может быть строка этикетки. Пустое значение остаётся явным.
+`bar?: string` уже в [modules/arts/api/types/dto.ts](modules/arts/api/types/dto.ts) и в [doc/backend/entities/art.md](doc/backend/entities/art.md). У зоны `bar` — число в своём DTO; это другой объект. Не смешивать с `Art.bar`.
 
-Куда: [modules/arts/api/types/dto.ts](modules/arts/api/types/dto.ts). Не записывать штрихкод артикула в [modules/zones/api/types/dto.ts](modules/zones/api/types/dto.ts).
-
-Зачем: без поля в типе камера и адресная строка не к чему привязаны.
+Зачем: без поля в типе камера и поле поиска не к чему привязаны при показе кода на карточке (шаг 24).
 
 ### 7. Фабрики ключей React Query — DONE
 
 Вынести ключи модулей в функции. Правка лимита инвалидирует `["art", { artikul }]` и `["arts"]` в [modules/arts/api/hooks/mutations/useUpdateArtLimitMutation.tsx](modules/arts/api/hooks/mutations/useUpdateArtLimitMutation.tsx), а список живёт на `["arts-infinite", …]` в [modules/arts/api/hooks/queries/useArtsInfiniteQuery.tsx](modules/arts/api/hooks/queries/useArtsInfiniteQuery.tsx). Префикс `["arts"]` этот ключ не задевает.
 
-Зачем: после смены лимита, скана и перехода по штрихкоду список и карточка показывают одно и то же.
+Зачем: после смены лимита и поиска по этикетке список и карточка показывают одно и то же.
 
 ### 8. Политика повторов запросов — DONE
 
@@ -105,51 +101,49 @@ flowchart LR
 
 Переходы склада идут строкой с приведением, например `router.push(\`/(tabs)/warehouse/${route}\` as any)`в [app/(tabs)/warehouse/index.tsx](app/(tabs)/warehouse/index.tsx) и такой же приём в [modules/blocks/components/cards/zone-by-segment-card/ZoneBySegmentCardView.tsx](modules/blocks/components/cards/zone-by-segment-card/ZoneBySegmentCardView.tsx).`typedRoutes` в [app.json](app.json) уже включены.
 
-Зачем: маршрут `/arts/bar/[bar]` сразу попадает в типы, и опечатка в пути ловится до сборки.
+Зачем: маршрут `/(tabs)/warehouse/zones/[id]` сразу попадает в типы, и опечатка в пути ловится до сборки.
 
 ---
 
-## Поиск артикула по штрихкоду Art.bar
+## Поиск артикула: единый search и сканер в поле
 
-Серия 13–24 — один сценарий. Адресная строка, поле ввода и камера открывают один и тот же маршрут и один и тот же запрос. Штрихкод зоны в эту серию не входит: он живёт в шаге 54.
+Серия 13–24 — один сценарий каталога. Ручной ввод и камера пишут в одно поле поиска и один `GET arts?search=`. Отдельный эндпоинт, отдельный инпут «только штрихкод» и маршрут `/arts/bar/[bar]` не вводим. Штрихкод зоны в эту серию не входит: он живёт в шаге 54.
 
-### 13. Зафиксировать контракт поиска по `Art.bar`
+### 13. Зафиксировать контракт единого `search`
 
-Отдельный `GET arts/bar/:bar` или явный query `bar` на `GET arts`. Это не `search` по артикулу и названию и не `Zone.bar`. Ответ — тот же конверт, что у `GET arts/artikul/:artikul`: `{ exists, message, data }` из [doc/backend/api/arts.md](doc/backend/api/arts.md). Если кодов несколько, ответ — список, и это записано в контракте заранее.
+Единственный поисковый вход артикулов — `GET arts?search=` из [doc/backend/api/arts.md](doc/backend/api/arts.md). Сервер матчит артикул, название и `Art.bar` (не `Zone.bar`). Отдельный `GET arts/bar/:bar` и query `bar=` **не делаем**. Ответ — тот же список, что у обычного поиска: `ArtsDto` `{ data, total, page, totalPages }`. Ноль, один или несколько совпадений — это страницы списка, не отдельный envelope `{ exists, data }`.
 
-Зачем: клиент не угадывает, совпал ли штрихкод с куском артикула в текстовом поиске.
+Зачем: клиент не гадает, куда слать этикетку, и не плодит второй контракт рядом с уже работающим `search`.
 
-### 14. Сервис и хук `getArtByBar`
+### 14. Клиентский вход один — `getArtsByParams`
 
-Файл сервиса рядом с [modules/arts/api/services/queries/getOneArtByArtikul.ts](modules/arts/api/services/queries/getOneArtByArtikul.ts), хук рядом с [modules/arts/api/hooks/queries/useOneArtQuery.tsx](modules/arts/api/hooks/queries/useOneArtQuery.tsx). Ключ `["art-by-bar", { bar }]`. Пустой и ненормализованный `bar` запрос не включает.
+Не добавлять `getArtByBar` и ключ `art-by-bar`. Список и поиск остаются на [getArtsByParams.ts](modules/arts/api/services/queries/getArtsByParams.ts) и [useArtsInfiniteQuery.tsx](modules/arts/api/hooks/queries/useArtsInfiniteQuery.tsx). Карточка по `artikul` по-прежнему [getOneArtByArtikul](modules/arts/api/services/queries/getOneArtByArtikul.ts) после выбора из списка.
 
-Зачем: карточка, форма позиции и сканер делят один кэш.
+Зачем: сканер, ручной ввод и пагинация делят один кэш списка.
 
-### 15. Маршрут штрихкода в адресной строке
+### 15. Без маршрута `/arts/bar/[bar]`
 
-Экран `app/(tabs)/arts/bar/[bar].tsx` и регистрация в стеке [app/(tabs)/arts/_layout.tsx](<app/(tabs)/arts/_layout.tsx>) рядом с `[artikul]`. На web путь `/arts/bar/<код>` открывается из адресной строки браузера. На телефоне тот же путь — deep link `mobile://arts/bar/<код>`: scheme `mobile` уже задан в [app.json](app.json). Параметр читать через `useLocalSearchParams`, как артикул на [app/(tabs)/arts/[artikul].tsx](<app/(tabs)/arts/[artikul].tsx>).
+Не создавать `app/(tabs)/arts/bar/[bar].tsx` и не вешать deep link `mobile://arts/bar/<код>`. Deep link scheme `mobile` в [app.json](app.json) остаётся для других экранов. Этикетка открывает каталог через поиск, карточка — через существующий `arts/[artikul]`.
 
-Зачем: ссылку на этикетку можно вставить, отправить смене и открыть без поиска по списку.
+Зачем: один путь «нашёл в списке → открыл карточку», без второго URL-контракта.
 
-### 16. Резолвер одного, нуля и нескольких артикулов
+### 16. Ноль, один и несколько — через список
 
-Один артикул заменяет экран карточкой этого `artikul` (переход на `arts/[artikul]`, без второй загрузки, если данные уже в кэше). Ноль — пустое состояние из шага 4 и поле ввести другой код. Несколько — список на выбор, не первый попавшийся.
+Пустая выдача — empty из шага 4 и то же поле поиска. Один или несколько совпадений — грид каталога; человек сам открывает нужную карточку. Отдельный резолвер «молча открыть первый артикул по bar» не нужен.
 
-Зачем: повтор штрихкода у разных товаров не открывает чужую карточку молча.
+Зачем: повтор штрихкода у разных товаров не открывает чужую карточку без выбора.
 
-### 17. То же поле, тот же маршрут
+### 17. Ручной ввод = тот же `search` state
 
-Ввод в строке поиска артикулов, если строка распознана как штрихкод, делает `router.push` на `/arts/bar/<код>`, а не отдельный локальный стейт. Обычный текст по-прежнему идёт в `search` списка. Распознавание — шаг 18.
+Любая строка в [SearchPanel](modules/arts/components/shared/search-panel/SearchPanel.tsx) (название, артикул, штрихкод) идёт в `search` владельца [ArtsFetcher](modules/arts/components/fetchers/arts-fetcher/ArtsFetcher.tsx). Ветки «распознали bar → `router.push`» нет.
 
-Куда вешать действие: [modules/arts/components/shared/search-panel/SearchPanel.tsx](modules/arts/components/shared/search-panel/SearchPanel.tsx) и владелец состояния [modules/arts/components/fetchers/arts-fetcher/ArtsFetcher.tsx](modules/arts/components/fetchers/arts-fetcher/ArtsFetcher.tsx).
+Зачем: кто вписал код руками и кто отсканировал, видят один и тот же список.
 
-Зачем: человек, который вписал код в поиск, и человек, который вписал его в адресную строку, попадают на один экран.
+### 18. Нормализация кода перед вставкой в поиск
 
-### 18. Нормализация кода до запроса
+Общая функция: trim, убрать пробелы и переносы. Вызывать при успехе скана (шаг 22), до `onSearchChange`. Маски артикула `^\d{8}$` и `^\d{4}-\d{4}$` в схемах заявки и позиции ([create-ask-form/schema.ts](modules/asks/components/forms/create-ask-form/schema.ts), [create-pos-form/schema.ts](modules/poses/components/forms/create-pos-form/schema.ts)) каталожный `search` не ограничивают.
 
-Общая функция: trim, убрать пробелы и переносы, не трогать артикул. Артикул уже описан масками `^\d{8}$` и `^\d{4}-\d{4}$` в [modules/asks/components/forms/create-ask-form/schema.ts](modules/asks/components/forms/create-ask-form/schema.ts) и [modules/poses/components/forms/create-pos-form/schema.ts](modules/poses/components/forms/create-pos-form/schema.ts). Штрихкод артикула этой маске не подчиняется и не должен ею отвергаться.
-
-Зачем: сканер и клавиатура присылают один и тот же код с разным мусором, а артикул `1234-5678` не уезжает в поиск по `bar`.
+Зачем: сканер и клавиатура присылают один код с разным мусором, а поиск не ломается на пробелах.
 
 ### 19. Разрешение камеры
 
@@ -159,33 +153,33 @@ flowchart LR
 
 ### 20. Экран сканера
 
-Полноэкранное превью, рамка зоны чтения, переключатель вспышки, haptic через уже подключённый `expo-haptics` (его использует [components/haptic-tab.tsx](components/haptic-tab.tsx)). Повтор того же кода подряд не навигирует второй раз. Закрытие сканера возвращает туда, откуда его открыли.
+Полноэкранное превью, рамка зоны чтения, переключатель вспышки, haptic через уже подключённый `expo-haptics` (его использует [components/haptic-tab.tsx](components/haptic-tab.tsx)). По успешному чтению возвращает строку вызывающему и закрывается; в API сам не ходит. Повтор того же кода подряд не срабатывает второй раз, пока экран не закрыли. Закрытие возвращает на каталог с полем поиска.
 
-Зачем: на складе сканируют сериями, и двойное срабатывание лазера не должно открывать стопку одинаковых экранов.
+Зачем: на складе сканируют сериями, и двойное срабатывание не должно дважды дёргать поиск.
 
 ### 21. Форматы этикеток по образцам
 
 Зафиксировать список форматов по реальным этикеткам товара, минимум EAN-13, EAN-8 и Code 128. QR включать только если в него кладут значение `Art.bar`, а не ссылку на сайт. Список хранить рядом со сканером, не размазывать по экранам.
 
-Зачем: сканер, который читает всё подряд, принимает штрихкод полки и штрихкод коробки за артикул.
+Зачем: сканер, который читает всё подряд, принимает штрихкод полки и штрихкод коробки за товар.
 
-### 22. Скан открывает маршрут из шага 15
+### 22. Скан вставляет код в поле поиска
 
-Успешное чтение вызывает тот же путь `/arts/bar/<нормализованный код>`, что адресная строка и поле поиска. Сканер не ходит в API сам.
+Успешное чтение: нормализация (шаг 18) → `onSearchChange(normalized)` у [SearchPanel](modules/arts/components/shared/search-panel/SearchPanel.tsx) / [ArtsFetcher](modules/arts/components/fetchers/arts-fetcher/ArtsFetcher.tsx). Не `router.push` и не отдельный API-вызов из сканера.
 
-Зачем: баг резолва чинится в одном месте, и ссылка в истории навигации совпадает с тем, что можно вставить в адресную строку.
+Зачем: баг «что делать с кодом» чинится в одном месте — в том же state, что и ручной ввод.
 
-### 23. Кнопка сканера в трёх местах входа
+### 23. Одна кнопка-иконка камеры у поиска артикулов
 
-Кнопка на главной в [components/shared/quick-access-panel/QuickAccessPanel.tsx](components/shared/quick-access-panel/QuickAccessPanel.tsx) (сейчас там только «Створити запит»), в поиске артикулов рядом с [SearchPanel](modules/arts/components/shared/search-panel/SearchPanel.tsx), в формах [modules/poses/components/forms/create-pos-form/CreatePosFormView.tsx](modules/poses/components/forms/create-pos-form/CreatePosFormView.tsx) и [modules/asks/components/forms/create-ask-form/CreateAskFormView.tsx](modules/asks/components/forms/create-ask-form/CreateAskFormView.tsx).
+Иконка камеры рядом с [SearchPanel](modules/arts/components/shared/search-panel/SearchPanel.tsx) на экране артикулов. В этой серии **не** добавлять кнопки на главную ([QuickAccessPanel](components/shared/quick-access-panel/QuickAccessPanel.tsx)) и в формы заявки/позиции.
 
-Зачем: сканировать идут с главной, из каталога и в момент, когда поле артикула уже открыто.
+Зачем: сканируют из каталога в то же поле, куда печатают; без второго и третьего входа с другим поведением.
 
 ### 24. `bar` виден на карточке и в сетке
 
 Показать штрихкод на [modules/arts/components/cards/art-detail-card/ArtDetailCardView.tsx](modules/arts/components/cards/art-detail-card/ArtDetailCardView.tsx) и на [modules/arts/components/cards/arts-grid-card/ArtsGridCardView.tsx](modules/arts/components/cards/arts-grid-card/ArtsGridCardView.tsx). Длинное нажатие копирует код. Пустое поле — текст «штрихкод не задан», не прочерк, который можно принять за ноль.
 
-Зачем: после открытия по камере человек сверяет, что на экране тот же код, что на этикетке.
+Зачем: после скана человек сверяет, что в выдаче тот же код, что на этикетке.
 
 ---
 
@@ -193,7 +187,7 @@ flowchart LR
 
 ### 25. Глобальный поиск с главной
 
-Одна строка на [app/(tabs)/index.tsx](<app/(tabs)/index.tsx>): артикул открывает карточку, штрихкод идёт на маршрут шага 15, название ищет каталог, название паллеты и ряда — свои экраны. Сейчас главная — логотип и [QuickAccessPanel](components/shared/quick-access-panel/QuickAccessPanel.tsx).
+Одна строка на [app/(tabs)/index.tsx](<app/(tabs)/index.tsx>): артикул открывает карточку, штрихкод и название ведут в каталог с тем же `search` (серия 13–24), название паллеты и ряда — свои экраны. Сейчас главная — логотип и [QuickAccessPanel](components/shared/quick-access-panel/QuickAccessPanel.tsx).
 
 Зачем: смена не выбирает таб до того, как поняла, что именно у неё в руках.
 
@@ -223,13 +217,13 @@ flowchart LR
 
 ### 30. Deep links на артикул, паллету и заявку
 
-Тем же scheme `mobile`, что и штрихкод: карточка артикула, паллета `warehouse/pallets/[palletId]`, заявка `refiling/asks/[id]`. Ссылки собирать из идентификаторов, которые уже в маршрутах [app/(tabs)/warehouse/_layout.tsx](<app/(tabs)/warehouse/_layout.tsx>) и [app/(tabs)/refiling/asks/[id].tsx](<app/(tabs)/refiling/asks/[id].tsx>).
+Scheme `mobile` из [app.json](app.json): карточка артикула, паллета `warehouse/pallets/[palletId]`, заявка `refiling/asks/[id]`. Ссылки собирать из идентификаторов, которые уже в маршрутах [app/(tabs)/warehouse/_layout.tsx](<app/(tabs)/warehouse/_layout.tsx>) и [app/(tabs)/refiling/asks/[id].tsx](<app/(tabs)/refiling/asks/[id].tsx>). Deep link на штрихкод артикула не вводим (шаг 15).
 
 Зачем: сменщик отправляет коллеге конкретную паллету, а не путь «таб Склад, потом ряды».
 
 ### 31. Один контракт действий в шапке
 
-Общий тип «кнопки справа в `PageLayout`»: подпись, роль, подтверждение. Сейчас отдельные слоты у зон, рядов, паллет и заявок, например [modules/zones/components/actions/zone-detail-header-actions/ZoneDetailHeaderActions.tsx](modules/zones/components/actions/zone-detail-header-actions/ZoneDetailHeaderActions.tsx) и [modules/asks/components/actions/ask-header-actions](modules/asks/components/actions/ask-header-actions). Кнопка сканера на карточке артикула садится в тот же слот, что [modules/arts/components/actions/art-header-actions/ArtHeaderActions.tsx](modules/arts/components/actions/art-header-actions/ArtHeaderActions.tsx).
+Общий тип «кнопки справа в `PageLayout`»: подпись, роль, подтверждение. Сейчас отдельные слоты у зон, рядов, паллет и заявок, например [modules/zones/components/actions/zone-detail-header-actions/ZoneDetailHeaderActions.tsx](modules/zones/components/actions/zone-detail-header-actions/ZoneDetailHeaderActions.tsx) и [modules/asks/components/actions/ask-header-actions](modules/asks/components/actions/ask-header-actions). Сканер артикула в этой серии живёт у [SearchPanel](modules/arts/components/shared/search-panel/SearchPanel.tsx) (шаг 23), не в шапке карточки; новые действия шапки всё равно садятся в общий слот рядом с [ArtHeaderActions](modules/arts/components/actions/art-header-actions/ArtHeaderActions.tsx).
 
 Зачем: новое действие не плодит ещё один способ повесить иконку в шапку.
 
@@ -325,9 +319,9 @@ flowchart LR
 
 ### 46. Пустой поиск объясняет оба ключа
 
-Текст пустой выдачи: артикул выглядит как `1234-5678` или 8 цифр, штрихкод этикетки ищется отдельно и открывает маршрут шага 15. Сейчас пустой грид говорит только «Немає даних для відображення» в [modules/arts/components/lists/arts-grid/ArtsGridView.tsx](modules/arts/components/lists/arts-grid/ArtsGridView.tsx).
+Текст пустой выдачи: артикул выглядит как `1234-5678` или 8 цифр; штрихкод этикетки ищется **тем же** `search` (шаг 13), не отдельным маршрутом. Сейчас пустой грид говорит только «Немає даних для відображення» в [modules/arts/components/lists/arts-grid/ArtsGridView.tsx](modules/arts/components/lists/arts-grid/ArtsGridView.tsx).
 
-Зачем: человек не повторяет штрихкод в текстовом поиске, ожидая карточку.
+Зачем: человек понимает, что этикетка и название идут в одно поле, а пустой список значит «нет совпадений», а не «не тот экран».
 
 ---
 
@@ -363,21 +357,21 @@ flowchart LR
 
 Зачем: ошибка в одной цифре артикула видна до сохранения позиции.
 
-### 52. В форме позиции штрихкод резолвится как `Art.bar`
+### 52. В форме позиции штрихкод резолвится через тот же `search`
 
-Строка, которая не совпала с маской артикула, уходит в резолвер шага 16. Совпавший артикул подставляет `artikul` в форму. Общая нормализация — шаг 18. Схема остаётся в [modules/poses/components/forms/create-pos-form/schema.ts](modules/poses/components/forms/create-pos-form/schema.ts), но больше не отвергает этикетку как «не артикул» до попытки резолва.
+Строка, которая не совпала с маской артикула, идёт в `GET arts?search=` (шаг 13–14): один результат подставляет `artikul` в форму, несколько — выбор из списка, ноль — empty. Общая нормализация — шаг 18. Схема остаётся в [modules/poses/components/forms/create-pos-form/schema.ts](modules/poses/components/forms/create-pos-form/schema.ts), но больше не отвергает этикетку как «не артикул» до попытки поиска. Кнопку камеры на форме в серии 13–24 не добавляем (шаг 23 — только каталог).
 
-Зачем: на паллете сканируют этикетку, а не вспоминают код Btrade.
+Зачем: на паллете ищут этикетку тем же контрактом, что каталог, а не вспоминают код Btrade.
 
 ### 53. Перенос позиций помнит последние паллеты
 
-В [MovePalletPosesForm](modules/pallets/components/dialogs/move-pallet-poses-form/MovePalletPosesForm.tsx) над поиском — несколько последних целей. Если у паллеты появится свой штрихкод, его сканер подписывается «паллета» и не использует маршрут `arts/bar`. Пока своего кода у паллеты нет, сканер в этот диалог не добавлять.
+В [MovePalletPosesForm](modules/pallets/components/dialogs/move-pallet-poses-form/MovePalletPosesForm.tsx) над поиском — несколько последних целей. Если у паллеты появится свой штрихкод, его сканер подписывается «паллета» и не подставляет код в поиск артикулов (`Art.bar`). Пока своего кода у паллеты нет, сканер в этот диалог не добавлять.
 
 Зачем: перенос между двумя соседними паллетами не начинается с полного поиска каждый раз, и код паллеты не открывает товар.
 
 ### 54. Сканер зоны отдельно от сканера артикула
 
-Зона уже хранит числовой `bar`, сортируется по нему и показывает «Штрих-код» в [modules/zones/components/cards/zone-card/ZoneCardView.tsx](modules/zones/components/cards/zone-card/ZoneCardView.tsx). Сканер зоны открывает `warehouse/zones` по этому числу. Заголовок экрана и рамка говорят «зона», сканер артикула говорит «артикул». Общий компонент камеры, разные подписи и разные маршруты.
+Зона уже хранит числовой `bar`, сортируется по нему и показывает «Штрих-код» в [modules/zones/components/cards/zone-card/ZoneCardView.tsx](modules/zones/components/cards/zone-card/ZoneCardView.tsx). Сканер зоны открывает `warehouse/zones` по этому числу. Заголовок экрана и рамка говорят «зона»; сканер артикула (шаг 20–22) вставляет код в поиск каталога. Общий компонент камеры, разные подписи и разные действия после чтения.
 
 Зачем: одинаковые на вид этикетки полки и товара не ведут на чужой экран.
 
@@ -417,9 +411,9 @@ flowchart LR
 
 ### 60. Заявка принимает артикул и штрихкод
 
-[CreateAskForm](modules/asks/components/forms/create-ask-form/CreateAskForm.tsx) уже подгружает арт по введённому артикулу. Подключить тот же резолвер, что в шаге 52: маска артикула остаётся артикулом, остальное идёт в `Art.bar`. Кнопка камеры на форме — шаг 23.
+[CreateAskForm](modules/asks/components/forms/create-ask-form/CreateAskForm.tsx) уже подгружает арт по введённому артикулу. Подключить тот же поиск, что в шаге 52: маска артикула остаётся артикулом, остальное идёт в `GET arts?search=` (включая `Art.bar`). Кнопку камеры на форме в серии 13–24 не добавляем — скан этикетки для заявки позже, отдельно от каталога (шаг 23).
 
-Зачем: заявку создают с этикетки в руках, тем же жестом, что и позицию.
+Зачем: заявку создают с этикетки в руках тем же контрактом поиска, что и позицию.
 
 ### 61. Pull: крупные количества
 
@@ -545,9 +539,9 @@ flowchart LR
 
 ### 80. Одна схема артикула
 
-Одна Zod-схема `artikul` для заявки и позиции. Сейчас одни и те же две маски скопированы в [create-ask-form/schema.ts](modules/asks/components/forms/create-ask-form/schema.ts) и [create-pos-form/schema.ts](modules/poses/components/forms/create-pos-form/schema.ts). Рядом — распознавание штрихкода из шага 18, схемой артикула оно не подменяется.
+Одна Zod-схема `artikul` для заявки и позиции. Сейчас одни и те же две маски скопированы в [create-ask-form/schema.ts](modules/asks/components/forms/create-ask-form/schema.ts) и [create-pos-form/schema.ts](modules/poses/components/forms/create-pos-form/schema.ts). Нормализация кода из шага 18 схемой артикула не подменяется.
 
-Зачем: смена маски артикула правится один раз и не расходится со сканером.
+Зачем: смена маски артикула правится один раз и не расходится с поиском по этикетке.
 
 ### 81. Тексты ошибок полей на украинском
 
@@ -557,7 +551,7 @@ flowchart LR
 
 ### 82. Клавиатура под тип поля
 
-Количества — цифровая клавиатура, поиск — `returnKeyType="search"` и отправка в резолвер шага 17, скролл списка закрывает клавиатуру. Проверить поиск артикулов, зон и перенос позиций.
+Количества — цифровая клавиатура, поиск — `returnKeyType="search"` и отправка в тот же `search` каталога (шаг 17), скролл списка закрывает клавиатуру. Проверить поиск артикулов, зон и перенос позиций.
 
 Зачем: штрихкод и количество набираются без переключения раскладки.
 
@@ -567,11 +561,11 @@ flowchart LR
 
 Зачем: двойное нажатие не создаёт две заявки и не снимает товар дважды.
 
-### 84. Черновик заявки и позиции переживает сканер
+### 84. Черновик заявки и позиции переживает уход с формы
 
-Если с формы ушли в камеру шага 20 и вернулись, введённые количество, склад и комментарий на месте. Хранить черновик в AsyncStorage на время жизни формы, удалять после успешного submit. В черновике нет токена.
+Если с формы ушли на другой экран (в т.ч. на сканер каталога шага 20 или будущую камеру у формы) и вернулись, введённые количество, склад и комментарий на месте. Хранить черновик в AsyncStorage на время жизни формы, удалять после успешного submit. В черновике нет токена.
 
-Зачем: сканер не стирает уже набранную заявку.
+Зачем: уход со формы не стирает уже набранную заявку.
 
 ### 85. Деструктивное действие называет сущность
 
@@ -637,9 +631,9 @@ flowchart LR
 
 ### 94. Тесты на штрихкод и схему артикула
 
-В репозитории нет тестов (скрипт `lint` есть, test runner нет). Поднять Vitest и покрыть: схему артикула из шага 80, нормализацию из шага 18, выбор маршрута «артикул / штрихкод / обычный поиск» из шага 17. Компонент сканера в этот набор не входит: ему нужен нативный модуль.
+Поднять / расширить Vitest и покрыть: схему артикула из шага 80, нормализацию из шага 18, то что ручной ввод и результат скана пишут в один `search` (шаг 17 / 22). Компонент сканера в этот набор не входит: ему нужен нативный модуль.
 
-Зачем: путаница артикула `12345678` и штрихкода ловится до сборки, а не на паллете.
+Зачем: мусор в коде с камеры и расхождение «скан vs поле» ловятся до сборки, а не на паллете.
 
 ### 95. Подписи для доступности
 
@@ -667,12 +661,12 @@ flowchart LR
 
 ### 99. Чеклист выпуска, когда появится камера
 
-Камера из шага 19 — новое разрешение, значит новый бинарник EAS, не OTA. Сейчас version `2.2.10`, Android `versionCode` 230 в [app.json](app.json), профили сборки в [eas.json](eas.json), скрипты `ba` и `bap` в [package.json](package.json). Чеклист: поднять version и versionCode, проверить тексты разрешений, пройти скан на устройстве Android, убедиться, что web-адресная строка `/arts/bar/<код>` открывает тот же резолвер без камеры.
+Камера из шага 19 — новое разрешение, значит новый бинарник EAS, не OTA. Сейчас version `2.2.10`, Android `versionCode` 230 в [app.json](app.json), профили сборки в [eas.json](eas.json), скрипты `ba` и `bap` в [package.json](package.json). Чеклист: поднять version и versionCode, проверить тексты разрешений, пройти скан на устройстве Android, убедиться, что код из камеры попадает в поле поиска каталога и даёт тот же список, что ручной ввод того же кода.
 
 Зачем: разрешение камеры не появляется у уже установленной сборки само.
 
-### 100. Документация маршрута штрихкода
+### 100. Документация единого поиска и сканера
 
-После утверждённого контракта шага 13 обновить [doc/backend/api/arts.md](doc/backend/api/arts.md), [doc/backend/entities/art.md](doc/backend/entities/art.md), [doc/backend/client-map.md](doc/backend/client-map.md) и короткую страницу в [doc/DEVELOPMENT_GUIDE.md](doc/DEVELOPMENT_GUIDE.md): как открыть артикул, вписав `bar` в адресную строку, и как открыть его камерой. В тексте явно отделить `Art.bar` от `Zone.bar`.
+После контракта шага 13 обновить [doc/backend/api/arts.md](doc/backend/api/arts.md), [doc/backend/entities/art.md](doc/backend/entities/art.md), [doc/backend/client-map.md](doc/backend/client-map.md) и короткую страницу в [doc/DEVELOPMENT_GUIDE.md](doc/DEVELOPMENT_GUIDE.md): `GET arts?search=` ищет название, артикул и `Art.bar`; камера только вставляет код в поле поиска; отдельного `arts/bar` нет. В тексте явно отделить `Art.bar` от `Zone.bar`.
 
-Зачем: следующий, кто возьмёт шаги 14–24, не восстанавливает контракт по этому списку и по коду одновременно.
+Зачем: следующий, кто возьмёт шаги 14–24, не восстанавливает устаревший bar-route по этому списку.

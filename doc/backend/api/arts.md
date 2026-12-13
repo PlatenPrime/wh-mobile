@@ -6,13 +6,13 @@ Entity: [entities/art.md](../entities/art.md). Types: `modules/arts/api/types/dt
 
 ### GET `arts`
 
-|                  |                                                                                                                                   |
-| ---------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| **Min role**     | ≥ USER                                                                                                                            |
-| **Request**      | Query: `page`, `limit`, `search`, плюс строковые `filters` из hook                                                                |
-| **Response 200** | `ArtsDto`: `{ data: ArtDto[], total, page, totalPages }`                                                                          |
-| **Errors**       | 401, 403, 500                                                                                                                     |
-| **Mobile**       | Service: `…/queries/getArtsByParams.ts` · Hook: `useArtsInfiniteQuery` · Key: `["arts", "infinite", { limit, search, …filters }]` |
+|                  |                                                                                                                                                                            |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Min role**     | ≥ USER                                                                                                                                                                     |
+| **Request**      | Query: `page`, `limit`, `search`, плюс строковые `filters` из hook. `search` матчит артикул, название и `Art.bar` (не `Zone.bar`); отдельного `arts/bar` / query `bar` нет |
+| **Response 200** | `ArtsDto`: `{ data: ArtDto[], total, page, totalPages }`                                                                                                                   |
+| **Errors**       | 401, 403, 500                                                                                                                                                              |
+| **Mobile**       | Service: `…/queries/getArtsByParams.ts` · Hook: `useArtsInfiniteQuery` · Key: `["arts", "infinite", { limit, search, …filters }]`                                          |
 
 ---
 
