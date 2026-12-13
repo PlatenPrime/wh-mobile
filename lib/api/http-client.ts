@@ -6,6 +6,11 @@ import { parseResponseBody } from "./parse-response-body";
 
 export type ApiAuth = "optional" | "none" | { token: string };
 
+/** Default client-side abort for every `apiRequest` (override per call). */
+export const DEFAULT_API_TIMEOUT_MS = 15_000;
+
+const DEFAULT_TIMEOUT_MESSAGE = "Сервер не відповів. Спробуйте ще раз.";
+
 type UnauthorizedHandler = () => void;
 
 let unauthorizedHandler: UnauthorizedHandler | null = null;
@@ -52,7 +57,7 @@ export interface ApiRequestOptions {
   body?: unknown;
   headers?: HeadersInit;
   signal?: AbortSignal;
-  /** When set, aborts the request after this many ms (merged with `signal`). */
+  /** Client timeout in ms (default: `DEFAULT_API_TIMEOUT_MS`). Merged with `signal`. */
   timeoutMs?: number;
   /**
    * Auth strategy:
@@ -141,10 +146,10 @@ export async function apiRequest<T>(
     body,
     headers: extraHeaders,
     signal: externalSignal,
-    timeoutMs,
+    timeoutMs = DEFAULT_API_TIMEOUT_MS,
     auth = "optional",
     errorMessage = "Request failed",
-    timeoutMessage = "Request timed out. Please try again.",
+    timeoutMessage = DEFAULT_TIMEOUT_MESSAGE,
   } = options;
 
   const headers: Record<string, string> = {
@@ -163,10 +168,8 @@ export async function apiRequest<T>(
     headers.Authorization = authorization;
   }
 
-  const combined = timeoutMs
-    ? createCombinedSignal(timeoutMs, externalSignal)
-    : null;
-  const signal = combined?.signal ?? externalSignal;
+  const combined = createCombinedSignal(timeoutMs, externalSignal);
+  const signal = combined.signal;
 
   try {
     const res = await fetch(`${SERVER_URL}${path}`, {
@@ -192,7 +195,7 @@ export async function apiRequest<T>(
 
     return data as T;
   } catch (error) {
-    if (combined?.timedOut()) {
+    if (combined.timedOut()) {
       throw new ApiError(408, timeoutMessage);
     }
     if (error instanceof ApiError) {
@@ -207,7 +210,7 @@ export async function apiRequest<T>(
     }
     throw error;
   } finally {
-    combined?.cleanup();
+    combined.cleanup();
   }
 }
 

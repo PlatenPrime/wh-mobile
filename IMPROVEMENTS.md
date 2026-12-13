@@ -83,9 +83,9 @@ flowchart LR
 
 Зачем: обрыв Wi-Fi на складе не требует перезапуска приложения.
 
-### 9. Таймаут на каждый запрос
+### 9. Таймаут на каждый запрос — DONE
 
-Общий таймаут с текстом «сервер не ответил», не только 60 секунд у дефицитов. Образец отмены — `createCombinedSignal` в [modules/defs/api/services/queries/getLatestDefs.ts](modules/defs/api/services/queries/getLatestDefs.ts).
+Общий таймаут с текстом «сервер не ответил», не только 60 секунд у дефицитов. Реализовано: дефолт 15s (`DEFAULT_API_TIMEOUT_MS`) и UA-сообщение в [lib/api/http-client.ts](lib/api/http-client.ts); `defs/latest` оставляет 60s в [modules/defs/api/services/queries/getLatestDefs.ts](modules/defs/api/services/queries/getLatestDefs.ts).
 
 Зачем: поиск по штрихкоду не висит молча, пока человек уже сканирует следующую этикетку.
 

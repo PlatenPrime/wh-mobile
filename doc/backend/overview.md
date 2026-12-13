@@ -17,7 +17,7 @@ https://btw-wh-s.up.railway.app/api/
 - Классификация для UI: `classifyApiError` (`lib/api/classify-api-error.ts`) → `forbidden` / `not_found` / `network` / `server` / `timeout` / `unauthorized` / `unknown`.
 - Сетевые сбои `fetch` нормализуются в `ApiError` со `status: 0`.
 - Auth: по умолчанию Bearer из SecureStore если токен есть; `auth: "none"` для login/register; `auth: { token }` для `getMe` / `updateUser`.
-- Опциональный `AbortSignal`; `timeoutMs` для клиентского таймаута (`defs/latest` — 60s).
+- Опциональный `AbortSignal`; клиентский таймаут по умолчанию 15s (`DEFAULT_API_TIMEOUT_MS` в `http-client`); override через `timeoutMs` (`defs/latest` — 60s).
 - Envelope unwrap: helpers в `lib/api` (`unwrapData`, `unwrapEntity`, `unwrapPaginated`, `unwrapSuccessData`, `unwrapEntityOrData`); сервисы нормализуют тело и возвращают доменные типы. `apiRequest` остаётся transport-only.
 
 ## Аутентификация
