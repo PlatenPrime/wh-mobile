@@ -11,10 +11,18 @@ export function useUpdateZoneMutation() {
       updateZone(zoneId, data),
     onSuccess: (updatedZone) => {
       queryClient.invalidateQueries({ queryKey: ["zones"] });
+      queryClient.invalidateQueries({
+        queryKey: ["zone", { zoneId: updatedZone._id }],
+      });
 
-      // Обновляем кеш для конкретной зоны
       queryClient.setQueryData(
-        ["zones"],
+        ["zone", { zoneId: updatedZone._id }],
+        updatedZone,
+      );
+
+      // Matches parameterized keys from useZonesQuery: ["zones", { page, … }]
+      queryClient.setQueriesData(
+        { queryKey: ["zones"] },
         (oldData: PaginatedList<ZoneDto> | undefined) => {
           if (!oldData) return oldData;
           return {

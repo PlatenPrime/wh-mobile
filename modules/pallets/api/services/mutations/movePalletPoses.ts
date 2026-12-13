@@ -1,3 +1,4 @@
+import { ApiError } from "@/lib/api/api-error";
 import { apiRequest } from "@/lib/api/http-client";
 import type { IPallet } from "@/modules/pallets/api/types";
 
@@ -18,5 +19,14 @@ export const movePalletPoses = async (
     signal,
     errorMessage: "Failed to move pallet poses",
   });
+
+  if (response == null || typeof response !== "object") {
+    throw new ApiError(
+      502,
+      "Некоректна відповідь сервера: move-poses",
+      response,
+    );
+  }
+
   return response.targetPallet ?? null;
 };

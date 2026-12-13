@@ -13,7 +13,7 @@ export function useMovePalletPosesMutation({
   return useMutation({
     mutationFn: (targetPalletId: string) =>
       movePalletPoses(pallet._id, targetPalletId),
-    onSuccess: (data) => {
+    onSuccess: (data, targetPalletId) => {
       // Инвалидируем source pallet
       queryClient.invalidateQueries({ queryKey: ["poses"] });
       queryClient.invalidateQueries({
@@ -33,17 +33,19 @@ export function useMovePalletPosesMutation({
         queryKey: ["row", { rowId: pallet.row }],
       });
 
-      // Инвалидируем target pallet и его row, если данные доступны
+      // Target keys: use returned pallet id when present, else mutation arg
+      const targetId = data?._id ?? targetPalletId;
+      queryClient.invalidateQueries({
+        queryKey: ["poses", { by: "pallet", palletId: targetId }],
+      });
+      queryClient.invalidateQueries({
+        queryKey: ["pallet", { id: targetId }],
+      });
+      queryClient.invalidateQueries({
+        queryKey: ["pallet", { palletId: targetId }],
+      });
+
       if (data) {
-        queryClient.invalidateQueries({
-          queryKey: ["poses", { by: "pallet", palletId: data._id }],
-        });
-        queryClient.invalidateQueries({
-          queryKey: ["pallet", { id: data._id }],
-        });
-        queryClient.invalidateQueries({
-          queryKey: ["pallet", { palletId: data._id }],
-        });
         queryClient.invalidateQueries({
           queryKey: ["pallets", { by: "row", rowId: data.row }],
         });
