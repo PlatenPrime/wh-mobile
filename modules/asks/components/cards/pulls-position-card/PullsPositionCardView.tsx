@@ -11,11 +11,11 @@ import { ThemedText } from "@/components/themed/themed-text";
 import { SemanticColors } from "@/constants/theme";
 import type { IPositionForPullsPage } from "@/modules/asks/api/types/dto";
 import { AskPosEditDialog } from "@/modules/asks/components/dialogs/ask-pos-edit-dialog/AskPosEditDialog";
-import type { PosResponse } from "@/modules/poses/api/types";
+import type { IPos } from "@/modules/poses/api/types";
 
 interface PullsPositionCardViewProps {
   position: IPositionForPullsPage;
-  posResponse: PosResponse;
+  pos: IPos;
   open: boolean;
   setOpen: (open: boolean) => void;
   onSuccess: () => void;
@@ -23,7 +23,7 @@ interface PullsPositionCardViewProps {
 
 export function PullsPositionCardView({
   position,
-  posResponse,
+  pos,
   open,
   setOpen,
   onSuccess,
@@ -121,7 +121,7 @@ export function PullsPositionCardView({
       </GlassCard>
 
       <AskPosEditDialog
-        pos={posResponse}
+        pos={pos}
         askId={position.askId}
         open={open}
         setOpen={setOpen}

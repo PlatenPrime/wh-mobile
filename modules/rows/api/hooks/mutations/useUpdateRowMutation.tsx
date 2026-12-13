@@ -20,9 +20,7 @@ export function useUpdateRowMutation() {
         );
       });
 
-      queryClient.setQueryData(["row", { rowId: updatedRow._id }], {
-        data: updatedRow,
-      });
+      queryClient.setQueryData(["row", { rowId: updatedRow._id }], updatedRow);
     },
     onError: () => {},
   });

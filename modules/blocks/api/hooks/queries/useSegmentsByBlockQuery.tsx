@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { getSegmentsByBlock } from "@/modules/blocks/api/services/queries/getSegmentsByBlock";
-import type { SegmentsResponseDto } from "@/modules/blocks/api/types";
+import type { SegmentDto } from "@/modules/blocks/api/types";
 
 export interface UseSegmentsByBlockQueryParams {
   blockId: string;
@@ -11,7 +11,7 @@ export function useSegmentsByBlockQuery({
   blockId,
   enabled = true,
 }: UseSegmentsByBlockQueryParams) {
-  return useQuery<SegmentsResponseDto>({
+  return useQuery<SegmentDto[] | null>({
     queryKey: ["segs", { by: "block", blockId }],
     queryFn: ({ signal }) => {
       if (!blockId) throw new Error("blockId is required");

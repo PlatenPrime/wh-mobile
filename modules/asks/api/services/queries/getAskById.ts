@@ -1,12 +1,14 @@
 import { apiRequest } from "@/lib/api/http-client";
-import type { GetAskByIdResponse } from "@/modules/asks/api/types/dto";
+import { unwrapEntityOrData } from "@/lib/api/unwrap-entity-or-data";
+import type { AskDto } from "@/modules/asks/api/types/dto";
 
 export const getAskById = async (
   id: string,
   signal?: AbortSignal,
-): Promise<GetAskByIdResponse> => {
-  return apiRequest<GetAskByIdResponse>(`asks/${id}`, {
+): Promise<AskDto | null> => {
+  const response = await apiRequest<unknown>(`asks/${id}`, {
     signal,
     errorMessage: "Failed to fetch ask",
   });
+  return unwrapEntityOrData<AskDto>(response);
 };

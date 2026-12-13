@@ -1,9 +1,9 @@
 import { getRowById } from "@/modules/rows/api/services/queries/getRowById";
-import type { RowResponse } from "@/modules/rows/api/types/dto";
+import type { RowDto } from "@/modules/rows/api/types/dto";
 import { useQuery } from "@tanstack/react-query";
 
 export function useRowByIdQuery(rowId?: string) {
-  return useQuery<RowResponse>({
+  return useQuery<RowDto>({
     queryKey: ["row", { rowId }],
     queryFn: ({ signal }) => {
       if (!rowId) throw new Error("Row ID is missing");

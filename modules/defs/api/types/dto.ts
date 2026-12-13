@@ -28,6 +28,7 @@ export interface Def {
   calculatedAt: string;
 }
 
+/** @deprecated Use `Def | null`. */
 export interface GetLatestDefsResponse {
   exists: boolean;
   data: Def;

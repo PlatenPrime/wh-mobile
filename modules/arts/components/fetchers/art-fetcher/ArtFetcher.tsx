@@ -22,7 +22,7 @@ export function ArtFetcher({
   SkeletonComponent = ArtContainerSkeleton,
 }: ArtFetcherProps) {
   const {
-    data: artResponse,
+    data: artData,
     isLoading,
     error,
     refetch,
@@ -35,7 +35,7 @@ export function ArtFetcher({
     return <ErrorView error={error} onRetry={() => void refetch()} />;
   }
 
-  if (!artResponse || !artResponse.exists) {
+  if (!artData) {
     return (
       <EmptyView
         title="Артикул не знайдено"
@@ -47,7 +47,7 @@ export function ArtFetcher({
 
   return (
     <ContainerComponent
-      artData={artResponse.data!}
+      artData={artData}
       refreshing={isRefetching}
       onRefresh={() => void refetch()}
     />

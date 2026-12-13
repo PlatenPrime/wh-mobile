@@ -1,9 +1,9 @@
 import { useQuery } from "@tanstack/react-query";
 import { getPalletById } from "@/modules/pallets/api/services/queries/getPalletById";
-import type { PalletResponse } from "@/modules/pallets/api/types";
+import type { IPallet } from "@/modules/pallets/api/types";
 
 export function usePalletByIdQuery(palletId?: string) {
-  return useQuery<PalletResponse>({
+  return useQuery<IPallet>({
     queryKey: ["pallet", { palletId }],
     queryFn: ({ signal }) => {
       if (!palletId) throw new Error("Pallet ID is missing");

@@ -29,14 +29,14 @@ export default function ZoneDetailScreen() {
             <ThemedText type="default">Завантаження...</ThemedText>
           </View>
         </PageLayout>
-      ) : !data?.data ? (
+      ) : !data ? (
         <PageLayout title="Зона не знайдена" useHeroGradient>
           <View className="flex-1 items-center justify-center">
             <ThemedText type="default">Зону не знайдено</ThemedText>
           </View>
         </PageLayout>
       ) : (
-        <PageLayout title={`Зона: ${data.data.title}`} useHeroGradient>
+        <PageLayout title={`Зона: ${data.title}`} useHeroGradient>
           <ZoneFetcher
             id={id}
             ContainerComponent={ZoneContainer}

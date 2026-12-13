@@ -50,14 +50,17 @@ export interface UpdatePalletDto {
 export type PalletListResponse = IPallet[];
 export type PalletShortListResponse = PalletShortDto[];
 
+/** @deprecated Use `IPallet`. */
 export interface PalletResponse {
   data: IPallet;
 }
 
+/** @deprecated Delete returns void. */
 export interface DeletePalletResponse {
   message: string;
 }
 
+/** @deprecated Clear returns void. */
 export interface ClearPalletResponse {
   message: string;
 }

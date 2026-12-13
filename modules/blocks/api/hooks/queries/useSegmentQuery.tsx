@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { getSegment } from "@/modules/blocks/api/services/queries/getSegment";
-import type { SegmentResponse } from "@/modules/blocks/api/types";
+import type { SegmentDto } from "@/modules/blocks/api/types";
 
 export interface UseSegmentQueryParams {
   id: string;
@@ -8,7 +8,7 @@ export interface UseSegmentQueryParams {
 }
 
 export function useSegmentQuery({ id, enabled = true }: UseSegmentQueryParams) {
-  return useQuery<SegmentResponse>({
+  return useQuery<SegmentDto | null>({
     queryKey: ["segs", id],
     queryFn: ({ signal }) => {
       if (!id) throw new Error("id is required");

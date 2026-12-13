@@ -20,7 +20,7 @@ export function ZoneFetcher({
   SkeletonComponent,
 }: ZoneFetcherProps) {
   const zoneQuery = useZoneByIdQuery(id);
-  const zoneResponse = zoneQuery.data;
+  const zone = zoneQuery.data;
 
   if (zoneQuery.isLoading) {
     return <SkeletonComponent />;
@@ -35,7 +35,7 @@ export function ZoneFetcher({
     );
   }
 
-  if (!zoneResponse || !zoneResponse.data) {
+  if (!zone) {
     return (
       <EmptyView
         title="Зону не знайдено"
@@ -47,7 +47,7 @@ export function ZoneFetcher({
 
   return (
     <ContainerComponent
-      zone={zoneResponse.data}
+      zone={zone}
       refreshing={zoneQuery.isRefetching}
       onRefresh={() => void zoneQuery.refetch()}
     />

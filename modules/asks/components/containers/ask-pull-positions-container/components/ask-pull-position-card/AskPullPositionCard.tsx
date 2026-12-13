@@ -1,6 +1,6 @@
 import type { IPositionForPull } from "@/modules/asks/api/types/dto";
 import { AskPos } from "@/modules/asks/components/containers/ask-poses-by-artikul-container/components/ask-pos/AskPos";
-import type { PosResponse } from "@/modules/poses/api/types";
+import type { IPos } from "@/modules/poses/api/types";
 import { AskPullPositionCardView } from "./AskPullPositionCardView";
 
 interface AskPullPositionCardProps {
@@ -12,8 +12,7 @@ export function AskPullPositionCard({
   position,
   askId,
 }: AskPullPositionCardProps) {
-  // Преобразуем IPositionForPull в IPos для совместимости
-  const posData = {
+  const pos: IPos = {
     _id: position._id,
     pallet: position.pallet,
     row: position.row,
@@ -37,17 +36,13 @@ export function AskPullPositionCard({
     limit: position.limit,
   };
 
-  const posResponse: PosResponse = {
-    data: posData,
-  };
-
   return (
     <AskPullPositionCardView
       artZone={position.artZone}
       plannedQuant={position.plannedQuant}
     >
       <AskPos
-        pos={posResponse}
+        pos={pos}
         askId={askId}
         initialRemovedQuant={position.plannedQuant ?? undefined}
       />

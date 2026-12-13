@@ -1,11 +1,11 @@
 import { FormDialog } from "@/components/shared/dialog/form-dialog";
 import { AskPosEditForm } from "@/modules/asks/components/forms/ask-pos-edit-form/AskPosEditForm";
-import type { PosResponse } from "@/modules/poses/api/types";
+import type { IPos } from "@/modules/poses/api/types";
 
 interface AskPosEditDialogViewProps {
   open: boolean;
   setOpen: (open: boolean) => void;
-  pos: PosResponse;
+  pos: IPos;
   askId: string;
   trigger?: React.ReactNode;
   onSuccess: () => void;
@@ -27,7 +27,7 @@ export function AskPosEditDialogView({
     <FormDialog
       visible={open}
       onClose={() => setOpen(false)}
-      title={pos.data?.palletData?.title || ""}
+      title={pos.palletData?.title || ""}
     >
       <AskPosEditForm
         pos={pos}

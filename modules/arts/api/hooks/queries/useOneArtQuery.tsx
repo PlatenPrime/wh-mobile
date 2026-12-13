@@ -1,9 +1,9 @@
 import { getOneArtByArtikul } from "@/modules/arts/api/services/queries/getOneArtByArtikul";
-import type { ArtResponse } from "@/modules/arts/api/types/dto";
+import type { ArtDto } from "@/modules/arts/api/types/dto";
 import { useQuery } from "@tanstack/react-query";
 
 export function useOneArtQuery(artikul?: string) {
-  return useQuery<ArtResponse>({
+  return useQuery<ArtDto | null>({
     queryKey: ["art", { artikul }],
     queryFn: ({ signal }) => {
       if (!artikul) throw new Error("Artikul is missing in URL");

@@ -1,9 +1,9 @@
 import { useState } from "react";
-import type { PosResponse } from "@/modules/poses/api/types";
+import type { IPos } from "@/modules/poses/api/types";
 import { AskPosEditDialogView } from "./AskPosEditDialogView";
 
 interface AskPosEditDialogProps {
-  pos: PosResponse;
+  pos: IPos;
   askId: string;
   trigger?: React.ReactNode;
   open?: boolean;

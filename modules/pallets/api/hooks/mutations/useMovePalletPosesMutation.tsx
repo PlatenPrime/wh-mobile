@@ -34,25 +34,22 @@ export function useMovePalletPosesMutation({
       });
 
       // Инвалидируем target pallet и его row, если данные доступны
-      if (data.targetPallet) {
+      if (data) {
         queryClient.invalidateQueries({
-          queryKey: [
-            "poses",
-            { by: "pallet", palletId: data.targetPallet._id },
-          ],
+          queryKey: ["poses", { by: "pallet", palletId: data._id }],
         });
         queryClient.invalidateQueries({
-          queryKey: ["pallet", { id: data.targetPallet._id }],
+          queryKey: ["pallet", { id: data._id }],
         });
         queryClient.invalidateQueries({
-          queryKey: ["pallet", { palletId: data.targetPallet._id }],
+          queryKey: ["pallet", { palletId: data._id }],
         });
         queryClient.invalidateQueries({
-          queryKey: ["pallets", { by: "row", rowId: data.targetPallet.row }],
+          queryKey: ["pallets", { by: "row", rowId: data.row }],
         });
-        if (data.targetPallet.rowData) {
+        if (data.rowData) {
           queryClient.invalidateQueries({
-            queryKey: ["row", { rowId: data.targetPallet.rowData._id }],
+            queryKey: ["row", { rowId: data.rowData._id }],
           });
         }
       }

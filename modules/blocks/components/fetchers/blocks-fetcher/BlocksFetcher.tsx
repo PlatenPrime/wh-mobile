@@ -15,7 +15,7 @@ export function BlocksFetcher() {
     return <ErrorView error={error} onRetry={() => void refetch()} />;
   }
 
-  if (!data?.exists || !data?.data) {
+  if (data == null) {
     return (
       <EmptyView
         title="Немає блоків"
@@ -27,7 +27,7 @@ export function BlocksFetcher() {
 
   return (
     <BlocksContainer
-      blocks={data.data}
+      blocks={data}
       isLoading={isLoading}
       refreshing={isRefetching}
       onRefresh={() => void refetch()}

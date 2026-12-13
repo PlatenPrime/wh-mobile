@@ -1,5 +1,5 @@
 import { getAskPull } from "@/modules/asks/api/services/queries/getAskPull";
-import type { GetAskPullByIdResponse } from "@/modules/asks/api/types/dto";
+import type { GetAskPullResponse } from "@/modules/asks/api/types/dto";
 import { useQuery } from "@tanstack/react-query";
 
 export interface UseAskPullQueryParams {
@@ -8,7 +8,7 @@ export interface UseAskPullQueryParams {
 }
 
 export function useAskPullQuery({ id, enabled = true }: UseAskPullQueryParams) {
-  return useQuery<GetAskPullByIdResponse>({
+  return useQuery<GetAskPullResponse | null>({
     queryKey: ["asks", id, "pull"],
     queryFn: ({ signal }) => getAskPull(id, signal),
     enabled: enabled && !!id,

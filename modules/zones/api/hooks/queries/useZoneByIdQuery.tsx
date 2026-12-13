@@ -1,9 +1,9 @@
 import { getZoneById } from "@/modules/zones/api/services/queries/getZoneById";
-import type { ZoneResponse } from "@/modules/zones/api/types/dto";
+import type { ZoneDto } from "@/modules/zones/api/types/dto";
 import { useQuery } from "@tanstack/react-query";
 
 export function useZoneByIdQuery(zoneId?: string) {
-  return useQuery<ZoneResponse>({
+  return useQuery<ZoneDto>({
     queryKey: ["zone", { zoneId }],
     queryFn: ({ signal }) => {
       if (!zoneId) throw new Error("Zone ID is missing");

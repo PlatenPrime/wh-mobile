@@ -1,12 +1,14 @@
 import { apiRequest } from "@/lib/api/http-client";
-import type { BlockResponse } from "@/modules/blocks/api/types";
+import { unwrapEntity } from "@/lib/api/unwrap-entity";
+import type { BlockDto } from "@/modules/blocks/api/types";
 
 export const getBlock = async (
   id: string,
   signal?: AbortSignal,
-): Promise<BlockResponse> => {
-  return apiRequest<BlockResponse>(`blocks/${id}`, {
+): Promise<BlockDto | null> => {
+  const response = await apiRequest<unknown>(`blocks/${id}`, {
     signal,
     errorMessage: "Failed to fetch block",
   });
+  return unwrapEntity<BlockDto>(response);
 };

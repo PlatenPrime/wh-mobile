@@ -1,5 +1,5 @@
 import type { IPositionForPullsPage } from "@/modules/asks/api/types/dto";
-import type { PosResponse } from "@/modules/poses/api/types";
+import type { IPos } from "@/modules/poses/api/types";
 import { useState } from "react";
 import { PullsPositionCardView } from "./PullsPositionCardView";
 
@@ -10,8 +10,7 @@ interface PullsPositionCardProps {
 export function PullsPositionCard({ position }: PullsPositionCardProps) {
   const [open, setOpen] = useState(false);
 
-  // Преобразуем IPositionForPullsPage в IPos для совместимости с AskPosEditDialog
-  const posData = {
+  const pos: IPos = {
     _id: position._id,
     pallet: position.pallet,
     row: position.row,
@@ -35,10 +34,6 @@ export function PullsPositionCard({ position }: PullsPositionCardProps) {
     limit: position.limit,
   };
 
-  const posResponse: PosResponse = {
-    data: posData,
-  };
-
   const handleSuccess = () => {
     setOpen(false);
   };
@@ -46,7 +41,7 @@ export function PullsPositionCard({ position }: PullsPositionCardProps) {
   return (
     <PullsPositionCardView
       position={position}
-      posResponse={posResponse}
+      pos={pos}
       open={open}
       setOpen={setOpen}
       onSuccess={handleSuccess}

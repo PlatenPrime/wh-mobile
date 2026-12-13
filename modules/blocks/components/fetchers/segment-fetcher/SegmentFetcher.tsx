@@ -23,7 +23,7 @@ export function SegmentFetcher({ segId }: SegmentFetcherProps) {
     isLoading: isZonesLoading,
     refetch: refetchZones,
     isRefetching: isZonesRefetching,
-  } = useZonesBySegmentQuery({ segId, enabled: !!segmentData?.data });
+  } = useZonesBySegmentQuery({ segId, enabled: segmentData != null });
 
   if (isSegmentLoading) {
     return <SegmentContainerSkeleton />;
@@ -35,7 +35,7 @@ export function SegmentFetcher({ segId }: SegmentFetcherProps) {
     );
   }
 
-  if (!segmentData?.exists || !segmentData?.data) {
+  if (!segmentData) {
     return (
       <EmptyView
         title="Сегмент не знайдено"
@@ -45,8 +45,7 @@ export function SegmentFetcher({ segId }: SegmentFetcherProps) {
     );
   }
 
-  const zones =
-    zonesData?.exists && zonesData?.data ? zonesData.data : undefined;
+  const zones = zonesData ?? undefined;
   const refreshing = isSegmentRefetching || isZonesRefetching;
 
   const handleRefresh = () => {
@@ -56,7 +55,7 @@ export function SegmentFetcher({ segId }: SegmentFetcherProps) {
 
   return (
     <SegmentContainer
-      segment={segmentData.data}
+      segment={segmentData}
       zones={zones}
       isLoadingZones={isZonesLoading}
       refreshing={refreshing}

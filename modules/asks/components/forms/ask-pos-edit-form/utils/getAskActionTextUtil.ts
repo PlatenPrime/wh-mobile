@@ -1,9 +1,9 @@
-import type { PosResponse } from "@/modules/poses/api/types";
+import type { IPos } from "@/modules/poses/api/types";
 
 interface GetAskActionTextProps {
   removedQuant: number;
   removedBoxes: number;
-  pos: PosResponse;
+  pos: IPos;
 }
 
 export const getAskActionTextUtil = ({
@@ -12,7 +12,7 @@ export const getAskActionTextUtil = ({
   pos,
 }: GetAskActionTextProps) => {
   if (removedQuant >= 0) {
-    return `Знято товару: ${removedQuant} шт., коробок: ${removedBoxes} шт. з палети ${pos.data?.palletData?.title || "невідома паллета"}`;
+    return `Знято товару: ${removedQuant} шт., коробок: ${removedBoxes} шт. з палети ${pos.palletData?.title || "невідома паллета"}`;
   }
-  return `Додано товару: ${Math.abs(removedQuant)} шт., коробок: ${Math.abs(removedBoxes)} шт. до палети ${pos.data?.palletData?.title || "невідома паллета"}`;
+  return `Додано товару: ${Math.abs(removedQuant)} шт., коробок: ${Math.abs(removedBoxes)} шт. до палети ${pos.palletData?.title || "невідома паллета"}`;
 };

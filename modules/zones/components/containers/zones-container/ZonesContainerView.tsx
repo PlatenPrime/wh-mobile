@@ -41,7 +41,6 @@ export function ZonesContainerView({
     );
   }
 
-  const pagination = data?.pagination;
   const zones = data?.data;
 
   return (
@@ -61,23 +60,23 @@ export function ZonesContainerView({
           onRefresh={onRefresh}
         />
 
-        {pagination && pagination.totalPages > 1 && (
+        {data && data.totalPages > 1 && (
           <ThemedBox className="border-t border-outline-50 p-4">
             <ThemedHStack className="items-center justify-between gap-2">
               <ThemedButton
-                onPress={() => onPageChange?.(pagination.page - 1)}
-                disabled={!pagination.hasPrev}
+                onPress={() => onPageChange?.(data.page - 1)}
+                disabled={!data.hasPrev}
                 variant="outline"
                 className="flex-1"
               >
                 <ThemedText className="font-semibold">Попередня</ThemedText>
               </ThemedButton>
               <ThemedText type="default" className="text-sm">
-                Сторінка {pagination.page} з {pagination.totalPages}
+                Сторінка {data.page} з {data.totalPages}
               </ThemedText>
               <ThemedButton
-                onPress={() => onPageChange?.(pagination.page + 1)}
-                disabled={!pagination.hasNext}
+                onPress={() => onPageChange?.(data.page + 1)}
+                disabled={!data.hasNext}
                 variant="outline"
                 className="flex-1"
               >

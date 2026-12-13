@@ -20,7 +20,7 @@ export function AskFetcher({
   SkeletonComponent,
 }: AskFetcherProps) {
   const askQuery = useAskQuery({ id });
-  const askResponse = askQuery.data;
+  const askData = askQuery.data;
 
   if (askQuery.isLoading) {
     return <SkeletonComponent />;
@@ -35,7 +35,7 @@ export function AskFetcher({
     );
   }
 
-  if (!askResponse || !askResponse.exists) {
+  if (!askData) {
     return (
       <EmptyView
         title="Запит не знайдено"
@@ -47,7 +47,7 @@ export function AskFetcher({
 
   return (
     <ContainerComponent
-      askData={askResponse.data!}
+      askData={askData}
       refreshing={askQuery.isRefetching}
       onRefresh={() => void askQuery.refetch()}
     />

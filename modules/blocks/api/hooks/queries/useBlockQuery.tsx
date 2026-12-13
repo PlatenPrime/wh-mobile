@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { getBlock } from "@/modules/blocks/api/services/queries/getBlock";
-import type { BlockResponse } from "@/modules/blocks/api/types";
+import type { BlockDto } from "@/modules/blocks/api/types";
 
 export interface UseBlockQueryParams {
   id: string;
@@ -8,7 +8,7 @@ export interface UseBlockQueryParams {
 }
 
 export function useBlockQuery({ id, enabled = true }: UseBlockQueryParams) {
-  return useQuery<BlockResponse>({
+  return useQuery<BlockDto | null>({
     queryKey: ["blocks", id],
     queryFn: ({ signal }) => {
       if (!id) throw new Error("id is required");

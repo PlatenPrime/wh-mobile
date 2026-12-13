@@ -45,10 +45,12 @@ export interface CreatePosDto {
 
 export type UpdatePosDto = Partial<CreatePosDto>;
 
+/** @deprecated Use `IPos`. */
 export interface PosResponse {
   data: IPos;
 }
 
+/** @deprecated Delete returns void. */
 export interface DeletePosResponse {
   message: string;
 }

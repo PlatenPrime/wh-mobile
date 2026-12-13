@@ -10,8 +10,6 @@ import type { ComponentType } from "react";
 
 export interface BtradeArtDataContainerProps {
   artikul: string;
-  exists: boolean;
-  message: string;
   data: BtradeArtInfoDto | null;
   onRetry: () => void;
 }
@@ -28,7 +26,7 @@ export function BtradeArtDataFetcher({
   SkeletonComponent = BtradeArtDataSkeleton,
 }: BtradeArtDataFetcherProps) {
   const {
-    data: btradeArtResponse,
+    data: btradeArtData,
     isLoading,
     error,
     refetch,
@@ -57,11 +55,11 @@ export function BtradeArtDataFetcher({
     );
   }
 
-  if (!btradeArtResponse) {
+  if (btradeArtData === null || btradeArtData === undefined) {
     return (
       <EmptyView
-        title="Немає даних"
-        message="Немає даних для відображення"
+        title="Дані про товар не знайдені"
+        message={`Товар з артикулом ${artikul} відсутній на sharik.ua`}
         onRetry={() => void refetch()}
         compact
       />
@@ -70,9 +68,7 @@ export function BtradeArtDataFetcher({
 
   const containerProps: BtradeArtDataContainerProps = {
     artikul,
-    exists: btradeArtResponse.exists,
-    message: btradeArtResponse.message,
-    data: btradeArtResponse.data,
+    data: btradeArtData,
     onRetry: () => {
       void refetch();
     },

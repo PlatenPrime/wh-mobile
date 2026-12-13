@@ -1,4 +1,5 @@
 import { apiRequest } from "@/lib/api/http-client";
+import { unwrapSuccessData } from "@/lib/api/unwrap-success-data";
 import type { AskDto } from "@/modules/asks/api/types/dto";
 
 export const rejectAskById = async (
@@ -6,10 +7,11 @@ export const rejectAskById = async (
   solverId: string,
   signal?: AbortSignal,
 ): Promise<AskDto> => {
-  return apiRequest<AskDto>(`asks/${id}/reject`, {
+  const response = await apiRequest<unknown>(`asks/${id}/reject`, {
     method: "PATCH",
     body: { solverId },
     signal,
     errorMessage: "Failed to reject ask",
   });
+  return unwrapSuccessData<AskDto>(response);
 };

@@ -23,7 +23,7 @@ export function BlockFetcher({ blockId }: BlockFetcherProps) {
     isLoading: isSegmentsLoading,
     refetch: refetchSegments,
     isRefetching: isSegmentsRefetching,
-  } = useSegmentsByBlockQuery({ blockId, enabled: !!blockData?.data });
+  } = useSegmentsByBlockQuery({ blockId, enabled: blockData != null });
 
   if (isBlockLoading) {
     return <BlockContainerSkeleton />;
@@ -33,7 +33,7 @@ export function BlockFetcher({ blockId }: BlockFetcherProps) {
     return <ErrorView error={blockError} onRetry={() => void refetchBlock()} />;
   }
 
-  if (!blockData?.exists || !blockData?.data) {
+  if (!blockData) {
     return (
       <EmptyView
         title="Блок не знайдено"
@@ -43,8 +43,7 @@ export function BlockFetcher({ blockId }: BlockFetcherProps) {
     );
   }
 
-  const segments =
-    segmentsData?.exists && segmentsData?.data ? segmentsData.data : undefined;
+  const segments = segmentsData ?? undefined;
   const refreshing = isBlockRefetching || isSegmentsRefetching;
 
   const handleRefresh = () => {
@@ -54,7 +53,7 @@ export function BlockFetcher({ blockId }: BlockFetcherProps) {
 
   return (
     <BlockContainer
-      block={blockData.data}
+      block={blockData}
       segments={segments}
       isLoadingSegments={isSegmentsLoading}
       refreshing={refreshing}

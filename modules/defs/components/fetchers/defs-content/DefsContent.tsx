@@ -1,3 +1,4 @@
+import { EmptyView } from "@/components/empty-view/EmptyView";
 import { View, ScrollView } from "react-native";
 import { ThemedText } from "@/components/themed/themed-text";
 import { ThemedButton } from "@/components/themed/themed-button";
@@ -40,31 +41,19 @@ export function DefsContent() {
     );
   }
 
-  if (!defsQuery.data?.data) {
+  if (!defsQuery.data) {
     return (
-      <View className="flex-1 items-center justify-center gap-2 p-4">
-        <ThemedText type="default" className="text-center">
-          Помилка завантаження дефіцитів
-        </ThemedText>
-        <ThemedText type="default" className="text-center opacity-70">
-          Не вдалося отримати результат розрахунку. Спробуйте ще раз.
-        </ThemedText>
-        <ThemedButton
-          variant="default"
-          onPress={() => void defsQuery.refetch()}
-          className="mt-2 px-4"
-        >
-          <ThemedText type="default" className="text-typography-0">
-            Повторити
-          </ThemedText>
-        </ThemedButton>
-      </View>
+      <EmptyView
+        title="Немає дефіцитів"
+        message="Немає результату розрахунку. Спробуйте ще раз."
+        onRetry={() => void defsQuery.refetch()}
+      />
     );
   }
 
   return (
     <DefsContainer
-      defsData={defsQuery.data.data}
+      defsData={defsQuery.data}
       refreshing={defsQuery.isRefetching}
       onRefresh={() => void defsQuery.refetch()}
     />

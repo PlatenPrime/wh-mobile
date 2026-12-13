@@ -1,3 +1,4 @@
+import { EmptyView } from "@/components/empty-view/EmptyView";
 import { ErrorView } from "@/components/error-view/ErrorView";
 import { useAskPullQuery } from "@/modules/asks/api/hooks/queries/useAskPullQuery";
 import type { GetAskPullResponse } from "@/modules/asks/api/types/dto";
@@ -34,13 +35,20 @@ export function AskPullPositionsFetcher({
     );
   }
 
-  if (!askPullQuery.data || !askPullQuery.data.data) {
-    return null;
+  if (!askPullQuery.data) {
+    return (
+      <EmptyView
+        title="Немає даних"
+        message="Немає даних для відображення позицій підтягування"
+        onRetry={() => void askPullQuery.refetch()}
+        compact
+      />
+    );
   }
 
   return (
     <ContainerComponent
-      data={askPullQuery.data.data}
+      data={askPullQuery.data}
       askId={askId}
       isFetching={askPullQuery.isFetching}
     />

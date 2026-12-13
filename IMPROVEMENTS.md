@@ -55,9 +55,11 @@ flowchart LR
 
 Зачем: новый экран штрихкода не изобретает четвёртый способ сказать «не найдено».
 
-### 5. Один слой конвертов ответа
+### 5. Один слой конвертов ответа — DONE
 
 Нормализовать формы тела до доменного типа внутри клиента из шага 1: голый массив (`GET rows`, позиции паллеты), `{ data }`, `{ exists, message, data }`, пагинация артикулов `{ data, total, page, totalPages }`, пагинация зон с `pagination`. Таблица конвертов — в [doc/backend/overview.md](doc/backend/overview.md).
+
+Реализовано: helpers в `lib/api` (`unwrapData`, `unwrapEntity` → `null`, `unwrapPaginated` → `PaginatedList`, `unwrapSuccessData`, `unwrapEntityOrData`); сервисы возвращают домен; fetchers мапят `null` → `EmptyView`. Auth envelopes без изменений.
 
 Зачем: экран не должен знать, завернул ли бэкенд артикул. Поиск по `bar` вернёт тот же `ArtDto`, что и поиск по `artikul`.
 

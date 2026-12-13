@@ -1,10 +1,10 @@
 import { useState } from "react";
-import type { PosResponse } from "@/modules/poses/api/types";
+import type { IPos } from "@/modules/poses/api/types";
 import { SkladListPos } from "@/modules/poses/components/shared/sklad-list-pos/SkladListPos";
 import { AskPosEditDialog } from "@/modules/asks/components/dialogs/ask-pos-edit-dialog/AskPosEditDialog";
 
 interface AskPosProps {
-  pos: PosResponse;
+  pos: IPos;
   askId: string;
   initialRemovedQuant?: number;
 }

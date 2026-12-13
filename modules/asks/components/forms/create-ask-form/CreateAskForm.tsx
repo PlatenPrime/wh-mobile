@@ -62,7 +62,7 @@ export function CreateAskForm({
     ? formatArtikulInput(artikul)
     : undefined;
   const artQuery = useOneArtQuery(searchArtikul);
-  const artData = artQuery.data?.data || undefined;
+  const artData = artQuery.data ?? undefined;
   const isArtLoading = artQuery.isPending;
 
   const artikulDigitCount = artikulDigits(artikul).length;

@@ -16,6 +16,7 @@ export interface RowDto {
   updatedAt: string;
 }
 
+/** @deprecated Use `RowDto`. */
 export interface RowResponse {
   data: RowDto;
 }
@@ -28,6 +29,7 @@ export interface UpdateRowDto {
   title?: string;
 }
 
+/** @deprecated Delete returns void. */
 export interface DeleteRowResponse {
   message: string;
 }

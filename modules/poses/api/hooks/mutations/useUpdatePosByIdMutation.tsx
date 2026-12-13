@@ -12,8 +12,8 @@ export function useUpdatePosByIdMutation() {
       queryClient.invalidateQueries({ queryKey: ["pallets"] });
 
       // Инвалидируем pallet и row на основе данных из ответа
-      if (response.data) {
-        const pos = response.data;
+      if (response) {
+        const pos = response;
         queryClient.invalidateQueries({
           queryKey: ["pallet", { palletId: pos.pallet }],
         });

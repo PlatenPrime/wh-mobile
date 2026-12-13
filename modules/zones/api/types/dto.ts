@@ -1,4 +1,4 @@
-// Типы для Zone
+import type { PaginatedList } from "@/lib/api/paginated-list";
 
 export interface ZoneDto {
   _id: string;
@@ -9,6 +9,7 @@ export interface ZoneDto {
   updatedAt: string;
 }
 
+/** @deprecated Use `ZoneDto`. */
 export interface ZoneResponse {
   data: ZoneDto;
 }
@@ -25,18 +26,7 @@ export interface UpdateZoneDto {
   sector?: number;
 }
 
-export interface ZonesResponseDto {
-  message: string;
-  data: ZoneDto[];
-  pagination: {
-    page: number;
-    limit: number;
-    total: number;
-    totalPages: number;
-    hasNext: boolean;
-    hasPrev: boolean;
-  };
-}
+export type ZonesResponseDto = PaginatedList<ZoneDto>;
 
 export interface GetZonesParams {
   page: number;
@@ -47,6 +37,7 @@ export interface GetZonesParams {
   signal?: AbortSignal;
 }
 
+/** @deprecated Delete returns `ZoneDto` via unwrapData. */
 export interface DeleteZoneResponse {
   message: string;
   data: ZoneDto;

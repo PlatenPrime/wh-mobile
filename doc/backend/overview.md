@@ -18,7 +18,7 @@ https://btw-wh-s.up.railway.app/api/
 - Сетевые сбои `fetch` нормализуются в `ApiError` со `status: 0`.
 - Auth: по умолчанию Bearer из SecureStore если токен есть; `auth: "none"` для login/register; `auth: { token }` для `getMe` / `updateUser`.
 - Опциональный `AbortSignal`; `timeoutMs` для клиентского таймаута (`defs/latest` — 60s).
-- Envelope unwrap пока остаётся в отдельных сервисах (не в клиенте).
+- Envelope unwrap: helpers в `lib/api` (`unwrapData`, `unwrapEntity`, `unwrapPaginated`, `unwrapSuccessData`, `unwrapEntityOrData`); сервисы нормализуют тело и возвращают доменные типы. `apiRequest` остаётся transport-only.
 
 ## Аутентификация
 
@@ -56,21 +56,21 @@ HTTP 401 на аутентифицированных запросах: `setUnaut
 
 ## Форматы ответов (envelope quirks)
 
-Бэкенд **не** унифицирован. Mobile типы фиксируют реальность:
+Бэкенд **не** унифицирован. Wire-формы ниже; **сервисы** нормализуют их до домена до React Query / UI:
 
-| Паттерн                     | Примеры                                                                                                             |
-| --------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| Raw array                   | `GET rows` → `RowDto[]`; `GET poses/by-pallet/:id` → `IPos[]`; `GET pallets/empty` → `IPallet[]`                    |
-| `{ data }`                  | `GET pallets/:id`, `POST/PUT poses`, часть pallet responses                                                         |
-| `{ exists, message, data }` | `GET arts/artikul/:a`, blocks/segs one/list, `GET defs/latest`                                                      |
-| Paginated custom            | `GET arts?…` → `{ data, total, page, totalPages }`                                                                  |
-| Paginated standard          | `GET zones?…` → `{ message, data, pagination: { page, limit, total, totalPages, hasNext, hasPrev } }`               |
-| Stats + list                | `GET asks/by-date`, `asks/by-artikul` → `{ message, data, count, newCount, … }`                                     |
-| Nested data                 | `GET asks/pulls` → `{ message, data: { positionsBySector } }`; `GET asks/:id/pull` → `{ data: GetAskPullResponse }` |
-| Message only                | многие DELETE → `{ message }`                                                                                       |
-| Auth pair                   | login/me/update → `{ user, token? }`                                                                                |
+| Wire-паттерн                | Примеры (wire)                                                                                                      | Клиент после unwrap                              |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ |
+| Raw array                   | `GET rows` → `RowDto[]`; `GET poses/by-pallet/:id` → `IPos[]`; `GET pallets/empty` → `IPallet[]`                    | `T[]` (без изменений)                            |
+| `{ data }`                  | `GET pallets/:id`, `POST/PUT poses`, часть pallet responses                                                         | `T` (`unwrapData`)                               |
+| `{ exists, message, data }` | `GET arts/artikul/:a`, blocks/segs one/list, `GET defs/latest`                                                      | `T \| null` (`unwrapEntity`; `null` → EmptyView) |
+| Paginated custom            | `GET arts?…` → `{ data, total, page, totalPages }`                                                                  | `PaginatedList<T>` (`unwrapPaginated`)           |
+| Paginated standard          | `GET zones?…` → `{ message, data, pagination: { … } }`                                                              | тот же `PaginatedList<T>` (flatten)              |
+| Stats + list                | `GET asks/by-date`, `asks/by-artikul` → `{ message, data, count, … }`                                               | meta без `message`                               |
+| Nested data                 | `GET asks/pulls` → `{ message, data: { positionsBySector } }`; `GET asks/:id/pull` → `{ data: GetAskPullResponse }` | внутренний payload                               |
+| Message only                | многие DELETE → `{ message }`                                                                                       | `void`                                           |
+| Auth pair                   | login/me/update → `{ user, token? }`                                                                                | без изменений (AuthProvider)                     |
 
-Сервисы иногда **разворачивают** envelope сами (например create zone может вернуть `.data`; poses by artikul может развернуть `{ success, data }`). Смотри service-файл и DTO.
+Fetchers: `null` / пустой ресурс → `EmptyView`; transport/`ApiError` → `ErrorView`.
 
 ## Ошибки
 

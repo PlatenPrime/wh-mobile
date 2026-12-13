@@ -2,7 +2,7 @@ import type { GetAsksPullsResponse } from "@/modules/asks/api/types/dto";
 import { PullsContainerView } from "@/modules/asks/components/containers/pulls-container/PullsContainerView";
 
 interface PullsContainerProps {
-  data: GetAsksPullsResponse["data"];
+  data: GetAsksPullsResponse;
   isFetching: boolean;
   refreshing?: boolean;
   onRefresh?: () => void;

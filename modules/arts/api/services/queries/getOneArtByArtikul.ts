@@ -1,12 +1,14 @@
 import { apiRequest } from "@/lib/api/http-client";
-import type { ArtResponse } from "@/modules/arts/api/types/dto";
+import { unwrapEntity } from "@/lib/api/unwrap-entity";
+import type { ArtDto } from "@/modules/arts/api/types/dto";
 
 export const getOneArtByArtikul = async (
   artikul: string,
   signal?: AbortSignal,
-): Promise<ArtResponse> => {
-  return apiRequest<ArtResponse>(`arts/artikul/${artikul}`, {
+): Promise<ArtDto | null> => {
+  const response = await apiRequest<unknown>(`arts/artikul/${artikul}`, {
     signal,
     errorMessage: "Failed to fetch art",
   });
+  return unwrapEntity<ArtDto>(response);
 };

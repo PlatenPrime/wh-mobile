@@ -32,7 +32,7 @@ export function PullsFetcher() {
 
   return (
     <PullsContainer
-      data={pullsQuery.data.data}
+      data={pullsQuery.data}
       isFetching={pullsQuery.isFetching}
       refreshing={pullsQuery.isRefetching}
       onRefresh={() => void pullsQuery.refetch()}

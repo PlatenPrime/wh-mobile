@@ -1,8 +1,7 @@
 import { apiRequest } from "@/lib/api/http-client";
-import type {
-  GetZonesParams,
-  ZonesResponseDto,
-} from "@/modules/zones/api/types/dto";
+import type { PaginatedList } from "@/lib/api/paginated-list";
+import { unwrapPaginated } from "@/lib/api/unwrap-paginated";
+import type { GetZonesParams, ZoneDto } from "@/modules/zones/api/types/dto";
 
 export const getZones = async ({
   page,
@@ -11,7 +10,7 @@ export const getZones = async ({
   sortBy = "sector",
   sortOrder = "asc",
   signal,
-}: GetZonesParams): Promise<ZonesResponseDto> => {
+}: GetZonesParams): Promise<PaginatedList<ZoneDto>> => {
   const query = new URLSearchParams({
     page: String(page),
     limit: String(limit),
@@ -20,8 +19,9 @@ export const getZones = async ({
     sortOrder,
   });
 
-  return apiRequest<ZonesResponseDto>(`zones?${query.toString()}`, {
+  const response = await apiRequest<unknown>(`zones?${query.toString()}`, {
     signal,
     errorMessage: "Failed to fetch zones",
   });
+  return unwrapPaginated<ZoneDto>(response);
 };

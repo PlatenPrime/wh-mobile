@@ -5,7 +5,7 @@ import { PullsPositionCard } from "@/modules/asks/components/cards/pulls-positio
 import { ScrollView, RefreshControl, ActivityIndicator } from "react-native";
 
 interface PullsContainerViewProps {
-  data: GetAsksPullsResponse["data"];
+  data: GetAsksPullsResponse;
   isFetching: boolean;
   refreshing?: boolean;
   onRefresh?: () => void;

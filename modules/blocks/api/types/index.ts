@@ -9,20 +9,14 @@ export interface BlockDto {
   updatedAt: string;
 }
 
-/**
- * Ответ API для получения всех блоков
- * Всегда возвращает HTTP 200, проверяйте флаг exists для определения наличия данных
- */
+/** @deprecated Use `BlockDto[] | null`. */
 export interface BlocksResponseDto {
   exists: boolean;
   message: string;
   data: BlockDto[];
 }
 
-/**
- * Ответ API для получения одного блока
- * Всегда возвращает HTTP 200, проверяйте флаг exists для определения наличия блока
- */
+/** @deprecated Use `BlockDto | null`. */
 export interface BlockResponse {
   exists: boolean;
   message: string;
@@ -48,20 +42,14 @@ export interface SegmentDto {
   updatedAt: string;
 }
 
-/**
- * Ответ API для получения всех сегментов
- * Всегда возвращает HTTP 200, проверяйте флаг exists для определения наличия данных
- */
+/** @deprecated Use `SegmentDto[] | null`. */
 export interface SegmentsResponseDto {
   exists: boolean;
   message: string;
   data: SegmentDto[];
 }
 
-/**
- * Ответ API для получения одного сегмента
- * Всегда возвращает HTTP 200, проверяйте флаг exists для определения наличия сегмента
- */
+/** @deprecated Use `SegmentDto | null`. */
 export interface SegmentResponse {
   exists: boolean;
   message: string;
@@ -70,7 +58,6 @@ export interface SegmentResponse {
 
 // Типы для Zone (зона)
 
-// Расширенный тип зоны с сегментом
 export interface ZoneWithSegmentDto {
   _id: string;
   title: string;
@@ -83,9 +70,7 @@ export interface ZoneWithSegmentDto {
   updatedAt: string;
 }
 
-/**
- * Ответ API для получения зон сегмента
- */
+/** @deprecated Use `ZoneWithSegmentDto[] | null`. */
 export interface ZonesBySegmentResponse {
   exists: boolean;
   message: string;

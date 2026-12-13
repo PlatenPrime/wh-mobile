@@ -8,7 +8,7 @@ import {
 } from "@/components/themed";
 import { NumericDraftField } from "@/components/shared/numeric-draft-field";
 import { SemanticColors } from "@/constants/theme";
-import type { PosResponse } from "@/modules/poses/api/types";
+import type { IPos } from "@/modules/poses/api/types";
 import { useTheme } from "@/providers/theme-provider";
 import { filterQuantInput, normalizeQuantInput } from "@/utils/quant-input";
 import { Controller, type UseFormReturn } from "react-hook-form";
@@ -17,7 +17,7 @@ import type { AskPosEditFormData } from "./schema";
 
 interface AskPosEditFormViewProps {
   form: UseFormReturn<AskPosEditFormData>;
-  pos: PosResponse;
+  pos: IPos;
   remainingQuant: number;
   remainingBoxes: number;
   onRemovedQuantChange: (value: string) => void;
@@ -55,10 +55,10 @@ export function AskPosEditFormView({
             Поточні залишки:
           </ThemedText>
           <ThemedText type="default" className="text-sm">
-            Товар: {pos.data!.quant} шт.
+            Товар: {pos.quant} шт.
           </ThemedText>
           <ThemedText type="default" className="text-sm">
-            Коробки: {pos.data!.boxes} шт.
+            Коробки: {pos.boxes} шт.
           </ThemedText>
         </ThemedVStack>
       </ThemedView>

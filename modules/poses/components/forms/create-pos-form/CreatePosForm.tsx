@@ -46,7 +46,7 @@ export function CreatePosForm({
     ? formatArtikulInput(artikul)
     : undefined;
   const artQuery = useOneArtQuery(searchArtikul);
-  const artData = artQuery.data?.data;
+  const artData = artQuery.data ?? undefined;
   const isArtLoading = artQuery.isPending;
 
   const existingPos = pallet.poses.find(

@@ -9,7 +9,7 @@ import {
 import { pullQuantities } from "@/modules/asks/logic/pull-quantities";
 import { useAuth } from "@/modules/auth/api/hooks/useAuth";
 import { useUpdatePosByIdMutation } from "@/modules/poses/api/hooks/mutations/useUpdatePosByIdMutation";
-import type { PosResponse } from "@/modules/poses/api/types";
+import type { IPos } from "@/modules/poses/api/types";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { getAskActionTextUtil } from "./utils/getAskActionTextUtil";
@@ -17,7 +17,7 @@ import { handleRemovedBoxesChangeUtil } from "./utils/handleRemovedBoxesChangeUt
 import { handleRemovedQuantChangeUtil } from "./utils/handleRemovedQuantChangeUtil";
 
 interface AskPosEditFormProps {
-  pos: PosResponse;
+  pos: IPos;
   askId: string;
   onSuccess?: () => void;
   onCancel?: () => void;
@@ -105,8 +105,8 @@ export function AskPosEditForm({
         data.removedBoxes === "" ? 0 : parseInt(data.removedBoxes, 10);
 
       // Вычисляем новые значения
-      const newQuant = pos.data!.quant - removedQuantNum;
-      const newBoxes = pos.data!.boxes - removedBoxesNum;
+      const newQuant = pos.quant - removedQuantNum;
+      const newBoxes = pos.boxes - removedBoxesNum;
 
       // Проверяем, что новые значения не отрицательные
       if (newQuant < 0) {
@@ -126,7 +126,7 @@ export function AskPosEditForm({
       });
 
       // Фіксуємо подію підтягування до оновлення складу
-      const palletData = pos.data?.palletData;
+      const palletData = pos.palletData;
       const { pullQuant, pullBoxes, shouldCreatePull } = pullQuantities({
         removedQuant: removedQuantNum,
         removedBoxes: removedBoxesNum,
@@ -147,7 +147,7 @@ export function AskPosEditForm({
             body: JSON.stringify({
               location: "AskPosEditForm.tsx:105",
               message: "Before updatePosMutation",
-              data: { posId: pos.data!._id, newQuant, newBoxes },
+              data: { posId: pos._id, newQuant, newBoxes },
               timestamp: Date.now(),
               sessionId: "debug-session",
               runId: "run1",
@@ -157,11 +157,11 @@ export function AskPosEditForm({
         ).catch(() => {});
         // #endregion
         await updatePosMutation.mutateAsync({
-          id: pos.data!._id,
+          id: pos._id,
           data: {
             quant: newQuant,
             boxes: newBoxes,
-            sklad: pos.data!.sklad,
+            sklad: pos.sklad,
           },
         });
         // #region agent log
@@ -213,9 +213,9 @@ export function AskPosEditForm({
 
   // Вычисляем остатки
   const remainingQuant =
-    pos.data!.quant - (removedQuant === "" ? 0 : parseInt(removedQuant, 10));
+    pos.quant - (removedQuant === "" ? 0 : parseInt(removedQuant, 10));
   const remainingBoxes =
-    pos.data!.boxes - (removedBoxes === "" ? 0 : parseInt(removedBoxes, 10));
+    pos.boxes - (removedBoxes === "" ? 0 : parseInt(removedBoxes, 10));
 
   return (
     <AskPosEditFormView

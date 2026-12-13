@@ -1,4 +1,5 @@
 import { apiRequest } from "@/lib/api/http-client";
+import { unwrapSuccessData } from "@/lib/api/unwrap-success-data";
 import type { AskDto } from "@/modules/asks/api/types/dto";
 
 export interface UpdateAskActionsRequest {
@@ -11,10 +12,11 @@ export const updateAskActionsById = async (
   data: UpdateAskActionsRequest,
   signal?: AbortSignal,
 ): Promise<AskDto> => {
-  return apiRequest<AskDto>(`asks/${id}/actions`, {
+  const response = await apiRequest<unknown>(`asks/${id}/actions`, {
     method: "PATCH",
     body: data,
     signal,
     errorMessage: "Failed to update ask actions",
   });
+  return unwrapSuccessData<AskDto>(response);
 };

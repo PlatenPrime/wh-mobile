@@ -1,4 +1,5 @@
 import { apiRequest } from "@/lib/api/http-client";
+import { unwrapSuccessData } from "@/lib/api/unwrap-success-data";
 import type { AskDto } from "@/modules/asks/api/types/dto";
 
 export interface PullAskRequest {
@@ -19,10 +20,11 @@ export const pullAskById = async (
   payload: PullAskRequest,
   signal?: AbortSignal,
 ): Promise<AskDto> => {
-  return apiRequest<AskDto>(`asks/${id}/pull`, {
+  const response = await apiRequest<unknown>(`asks/${id}/pull`, {
     method: "PATCH",
     body: payload,
     signal,
     errorMessage: "Failed to pull ask",
   });
+  return unwrapSuccessData<AskDto>(response);
 };

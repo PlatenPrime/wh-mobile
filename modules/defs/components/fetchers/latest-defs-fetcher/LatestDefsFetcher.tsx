@@ -20,18 +20,15 @@ export function LatestDefsFetcher() {
     );
   }
 
-  if (!defsQuery.data || !defsQuery.data.exists || !defsQuery.data.data) {
+  if (!defsQuery.data) {
     return (
       <EmptyView
         title="Немає дефіцитів"
-        message={
-          defsQuery.data?.message ??
-          "Немає результату розрахунку. Спробуйте ще раз."
-        }
+        message="Немає результату розрахунку. Спробуйте ще раз."
         onRetry={() => void defsQuery.refetch()}
       />
     );
   }
 
-  return <DefsContainer defsData={defsQuery.data.data} />;
+  return <DefsContainer defsData={defsQuery.data} />;
 }

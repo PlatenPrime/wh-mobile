@@ -1,3 +1,5 @@
+import type { PaginatedList } from "@/lib/api/paginated-list";
+
 export interface BtradeStockDto {
   value: number;
   date: string;
@@ -16,19 +18,21 @@ export interface ArtDto {
   btradeStock: BtradeStockDto;
 }
 
+/** @deprecated Wire envelope; services return `ArtDto | null` via unwrapEntity. */
 export interface EntityResponse<T> {
   exists: boolean;
   message: string;
   data: T | null;
 }
 
+/** @deprecated Use `ArtDto | null`. */
 export type ArtResponse = EntityResponse<ArtDto>;
 
-export interface ArtsDto {
+export type ArtsDto = PaginatedList<ArtDto>;
+
+export interface ArtsByZoneResult {
   data: ArtDto[];
   total: number;
-  page: number;
-  totalPages: number;
 }
 
 export interface BtradeArtInfoDto {
@@ -37,4 +41,5 @@ export interface BtradeArtInfoDto {
   quantity: number;
 }
 
+/** @deprecated Use `BtradeArtInfoDto | null`. */
 export type BtradeArtInfoResponse = EntityResponse<BtradeArtInfoDto>;

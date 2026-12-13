@@ -1,17 +1,24 @@
 import { apiRequest } from "@/lib/api/http-client";
-import type { ArtDto } from "@/modules/arts/api/types/dto";
-
-export interface ArtsByZoneResponse {
-  data: ArtDto[];
-  total: number;
-}
+import { unwrapData } from "@/lib/api/unwrap-data";
+import type { ArtDto, ArtsByZoneResult } from "@/modules/arts/api/types/dto";
 
 export const getArtsByZone = async (
   zone: string,
   signal?: AbortSignal,
-): Promise<ArtsByZoneResponse> => {
-  return apiRequest<ArtsByZoneResponse>(`arts/zone/${zone}`, {
-    signal,
-    errorMessage: "Failed to fetch arts by zone",
-  });
+): Promise<ArtsByZoneResult> => {
+  const response = await apiRequest<{ data: ArtDto[]; total: number }>(
+    `arts/zone/${zone}`,
+    {
+      signal,
+      errorMessage: "Failed to fetch arts by zone",
+    },
+  );
+
+  return {
+    data: unwrapData<ArtDto[]>(response),
+    total:
+      typeof response.total === "number"
+        ? response.total
+        : response.data.length,
+  };
 };

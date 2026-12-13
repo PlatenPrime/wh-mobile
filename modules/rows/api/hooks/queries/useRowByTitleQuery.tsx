@@ -1,9 +1,9 @@
 import { getRowByTitle } from "@/modules/rows/api/services/queries/getRowByTitle";
-import type { RowResponse } from "@/modules/rows/api/types/dto";
+import type { RowDto } from "@/modules/rows/api/types/dto";
 import { useQuery } from "@tanstack/react-query";
 
 export function useRowByTitleQuery(rowTitle?: string) {
-  return useQuery<RowResponse>({
+  return useQuery<RowDto>({
     queryKey: ["row", { rowTitle }],
     queryFn: ({ signal }) => {
       if (!rowTitle) throw new Error("Row title is missing");

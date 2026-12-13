@@ -1,5 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { updateZone } from "@/modules/zones/api/services/mutations/updateZone";
+import type { PaginatedList } from "@/lib/api/paginated-list";
 import type { UpdateZoneDto, ZoneDto } from "@/modules/zones/api/types/dto";
 
 export function useUpdateZoneMutation() {
@@ -14,7 +15,7 @@ export function useUpdateZoneMutation() {
       // Обновляем кеш для конкретной зоны
       queryClient.setQueryData(
         ["zones"],
-        (oldData: { data: ZoneDto[] } | undefined) => {
+        (oldData: PaginatedList<ZoneDto> | undefined) => {
           if (!oldData) return oldData;
           return {
             ...oldData,

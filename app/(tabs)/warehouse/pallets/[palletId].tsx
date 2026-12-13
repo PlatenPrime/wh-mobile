@@ -33,7 +33,7 @@ export default function PalletDetailScreen() {
     );
   }
 
-  if (!data?.data) {
+  if (!data) {
     return (
       <PageLayout title="Паллета не знайдено">
         <View className="flex-1 items-center justify-center">
@@ -43,7 +43,7 @@ export default function PalletDetailScreen() {
     );
   }
 
-  const pallet = data.data;
+  const pallet = data;
 
   const handlePosCreated = () => {
     refetch();

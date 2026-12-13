@@ -47,7 +47,7 @@ export default function RowDetailScreen() {
     );
   }
 
-  if (!data?.data) {
+  if (!data) {
     return (
       <PageLayout title="Ряд не знайдено">
         <View className="flex-1 items-center justify-center">
@@ -57,7 +57,7 @@ export default function RowDetailScreen() {
     );
   }
 
-  const row = data.data;
+  const row = data;
 
   return (
     <PageLayout title={`Ряд:  ${row.title}`}>
