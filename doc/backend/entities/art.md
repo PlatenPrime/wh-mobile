@@ -4,17 +4,18 @@
 
 ## ArtDto
 
-| Поле          | Тип              | Смысл                                       |
-| ------------- | ---------------- | ------------------------------------------- |
-| `_id`         | string           | ObjectId                                    |
-| `artikul`     | string           | код Btrade (бизнес-ключ)                    |
-| `nameukr`     | string           | название UA                                 |
-| `namerus`     | string           | название RU                                 |
-| `zone`        | string           | **строка** зоны хранения (не ObjectId Zone) |
-| `limit?`      | number           | порог для статуса `limited` в defs          |
-| `marker?`     | string           | служебная метка                             |
-| `btradeStock` | `BtradeStockDto` | последний снимок остатка Btrade             |
-| `__v`         | number           | mongoose version                            |
+| Поле          | Тип              | Смысл                                                                |
+| ------------- | ---------------- | -------------------------------------------------------------------- |
+| `_id`         | string           | ObjectId                                                             |
+| `artikul`     | string           | код Btrade (бизнес-ключ)                                             |
+| `nameukr`     | string           | название UA                                                          |
+| `namerus`     | string           | название RU                                                          |
+| `zone`        | string           | **строка** зоны хранения (не ObjectId Zone)                          |
+| `bar?`        | string           | штрихкод этикетки артикула (ключ может отсутствовать; не `Zone.bar`) |
+| `limit?`      | number           | порог для статуса `limited` в defs                                   |
+| `marker?`     | string           | служебная метка                                                      |
+| `btradeStock` | `BtradeStockDto` | последний снимок остатка Btrade                                      |
+| `__v`         | number           | mongoose version                                                     |
 
 ### BtradeStockDto
 

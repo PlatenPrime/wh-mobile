@@ -12,6 +12,7 @@ export interface ArtDto {
   nameukr: string;
   namerus: string;
   zone: string;
+  bar?: string;
   limit?: number;
   marker?: string;
   __v: number;
