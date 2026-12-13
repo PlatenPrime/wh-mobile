@@ -1,41 +1,12 @@
-import { SERVER_URL } from "@/constants/server";
+import { apiRequest } from "@/lib/api/http-client";
 import type { ZonesBySegmentResponse } from "@/modules/blocks/api/types";
-import { getItem } from "@/modules/auth/utils/storage";
 
 export const getZonesBySegment = async (
   segId: string,
   signal?: AbortSignal,
 ): Promise<ZonesBySegmentResponse> => {
-  const token = await getItem("auth_token");
-  const headers: HeadersInit = {
-    "Content-Type": "application/json",
-  };
-
-  if (token) {
-    headers.Authorization = `Bearer ${token}`;
-  }
-
-  const res = await fetch(`${SERVER_URL}segs/${segId}/zones`, {
-    method: "GET",
-    headers,
+  return apiRequest<ZonesBySegmentResponse>(`segs/${segId}/zones`, {
     signal,
+    errorMessage: "Failed to fetch zones by segment",
   });
-
-  const text = await res.text();
-  let data: unknown = null;
-  try {
-    data = text ? JSON.parse(text) : null;
-  } catch {
-    data = null;
-  }
-
-  if (!res.ok) {
-    const message =
-      typeof data === "object" && data && "message" in data
-        ? (data as { message?: string }).message
-        : undefined;
-    throw new Error(message || "Failed to fetch zones by segment");
-  }
-
-  return data as ZonesBySegmentResponse;
 };

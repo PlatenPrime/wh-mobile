@@ -8,14 +8,15 @@
 https://btw-wh-s.up.railway.app/api/
 ```
 
-Сервисы склеивают так: `` `${SERVER_URL}asks/${id}` `` → `/api/asks/:id`.
+Сервисы передают путь в `apiRequest` относительно `SERVER_URL`: `asks/${id}` → `/api/asks/:id`.
 
 ## HTTP-клиент mobile
 
-- Нет axios / общего `apiClient`.
-- Каждый service: native `fetch`, ручные headers, часто `res.text()` → `JSON.parse`.
-- Ошибки: `throw new Error(message)` из тела ответа при `!res.ok`.
-- Опциональный `AbortSignal` почти везде; у `defs/latest` — клиентский timeout 60s.
+- Общий клиент: `apiRequest` в `lib/api/http-client.ts` (native `fetch`, без axios).
+- Ошибки: `ApiError` (`lib/api/api-error.ts`) с `status`, `message`, опционально `body` / `code`.
+- Auth: по умолчанию Bearer из SecureStore если токен есть; `auth: "none"` для login/register; `auth: { token }` для `getMe` / `updateUser`.
+- Опциональный `AbortSignal`; `timeoutMs` для клиентского таймаута (`defs/latest` — 60s).
+- Envelope unwrap пока остаётся в отдельных сервисах (не в клиенте).
 
 ## Аутентификация
 

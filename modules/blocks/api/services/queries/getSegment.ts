@@ -1,41 +1,12 @@
-import { SERVER_URL } from "@/constants/server";
+import { apiRequest } from "@/lib/api/http-client";
 import type { SegmentResponse } from "@/modules/blocks/api/types";
-import { getItem } from "@/modules/auth/utils/storage";
 
 export const getSegment = async (
   id: string,
   signal?: AbortSignal,
 ): Promise<SegmentResponse> => {
-  const token = await getItem("auth_token");
-  const headers: HeadersInit = {
-    "Content-Type": "application/json",
-  };
-
-  if (token) {
-    headers.Authorization = `Bearer ${token}`;
-  }
-
-  const res = await fetch(`${SERVER_URL}segs/${id}`, {
-    method: "GET",
-    headers,
+  return apiRequest<SegmentResponse>(`segs/${id}`, {
     signal,
+    errorMessage: "Failed to fetch segment",
   });
-
-  const text = await res.text();
-  let data: unknown = null;
-  try {
-    data = text ? JSON.parse(text) : null;
-  } catch {
-    data = null;
-  }
-
-  if (!res.ok) {
-    const message =
-      typeof data === "object" && data && "message" in data
-        ? (data as { message?: string }).message
-        : undefined;
-    throw new Error(message || "Failed to fetch segment");
-  }
-
-  return data as SegmentResponse;
 };

@@ -1,6 +1,5 @@
-import { SERVER_URL } from "@/constants/server";
+import { apiRequest } from "@/lib/api/http-client";
 import type { ArtsDto } from "@/modules/arts/api/types/dto";
-import { getItem } from "@/modules/auth/utils/storage";
 
 export interface GetArtsParams {
   page: number;
@@ -26,36 +25,8 @@ export const getArtsByParams = async ({
     ),
   });
 
-  const token = await getItem("auth_token");
-  const headers: HeadersInit = {
-    "Content-Type": "application/json",
-  };
-
-  if (token) {
-    headers.Authorization = `Bearer ${token}`;
-  }
-
-  const res = await fetch(`${SERVER_URL}arts?${query.toString()}`, {
-    method: "GET",
-    headers,
+  return apiRequest<ArtsDto>(`arts?${query.toString()}`, {
     signal,
+    errorMessage: "Failed to fetch arts",
   });
-
-  const text = await res.text();
-  let data: unknown = null;
-  try {
-    data = text ? JSON.parse(text) : null;
-  } catch {
-    data = null;
-  }
-
-  if (!res.ok) {
-    const message =
-      typeof data === "object" && data && "message" in data
-        ? (data as { message?: string }).message
-        : undefined;
-    throw new Error(message || "Failed to fetch arts");
-  }
-
-  return data as ArtsDto;
 };
