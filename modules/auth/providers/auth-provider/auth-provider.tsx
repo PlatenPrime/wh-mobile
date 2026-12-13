@@ -1,6 +1,8 @@
 import { hasAnyRole as checkAnyRole, hasRoleAccess } from "@/constants/roles";
+import { setUnauthorizedHandler } from "@/lib/api/http-client";
 import * as api from "@/modules/auth/api/services/index";
 import { getItem, removeItem, setItem } from "@/modules/auth/utils/storage";
+import { queryClient } from "@/providers/query-provider";
 import { createContext, useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "expo-router";
 import type {
@@ -142,6 +144,7 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
     setError(null);
     await removeItem("auth_token");
     await removeItem("auth_user");
+    queryClient.clear();
     console.log("Logout: cleared auth secure store");
     // Редирект на страницу логина
     router.replace("/login");
@@ -149,6 +152,16 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
       isLoggingOut.current = false;
     }, 100); // allow state to settle
   }, [router]);
+
+  // Any authenticated API 401 → clear session and open login
+  useEffect(() => {
+    setUnauthorizedHandler(() => {
+      void logout();
+    });
+    return () => {
+      setUnauthorizedHandler(null);
+    };
+  }, [logout]);
 
   const updateUser = useCallback(
     async (data: UpdateUserData) => {

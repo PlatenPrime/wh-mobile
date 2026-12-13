@@ -5,6 +5,39 @@ import { ApiError } from "./api-error";
 
 export type ApiAuth = "optional" | "none" | { token: string };
 
+type UnauthorizedHandler = () => void;
+
+let unauthorizedHandler: UnauthorizedHandler | null = null;
+let unauthorizedInFlight = false;
+
+/**
+ * Register a callback for HTTP 401 on authenticated requests.
+ * AuthProvider should wire this to logout. Pass `null` on unmount.
+ */
+export function setUnauthorizedHandler(
+  handler: UnauthorizedHandler | null,
+): void {
+  unauthorizedHandler = handler;
+  if (!handler) {
+    unauthorizedInFlight = false;
+  }
+}
+
+function notifyUnauthorized(): void {
+  if (!unauthorizedHandler || unauthorizedInFlight) {
+    return;
+  }
+  unauthorizedInFlight = true;
+  try {
+    unauthorizedHandler();
+  } finally {
+    // Allow a later session expiry after re-login; short debounce covers parallel 401s.
+    setTimeout(() => {
+      unauthorizedInFlight = false;
+    }, 500);
+  }
+}
+
 export interface ApiRequestOptions {
   method?: string;
   body?: unknown;
@@ -38,6 +71,8 @@ function createCombinedSignal(
   }, timeoutMs);
 
   const onExternalAbort = () => {
+    // External won: cancel pending timeout so it cannot set didTimeout later.
+    clearTimeout(timeoutId);
     controller.abort();
   };
 
@@ -56,7 +91,8 @@ function createCombinedSignal(
       clearTimeout(timeoutId);
       external?.removeEventListener("abort", onExternalAbort);
     },
-    timedOut: () => didTimeout && !external?.aborted,
+    // True iff our timer fired first — ignore whether external is also aborted now.
+    timedOut: () => didTimeout,
   };
 }
 
@@ -140,6 +176,9 @@ export async function apiRequest<T>(
     }
 
     if (!res.ok) {
+      if (res.status === 401 && auth !== "none") {
+        notifyUnauthorized();
+      }
       throw new ApiError(
         res.status,
         readErrorMessage(data, errorMessage),

@@ -37,9 +37,9 @@ flowchart LR
 
 Зачем: правка авторизации и таймаута иначе расходится по десяткам файлов, и штрихкод-запрос родится сразу кривым.
 
-### 2. Любой 401 ведёт на экран входа
+### 2. Любой 401 ведёт на экран входа — сделано
 
-Истёкший JWT на любом запросе очищает сессию и открывает login. Сейчас токен проверяется на старте и в `fetchCurrentUser` в [modules/auth/providers/auth-provider/auth-provider.tsx](modules/auth/providers/auth-provider/auth-provider.tsx). Коды 401 описаны в [modules/auth/types/errors.ts](modules/auth/types/errors.ts), но общего перехватчика нет.
+Истёкший JWT на любом запросе очищает сессию и открывает login. Реализовано: `setUnauthorizedHandler` в [lib/api/http-client.ts](lib/api/http-client.ts) (пропуск `auth: "none"`, дедуп параллельных 401) → `logout()` + `queryClient.clear()` в [modules/auth/providers/auth-provider/auth-provider.tsx](modules/auth/providers/auth-provider/auth-provider.tsx). Коды 401 по-прежнему в [modules/auth/types/errors.ts](modules/auth/types/errors.ts).
 
 Зачем: смена на полу не должна видеть «Failed to fetch arts», когда сессия уже умерла.
 
