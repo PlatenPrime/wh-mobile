@@ -74,7 +74,7 @@ flowchart LR
 | 18               | нормализация `bar`: trim, пробелы и переносы, артикул `1234-5678` не уезжает в поиск по штрихкоду | `modules/arts/logic/normalize-bar.ts`                                                   |
 | 17               | классификатор строки: артикул, штрихкод или обычный поиск                                         | `modules/arts/logic/classify-search-input.ts`                                           |
 | 5                | разбор конверта ответа до доменного типа                                                          | `modules/api/logic/unwrap-response.ts` (каталог уточнить рядом с общим клиентом шага 1) |
-| 8                | повтор только для сети и 5xx, не для 4xx                                                          | `modules/api/logic/should-retry.ts`                                                     |
+| 8                | повтор только для сети и 5xx, не для 4xx                                                          | `lib/api/should-retry.ts`                                                               |
 | 41               | один порог `critical` / `limited` для лимита и дефицита                                           | расширить `modules/defs/logic/get-deficit-status.ts` из шага 7 этой карты               |
 | 77               | формат чисел на экране                                                                            | `utils/format-number.ts`                                                                |
 | 80               | одна схема артикула вместо двух копий маски                                                       | `modules/arts/logic/artikul-schema.ts`, схемы заявки и позиции импортируют её           |

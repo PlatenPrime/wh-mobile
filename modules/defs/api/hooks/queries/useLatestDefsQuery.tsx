@@ -7,6 +7,5 @@ export function useLatestDefsQuery() {
     queryKey: ["defs", "latest"],
     queryFn: ({ signal }) => getLatestDefs(signal),
     staleTime: 5 * 60 * 1000,
-    retry: 1,
   });
 }

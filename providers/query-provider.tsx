@@ -4,6 +4,8 @@ import {
   QueryClientProvider,
 } from "@tanstack/react-query";
 
+import { shouldRetryQuery } from "@/lib/api/should-retry";
+
 /** Shared client so AuthProvider (outside QueryClientProvider) can clear cache on logout. */
 export const queryClient = new QueryClient({
   defaultOptions: {
@@ -12,6 +14,8 @@ export const queryClient = new QueryClient({
       gcTime: 5 * 60 * 1000,
       placeholderData: keepPreviousData,
       refetchOnWindowFocus: false,
+      refetchOnReconnect: true,
+      retry: shouldRetryQuery,
     },
   },
 });

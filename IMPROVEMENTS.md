@@ -77,9 +77,9 @@ flowchart LR
 
 Зачем: после смены лимита, скана и перехода по штрихкоду список и карточка показывают одно и то же.
 
-### 8. Политика повторов запросов
+### 8. Политика повторов запросов — DONE
 
-Повторять сеть и 5xx, не повторять 4xx, включить обновление при возврате сети. Сейчас в [providers/query-provider.tsx](providers/query-provider.tsx) заданы `staleTime` 2 минуты, `gcTime` 5 минут, `refetchOnWindowFocus: false`, без retry и без `refetchOnReconnect`.
+Повторять сеть и 5xx, не повторять 4xx, включить обновление при возврате сети. Реализовано: `shouldRetryQuery` в [lib/api/should-retry.ts](lib/api/should-retry.ts); в [providers/query-provider.tsx](providers/query-provider.tsx) — `retry` + `refetchOnReconnect: true`; online state через NetInfo в [providers/react-query-online-manager.ts](providers/react-query-online-manager.ts).
 
 Зачем: обрыв Wi-Fi на складе не требует перезапуска приложения.
 
