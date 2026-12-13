@@ -773,8 +773,8 @@ router.back();
 // Простой список
 queryKey: ["rows"];
 
-// С параметрами
-queryKey: ["art", { artikul }];
+// С параметрами (фабрика: modules/arts/api/hooks/queryKeys.ts)
+queryKey: ["arts", "detail", { artikul }];
 queryKey: ["row", { rowId }];
 
 // Вложенные ресурсы
@@ -802,7 +802,7 @@ useQuery({
 ```typescript
 const { data, fetchNextPage, hasNextPage, isFetchingNextPage } =
   useInfiniteQuery({
-    queryKey: ["arts", { search }],
+    queryKey: ["arts", "infinite", { limit, search }],
     queryFn: ({ pageParam = 0, signal }) =>
       getArts({ page: pageParam, search, signal }),
     getNextPageParam: (lastPage, pages) =>

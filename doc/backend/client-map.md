@@ -17,17 +17,15 @@
 
 ## Arts
 
-| Method | Path                       | Service                                                | Hook                              | queryKey / invalidate                            | Types                             |
-| ------ | -------------------------- | ------------------------------------------------------ | --------------------------------- | ------------------------------------------------ | --------------------------------- |
-| GET    | `arts?page&limit&search&…` | `modules/arts/api/services/queries/getArtsByParams.ts` | `…/useArtsInfiniteQuery.tsx`      | `["arts-infinite", { limit, search, …filters }]` | `ArtsDto`                         |
-| GET    | `arts/zone/:zone`          | `…/getArtsByZone.ts`                                   | `…/useArtsByZoneQuery.tsx`        | `["arts-by-zone", zone]`                         | `ArtsByZoneResponse` / `ArtDto[]` |
-| GET    | `arts/artikul/:artikul`    | `…/getOneArtByArtikul.ts`                              | `…/useOneArtQuery.tsx`            | `["art", { artikul }]`                           | `ArtResponse`                     |
-| GET    | `arts/btrade/:artikul`     | `…/getBtradeArtDataByArtikul.ts`                       | `…/useBtradeArtDataQuery.tsx`     | `["btradeArtInfo", { artikul }]`                 | `BtradeArtInfoResponse`           |
-| PATCH  | `arts/:id/limit`           | `…/mutations/updateArtLimitById.ts`                    | `…/useUpdateArtLimitMutation.tsx` | inv: `["art", { artikul }]`, `["arts"]`          | `ArtDto`                          |
+| Method | Path                       | Service                                                | Hook                              | queryKey / invalidate                               | Types                             |
+| ------ | -------------------------- | ------------------------------------------------------ | --------------------------------- | --------------------------------------------------- | --------------------------------- |
+| GET    | `arts?page&limit&search&…` | `modules/arts/api/services/queries/getArtsByParams.ts` | `…/useArtsInfiniteQuery.tsx`      | `["arts", "infinite", { limit, search, …filters }]` | `ArtsDto`                         |
+| GET    | `arts/zone/:zone`          | `…/getArtsByZone.ts`                                   | `…/useArtsByZoneQuery.tsx`        | `["arts", "by-zone", zone]`                         | `ArtsByZoneResponse` / `ArtDto[]` |
+| GET    | `arts/artikul/:artikul`    | `…/getOneArtByArtikul.ts`                              | `…/useOneArtQuery.tsx`            | `["arts", "detail", { artikul }]`                   | `ArtResponse`                     |
+| GET    | `arts/btrade/:artikul`     | `…/getBtradeArtDataByArtikul.ts`                       | `…/useBtradeArtDataQuery.tsx`     | `["arts", "btrade", { artikul }]`                   | `BtradeArtInfoResponse`           |
+| PATCH  | `arts/:id/limit`           | `…/mutations/updateArtLimitById.ts`                    | `…/useUpdateArtLimitMutation.tsx` | inv: `["arts", "detail", { artikul }]`, `["arts"]`  | `ArtDto`                          |
 
-Types: `modules/arts/api/types/dto.ts`.
-
-> Note: list query key = `arts-infinite`; mutation invalidates `["arts"]` (prefix mismatch — учитывай при отладке кеша).
+Types: `modules/arts/api/types/dto.ts`. Keys: `modules/arts/api/hooks/queryKeys.ts` (`artsKeys`).
 
 ---
 

@@ -71,7 +71,7 @@ flowchart LR
 
 Зачем: без поля в типе камера и адресная строка не к чему привязаны.
 
-### 7. Фабрики ключей React Query
+### 7. Фабрики ключей React Query — DONE
 
 Вынести ключи модулей в функции. Правка лимита инвалидирует `["art", { artikul }]` и `["arts"]` в [modules/arts/api/hooks/mutations/useUpdateArtLimitMutation.tsx](modules/arts/api/hooks/mutations/useUpdateArtLimitMutation.tsx), а список живёт на `["arts-infinite", …]` в [modules/arts/api/hooks/queries/useArtsInfiniteQuery.tsx](modules/arts/api/hooks/queries/useArtsInfiniteQuery.tsx). Префикс `["arts"]` этот ключ не задевает.
 

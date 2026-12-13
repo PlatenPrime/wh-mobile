@@ -1,3 +1,4 @@
+import { artsKeys } from "@/modules/arts/api/hooks/queryKeys";
 import {
   updateArtLimitById,
   type UpdateArtLimitRequest,
@@ -18,11 +19,10 @@ export function useUpdateArtLimitMutation({
       updateArtLimitById(id, data),
 
     onSuccess: () => {
-      // Инвалидируем кеш для конкретного артикула и списка артикулов
       queryClient.invalidateQueries({
-        queryKey: ["art", { artikul }],
+        queryKey: artsKeys.detail(artikul),
       });
-      queryClient.invalidateQueries({ queryKey: ["arts"] });
+      queryClient.invalidateQueries({ queryKey: artsKeys.all });
     },
     onError: () => {},
   });
