@@ -183,7 +183,7 @@ package-lock.json
 
 Поднять Vitest в среде `node`. `jest-expo`, Testing Library и рендер React Native в эту карту не входят: они проверяют вёрстку и нативные модули, а не расчёт.
 
-`vitest.config.ts` в корне:
+`vitest.config.mts` в корне:
 
 - `environment: "node"`
 - `include: ["**/*.test.ts"]` — файлы `*.test.tsx` этот раннер не подхватывает, чтобы экран случайно не попал в прогон
