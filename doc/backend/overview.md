@@ -14,6 +14,8 @@ https://btw-wh-s.up.railway.app/api/
 
 - Общий клиент: `apiRequest` в `lib/api/http-client.ts` (native `fetch`, без axios).
 - Ошибки: `ApiError` (`lib/api/api-error.ts`) с `status`, `message`, опционально `body` / `code`.
+- Классификация для UI: `classifyApiError` (`lib/api/classify-api-error.ts`) → `forbidden` / `not_found` / `network` / `server` / `timeout` / `unauthorized` / `unknown`.
+- Сетевые сбои `fetch` нормализуются в `ApiError` со `status: 0`.
 - Auth: по умолчанию Bearer из SecureStore если токен есть; `auth: "none"` для login/register; `auth: { token }` для `getMe` / `updateUser`.
 - Опциональный `AbortSignal`; `timeoutMs` для клиентского таймаута (`defs/latest` — 60s).
 - Envelope unwrap пока остаётся в отдельных сервисах (не в клиенте).
@@ -42,7 +44,7 @@ Authorization: Bearer <token>
 | `getMe`, `updateUser` | token **обязателен** (передаётся аргументом)                        |
 | Остальные             | token из SecureStore; header добавляется **только если** token есть |
 
-Центрального 401-interceptor нет. Истёкший токен чистится при старте / `fetchCurrentUser` → logout.
+HTTP 401 на аутентифицированных запросах: `setUnauthorizedHandler` в `http-client` → `AuthProvider.logout()` + clear React Query. Истёкший JWT также чистится при старте / `fetchCurrentUser`.
 
 ### JWT и роли
 
@@ -81,14 +83,18 @@ Authorization: Bearer <token>
 }
 ```
 
-| Код | Смысл                                                     |
-| --- | --------------------------------------------------------- |
-| 400 | валидация / невалидный id или query                       |
-| 401 | нет/битый JWT                                             |
-| 403 | роль ниже минимума или ownership fail                     |
-| 404 | ресурс не найден (не везде: иногда 200 + `exists: false`) |
-| 409 | конфликт                                                  |
-| 500 | сервер                                                    |
+| Код | Смысл                                                     | UI (`classifyApiError`)       |
+| --- | --------------------------------------------------------- | ----------------------------- |
+| 0   | нет сети / transport failure (клиент)                     | `network`, retry              |
+| 400 | валидация / невалидный id или query                       | `unknown`                     |
+| 401 | нет/битый JWT                                             | logout → login                |
+| 403 | роль ниже минимума или ownership fail                     | `forbidden`, CTA «На головну» |
+| 404 | ресурс не найден (не везде: иногда 200 + `exists: false`) | `not_found` / `EmptyView`     |
+| 408 | клиентский timeout (`timeoutMs`)                          | `timeout`, retry              |
+| 409 | конфликт                                                  | `unknown`                     |
+| 500 | сервер                                                    | `server`, retry               |
+
+Fetchers: `error` → `ErrorView`; `exists: false` / пустой ресурс → `EmptyView` (не путать с transport error).
 
 ## Query keys (React Query)
 

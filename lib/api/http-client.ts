@@ -2,6 +2,7 @@ import { SERVER_URL } from "@/constants/server";
 import { getItem } from "@/modules/auth/utils/storage";
 
 import { ApiError } from "./api-error";
+import { parseResponseBody } from "./parse-response-body";
 
 export type ApiAuth = "optional" | "none" | { token: string };
 
@@ -23,6 +24,14 @@ export function setUnauthorizedHandler(
   }
 }
 
+/**
+ * Release the 401 lock after logout finishes (or when the handler is cleared).
+ * Parallel 401s during logout stay coalesced until AuthProvider calls this.
+ */
+export function clearUnauthorizedLock(): void {
+  unauthorizedInFlight = false;
+}
+
 function notifyUnauthorized(): void {
   if (!unauthorizedHandler || unauthorizedInFlight) {
     return;
@@ -30,12 +39,12 @@ function notifyUnauthorized(): void {
   unauthorizedInFlight = true;
   try {
     unauthorizedHandler();
-  } finally {
-    // Allow a later session expiry after re-login; short debounce covers parallel 401s.
-    setTimeout(() => {
-      unauthorizedInFlight = false;
-    }, 500);
+  } catch (error) {
+    // Sync failure — allow a later 401 to retry logout.
+    unauthorizedInFlight = false;
+    throw error;
   }
+  // Lock stays until clearUnauthorizedLock() after logout completes.
 }
 
 export interface ApiRequestOptions {
@@ -168,12 +177,7 @@ export async function apiRequest<T>(
     });
 
     const text = await res.text();
-    let data: unknown = null;
-    try {
-      data = text ? JSON.parse(text) : null;
-    } catch {
-      data = null;
-    }
+    const data = parseResponseBody(text, res.ok, errorMessage);
 
     if (!res.ok) {
       if (res.status === 401 && auth !== "none") {
@@ -191,8 +195,31 @@ export async function apiRequest<T>(
     if (combined?.timedOut()) {
       throw new ApiError(408, timeoutMessage);
     }
+    if (error instanceof ApiError) {
+      throw error;
+    }
+    // Normalize transport failures so UI can classify offline vs HTTP errors.
+    if (isLikelyNetworkFailure(error)) {
+      throw new ApiError(
+        0,
+        "Немає з'єднання з мережею. Перевірте інтернет і спробуйте ще раз.",
+      );
+    }
     throw error;
   } finally {
     combined?.cleanup();
   }
+}
+
+function isLikelyNetworkFailure(error: unknown): boolean {
+  if (!(error instanceof Error)) {
+    return false;
+  }
+  const message = error.message.toLowerCase();
+  return (
+    error.name === "TypeError" ||
+    message.includes("network request failed") ||
+    message.includes("failed to fetch") ||
+    message.includes("network error")
+  );
 }

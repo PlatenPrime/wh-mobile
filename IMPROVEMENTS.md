@@ -37,21 +37,21 @@ flowchart LR
 
 Зачем: правка авторизации и таймаута иначе расходится по десяткам файлов, и штрихкод-запрос родится сразу кривым.
 
-### 2. Любой 401 ведёт на экран входа — сделано
+### 2. Любой 401 ведёт на экран входа — DONE
 
 Истёкший JWT на любом запросе очищает сессию и открывает login. Реализовано: `setUnauthorizedHandler` в [lib/api/http-client.ts](lib/api/http-client.ts) (пропуск `auth: "none"`, дедуп параллельных 401) → `logout()` + `queryClient.clear()` в [modules/auth/providers/auth-provider/auth-provider.tsx](modules/auth/providers/auth-provider/auth-provider.tsx). Коды 401 по-прежнему в [modules/auth/types/errors.ts](modules/auth/types/errors.ts).
 
 Зачем: смена на полу не должна видеть «Failed to fetch arts», когда сессия уже умерла.
 
-### 3. Развести 403, пустой ресурс, сеть и 5xx
+### 3. Развести 403, пустой ресурс, сеть и 5xx — DONE
 
-Отдельные состояния: нет прав, ресурс не найден или `exists: false`, нет сети, сервер недоступен. Fetcher артикулов сейчас печатает сырой `error.message` в [modules/arts/components/fetchers/arts-fetcher/ArtsFetcher.tsx](modules/arts/components/fetchers/arts-fetcher/ArtsFetcher.tsx). Экраны [app/forbidden.tsx](app/forbidden.tsx) и [app/unauthorized.tsx](app/unauthorized.tsx) уже есть и не используются ответами API.
+Отдельные состояния: нет прав, ресурс не найден или `exists: false`, нет сети, сервер недоступен. Реализовано: `classifyApiError` в [lib/api/classify-api-error.ts](lib/api/classify-api-error.ts); сетевые сбои → `ApiError(0)` в [lib/api/http-client.ts](lib/api/http-client.ts); UI через `ErrorView` / `EmptyView`. API 403 показывает «Доступ заборонено» + «На головну»; `/forbidden` остаётся для route guards. 401 по-прежнему logout (пункт 2).
 
 Зачем: человек отличает «вам нельзя» от «сервер лёг» и знает, что нажимать.
 
-### 4. Общие пустое состояние, ошибка и повтор
+### 4. Общие пустое состояние, ошибка и повтор — DONE
 
-Один `ErrorView` и один `EmptyView` с кнопкой повтора для fetchers артикулов, зон, рядов, паллет, заявок и дефицитов. Паттерн fetcher → container → view описан в [doc/DEVELOPMENT_GUIDE.md](doc/DEVELOPMENT_GUIDE.md). Скелеты по модулям уже есть, ошибка — нет.
+Один [components/error-view/ErrorView.tsx](components/error-view/ErrorView.tsx) и один [components/empty-view/EmptyView.tsx](components/empty-view/EmptyView.tsx) с кнопкой повтора во всех module fetchers. Паттерн: loading → skeleton → `error` → ErrorView → `exists: false` / пусто → EmptyView → container. Описано в [doc/DEVELOPMENT_GUIDE.md](doc/DEVELOPMENT_GUIDE.md).
 
 Зачем: новый экран штрихкода не изобретает четвёртый способ сказать «не найдено».
 

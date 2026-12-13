@@ -1,5 +1,5 @@
-import { View } from "react-native";
-import { ThemedText } from "@/components/themed/themed-text";
+import { EmptyView } from "@/components/empty-view/EmptyView";
+import { ErrorView } from "@/components/error-view/ErrorView";
 import { useArtsByZoneQuery } from "@/modules/arts/api/hooks/queries/useArtsByZoneQuery";
 import type { ArtDto } from "@/modules/arts/api/types/dto";
 import type { ComponentType } from "react";
@@ -23,16 +23,11 @@ export function ArtsByZoneFetcher({
 
   if (artsQuery.error) {
     return (
-      <View className="items-center justify-center p-4">
-        <ThemedText type="defaultSemiBold" className="mb-2 text-center">
-          Помилка завантаження артикулів
-        </ThemedText>
-        <ThemedText type="default" className="text-center">
-          {artsQuery.error instanceof Error
-            ? artsQuery.error.message
-            : "Не вдалося завантажити артикули зони"}
-        </ThemedText>
-      </View>
+      <ErrorView
+        error={artsQuery.error}
+        onRetry={() => void artsQuery.refetch()}
+        compact
+      />
     );
   }
 
@@ -42,11 +37,11 @@ export function ArtsByZoneFetcher({
     artsQuery.data.data.length === 0
   ) {
     return (
-      <View className="items-center justify-center p-4">
-        <ThemedText type="default" className="text-center">
-          Ця зона не має артикулів
-        </ThemedText>
-      </View>
+      <EmptyView
+        title="Немає артикулів"
+        message="Ця зона не має артикулів"
+        compact
+      />
     );
   }
 

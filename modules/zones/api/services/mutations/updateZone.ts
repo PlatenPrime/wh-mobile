@@ -1,4 +1,5 @@
 import { apiRequest } from "@/lib/api/http-client";
+import { unwrapData } from "@/lib/api/unwrap-data";
 import type { UpdateZoneDto, ZoneDto } from "@/modules/zones/api/types/dto";
 
 export const updateZone = async (
@@ -6,11 +7,14 @@ export const updateZone = async (
   data: UpdateZoneDto,
   signal?: AbortSignal,
 ): Promise<ZoneDto> => {
-  const responseData = await apiRequest<{ data: ZoneDto }>(`zones/${zoneId}`, {
+  const responseData = await apiRequest<unknown>(`zones/${zoneId}`, {
     method: "PUT",
     body: data,
     signal,
     errorMessage: "Failed to update zone",
   });
-  return responseData.data;
+  return unwrapData<ZoneDto>(
+    responseData,
+    "Failed to update zone: missing data in response",
+  );
 };

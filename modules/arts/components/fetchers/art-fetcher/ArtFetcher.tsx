@@ -1,6 +1,5 @@
-import { View } from "react-native";
-import { ThemedView } from "@/components/themed/themed-view";
-import { ThemedText } from "@/components/themed/themed-text";
+import { ErrorView } from "@/components/error-view/ErrorView";
+import { EmptyView } from "@/components/empty-view/EmptyView";
 import { useOneArtQuery } from "@/modules/arts/api/hooks/queries/useOneArtQuery";
 import type { ArtDto } from "@/modules/arts/api/types/dto";
 import type { ComponentType } from "react";
@@ -33,30 +32,16 @@ export function ArtFetcher({
   if (isLoading) return <SkeletonComponent />;
 
   if (error) {
-    return (
-      <ThemedView className="flex-1 items-center justify-center p-4">
-        <ThemedText type="defaultSemiBold" className="mb-2 text-center">
-          Помилка завантаження артикулу
-        </ThemedText>
-        <ThemedText type="default" className="text-center">
-          {error instanceof Error
-            ? error.message
-            : "Не вдалося завантажити артикул"}
-        </ThemedText>
-      </ThemedView>
-    );
+    return <ErrorView error={error} onRetry={() => void refetch()} />;
   }
 
   if (!artResponse || !artResponse.exists) {
     return (
-      <ThemedView className="flex-1 items-center justify-center p-4">
-        <ThemedText type="defaultSemiBold" className="mb-2 text-center">
-          Артикул не знайдено
-        </ThemedText>
-        <ThemedText type="default" className="text-center opacity-70">
-          Артикул з таким кодом не існує або був видалений
-        </ThemedText>
-      </ThemedView>
+      <EmptyView
+        title="Артикул не знайдено"
+        message="Артикул з таким кодом не існує або був видалений"
+        onRetry={() => void refetch()}
+      />
     );
   }
 

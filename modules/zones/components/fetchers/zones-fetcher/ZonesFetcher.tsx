@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { ErrorView } from "@/components/error-view/ErrorView";
 import { useZonesQuery } from "@/modules/zones/api/hooks/queries/useZonesQuery";
 import { ZonesContainer } from "@/modules/zones/components/containers/zones-container/ZonesContainer";
 import { ZonesContainerSkeleton } from "@/modules/zones/components/containers/zones-container/ZonesContainerSkeleton";
@@ -12,7 +13,7 @@ export function ZonesFetcher() {
   >("title");
   const [sortOrder, setSortOrder] = useState<"asc" | "desc">("asc");
 
-  const { data, isLoading, refetch, isRefetching } = useZonesQuery({
+  const { data, isLoading, error, refetch, isRefetching } = useZonesQuery({
     page,
     limit,
     search,
@@ -26,23 +27,27 @@ export function ZonesFetcher() {
 
   const handleSearchChange = (newSearch: string) => {
     setSearch(newSearch);
-    setPage(1); // Сбрасываем на первую страницу при поиске
+    setPage(1);
   };
 
   const handleSortByChange = (
     newSortBy: "title" | "bar" | "sector" | "createdAt",
   ) => {
     setSortBy(newSortBy);
-    setPage(1); // Сбрасываем на первую страницу при изменении сортировки
+    setPage(1);
   };
 
   const handleSortOrderChange = (newSortOrder: "asc" | "desc") => {
     setSortOrder(newSortOrder);
-    setPage(1); // Сбрасываем на первую страницу при изменении направления сортировки
+    setPage(1);
   };
 
   if (isLoading) {
     return <ZonesContainerSkeleton />;
+  }
+
+  if (error) {
+    return <ErrorView error={error} onRetry={() => void refetch()} />;
   }
 
   return (

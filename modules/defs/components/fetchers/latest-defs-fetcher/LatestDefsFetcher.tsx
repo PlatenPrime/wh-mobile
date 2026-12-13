@@ -1,5 +1,5 @@
-import { View } from "react-native";
-import { ThemedText } from "@/components/themed/themed-text";
+import { EmptyView } from "@/components/empty-view/EmptyView";
+import { ErrorView } from "@/components/error-view/ErrorView";
 import { useLatestDefsQuery } from "@/modules/defs/api/hooks/queries/useLatestDefsQuery";
 import { DefsContainer } from "@/modules/defs/components/containers/defs-container/DefsContainer";
 import { DefsContainerSkeleton } from "@/modules/defs/components/containers/defs-container/DefsContainerSkeleton";
@@ -13,27 +13,23 @@ export function LatestDefsFetcher() {
 
   if (defsQuery.error) {
     return (
-      <View className="flex-1 items-center justify-center gap-2 p-4">
-        <ThemedText type="default" className="text-center">
-          Помилка завантаження дефіцитів
-        </ThemedText>
-        <ThemedText type="default" className="text-center opacity-70">
-          Спробуйте оновити екран
-        </ThemedText>
-      </View>
+      <ErrorView
+        error={defsQuery.error}
+        onRetry={() => void defsQuery.refetch()}
+      />
     );
   }
 
-  if (!defsQuery.data?.data) {
+  if (!defsQuery.data || !defsQuery.data.exists || !defsQuery.data.data) {
     return (
-      <View className="flex-1 items-center justify-center gap-2 p-4">
-        <ThemedText type="default" className="text-center">
-          Помилка завантаження дефіцитів
-        </ThemedText>
-        <ThemedText type="default" className="text-center opacity-70">
-          Не вдалося отримати результат розрахунку. Спробуйте ще раз.
-        </ThemedText>
-      </View>
+      <EmptyView
+        title="Немає дефіцитів"
+        message={
+          defsQuery.data?.message ??
+          "Немає результату розрахунку. Спробуйте ще раз."
+        }
+        onRetry={() => void defsQuery.refetch()}
+      />
     );
   }
 

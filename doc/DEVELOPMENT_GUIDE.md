@@ -130,18 +130,29 @@ modules/
 
 ```typescript
 // modules/arts/components/fetchers/art-fetcher/ArtFetcher.tsx
+import { ErrorView } from "@/components/error-view/ErrorView";
+import { EmptyView } from "@/components/empty-view/EmptyView";
+
 export function ArtFetcher({
   artikul,
   ContainerComponent = ArtContainer,
   SkeletonComponent = ArtContainerSkeleton,
 }: ArtFetcherProps) {
-  const { data, isLoading, error } = useOneArtQuery(artikul);
+  const { data, isLoading, error, refetch } = useOneArtQuery(artikul);
 
   if (isLoading) return <SkeletonComponent />;
-  if (error) return <ErrorView error={error} />;
-  if (!data) return <NotFoundView />;
+  if (error) return <ErrorView error={error} onRetry={() => void refetch()} />;
+  if (!data?.exists) {
+    return (
+      <EmptyView
+        title="Артикул не знайдено"
+        message="Артикул з таким кодом не існує або був видалений"
+        onRetry={() => void refetch()}
+      />
+    );
+  }
 
-  return <ContainerComponent artData={data} />;
+  return <ContainerComponent artData={data.data!} />;
 }
 ```
 
@@ -823,40 +834,39 @@ await mutation.mutateAsync({ title: "Новая строка" });
 
 #### Стандартные состояния
 
+Порядок веток в fetcher: loading → error → empty/`exists: false` → container.
+
 ```typescript
+import { ErrorView } from "@/components/error-view/ErrorView";
+import { EmptyView } from "@/components/empty-view/EmptyView";
+// classifyApiError живёт в lib/api/classify-api-error.ts — ErrorView вызывает его сам
+
 const { data, isLoading, error, refetch } = useQuery(...);
 
-// Загрузка
 if (isLoading) return <SkeletonComponent />;
 
-// Ошибка
 if (error) {
+  return <ErrorView error={error} onRetry={() => void refetch()} />;
+}
+
+if (!data?.exists) {
   return (
-    <ErrorView
-      message={error instanceof Error ? error.message : "Ошибка загрузки"}
-      onRetry={refetch}
+    <EmptyView
+      title="Не знайдено"
+      message="Ресурс не існує або був видалений"
+      onRetry={() => void refetch()}
     />
   );
 }
 
-// Нет данных
-if (!data) return <NotFoundView />;
-
-// Успешная загрузка
-return <ContainerComponent data={data} />;
+return <ContainerComponent data={data.data} />;
 ```
+
+Не печатать сырой `error.message` в UI — классификатор даёт UA-тексты для 403 / сети / 5xx / timeout.
 
 #### Обработка ошибок в сервисах
 
-```typescript
-if (!res.ok) {
-  const message =
-    typeof data === "object" && data && "message" in data
-      ? (data as { message?: string }).message
-      : undefined;
-  throw new Error(message || "Failed to fetch resource");
-}
-```
+Сервисы ходят через `apiRequest` (`lib/api/http-client.ts`) и получают `ApiError` с HTTP `status`. Не бросать голый `new Error("Failed to fetch…")`.
 
 ### Pull-to-Refresh (Обновление потягиванием)
 

@@ -1,6 +1,7 @@
+import { EmptyView } from "@/components/empty-view/EmptyView";
+import { ErrorView } from "@/components/error-view/ErrorView";
 import { GlassCard } from "@/components/shared/glass-card";
 import { ThemedText } from "@/components/themed/themed-text";
-import { ThemedView } from "@/components/themed/themed-view";
 import { useAsksByArtikulQuery } from "@/modules/asks/api/hooks/queries/useAsksByArtikulQuery";
 import type { GetAsksByArtikulResponse } from "@/modules/asks/api/types/dto";
 import type { ComponentType } from "react";
@@ -26,26 +27,22 @@ export function AsksByArtikulFetcher({
 
   if (asksQuery.error) {
     return (
-      <ThemedView className="rounded-lg border border-outline-50 p-4">
-        <ThemedText type="defaultSemiBold" className="mb-2 text-center">
-          Помилка завантаження запитів
-        </ThemedText>
-        <ThemedText type="default" className="text-center text-xs opacity-70">
-          {asksQuery.error instanceof Error
-            ? asksQuery.error.message
-            : "Не вдалося завантажити запити для обраного артикулу"}
-        </ThemedText>
-      </ThemedView>
+      <ErrorView
+        error={asksQuery.error}
+        onRetry={() => void asksQuery.refetch()}
+        compact
+      />
     );
   }
 
   if (!asksQuery.data) {
     return (
-      <ThemedView className="rounded-lg border border-outline-50 p-4">
-        <ThemedText type="default" className="text-center">
-          Немає даних для відображення
-        </ThemedText>
-      </ThemedView>
+      <EmptyView
+        title="Немає даних"
+        message="Немає даних для відображення"
+        onRetry={() => void asksQuery.refetch()}
+        compact
+      />
     );
   }
 

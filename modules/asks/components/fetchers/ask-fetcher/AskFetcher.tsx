@@ -1,9 +1,5 @@
-import {
-  ThemedButton,
-  ThemedText as ThemedTextButton,
-} from "@/components/themed";
-import { ThemedText } from "@/components/themed/themed-text";
-import { ThemedView } from "@/components/themed/themed-view";
+import { EmptyView } from "@/components/empty-view/EmptyView";
+import { ErrorView } from "@/components/error-view/ErrorView";
 import { useAskQuery } from "@/modules/asks/api/hooks/queries/useAskQuery";
 import type { AskDto } from "@/modules/asks/api/types/dto";
 import type { ComponentType } from "react";
@@ -32,39 +28,20 @@ export function AskFetcher({
 
   if (askQuery.error) {
     return (
-      <ThemedView className="flex-1 items-center justify-center p-4">
-        <ThemedText type="default" className="mb-4 text-center">
-          Помилка завантаження запиту
-        </ThemedText>
-        <ThemedText
-          type="default"
-          className="mb-4 text-center text-xs opacity-70"
-        >
-          Не вдалося завантажити запит
-        </ThemedText>
-        <ThemedButton onPress={() => askQuery.refetch()} variant="outline">
-          <ThemedTextButton>Спробувати ще раз</ThemedTextButton>
-        </ThemedButton>
-      </ThemedView>
+      <ErrorView
+        error={askQuery.error}
+        onRetry={() => void askQuery.refetch()}
+      />
     );
   }
 
   if (!askResponse || !askResponse.exists) {
     return (
-      <ThemedView className="flex-1 items-center justify-center p-4">
-        <ThemedText type="default" className="mb-4 text-center">
-          Запит не знайдено
-        </ThemedText>
-        <ThemedText
-          type="default"
-          className="mb-4 text-center text-xs opacity-70"
-        >
-          Запит з таким ID не існує або був видалений
-        </ThemedText>
-        <ThemedButton onPress={() => askQuery.refetch()} variant="outline">
-          <ThemedTextButton>Спробувати ще раз</ThemedTextButton>
-        </ThemedButton>
-      </ThemedView>
+      <EmptyView
+        title="Запит не знайдено"
+        message="Запит з таким ID не існує або був видалений"
+        onRetry={() => void askQuery.refetch()}
+      />
     );
   }
 

@@ -1,9 +1,9 @@
+import { EmptyView } from "@/components/empty-view/EmptyView";
+import { ErrorView } from "@/components/error-view/ErrorView";
 import { useBlockQuery } from "@/modules/blocks/api/hooks/queries/useBlockQuery";
 import { useSegmentsByBlockQuery } from "@/modules/blocks/api/hooks/queries/useSegmentsByBlockQuery";
 import { BlockContainer } from "@/modules/blocks/components/containers/block-container";
 import { BlockContainerSkeleton } from "@/modules/blocks/components/containers/block-container";
-import { View } from "react-native";
-import { ThemedText } from "@/components/themed/themed-text";
 
 interface BlockFetcherProps {
   blockId: string;
@@ -13,6 +13,7 @@ export function BlockFetcher({ blockId }: BlockFetcherProps) {
   const {
     data: blockData,
     isLoading: isBlockLoading,
+    error: blockError,
     refetch: refetchBlock,
     isRefetching: isBlockRefetching,
   } = useBlockQuery({ id: blockId });
@@ -28,16 +29,17 @@ export function BlockFetcher({ blockId }: BlockFetcherProps) {
     return <BlockContainerSkeleton />;
   }
 
+  if (blockError) {
+    return <ErrorView error={blockError} onRetry={() => void refetchBlock()} />;
+  }
+
   if (!blockData?.exists || !blockData?.data) {
     return (
-      <View className="flex-1 items-center justify-center p-4">
-        <ThemedText type="defaultSemiBold" className="mb-2 text-center">
-          Блок не знайдено
-        </ThemedText>
-        <ThemedText type="default" className="text-center">
-          Блок з вказаним ID не існує
-        </ThemedText>
-      </View>
+      <EmptyView
+        title="Блок не знайдено"
+        message="Блок з вказаним ID не існує"
+        onRetry={() => void refetchBlock()}
+      />
     );
   }
 

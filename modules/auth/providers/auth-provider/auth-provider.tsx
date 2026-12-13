@@ -1,5 +1,8 @@
 import { hasAnyRole as checkAnyRole, hasRoleAccess } from "@/constants/roles";
-import { setUnauthorizedHandler } from "@/lib/api/http-client";
+import {
+  clearUnauthorizedLock,
+  setUnauthorizedHandler,
+} from "@/lib/api/http-client";
 import * as api from "@/modules/auth/api/services/index";
 import { getItem, removeItem, setItem } from "@/modules/auth/utils/storage";
 import { queryClient } from "@/providers/query-provider";
@@ -138,19 +141,26 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
   );
 
   const logout = useCallback(async () => {
+    if (isLoggingOut.current) {
+      return;
+    }
     isLoggingOut.current = true;
-    setUser(null);
-    setToken(null);
-    setError(null);
-    await removeItem("auth_token");
-    await removeItem("auth_user");
-    queryClient.clear();
-    console.log("Logout: cleared auth secure store");
-    // Редирект на страницу логина
-    router.replace("/login");
-    setTimeout(() => {
-      isLoggingOut.current = false;
-    }, 100); // allow state to settle
+    try {
+      setUser(null);
+      setToken(null);
+      setError(null);
+      await removeItem("auth_token");
+      await removeItem("auth_user");
+      queryClient.clear();
+      console.log("Logout: cleared auth secure store");
+      router.replace("/login");
+    } finally {
+      // Unlock 401 coalescing only after session clear finishes.
+      clearUnauthorizedLock();
+      setTimeout(() => {
+        isLoggingOut.current = false;
+      }, 100); // allow state to settle
+    }
   }, [router]);
 
   // Any authenticated API 401 → clear session and open login

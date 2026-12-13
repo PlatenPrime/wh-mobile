@@ -1,3 +1,4 @@
+import { ErrorView } from "@/components/error-view/ErrorView";
 import { usePosesByPalletQuery } from "@/modules/poses/api/hooks/queries/usePosesByPalletQuery";
 import { PosesByPalletContainer } from "@/modules/poses/components/containers/poses-by-pallet-container/PosesByPalletContainer";
 import { PosesByPalletContainerSkeleton } from "@/modules/poses/components/containers/poses-by-pallet-container/PosesByPalletContainerSkeleton";
@@ -12,13 +13,15 @@ export function PosesByPalletFetcher({
   palletId,
   sortParams,
 }: PosesByPalletFetcherProps) {
-  const { data, isLoading, refetch, isRefetching } = usePosesByPalletQuery(
-    palletId,
-    sortParams,
-  );
+  const { data, isLoading, error, refetch, isRefetching } =
+    usePosesByPalletQuery(palletId, sortParams);
 
   if (isLoading) {
     return <PosesByPalletContainerSkeleton />;
+  }
+
+  if (error) {
+    return <ErrorView error={error} onRetry={() => void refetch()} />;
   }
 
   return (

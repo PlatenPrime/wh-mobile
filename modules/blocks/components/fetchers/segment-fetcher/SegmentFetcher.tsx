@@ -1,9 +1,9 @@
+import { EmptyView } from "@/components/empty-view/EmptyView";
+import { ErrorView } from "@/components/error-view/ErrorView";
 import { useSegmentQuery } from "@/modules/blocks/api/hooks/queries/useSegmentQuery";
 import { useZonesBySegmentQuery } from "@/modules/blocks/api/hooks/queries/useZonesBySegmentQuery";
 import { SegmentContainer } from "@/modules/blocks/components/containers/segment-container";
 import { SegmentContainerSkeleton } from "@/modules/blocks/components/containers/segment-container";
-import { View } from "react-native";
-import { ThemedText } from "@/components/themed/themed-text";
 
 interface SegmentFetcherProps {
   segId: string;
@@ -13,6 +13,7 @@ export function SegmentFetcher({ segId }: SegmentFetcherProps) {
   const {
     data: segmentData,
     isLoading: isSegmentLoading,
+    error: segmentError,
     refetch: refetchSegment,
     isRefetching: isSegmentRefetching,
   } = useSegmentQuery({ id: segId });
@@ -28,16 +29,19 @@ export function SegmentFetcher({ segId }: SegmentFetcherProps) {
     return <SegmentContainerSkeleton />;
   }
 
+  if (segmentError) {
+    return (
+      <ErrorView error={segmentError} onRetry={() => void refetchSegment()} />
+    );
+  }
+
   if (!segmentData?.exists || !segmentData?.data) {
     return (
-      <View className="flex-1 items-center justify-center p-4">
-        <ThemedText type="defaultSemiBold" className="mb-2 text-center">
-          Сегмент не знайдено
-        </ThemedText>
-        <ThemedText type="default" className="text-center">
-          Сегмент з вказаним ID не існує
-        </ThemedText>
-      </View>
+      <EmptyView
+        title="Сегмент не знайдено"
+        message="Сегмент з вказаним ID не існує"
+        onRetry={() => void refetchSegment()}
+      />
     );
   }
 

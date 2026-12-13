@@ -1,3 +1,4 @@
+import { ErrorView } from "@/components/error-view/ErrorView";
 import { usePalletsByRowQuery } from "@/modules/pallets/api/hooks/queries/usePalletsByRowQuery";
 import { PalletsByRowContainer } from "@/modules/pallets/components/containers/pallets-by-row-container/PalletsByRowContainer";
 import { PalletsByRowContainerSkeleton } from "@/modules/pallets/components/containers/pallets-by-row-container/PalletsByRowContainerSkeleton";
@@ -7,11 +8,15 @@ interface PalletsByRowFetcherProps {
 }
 
 export function PalletsByRowFetcher({ rowId }: PalletsByRowFetcherProps) {
-  const { data, isLoading, refetch, isRefetching } =
+  const { data, isLoading, error, refetch, isRefetching } =
     usePalletsByRowQuery(rowId);
 
   if (isLoading) {
     return <PalletsByRowContainerSkeleton />;
+  }
+
+  if (error) {
+    return <ErrorView error={error} onRetry={() => void refetch()} />;
   }
 
   return (

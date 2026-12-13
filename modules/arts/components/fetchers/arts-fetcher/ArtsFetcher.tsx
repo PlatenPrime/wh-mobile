@@ -4,9 +4,8 @@ import type { ArtDto } from "@/modules/arts/api/types/dto";
 import { useArtsInfiniteQuery } from "@/modules/arts/api/hooks/queries/useArtsInfiniteQuery";
 import { ArtsContainer } from "@/modules/arts/components/containers/arts-container/ArtsContainer";
 import { ArtsContainerSkeleton } from "@/modules/arts/components/containers/arts-container/ArtsContainerSkeleton";
-import { ThemedView } from "@/components/themed/themed-view";
-import { ThemedText } from "@/components/themed/themed-text";
-import { View } from "react-native";
+import { ErrorView } from "@/components/error-view/ErrorView";
+import { EmptyView } from "@/components/empty-view/EmptyView";
 
 interface ArtsFetcherProps {
   ContainerComponent?: ComponentType<{
@@ -49,31 +48,20 @@ export function ArtsFetcher({
   if (isLoading) return <SkeletonComponent />;
 
   if (error) {
-    return (
-      <ThemedView className="flex-1 items-center justify-center p-4">
-        <ThemedText type="defaultSemiBold" className="mb-2 text-center">
-          Помилка завантаження артикулів
-        </ThemedText>
-        <ThemedText type="default" className="text-center">
-          {error instanceof Error
-            ? error.message
-            : "Не вдалося завантажити артикули"}
-        </ThemedText>
-      </ThemedView>
-    );
+    return <ErrorView error={error} onRetry={() => void refetch()} />;
   }
 
   if (!data) {
     return (
-      <ThemedView className="flex-1 items-center justify-center p-4">
-        <ThemedText type="default" className="text-center">
-          Немає даних для відображення
-        </ThemedText>
-      </ThemedView>
+      <EmptyView
+        title="Немає даних"
+        message="Немає даних для відображення"
+        onRetry={() => void refetch()}
+      />
     );
   }
 
-  const flatData = data?.pages.flatMap((page) => page.data) ?? [];
+  const flatData = data.pages.flatMap((page) => page.data) ?? [];
 
   return (
     <ContainerComponent

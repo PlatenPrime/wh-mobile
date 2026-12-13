@@ -1,5 +1,5 @@
-import { ThemedView } from "@/components/themed/themed-view";
-import { ThemedText } from "@/components/themed/themed-text";
+import { EmptyView } from "@/components/empty-view/EmptyView";
+import { ErrorView } from "@/components/error-view/ErrorView";
 import { usePosesByArtikulQuery } from "@/modules/poses/api/hooks/queries/usePosesByArtikulQuery";
 import type { GetPosesByArtikulResponse } from "@/modules/poses/api/types";
 import type { ComponentType } from "react";
@@ -23,37 +23,26 @@ export function PosesByArtikulFetcher({
 
   if (posesQuery.error) {
     return (
-      <ThemedView className="rounded-lg border border-outline-50 p-4">
-        <ThemedText type="defaultSemiBold" className="mb-2 text-center">
-          Помилка завантаження позицій
-        </ThemedText>
-        <ThemedText type="default" className="text-center text-xs opacity-70">
-          {posesQuery.error instanceof Error
-            ? posesQuery.error.message
-            : "Не вдалося завантажити позиції для цього артикулу"}
-        </ThemedText>
-      </ThemedView>
+      <ErrorView
+        error={posesQuery.error}
+        onRetry={() => void posesQuery.refetch()}
+        compact
+      />
     );
   }
 
   if (!posesQuery.data) {
-    return (
-      <ThemedView className="rounded-lg border border-outline-50 p-4">
-        <ThemedText type="default" className="text-center">
-          Позиції не знайдено
-        </ThemedText>
-      </ThemedView>
-    );
+    return <EmptyView title="Позиції не знайдено" compact />;
   }
 
-  // Дополнительная проверка структуры данных
   if (!posesQuery.data.pogrebi || !posesQuery.data.merezhi) {
     return (
-      <ThemedView className="rounded-lg border border-outline-50 p-4">
-        <ThemedText type="default" className="text-center text-xs opacity-70">
-          Некоректна структура даних
-        </ThemedText>
-      </ThemedView>
+      <EmptyView
+        title="Некоректна структура даних"
+        message="Отримано неповну відповідь сервера"
+        onRetry={() => void posesQuery.refetch()}
+        compact
+      />
     );
   }
 

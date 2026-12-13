@@ -2,8 +2,8 @@ import { useState } from "react";
 import { useAsksByDateQuery } from "@/modules/asks/api/hooks/queries/useAsksByDateQuery";
 import { AsksContainer } from "@/modules/asks/components/containers/asks-container/AsksContainer";
 import { AsksContainerSkeleton } from "@/modules/asks/components/containers/asks-container/AsksContainerSkeleton";
-import { View } from "react-native";
-import { ThemedText } from "@/components/themed/themed-text";
+import { ErrorView } from "@/components/error-view/ErrorView";
+import { EmptyView } from "@/components/empty-view/EmptyView";
 import { formatDateForAPI } from "@/modules/asks/utils/format-date";
 
 interface AsksFetcherProps {
@@ -25,21 +25,20 @@ export function AsksFetcher({ initialDate = new Date() }: AsksFetcherProps) {
 
   if (asksQuery.error) {
     return (
-      <View className="flex-1 items-center justify-center p-4">
-        <ThemedText type="default" className="text-center">
-          Помилка завантаження запитів
-        </ThemedText>
-      </View>
+      <ErrorView
+        error={asksQuery.error}
+        onRetry={() => void asksQuery.refetch()}
+      />
     );
   }
 
   if (!asksQuery.data) {
     return (
-      <View className="flex-1 items-center justify-center p-4">
-        <ThemedText type="default" className="text-center">
-          Немає даних для відображення
-        </ThemedText>
-      </View>
+      <EmptyView
+        title="Немає даних"
+        message="Немає даних для відображення"
+        onRetry={() => void asksQuery.refetch()}
+      />
     );
   }
 

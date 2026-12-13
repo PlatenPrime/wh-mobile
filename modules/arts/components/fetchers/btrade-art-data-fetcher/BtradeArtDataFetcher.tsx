@@ -1,3 +1,5 @@
+import { EmptyView } from "@/components/empty-view/EmptyView";
+import { ErrorView } from "@/components/error-view/ErrorView";
 import { ThemedText } from "@/components/themed/themed-text";
 import { ThemedView } from "@/components/themed/themed-view";
 import { useBtradeArtDataQuery } from "@/modules/arts/api/hooks/queries/useBtradeArtDataQuery";
@@ -46,26 +48,23 @@ export function BtradeArtDataFetcher({
 
   if (error) {
     return (
-      <ThemedView className="p-3">
-        <ThemedText type="defaultSemiBold" className="mb-1 text-center">
-          Помилка завантаження даних з sharik.ua
-        </ThemedText>
-        <ThemedText type="default" className="text-center text-xs opacity-70">
-          {error instanceof Error
-            ? error.message
-            : "Не вдалося завантажити дані з sharik.ua"}
-        </ThemedText>
-      </ThemedView>
+      <ErrorView
+        error={error}
+        onRetry={() => void refetch()}
+        compact
+        title="Помилка завантаження даних з sharik.ua"
+      />
     );
   }
 
   if (!btradeArtResponse) {
     return (
-      <ThemedView className="p-3">
-        <ThemedText type="default" className="text-center text-xs opacity-70">
-          Немає даних для відображення
-        </ThemedText>
-      </ThemedView>
+      <EmptyView
+        title="Немає даних"
+        message="Немає даних для відображення"
+        onRetry={() => void refetch()}
+        compact
+      />
     );
   }
 
