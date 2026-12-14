@@ -203,9 +203,11 @@ flowchart LR
 
 Зачем: сканируют из каталога в то же поле, куда печатают; без второго и третьего входа с другим поведением.
 
-### 24. `bar` виден на карточке и в сетке
+### 24. `bar` виден на карточке и в сетке — DONE
 
 Показать штрихкод на [modules/arts/components/cards/art-detail-card/ArtDetailCardView.tsx](modules/arts/components/cards/art-detail-card/ArtDetailCardView.tsx) и на [modules/arts/components/cards/arts-grid-card/ArtsGridCardView.tsx](modules/arts/components/cards/arts-grid-card/ArtsGridCardView.tsx). Длинное нажатие копирует код. Пустое поле — текст «штрихкод не задан», не прочерк, который можно принять за ноль.
+
+Реализовано: [ArtBar](modules/arts/components/elements/art-bar/ArtBar.tsx) — показ `bar` или «штрихкод не задан», long press копирует через `expo-clipboard` + haptic. Подключён в детальной карточке и в сетке (`bar` прокинут из [ArtsGridCard](modules/arts/components/cards/arts-grid-card/ArtsGridCard.tsx)).
 
 Зачем: после скана человек сверяет, что в выдаче тот же код, что на этикетке.
 
