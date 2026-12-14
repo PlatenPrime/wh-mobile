@@ -101,7 +101,7 @@ flowchart LR
 
 Зачем: следующий шаг карты не реализуют по устаревшей инструкции.
 
-### 12. Убрать `as any` у переходов
+### 12. Убрать `as any` у переходов — DONE
 
 Переходы склада идут строкой с приведением, например `router.push(\`/(tabs)/warehouse/${route}\` as any)`в [app/(tabs)/warehouse/index.tsx](app/(tabs)/warehouse/index.tsx) и такой же приём в [modules/blocks/components/cards/zone-by-segment-card/ZoneBySegmentCardView.tsx](modules/blocks/components/cards/zone-by-segment-card/ZoneBySegmentCardView.tsx).`typedRoutes` в [app.json](app.json) уже включены.
 
@@ -115,39 +115,51 @@ flowchart LR
 
 Серия 13–24 — один сценарий каталога. Ручной ввод и камера пишут в одно поле поиска и один `GET arts?search=`. Отдельный эндпоинт, отдельный инпут «только штрихкод» и маршрут `/arts/bar/[bar]` не вводим. Штрихкод зоны в эту серию не входит: он живёт в шаге 54.
 
-### 13. Зафиксировать контракт единого `search`
+### 13. Зафиксировать контракт единого `search` — DONE
 
 Единственный поисковый вход артикулов — `GET arts?search=` из [doc/backend/api/arts.md](doc/backend/api/arts.md). Сервер матчит артикул, название и `Art.bar` (не `Zone.bar`). Отдельный `GET arts/bar/:bar` и query `bar=` **не делаем**. Ответ — тот же список, что у обычного поиска: `ArtsDto` `{ data, total, page, totalPages }`. Ноль, один или несколько совпадений — это страницы списка, не отдельный envelope `{ exists, data }`.
 
+Реализовано: контракт в [doc/backend/api/arts.md](doc/backend/api/arts.md); клиентский вход — [getArtsByParams.ts](modules/arts/api/services/queries/getArtsByParams.ts) с query `search`, без отдельного bar-эндпоинта.
+
 Зачем: клиент не гадает, куда слать этикетку, и не плодит второй контракт рядом с уже работающим `search`.
 
-### 14. Клиентский вход один — `getArtsByParams`
+### 14. Клиентский вход один — `getArtsByParams` — DONE
 
 Не добавлять `getArtByBar` и ключ `art-by-bar`. Список и поиск остаются на [getArtsByParams.ts](modules/arts/api/services/queries/getArtsByParams.ts) и [useArtsInfiniteQuery.tsx](modules/arts/api/hooks/queries/useArtsInfiniteQuery.tsx). Карточка по `artikul` по-прежнему [getOneArtByArtikul](modules/arts/api/services/queries/getOneArtByArtikul.ts) после выбора из списка.
 
+Реализовано: единственный список — `getArtsByParams` / `useArtsInfiniteQuery` и ключи [`artsKeys`](modules/arts/api/hooks/queryKeys.ts) без `art-by-bar`; `getArtByBar` не добавлен. Карточка — только после выбора из списка через `getOneArtByArtikul`.
+
 Зачем: сканер, ручной ввод и пагинация делят один кэш списка.
 
-### 15. Без маршрута `/arts/bar/[bar]`
+### 15. Без маршрута `/arts/bar/[bar]` — DONE
 
 Не создавать `app/(tabs)/arts/bar/[bar].tsx` и не вешать deep link `mobile://arts/bar/<код>`. Deep link scheme `mobile` в [app.json](app.json) остаётся для других экранов. Этикетка открывает каталог через поиск, карточка — через существующий `arts/[artikul]`.
 
+Реализовано: в [app/(tabs)/arts](<app/(tabs)/arts>) только `index`, `dashboard`, `update`, `utils`, `[artikul]`; маршрута `bar/[bar]` и deep link `mobile://arts/bar/...` нет. Scheme `mobile` в [app.json](app.json) без изменений.
+
 Зачем: один путь «нашёл в списке → открыл карточку», без второго URL-контракта.
 
-### 16. Ноль, один и несколько — через список
+### 16. Ноль, один и несколько — через список — DONE
 
 Пустая выдача — empty из шага 4 и то же поле поиска. Один или несколько совпадений — грид каталога; человек сам открывает нужную карточку. Отдельный резолвер «молча открыть первый артикул по bar» не нужен.
 
+Реализовано: пустая выдача — [EmptyView](components/empty-view/EmptyView.tsx) в [ArtsGridView.tsx](modules/arts/components/lists/arts-grid/ArtsGridView.tsx); [SearchPanel](modules/arts/components/shared/search-panel/SearchPanel.tsx) остаётся в контейнере. Один/несколько — грид; авто-открытие первого совпадения по `bar` не добавлено.
+
 Зачем: повтор штрихкода у разных товаров не открывает чужую карточку без выбора.
 
-### 17. Ручной ввод = тот же `search` state
+### 17. Ручной ввод = тот же `search` state — DONE
 
 Любая строка в [SearchPanel](modules/arts/components/shared/search-panel/SearchPanel.tsx) (название, артикул, штрихкод) идёт в `search` владельца [ArtsFetcher](modules/arts/components/fetchers/arts-fetcher/ArtsFetcher.tsx). Ветки «распознали bar → `router.push`» нет.
 
+Реализовано: `search` / `setSearch` в [ArtsFetcher](modules/arts/components/fetchers/arts-fetcher/ArtsFetcher.tsx); [SearchPanel](modules/arts/components/shared/search-panel/SearchPanel.tsx) пишет туда же через `onSearchChange`. Ветки «распознали bar → `router.push`» нет.
+
 Зачем: кто вписал код руками и кто отсканировал, видят один и тот же список.
 
-### 18. Нормализация кода перед вставкой в поиск
+### 18. Нормализация кода перед вставкой в поиск — DONE
 
 Общая функция: trim, убрать пробелы и переносы. Вызывать при успехе скана (шаг 22), до `onSearchChange`. Маски артикула `^\d{8}$` и `^\d{4}-\d{4}$` в схемах заявки и позиции ([create-ask-form/schema.ts](modules/asks/components/forms/create-ask-form/schema.ts), [create-pos-form/schema.ts](modules/poses/components/forms/create-pos-form/schema.ts)) каталожный `search` не ограничивают.
+
+Реализовано: [normalize-bar.ts](modules/arts/logic/normalize-bar.ts) (`normalizeBar`: trim + удаление `\s`). Вызов при успехе скана — на шаге 22, до `onSearchChange`. Маски артикула из ask/pos схем каталожный `search` не ограничивают; на `SearchPanel.onChangeText` нормализация не повешена.
 
 Зачем: сканер и клавиатура присылают один код с разным мусором, а поиск не ломается на пробелах.
 

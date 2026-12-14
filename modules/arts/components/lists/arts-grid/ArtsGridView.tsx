@@ -1,8 +1,8 @@
+import { EmptyView } from "@/components/empty-view/EmptyView";
 import { ThemedFlatList, ThemedBox } from "@/components/themed";
-import { RefreshControl } from "react-native";
 import type { ArtDto } from "@/modules/arts/api/types/dto";
 import { ArtsGridCard } from "@/modules/arts/components/cards/arts-grid-card/ArtsGridCard";
-import { ThemedText } from "@/components/themed/themed-text";
+import { RefreshControl } from "react-native";
 
 interface ViewProps {
   arts: ArtDto[] | undefined;
@@ -21,11 +21,7 @@ export function ArtsGridView({
 }: ViewProps) {
   if (!arts || arts.length === 0) {
     return (
-      <ThemedBox className="flex-1 items-center justify-center py-8">
-        <ThemedText type="default" className="text-center">
-          Немає даних для відображення
-        </ThemedText>
-      </ThemedBox>
+      <EmptyView title="Нічого не знайдено" message="Спробуйте інший запит" />
     );
   }
 
