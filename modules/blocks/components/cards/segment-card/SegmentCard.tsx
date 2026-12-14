@@ -11,9 +11,10 @@ export function SegmentCard({ segment, blockId }: SegmentCardProps) {
   const router = useRouter();
 
   const handlePress = () => {
-    router.push(
-      `/(tabs)/warehouse/blocks/${blockId}/segments/${segment._id}` as any,
-    );
+    router.push({
+      pathname: "/(tabs)/warehouse/blocks/[id]/segments/[segId]",
+      params: { id: blockId, segId: segment._id },
+    });
   };
 
   const zoneTitles = segment.zones.map((zone) => zone.title).join(", ");

@@ -11,7 +11,10 @@ export function PalletLink({ pos }: PalletLinkProps) {
 
   const handlePress = () => {
     if (pos.pallet) {
-      router.push(`/(tabs)/warehouse/pallets/${pos.pallet}` as any);
+      router.push({
+        pathname: "/(tabs)/warehouse/pallets/[palletId]",
+        params: { palletId: pos.pallet },
+      });
     }
   };
 

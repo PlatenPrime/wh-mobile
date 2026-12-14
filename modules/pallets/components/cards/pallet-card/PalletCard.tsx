@@ -14,7 +14,10 @@ export function PalletCard({ pallet, rowId }: PalletCardProps) {
   const iconColor = useIconColor();
 
   const handlePress = () => {
-    router.push(`/(tabs)/warehouse/pallets/${pallet._id}` as any);
+    router.push({
+      pathname: "/(tabs)/warehouse/pallets/[palletId]",
+      params: { palletId: pallet._id },
+    });
   };
 
   const menu = <PalletCardMenu pallet={pallet} rowId={rowId} />;

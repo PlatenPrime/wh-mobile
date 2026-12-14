@@ -11,7 +11,10 @@ export function RowCard({ row }: RowCardProps) {
   const router = useRouter();
 
   const handlePress = () => {
-    router.push(`/(tabs)/warehouse/rows/${row._id}` as any);
+    router.push({
+      pathname: "/(tabs)/warehouse/rows/[rowId]",
+      params: { rowId: row._id },
+    });
   };
 
   return (

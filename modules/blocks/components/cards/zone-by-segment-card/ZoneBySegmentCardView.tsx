@@ -34,7 +34,10 @@ export function ZoneBySegmentCardView({
     if (onPress) {
       onPress();
     } else {
-      router.push(`/(tabs)/warehouse/zones/${zoneId}` as any);
+      router.push({
+        pathname: "/(tabs)/warehouse/zones/[id]",
+        params: { id: zoneId },
+      });
     }
   };
 

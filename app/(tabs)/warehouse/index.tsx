@@ -24,30 +24,26 @@ export default function WarehouseList() {
         title: "Ряди",
         icon: "view-list",
         iconColor: SemanticColors.iconColors.teal,
-        route: "rows",
+        href: "/(tabs)/warehouse/rows" as const,
         minRole: RoleType.USER,
       },
       {
         title: "Зони",
         icon: "location-on",
         iconColor: SemanticColors.iconColors.orange,
-        route: "zones",
+        href: "/(tabs)/warehouse/zones" as const,
         minRole: RoleType.ADMIN,
       },
       {
         title: "Блоки",
         icon: "view-module",
         iconColor: SemanticColors.iconColors.yellow,
-        route: "blocks",
+        href: "/(tabs)/warehouse/blocks" as const,
         minRole: RoleType.ADMIN,
       },
     ];
     return all.filter((item) => hasRole(item.minRole));
   }, [hasRole]);
-
-  const handleNavigation = (route: string) => {
-    router.push(`/(tabs)/warehouse/${route}` as any);
-  };
 
   return (
     <PageLayout title="Склад" useHeroGradient>
@@ -55,14 +51,14 @@ export default function WarehouseList() {
         <ThemedVStack className="gap-3 px-4 py-4">
           {navigationItems.map((item, index) => (
             <GlassCard
-              key={item.route}
+              key={item.href}
               entering={FadeInDown.springify()
                 .damping(20)
                 .stiffness(300)
                 .delay(index * 50)}
             >
               <ThemedPressable
-                onPress={() => handleNavigation(item.route)}
+                onPress={() => router.push(item.href)}
                 className="flex-row items-center rounded-xl p-5"
               >
                 <ThemedIcon

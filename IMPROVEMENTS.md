@@ -105,6 +105,8 @@ flowchart LR
 
 Переходы склада идут строкой с приведением, например `router.push(\`/(tabs)/warehouse/${route}\` as any)`в [app/(tabs)/warehouse/index.tsx](app/(tabs)/warehouse/index.tsx) и такой же приём в [modules/blocks/components/cards/zone-by-segment-card/ZoneBySegmentCardView.tsx](modules/blocks/components/cards/zone-by-segment-card/ZoneBySegmentCardView.tsx).`typedRoutes` в [app.json](app.json) уже включены.
 
+Реализовано: меню склада — литеральные `href`; динамические переходы (зоны, ряды, блоки, сегменты, паллеты) — `router.push({ pathname, params })` без `as any`.
+
 Зачем: маршрут `/(tabs)/warehouse/zones/[id]` сразу попадает в типы, и опечатка в пути ловится до сборки.
 
 ---

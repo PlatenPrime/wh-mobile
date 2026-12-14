@@ -11,7 +11,10 @@ export function ZoneCard({ zone }: ZoneCardProps) {
   const router = useRouter();
 
   const handlePress = () => {
-    router.push(`/(tabs)/warehouse/zones/${zone._id}` as any);
+    router.push({
+      pathname: "/(tabs)/warehouse/zones/[id]",
+      params: { id: zone._id },
+    });
   };
 
   return (

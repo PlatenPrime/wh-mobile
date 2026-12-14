@@ -10,7 +10,10 @@ export function BlockCard({ block }: BlockCardProps) {
   const router = useRouter();
 
   const handlePress = () => {
-    router.push(`/(tabs)/warehouse/blocks/${block._id}` as any);
+    router.push({
+      pathname: "/(tabs)/warehouse/blocks/[id]",
+      params: { id: block._id },
+    });
   };
 
   return (
