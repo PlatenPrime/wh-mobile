@@ -163,9 +163,11 @@ flowchart LR
 
 Зачем: сканер и клавиатура присылают один код с разным мусором, а поиск не ломается на пробелах.
 
-### 19. Разрешение камеры
+### 19. Разрешение камеры — DONE
 
 Подключить `expo-camera`. В [app.json](app.json) добавить плагин и тексты разрешения: зачем складу камера на iOS и Android. Разрешение спрашивать в момент открытия сканера, не на первом запуске приложения.
+
+Реализовано: `expo-camera` `~58.0.15`; плагин в [app.json](app.json) (`cameraPermission` UA, без mic, `barcodeScannerEnabled`); хук [use-camera-permission.ts](modules/arts/hooks/use-camera-permission.ts) — статус без автозапроса, `ensurePermission` / `requestPermission` для открытия сканера (шаг 20).
 
 Зачем: без записи в манифест сборка EAS не получит камеру, даже если экран написан.
 
