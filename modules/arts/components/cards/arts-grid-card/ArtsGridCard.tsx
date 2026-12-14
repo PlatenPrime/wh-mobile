@@ -33,6 +33,7 @@ export function ArtsGridCard({ art }: GridCardProps) {
     <ArtsGridCardView
       artikul={art.artikul}
       nameukr={nameukr}
+      bar={art.bar}
       onPress={handlePress}
       isModalVisible={isModalVisible}
       onImagePress={handleImagePress}
