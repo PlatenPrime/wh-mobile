@@ -171,27 +171,35 @@ flowchart LR
 
 Зачем: без записи в манифест сборка EAS не получит камеру, даже если экран написан.
 
-### 20. Экран сканера
+### 20. Экран сканера — DONE
 
 Полноэкранное превью, рамка зоны чтения, переключатель вспышки, haptic через уже подключённый `expo-haptics` (его использует [components/haptic-tab.tsx](components/haptic-tab.tsx)). По успешному чтению возвращает строку вызывающему и закрывается; в API сам не ходит. Повтор того же кода подряд не срабатывает второй раз, пока экран не закрыли. Закрытие возвращает на каталог с полем поиска.
 
+Реализовано: полноэкранный `Modal` [BarcodeScanner](modules/arts/components/barcode-scanner/BarcodeScanner.tsx) — `CameraView`, рамка, `enableTorch`, `Haptics.notificationAsync(Success)`. Успех отдаёт сырую строку в `onScan` и закрывается; API и `router` сканер не вызывает. Повтор того же `data` глушит [shouldAcceptScan](modules/arts/logic/should-accept-scan.ts), пока модалку не закрыли.
+
 Зачем: на складе сканируют сериями, и двойное срабатывание не должно дважды дёргать поиск.
 
-### 21. Форматы этикеток по образцам
+### 21. Форматы этикеток по образцам — DONE
 
 Зафиксировать список форматов по реальным этикеткам товара, минимум EAN-13, EAN-8 и Code 128. QR включать только если в него кладут значение `Art.bar`, а не ссылку на сайт. Список хранить рядом со сканером, не размазывать по экранам.
 
+Реализовано: [barcode-scan-formats.ts](modules/arts/components/barcode-scanner/barcode-scan-formats.ts) — `ean13`, `ean8`, `code128`. QR нет: образцов, где в QR лежит `Art.bar`, нет. Список читает только сканер.
+
 Зачем: сканер, который читает всё подряд, принимает штрихкод полки и штрихкод коробки за товар.
 
-### 22. Скан вставляет код в поле поиска
+### 22. Скан вставляет код в поле поиска — DONE
 
 Успешное чтение: нормализация (шаг 18) → `onSearchChange(normalized)` у [SearchPanel](modules/arts/components/shared/search-panel/SearchPanel.tsx) / [ArtsFetcher](modules/arts/components/fetchers/arts-fetcher/ArtsFetcher.tsx). Не `router.push` и не отдельный API-вызов из сканера.
 
+Реализовано: [ArtsContainerView](modules/arts/components/containers/arts-container/ArtsContainerView.tsx) на `onScan` вызывает `normalizeBar`, затем `onSearchChange`. Пустая строка после нормализации поиск не меняет. `router.push` и отдельного запроса из сканера нет.
+
 Зачем: баг «что делать с кодом» чинится в одном месте — в том же state, что и ручной ввод.
 
-### 23. Одна кнопка-иконка камеры у поиска артикулов
+### 23. Одна кнопка-иконка камеры у поиска артикулов — DONE
 
 Иконка камеры рядом с [SearchPanel](modules/arts/components/shared/search-panel/SearchPanel.tsx) на экране артикулов. В этой серии **не** добавлять кнопки на главную ([QuickAccessPanel](components/shared/quick-access-panel/QuickAccessPanel.tsx)) и в формы заявки/позиции.
+
+Реализовано: иконка только в [ArtsContainerView](modules/arts/components/containers/arts-container/ArtsContainerView.tsx), справа от поиска. Нажатие зовёт `ensurePermission` из [use-camera-permission.ts](modules/arts/hooks/use-camera-permission.ts); без доступа модалка не открывается, показывается «Немає доступу до камери». В `SearchPanel` кнопку не клали — панель общая с зонами.
 
 Зачем: сканируют из каталога в то же поле, куда печатают; без второго и третьего входа с другим поведением.
 

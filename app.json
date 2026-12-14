@@ -22,7 +22,7 @@
       "versionCode": 230
     },
     "web": {
-      "output": "static",
+      "output": "single",
       "favicon": "./assets/images/logo-btw.png"
     },
     "plugins": [

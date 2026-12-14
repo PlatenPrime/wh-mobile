@@ -1,0 +1,146 @@
+import { CameraView, type BarcodeScanningResult } from "expo-camera";
+import * as Haptics from "expo-haptics";
+import { useCallback, useRef, useState } from "react";
+import { Modal, Pressable, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { ThemedIcon } from "@/components/themed";
+import { ThemedText } from "@/components/themed/themed-text";
+import { SemanticColors } from "@/constants/theme";
+import { BARCODE_SCANNER_SETTINGS } from "@/modules/arts/components/barcode-scanner/barcode-scan-formats";
+import { shouldAcceptScan } from "@/modules/arts/logic/should-accept-scan";
+
+interface BarcodeScannerProps {
+  visible: boolean;
+  onClose: () => void;
+  /** Raw barcode payload. Caller normalizes and writes search. */
+  onScan: (raw: string) => void;
+}
+
+interface ScannerSessionProps {
+  onClose: () => void;
+  onScan: (raw: string) => void;
+}
+
+/**
+ * Full-screen barcode preview. Returns one raw string to the caller and does not call the API.
+ * The same payload is ignored until the modal closes.
+ */
+export function BarcodeScanner({
+  visible,
+  onClose,
+  onScan,
+}: BarcodeScannerProps) {
+  return (
+    <Modal
+      visible={visible}
+      animationType="slide"
+      onRequestClose={onClose}
+      statusBarTranslucent
+    >
+      {visible ? <ScannerSession onClose={onClose} onScan={onScan} /> : null}
+    </Modal>
+  );
+}
+
+function ScannerSession({ onClose, onScan }: ScannerSessionProps) {
+  const insets = useSafeAreaInsets();
+  const [isTorchEnabled, setIsTorchEnabled] = useState(false);
+  const [mountError, setMountError] = useState<string | null>(null);
+  const lastAcceptedRef = useRef<string | null>(null);
+  const hasDeliveredRef = useRef(false);
+
+  const handleBarcodeScanned = useCallback(
+    (result: BarcodeScanningResult) => {
+      if (hasDeliveredRef.current) {
+        return;
+      }
+
+      if (!shouldAcceptScan(lastAcceptedRef.current, result.data)) {
+        return;
+      }
+
+      lastAcceptedRef.current = result.data;
+      hasDeliveredRef.current = true;
+      void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+      onScan(result.data);
+    },
+    [onScan],
+  );
+
+  const handleToggleTorch = useCallback(() => {
+    setIsTorchEnabled((current) => !current);
+  }, []);
+
+  const handleMountError = useCallback(() => {
+    setMountError("Не вдалося відкрити камеру");
+  }, []);
+
+  return (
+    <View className="flex-1 bg-black">
+      {mountError ? (
+        <View className="flex-1 items-center justify-center px-6">
+          <ThemedText className="text-center text-white">
+            {mountError}
+          </ThemedText>
+        </View>
+      ) : (
+        <CameraView
+          style={{ flex: 1 }}
+          facing="back"
+          enableTorch={isTorchEnabled}
+          barcodeScannerSettings={BARCODE_SCANNER_SETTINGS}
+          onBarcodeScanned={handleBarcodeScanned}
+          onMountError={handleMountError}
+        />
+      )}
+
+      <View
+        pointerEvents="box-none"
+        className="absolute inset-0"
+        style={{ paddingTop: insets.top, paddingBottom: insets.bottom }}
+      >
+        <View className="flex-row items-center justify-between px-3 py-2">
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Закрити сканер"
+            onPress={onClose}
+            className="h-12 w-12 items-center justify-center rounded-full"
+            style={{ backgroundColor: SemanticColors.shadow.backdrop }}
+          >
+            <ThemedIcon
+              family="MaterialIcons"
+              name="close"
+              size={26}
+              lightColor={SemanticColors.white}
+              darkColor={SemanticColors.white}
+            />
+          </Pressable>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={
+              isTorchEnabled ? "Вимкнути спалах" : "Увімкнути спалах"
+            }
+            onPress={handleToggleTorch}
+            className="h-12 w-12 items-center justify-center rounded-full"
+            style={{ backgroundColor: SemanticColors.shadow.backdrop }}
+          >
+            <ThemedIcon
+              family="MaterialIcons"
+              name={isTorchEnabled ? "flash-on" : "flash-off"}
+              size={26}
+              lightColor={SemanticColors.white}
+              darkColor={SemanticColors.white}
+            />
+          </Pressable>
+        </View>
+
+        <View
+          pointerEvents="none"
+          className="flex-1 items-center justify-center"
+        >
+          <View className="h-44 w-4/5 rounded-2xl border-2 border-white" />
+        </View>
+      </View>
+    </View>
+  );
+}
