@@ -17,40 +17,40 @@
 
 ### Основные технологии
 
-- **Expo** (~54.0.33) - фреймворк для разработки React Native приложений
-- **React Native** (0.81.5) - кроссплатформенная разработка
-- **TypeScript** (5.9.2) - типизация кода
-- **Expo Router** (~6.0.23) - file-based routing для навигации
+- **Expo** (~58.1.2) - фреймворк для разработки React Native приложений
+- **React Native** (0.88.2) - кроссплатформенная разработка
+- **TypeScript** (~6.0.3) - типизация кода
+- **Expo Router** (~58.0.35) - file-based routing для навигации
 
 ### Ключевые библиотеки
 
 #### Управление состоянием и данными
 
-- **@tanstack/react-query** (^5.87.4) - управление серверным состоянием, кеширование, синхронизация
-- **React Hook Form** (^7.60.0) - управление формами
-- **Zod** (^3.25.75) - валидация схем и типизация
+- **@tanstack/react-query** (^5.108.6) - управление серверным состоянием, кеширование, синхронизация
+- **React Hook Form** (^7.93.0) - управление формами
+- **Zod** (^4.6.7) - валидация схем и типизация
 
 #### UI и стилизация
 
-- **NativeWind** (^4.1.23) - Tailwind CSS для React Native
+- **NativeWind** (^4.2.7) - Tailwind CSS для React Native
 - **@/components/themed** - themed UI-компоненты проекта
-- **@expo/vector-icons** (^15.0.3) - иконки
+- **@expo/vector-icons** (^15.1.1) - иконки
 
 #### Навигация
 
-- **@react-navigation/native** (^7.1.8) - навигация
-- **@react-navigation/bottom-tabs** (^7.4.0) - табы
+- **@react-navigation/native** (^7.5.3) - навигация
+- **@react-navigation/bottom-tabs** (^7.22.1) - табы
 
 #### Анимации и жесты
 
-- **react-native-reanimated** (~4.1.0) - анимации
-- **react-native-gesture-handler** (~2.28.0) - обработка жестов
-- **react-native-worklets** (^0.5.1) - worklets для Reanimated 4
+- **react-native-reanimated** (4.8.1) - анимации
+- **react-native-gesture-handler** (~3.5.1) - обработка жестов
+- **react-native-worklets** (0.14.1) - worklets для Reanimated 4
 
 #### Безопасность и хранение
 
-- **expo-secure-store** (~15.0.8) - безопасное хранение токенов
-- **@react-native-async-storage/async-storage** (^2.1.0) - локальное хранилище
+- **expo-secure-store** (~58.0.4) - безопасное хранение токенов
+- **@react-native-async-storage/async-storage** (3.1.1) - локальное хранилище
 
 ---
 
@@ -93,7 +93,7 @@ modules/
 - `components/` - общие компоненты приложения
   - `layout/` - компоненты макета (header, sidebar, page-layout)
   - `shared/` - переиспользуемые компоненты
-  - `ui/` - базовые UI компоненты (Gluestack UI)
+  - `themed/` - базовые UI-компоненты с поддержкой темы (`Themed*`)
 - `modules/` - функциональные модули
 - `providers/` - провайдеры контекста (Theme, Auth, Query)
 - `constants/` - глобальные константы
@@ -427,19 +427,20 @@ const onSubmit = async (data: UpdateArtLimitFormData) => {
 
 ```typescript
 import { useThemeColors } from "@/hooks/use-theme-colors";
+import { ThemedBox, ThemedText } from "@/components/themed";
 
 function MyComponent() {
   const { card, dialog, text, error } = useThemeColors();
 
   return (
-    <Box
+    <ThemedBox
       style={{
         backgroundColor: card.bg,
         borderColor: card.border,
       }}
     >
-      <Text style={{ color: text.primary }}>Текст</Text>
-    </Box>
+      <ThemedText style={{ color: text.primary }}>Текст</ThemedText>
+    </ThemedBox>
   );
 }
 ```
@@ -456,11 +457,11 @@ function MyComponent() {
 - `switch.track`, `switch.thumb` - цвета для Switch
 - `static.*` - статические цвета (не зависят от темы)
 
-##### Компонент `Card`
+##### Компонент `ThemedCard`
 
 **Назначение**: Базовый компонент карточки с автоматической поддержкой темы
 
-**Расположение**: `components/ui/card/`
+**Расположение**: `components/themed/themed-card.tsx`
 
 **Варианты**:
 
@@ -521,13 +522,13 @@ function MyComponent() {
   // Или использование готовой функции
   const cardStyles = createCardStyles(card.bg, card.border, { padding: 16 });
 
-  return <Box style={combined}>...</Box>;
+  return <ThemedBox style={combined}>...</ThemedBox>;
 }
 ```
 
 #### Принципы использования темы
 
-##### Для базовых компонентов (Card, Button)
+##### Для базовых компонентов (ThemedCard, ThemedButton)
 
 Используй готовые компоненты с поддержкой темы из коробки:
 
@@ -545,13 +546,13 @@ import { ThemedCard, ThemedButton } from '@/components/themed';
 Используй `className` и `style` для дополнительной кастомизации:
 
 ```typescript
-<Card
+<ThemedCard
   variant="outlined"
   className="p-4 rounded-xl" // Дополнительные Tailwind классы
   style={{ margin: 8 }} // Дополнительные inline стили
 >
   ...
-</Card>
+</ThemedCard>
 ```
 
 ##### Для специфичных случаев
@@ -600,12 +601,12 @@ function PosCardView() {
     theme === "light" ? SemanticColors.card.border.light : undefined;
 
   return (
-    <Box
+    <ThemedBox
       className="p-2 rounded-lg border"
       style={{ backgroundColor: bgColor, borderColor: borderColor }}
     >
       ...
-    </Box>
+    </ThemedBox>
   );
 }
 ```
@@ -626,11 +627,17 @@ function PosCardView() {
 
 #### Themed компоненты
 
-Используй готовые компоненты для автоматической поддержки темы:
+Используй готовые компоненты из `@/components/themed` для автоматической поддержки темы:
 
-- `ThemedView` - View с поддержкой темы
-- `ThemedText` - Text с поддержкой темы
-- `Card` - карточка с поддержкой темы
+- `ThemedBox`, `ThemedView` — контейнеры
+- `ThemedText` — текст
+- `ThemedCard` — карточка
+- `ThemedButton`, `ThemedPressable` — действия
+- `ThemedInput`, `ThemedSwitch` — ввод
+- `ThemedHStack`, `ThemedVStack` — раскладка
+- `ThemedFlatList`, `ThemedScrollView` — списки и скролл
+- `ThemedModal`, `ThemedSpinner` — оверлеи и загрузка
+- `ThemedIcon`, `ThemedIconSymbol` — иконки
 
 ```typescript
 import { ThemedView, ThemedText, ThemedCard } from "@/components/themed";
@@ -654,7 +661,7 @@ import { ThemedView, ThemedText, ThemedCard } from "@/components/themed";
 
 ### Импорты
 
-**Правило**: Используй абсолютные импорты от директории `src` (которая в проекте является корнем `mobile/`)
+**Правило**: Используй абсолютные импорты от корня репозитория
 
 **Формат**: `@/path/to/file`
 
@@ -1115,7 +1122,7 @@ Managed workflow + EAS. Package: `com.platenprime.btwmobile`. Версии в `a
 
 ### Требования
 
-- Node.js ≥ 20.19.x
+- Node.js ≥ 22
 - EAS CLI (`npm i -g eas-cli` или `npx eas-cli`)
 - Логин: `eas login`, проект уже привязан (`extra.eas.projectId` в `app.json`)
 
@@ -1124,13 +1131,12 @@ Managed workflow + EAS. Package: `com.platenprime.btwmobile`. Версии в `a
 1. Bump в `app.json`: `expo.version` и `android.versionCode` (versionCode только вверх)
 2. Синхронизируй `package.json` → `version`
 3. Иконки/splash — PNG (`assets/images/icon.png`, `android-icon-*.png`, `splash-icon.png`)
-4. Выровняй deps под SDK 54:
+4. Выровняй deps под SDK 58:
 
 ```bash
-cd mobile
-npm install
-npx expo-doctor
-npx expo install --fix
+  npm install
+  npx expo-doctor
+  npx expo install --fix
 ```
 
 ### Сборка
@@ -1149,7 +1155,7 @@ Profiles: `preview` → APK, `production` → `app-bundle` (см. `eas.json`).
 
 AAB из EAS → Google Play Console (ручная загрузка) или `eas submit --platform android --profile production` после настройки credentials.
 
-SDK 54 по умолчанию target/compile **API 36** — соответствует требованиям Play (с 31 авг 2026).
+SDK 58 по умолчанию target/compile **API 36** — соответствует требованиям Play (с 31 авг 2026).
 
 ---
 
@@ -1186,17 +1192,9 @@ SDK 54 по умолчанию target/compile **API 36** — соответст�
 
 ## Типичные ошибки и их решения
 
-### Ошибка: "Cannot read property 'displayName' of undefined" при использовании компонента Skeleton
+### Скелетоны загрузки
 
-**Проблема**: При использовании компонента `Skeleton` из `@/components/ui` возникает ошибка:
-
-```
-TypeError: Cannot read property 'displayName' of undefined
-```
-
-**Причина**: Компонент `Skeleton` из UI библиотеки не имеет свойства `displayName`, что вызывает проблему с `react-native-css-interop` при попытке обернуть компонент.
-
-**Решение**: **НЕ используй компонент `Skeleton`**. Вместо этого используй компонент `Box` с инлайн стилями и классом `bg-secondary-300` для создания скелетонов.
+В проекте нет компонента `Skeleton`. Для состояний загрузки используй `ThemedBox` с инлайн размерами и классом `bg-secondary-300`.
 
 **Правильный подход**:
 
@@ -1208,11 +1206,20 @@ export function MyCardSkeleton() {
   return (
     <ThemedBox className="p-4 rounded-lg border border-outline-50 bg-background-0">
       <ThemedBox className="gap-2">
-        <ThemedBox className="rounded bg-secondary-300" style={{ height: 24, width: "75%" }} />
+        <ThemedBox
+          className="rounded bg-secondary-300"
+          style={{ height: 24, width: "75%" }}
+        />
         <ThemedBox className="gap-1">
-          <ThemedBox className="rounded bg-secondary-300" style={{ height: 16, width: "100%" }} />
+          <ThemedBox
+            className="rounded bg-secondary-300"
+            style={{ height: 16, width: "100%" }}
+          />
           <ThemedBox className="h-px bg-outline-200 my-1" />
-          <ThemedBox className="rounded bg-secondary-300" style={{ height: 16, width: "100%" }} />
+          <ThemedBox
+            className="rounded bg-secondary-300"
+            style={{ height: 16, width: "100%" }}
+          />
         </ThemedBox>
       </ThemedBox>
     </ThemedBox>
@@ -1220,41 +1227,20 @@ export function MyCardSkeleton() {
 }
 ```
 
-**Неправильный подход**:
+**Примеры**:
 
-```typescript
-// ❌ НЕПРАВИЛЬНО - не используй компонент Skeleton
-import { ThemedBox } from "@/components/themed";
-// ❌ НЕ импортируй Skeleton - его не существует в проекте
+- `modules/pallets/components/cards/pallet-card/PalletCardSkeleton.tsx`
+- `modules/defs/components/cards/def-card/DefCardSkeleton.tsx`
+- `modules/arts/components/cards/art-detail-card/ArtDetailCardSkeleton.tsx`
 
-export function MyCardSkeleton() {
-  return (
-    <ThemedBox className="p-4 rounded-lg border border-outline-50 bg-background-0">
-      {/* ❌ НЕ используй Skeleton - это вызовет ошибку */}
-    </ThemedBox>
-  );
-}
-```
+**Правила**:
 
-**Примеры правильной реализации**:
-
-Смотри примеры в существующих модулях:
-
-- `mobile/modules/pallets/components/cards/pallet-card/PalletCardSkeleton.tsx`
-- `mobile/modules/defs/components/cards/def-card/DefCardSkeleton.tsx`
-- `mobile/modules/arts/components/cards/art-detail-card/ArtDetailCardSkeleton.tsx`
-
-**Правила для скелетонов**:
-
-1. ✅ Используй `ThemedBox` компонент с инлайн стилями
+1. ✅ Используй `ThemedBox` с инлайн стилями для размеров
 2. ✅ Используй класс `bg-secondary-300` для цвета скелетона
 3. ✅ Используй класс `rounded` для закругления углов
-4. ✅ Задавай размеры через инлайн стили: `style={{ height: 24, width: "75%" }}`
-5. ❌ НЕ используй компонент `Skeleton` из `@/components/ui` (его не существует)
-6. ❌ НЕ используй Tailwind классы для размеров скелетона (например, `h-6`, `w-3/4`)
-
-**Почему это важно**: Эта ошибка может привести к краху приложения при рендеринге скелетонов во время загрузки данных. Всегда используй `ThemedBox` с инлайн стилями для создания скелетонов.
+4. ❌ НЕ импортируй несуществующий `Skeleton`
+5. ❌ НЕ задавай размеры скелетона только Tailwind-классами (`h-6`, `w-3/4`)
 
 ---
 
-_Последнее обновление: 2025-01-27_
+_Последнее обновление: 2026-12-14_

@@ -50,7 +50,7 @@ const textStyle = tva({
   },
 });
 
-// Map type to Tailwind classes with gluestack theme tokens
+// Map type to Tailwind classes with theme tokens
 const typeClasses = {
   default: "text-base leading-6 text-typography-900",
   defaultSemiBold: "text-base leading-6 font-semibold text-typography-900",

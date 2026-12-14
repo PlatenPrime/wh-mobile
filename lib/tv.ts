@@ -1,6 +1,5 @@
 /**
  * Утилита для создания вариантов стилей на основе tailwind-variants
- * Заменяет tva из @gluestack-ui/utils/nativewind-utils
  */
 import { Platform } from "react-native";
 import { tv, type VariantProps as TVVariantProps } from "tailwind-variants";
@@ -26,7 +25,7 @@ type ExtendedTVParams = {
 
 /**
  * Создает функцию для генерации классов с вариантами
- * API совместим с tva из gluestack-ui с поддержкой parentVariants
+ * Поддерживает parentVariants поверх tailwind-variants
  */
 export function tva(config: ExtendedTVConfig): any {
   const { parentVariants, parentCompoundVariants, ...tvConfig } = config;
@@ -76,12 +75,11 @@ export function tva(config: ExtendedTVConfig): any {
 }
 
 /**
- * Экспорт типа для вариантов (совместимость с gluestack-ui)
+ * Экспорт типа для вариантов tailwind-variants
  */
 export type VariantProps<T extends (...args: any) => any> = TVVariantProps<T>;
 
 /**
  * Проверка, является ли платформа вебом
- * Заменяет isWeb из @gluestack-ui/utils/nativewind-utils
  */
 export const isWeb = Platform.OS === "web";

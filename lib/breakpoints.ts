@@ -29,7 +29,6 @@ export const getCurrentBreakpoint = (width: number): BreakpointKey => {
 
 /**
  * Получает значение для текущего breakpoint из объекта значений
- * Заменяет getBreakPointValue из @gluestack-ui/utils/hooks
  */
 export const getBreakPointValue = <T>(
   values: Partial<Record<BreakpointKey, T>> | T,
@@ -72,7 +71,6 @@ export const getBreakPointValue = <T>(
 
 /**
  * Хук для получения значения breakpoint на основе текущего размера экрана
- * Заменяет useBreakpointValue из @gluestack-ui/utils/hooks
  */
 export const useBreakpointValue = <T>(
   values: Partial<Record<BreakpointKey, T>> | T,

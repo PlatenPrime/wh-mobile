@@ -356,7 +356,7 @@ FormDialog
 
 - **Overlay**: плавное появление/исчезновение (fade)
 - **Контент**: плавное появление с небольшим масштабированием (zoom-in/out)
-- Используется нативный `animationType="fade"` для RNModal или встроенные анимации Gluestack Modal
+- Используется нативный `animationType="fade"` для RNModal / `ThemedModal`
 
 ## Темная/светлая тема
 

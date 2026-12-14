@@ -93,9 +93,11 @@ flowchart LR
 
 Зачем: разбор сбоев на смене не превращает JWT в текст в логе устройства.
 
-### 11. Починить руководство под фактический стек
+### 11. Починить руководство под фактический стек — DONE
 
-[doc/DEVELOPMENT_GUIDE.md](doc/DEVELOPMENT_GUIDE.md) пишет Expo ~54, React Native 0.81 и Expo Router ~6. [package.json](package.json) — Expo ~58.1, React Native 0.88, Expo Router ~58. В гайде ещё упомянут Gluestack, рабочий UI — каталог `components/themed`.
+[doc/DEVELOPMENT_GUIDE.md](doc/DEVELOPMENT_GUIDE.md) писал Expo ~54, React Native 0.81 и Expo Router ~6. [package.json](package.json) — Expo ~58.1, React Native 0.88, Expo Router ~58. Рабочий UI — каталог `components/themed`.
+
+Реализовано: в [doc/DEVELOPMENT_GUIDE.md](doc/DEVELOPMENT_GUIDE.md) пины стека сверены с [package.json](package.json) (Expo ~58 / RN 0.88 / Router ~58 и deps); устаревшие ссылки на `components/ui` заменены на `components/themed`; Android-секция — SDK 58 и Node ≥ 22.
 
 Зачем: следующий шаг карты не реализуют по устаревшей инструкции.
 
@@ -471,7 +473,7 @@ Scheme `mobile` из [app.json](app.json): карточка артикула, п
 
 ### 69. Один набор цветовых токенов
 
-Свести цвета к [constants/theme](constants/theme) (`SemanticColors`) и классам NativeWind. Гайд ещё описывает Gluestack и старые версии библиотек — это закрывает шаг 11. Новые экраны, включая сканер, не вводят третий источник цвета.
+Свести цвета к [constants/theme](constants/theme) (`SemanticColors`) и классам NativeWind. Устаревшие версии в гайде закрывает шаг 11. Новые экраны, включая сканер, не вводят третий источник цвета.
 
 Зачем: тёмная тема и подсветка ошибки правятся в одном месте.
 
