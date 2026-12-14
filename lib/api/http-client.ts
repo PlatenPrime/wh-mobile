@@ -2,6 +2,7 @@ import { SERVER_URL } from "@/constants/server";
 import { getItem } from "@/modules/auth/utils/storage";
 
 import { ApiError } from "./api-error";
+import { logApiError } from "./api-error-journal";
 import { parseResponseBody } from "./parse-response-body";
 
 export type ApiAuth = "optional" | "none" | { token: string };
@@ -186,16 +187,20 @@ export async function apiRequest<T>(
       if (res.status === 401 && auth !== "none") {
         notifyUnauthorized();
       }
-      throw new ApiError(
-        res.status,
-        readErrorMessage(data, errorMessage),
-        data,
-      );
+      const message = readErrorMessage(data, errorMessage);
+      logApiError({ method, path, status: res.status, message });
+      throw new ApiError(res.status, message, data);
     }
 
     return data as T;
   } catch (error) {
     if (combined.timedOut()) {
+      logApiError({
+        method,
+        path,
+        status: 408,
+        message: timeoutMessage,
+      });
       throw new ApiError(408, timeoutMessage);
     }
     if (error instanceof ApiError) {
@@ -203,10 +208,10 @@ export async function apiRequest<T>(
     }
     // Normalize transport failures so UI can classify offline vs HTTP errors.
     if (isLikelyNetworkFailure(error)) {
-      throw new ApiError(
-        0,
-        "Немає з'єднання з мережею. Перевірте інтернет і спробуйте ще раз.",
-      );
+      const message =
+        "Немає з'єднання з мережею. Перевірте інтернет і спробуйте ще раз.";
+      logApiError({ method, path, status: 0, message });
+      throw new ApiError(0, message);
     }
     throw error;
   } finally {

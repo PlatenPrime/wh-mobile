@@ -14,6 +14,7 @@ https://btw-wh-s.up.railway.app/api/
 
 - Общий клиент: `apiRequest` в `lib/api/http-client.ts` (native `fetch`, без axios).
 - Ошибки: `ApiError` (`lib/api/api-error.ts`) с `status`, `message`, опционально `body` / `code`.
+- Журнал сбоев: `logApiError` (`lib/api/api-error-journal.ts`) пишет только method / path / status / message — без `Authorization` и без тела login.
 - Классификация для UI: `classifyApiError` (`lib/api/classify-api-error.ts`) → `forbidden` / `not_found` / `network` / `server` / `timeout` / `unauthorized` / `unknown`.
 - Сетевые сбои `fetch` нормализуются в `ApiError` со `status: 0`.
 - Auth: по умолчанию Bearer из SecureStore если токен есть; `auth: "none"` для login/register; `auth: { token }` для `getMe` / `updateUser`.

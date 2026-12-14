@@ -85,9 +85,11 @@ flowchart LR
 
 Зачем: поиск по штрихкоду не висит молча, пока человек уже сканирует следующую этикетку.
 
-### 10. Журнал ошибок без токена
+### 10. Журнал ошибок без токена — DONE
 
 Логировать метод, путь, статус и сообщение. Заголовок `Authorization` и тело login туда не попадают. Токен лежит в SecureStore, см. [modules/auth/utils/token.ts](modules/auth/utils/token.ts) и обзор в [doc/backend/overview.md](doc/backend/overview.md).
+
+Реализовано: `logApiError` в [lib/api/api-error-journal.ts](lib/api/api-error-journal.ts) (allowlist `method` / `path` / `status` / `message`); вызов из [lib/api/http-client.ts](lib/api/http-client.ts) перед throw HTTP / timeout / network.
 
 Зачем: разбор сбоев на смене не превращает JWT в текст в логе устройства.
 
