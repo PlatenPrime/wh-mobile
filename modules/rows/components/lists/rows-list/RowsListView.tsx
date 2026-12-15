@@ -1,8 +1,12 @@
 import { ThemedFlatList, ThemedBox } from "@/components/themed";
-import { RefreshControl } from "react-native";
+import { ThemedText } from "@/components/themed/themed-text";
+import { usePersistedScroll } from "@/hooks/use-persisted-scroll";
 import type { RowDto } from "@/modules/rows/api/types/dto";
 import { RowCard } from "@/modules/rows/components/cards/row-card/RowCard";
-import { ThemedText } from "@/components/themed/themed-text";
+import type { ElementRef } from "react";
+import { FlatList, RefreshControl } from "react-native";
+
+const ROWS_SCROLL_KEY = "warehouse:rows";
 
 interface RowsListViewProps {
   rows: RowDto[] | undefined;
@@ -15,6 +19,9 @@ export function RowsListView({
   refreshing = false,
   onRefresh,
 }: RowsListViewProps) {
+  const { listRef, onScroll, scrollEventThrottle } =
+    usePersistedScroll<ElementRef<typeof FlatList<RowDto>>>(ROWS_SCROLL_KEY);
+
   if (!rows || rows.length === 0) {
     return (
       <ThemedBox className="flex-1 items-center justify-center py-8">
@@ -27,6 +34,7 @@ export function RowsListView({
 
   return (
     <ThemedFlatList
+      ref={listRef}
       data={rows}
       renderItem={({ item }) => (
         <ThemedBox className="mb-2">
@@ -35,6 +43,8 @@ export function RowsListView({
       )}
       keyExtractor={(item) => item._id}
       contentContainerClassName="p-2"
+      onScroll={onScroll}
+      scrollEventThrottle={scrollEventThrottle}
       showsVerticalScrollIndicator={false}
       refreshControl={
         onRefresh ? (

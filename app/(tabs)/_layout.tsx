@@ -1,5 +1,4 @@
 import { HapticTab } from "@/components/haptic-tab";
-import { useSidebar } from "@/components/layout/sidebar/SidebarProvider";
 import { ThemedIcon } from "@/components/themed";
 import { SemanticColors } from "@/constants/theme";
 import { useTabPressHandler } from "@/hooks/use-tab-press-handler";
@@ -10,7 +9,6 @@ import React from "react";
 import { Platform } from "react-native";
 
 export default function TabLayout() {
-  const { isOpen } = useSidebar();
   const { resolvedTheme } = useTheme();
   const themeMode = resolvedTheme === "dark" ? "dark" : "light";
 
@@ -19,7 +17,7 @@ export default function TabLayout() {
   const handleWarehouseTabPress = useTabPressHandler("warehouse");
   const handleRefilingTabPress = useTabPressHandler("refiling");
 
-  const baseTabBarStyle = Platform.select({
+  const tabBarStyle = Platform.select({
     ios: {
       position: "absolute" as const,
       backgroundColor: SemanticColors.card.bg[themeMode],
@@ -28,10 +26,6 @@ export default function TabLayout() {
       backgroundColor: SemanticColors.card.bg[themeMode],
     },
   });
-
-  const tabBarStyle = isOpen
-    ? { ...baseTabBarStyle, height: 0, overflow: "hidden" as const }
-    : baseTabBarStyle;
 
   return (
     <ProtectedRoute>

@@ -108,6 +108,7 @@ export function ArtsContainerView({
       </View>
       <ArtsGrid
         arts={data}
+        search={search}
         onEndReached={onEndReached}
         refreshing={refreshing}
         onRefresh={onRefresh}

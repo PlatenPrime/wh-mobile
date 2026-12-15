@@ -1,5 +1,14 @@
-import { type FlatListProps } from "react-native";
-import { FlatList } from "react-native";
+import {
+  FlatList,
+  type FlatListProps,
+  type FlatList as FlatListType,
+} from "react-native";
+import {
+  forwardRef,
+  type ForwardedRef,
+  type ReactElement,
+  type Ref,
+} from "react";
 
 import { useTheme } from "@/providers/theme-provider";
 import { tva, type VariantProps } from "@/lib/tv";
@@ -18,13 +27,16 @@ export type ThemedFlatListProps<ItemT> = FlatListProps<ItemT> &
 
 export { flatListStyle };
 
-export function ThemedFlatList<ItemT = any>({
-  style,
-  lightColor,
-  darkColor,
-  className,
-  ...otherProps
-}: ThemedFlatListProps<ItemT>) {
+function ThemedFlatListInner<ItemT = unknown>(
+  {
+    style,
+    lightColor,
+    darkColor,
+    className,
+    ...otherProps
+  }: ThemedFlatListProps<ItemT>,
+  ref: ForwardedRef<FlatListType<ItemT>>,
+) {
   const { resolvedTheme } = useTheme();
   const isDark = resolvedTheme === "dark";
 
@@ -40,9 +52,18 @@ export function ThemedFlatList<ItemT = any>({
 
   return (
     <FlatList
+      ref={ref}
       className={cn(flatListStyle(), className)}
       style={customStyle ? [customStyle, style] : style}
       {...otherProps}
     />
   );
 }
+
+export const ThemedFlatList = forwardRef(ThemedFlatListInner) as <
+  ItemT = unknown,
+>(
+  props: ThemedFlatListProps<ItemT> & {
+    ref?: Ref<FlatListType<ItemT>>;
+  },
+) => ReactElement | null;

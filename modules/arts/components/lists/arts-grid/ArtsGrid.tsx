@@ -3,6 +3,7 @@ import { ArtsGridView } from "./ArtsGridView";
 
 interface GridProps {
   arts: ArtDto[] | undefined;
+  search?: string;
   onEndReached?: () => void;
   onEndReachedThreshold?: number;
   refreshing?: boolean;
@@ -11,6 +12,7 @@ interface GridProps {
 
 export function ArtsGrid({
   arts,
+  search,
   onEndReached,
   onEndReachedThreshold,
   refreshing,
@@ -19,6 +21,7 @@ export function ArtsGrid({
   return (
     <ArtsGridView
       arts={arts}
+      search={search}
       onEndReached={onEndReached}
       onEndReachedThreshold={onEndReachedThreshold}
       refreshing={refreshing}

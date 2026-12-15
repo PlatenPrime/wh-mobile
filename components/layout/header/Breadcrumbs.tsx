@@ -18,7 +18,8 @@ export function Breadcrumbs({ items }: BreadcrumbsProps) {
   }
 
   const navigate = (href: Href) => {
-    router.push(href);
+    // Prefer dismissTo so ancestor list screens stay mounted and keep scroll.
+    router.dismissTo(href);
   };
 
   return (

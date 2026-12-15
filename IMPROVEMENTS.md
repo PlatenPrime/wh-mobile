@@ -239,15 +239,17 @@ Scheme `mobile` из [app.json](app.json): карточка артикула, п
 
 Зачем: новое действие не плодит ещё один способ повесить иконку в шапку.
 
-### 32. Sidebar перекрывает tab bar, а не схлопывает его
+### 32. Sidebar перекрывает tab bar, а не схлопывает его — DONE
 
 В [app/(tabs)/_layout.tsx](<app/(tabs)/_layout.tsx>) открытый sidebar ставит tab bar в `height: 0` и `overflow: hidden`. Заменить на перекрытие контента, чтобы высота экрана не прыгала. Состояние sidebar — [components/layout/sidebar/SidebarProvider](components/layout/sidebar/SidebarProvider).
 
 Зачем: открытие меню не дёргает список и не сбрасывает жест скролла.
 
-### 33. Пустой склад для роли без пунктов
+### 33. Пустой склад для роли без пунктов — DONE
 
 На [app/(tabs)/warehouse/index.tsx](<app/(tabs)/warehouse/index.tsx>) ряды видны роли USER, зоны и блоки — только ADMIN. Если после фильтра пунктов не осталось, показать текст, какая роль нужна, а не пустую колонку. Роли: `PRIME > ADMIN > EDITOR > USER` в [doc/backend/overview.md](doc/backend/overview.md).
+
+Реализовано: при пустом `navigationItems` — `EmptyView` с минимальной ролью через `getRoleLabel` / `ROLE_HIERARCHY`.
 
 Зачем: новый пользователь не думает, что склад пуст.
 

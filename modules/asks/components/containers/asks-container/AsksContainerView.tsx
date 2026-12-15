@@ -2,9 +2,11 @@ import { ThemedText } from "@/components/themed/themed-text";
 import { ThemedBox, ThemedHStack } from "@/components/themed";
 import { ThemedIcon } from "@/components/themed";
 import { SemanticColors } from "@/constants/theme";
+import { usePersistedScroll } from "@/hooks/use-persisted-scroll";
 import type { GetAsksByDateResponse } from "@/modules/asks/api/types/dto";
 import { AsksList } from "@/modules/asks/components/lists/asks-list/AsksList";
-import { formatDate } from "@/modules/asks/utils/format-date";
+import { formatDate, formatDateForAPI } from "@/modules/asks/utils/format-date";
+import type { ElementRef } from "react";
 import {
   ScrollView,
   TouchableOpacity,
@@ -33,12 +35,18 @@ export function AsksContainerView({
   onRefresh,
 }: AsksContainerViewProps) {
   const formattedDate = formatDate(selectedDate);
+  const scrollKey = `refiling:asks:${formatDateForAPI(selectedDate)}`;
+  const { listRef, onScroll, scrollEventThrottle } =
+    usePersistedScroll<ElementRef<typeof ScrollView>>(scrollKey);
 
   return (
     <>
       <ScrollView
+        ref={listRef}
         className="flex-1"
         contentContainerClassName="gap-4 p-4"
+        onScroll={onScroll}
+        scrollEventThrottle={scrollEventThrottle}
         refreshControl={
           onRefresh ? (
             <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />

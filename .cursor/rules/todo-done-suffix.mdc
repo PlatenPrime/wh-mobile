@@ -1,0 +1,12 @@
+---
+description: Mark completed todos by adding DONE to their titles
+alwaysApply: true
+---
+
+# Todo titles after completion
+
+When marking a todo as `completed`, also update its `content` so the title starts with `DONE:` (keep the original step text after the prefix).
+
+Example: `Wire lists` → `DONE: Wire lists`
+
+Do this every time a step is finished. Do not leave completed todos with an unchanged title.
