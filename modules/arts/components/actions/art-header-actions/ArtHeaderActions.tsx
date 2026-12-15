@@ -1,7 +1,9 @@
 import type { HeaderAction } from "@/components/layout/header";
 import { useRegisterHeaderActions } from "@/components/layout/header";
+import { useShareAppLink } from "@/hooks/use-share-app-link";
 import type { ArtDto } from "@/modules/arts/api/types/dto";
 import { ArtHeaderActionsView } from "@/modules/arts/components/actions/art-header-actions/ArtHeaderActionsView";
+import { createArtDeepLink } from "@/utils/app-deep-link";
 import { useCallback, useMemo, useState } from "react";
 
 interface ArtHeaderActionsProps {
@@ -9,6 +11,7 @@ interface ArtHeaderActionsProps {
 }
 
 export function ArtHeaderActions({ artData }: ArtHeaderActionsProps) {
+  const shareAppLink = useShareAppLink();
   const [updateLimitDialogOpen, setUpdateLimitDialogOpen] = useState(false);
   const [createAskDialogOpen, setCreateAskDialogOpen] = useState(false);
 
@@ -20,8 +23,19 @@ export function ArtHeaderActions({ artData }: ArtHeaderActionsProps) {
     setCreateAskDialogOpen(true);
   }, []);
 
+  const shareArtLink = useCallback(() => {
+    void shareAppLink(createArtDeepLink(artData.artikul));
+  }, [artData.artikul, shareAppLink]);
+
   const headerActions = useMemo<HeaderAction[]>(
     () => [
+      {
+        id: "share-art-link",
+        label: "Поділитися посиланням",
+        icon: "share",
+        variant: "default",
+        onClick: shareArtLink,
+      },
       {
         id: "update-art-limit",
         label: "Змінити ліміт",
@@ -41,7 +55,7 @@ export function ArtHeaderActions({ artData }: ArtHeaderActionsProps) {
         onClick: openCreateAskDialog,
       },
     ],
-    [openCreateAskDialog, openUpdateLimitDialog],
+    [openCreateAskDialog, openUpdateLimitDialog, shareArtLink],
   );
 
   useRegisterHeaderActions(headerActions);

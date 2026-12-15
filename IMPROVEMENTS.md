@@ -227,15 +227,9 @@ flowchart LR
 
 Зачем: deep link и кнопка «назад» не выбрасывают на пустую страницу.
 
-### 29. Жест назад Android
+### 30. Deep links на артикул, паллету и заявку — DONE
 
-Включить `predictiveBackGestureEnabled` и пройти стеки склада, артикула, сканера и заявки. Сейчас в [app.json](app.json) жест выключен. Сканер из шага 20 закрывается этим жестом, не оставляя камеру включённой.
-
-Зачем: системный назад на телефоне склада совпадает с тем, как человек закрывает любой другой экран.
-
-### 30. Deep links на артикул, паллету и заявку
-
-Scheme `mobile` из [app.json](app.json): карточка артикула, паллета `warehouse/pallets/[palletId]`, заявка `refiling/asks/[id]`. Ссылки собирать из идентификаторов, которые уже в маршрутах [app/(tabs)/warehouse/_layout.tsx](<app/(tabs)/warehouse/_layout.tsx>) и [app/(tabs)/refiling/asks/[id].tsx](<app/(tabs)/refiling/asks/[id].tsx>). Deep link на штрихкод артикула не вводим (шаг 15).
+Scheme `mobile` из [app.json](app.json): карточка артикула, паллета `warehouse/pallets/[palletId]`, заявка `refiling/asks/[id]`. Ссылки собираются в [utils/app-deep-link.ts](utils/app-deep-link.ts); «Поділитися посиланням» в шапках артикула, паллеты и заявки. Deep link на штрихкод артикула не вводим (шаг 15).
 
 Зачем: сменщик отправляет коллеге конкретную паллету, а не путь «таб Склад, потом ряды».
 

@@ -1,9 +1,11 @@
 import type { HeaderAction } from "@/components/layout/header";
 import { useRegisterHeaderActions } from "@/components/layout/header";
+import { useShareAppLink } from "@/hooks/use-share-app-link";
 import type { AskDto } from "@/modules/asks/api/types/dto";
 import { AskHeaderActionsView } from "@/modules/asks/components/actions/ask-header-actions/AskHeaderActionsView";
-import { useCallback, useMemo, useState } from "react";
+import { createAskDeepLink } from "@/utils/app-deep-link";
 import { useRouter } from "expo-router";
+import { useCallback, useMemo, useState } from "react";
 
 interface AskHeaderActionsProps {
   askData: AskDto;
@@ -11,6 +13,7 @@ interface AskHeaderActionsProps {
 
 export function AskHeaderActions({ askData }: AskHeaderActionsProps) {
   const router = useRouter();
+  const shareAppLink = useShareAppLink();
   const [completeDialogOpen, setCompleteDialogOpen] = useState(false);
   const [rejectDialogOpen, setRejectDialogOpen] = useState(false);
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
@@ -27,6 +30,10 @@ export function AskHeaderActions({ askData }: AskHeaderActionsProps) {
     setDeleteDialogOpen(true);
   }, []);
 
+  const shareAskLink = useCallback(() => {
+    void shareAppLink(createAskDeepLink(askData._id));
+  }, [askData._id, shareAppLink]);
+
   const onCompleteSuccess = useCallback(() => {
     setCompleteDialogOpen(false);
   }, []);
@@ -42,6 +49,13 @@ export function AskHeaderActions({ askData }: AskHeaderActionsProps) {
 
   const headerActions = useMemo<HeaderAction[]>(
     () => [
+      {
+        id: "share-ask-link",
+        label: "Поділитися посиланням",
+        icon: "share",
+        variant: "default",
+        onClick: shareAskLink,
+      },
       {
         id: "complete-ask",
         label: "Виконати запит",
@@ -70,7 +84,7 @@ export function AskHeaderActions({ askData }: AskHeaderActionsProps) {
         onClick: openDeleteDialog,
       },
     ],
-    [openCompleteDialog, openDeleteDialog, openRejectDialog],
+    [openCompleteDialog, openDeleteDialog, openRejectDialog, shareAskLink],
   );
 
   useRegisterHeaderActions(headerActions);

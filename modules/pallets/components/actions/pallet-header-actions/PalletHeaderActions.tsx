@@ -1,7 +1,9 @@
 import type { HeaderAction } from "@/components/layout/header";
 import { useRegisterHeaderActions } from "@/components/layout/header";
+import { useShareAppLink } from "@/hooks/use-share-app-link";
 import type { IPallet } from "@/modules/pallets/api/types";
 import { PalletHeaderActionsView } from "@/modules/pallets/components/actions/pallet-header-actions/PalletHeaderActionsView";
+import { createPalletDeepLink } from "@/utils/app-deep-link";
 import { useRouter } from "expo-router";
 import { useCallback, useMemo, useState } from "react";
 
@@ -11,6 +13,7 @@ interface PalletHeaderActionsProps {
 
 export function PalletHeaderActions({ pallet }: PalletHeaderActionsProps) {
   const router = useRouter();
+  const shareAppLink = useShareAppLink();
   const [clearDialogOpen, setClearDialogOpen] = useState(false);
   const [deleteEmptyPosesDialogOpen, setDeleteEmptyPosesDialogOpen] =
     useState(false);
@@ -33,12 +36,23 @@ export function PalletHeaderActions({ pallet }: PalletHeaderActionsProps) {
     setDeleteDialogOpen(true);
   }, []);
 
+  const sharePalletLink = useCallback(() => {
+    void shareAppLink(createPalletDeepLink(pallet._id));
+  }, [pallet._id, shareAppLink]);
+
   const handleDeleteSuccess = useCallback(() => {
     router.back();
   }, [router]);
 
   const headerActions = useMemo<HeaderAction[]>(
     () => [
+      {
+        id: "share-pallet-link",
+        label: "Поділитися посиланням",
+        icon: "share",
+        variant: "default",
+        onClick: sharePalletLink,
+      },
       {
         id: "move-pallet-poses",
         label: "Перемістити позиції",
@@ -81,6 +95,7 @@ export function PalletHeaderActions({ pallet }: PalletHeaderActionsProps) {
       openDeleteDialog,
       openDeleteEmptyPosesDialog,
       openMoveDialog,
+      sharePalletLink,
     ],
   );
 
