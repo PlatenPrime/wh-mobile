@@ -13,5 +13,8 @@ export const getAsksPulls = async (
     errorMessage: "Failed to fetch asks pulls",
   });
   const data = unwrapData<{ positionsBySector: PositionsBySector[] }>(response);
-  return { positionsBySector: data.positionsBySector };
+  const positionsBySector = [...data.positionsBySector].sort(
+    (a, b) => a.sector - b.sector,
+  );
+  return { positionsBySector };
 };

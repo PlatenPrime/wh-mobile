@@ -1,4 +1,9 @@
+import { SEARCH_DEBOUNCE_MS, useDebounce } from "@/hooks/useDebounce";
+import { artsKeys } from "@/modules/arts/api/hooks/queryKeys";
 import { useOneArtQuery } from "@/modules/arts/api/hooks/queries/useOneArtQuery";
+import { getArtsByParams } from "@/modules/arts/api/services/queries/getArtsByParams";
+import type { ArtDto } from "@/modules/arts/api/types/dto";
+import { normalizeBar } from "@/modules/arts/logic/normalize-bar";
 import { useCreateAskMutation } from "@/modules/asks/api/hooks/mutations/useCreateAskMutation";
 import type { CreateAskRequest } from "@/modules/asks/api/services/mutations/createAsk";
 import {
@@ -7,15 +12,14 @@ import {
   type CreateAskFormData,
 } from "@/modules/asks/components/forms/create-ask-form/schema";
 import { useAuth } from "@/modules/auth/api/hooks/useAuth";
-import {
-  artikulDigits,
-  formatArtikulInput,
-  isCompleteArtikul,
-} from "@/utils/artikul-input";
+import { formatArtikulInput, isCompleteArtikul } from "@/utils/artikul-input";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useEffect, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { useEffect, useRef } from "react";
 import { useForm } from "react-hook-form";
 import { CreateAskFormView } from "./CreateAskFormView";
+
+const MIN_SEARCH_LENGTH = 3;
 
 interface CreateAskFormProps {
   onSuccess?: () => void;
@@ -32,22 +36,23 @@ export function CreateAskForm({
 
   const form = useForm<CreateAskFormData>({
     resolver: zodResolver(createAskFormSchema),
-    mode: "onChange",
     defaultValues: {
       ...createAskFormDefaultValues,
       artikul: preFilledArtikul || createAskFormDefaultValues.artikul,
     },
+    mode: "onSubmit",
+    reValidateMode: "onChange",
   });
 
   const {
     watch,
     setValue,
     reset,
+    clearErrors,
     formState: { isSubmitting },
   } = form;
   const artikul = watch("artikul");
 
-  // Синхронизируем preFilledArtikul при изменении
   useEffect(() => {
     if (preFilledArtikul && preFilledArtikul !== artikul) {
       setValue("artikul", preFilledArtikul, { shouldValidate: true });
@@ -56,40 +61,87 @@ export function CreateAskForm({
 
   const createMutation = useCreateAskMutation();
 
-  // Поиск при полных 8 цифрах (с дефисом или без mid-edit)
-  const shouldSearchArt = isCompleteArtikul(artikul);
-  const searchArtikul = shouldSearchArt
+  const shouldFetchByArtikul = isCompleteArtikul(artikul);
+  const searchArtikul = shouldFetchByArtikul
     ? formatArtikulInput(artikul)
     : undefined;
   const artQuery = useOneArtQuery(searchArtikul);
   const artData = artQuery.data ?? undefined;
-  const isArtLoading = artQuery.isPending;
+  const isArtLoading = artQuery.isPending && shouldFetchByArtikul;
 
-  const artikulDigitCount = artikulDigits(artikul).length;
-  const [previousArtikulDigitCount, setPreviousArtikulDigitCount] =
-    useState(artikulDigitCount);
-  const [currentArtData, setCurrentArtData] = useState(artData);
+  const normalizedDraft = normalizeBar(artikul);
+  const debouncedSearch = useDebounce(normalizedDraft, SEARCH_DEBOUNCE_MS);
+  const shouldSearchArts =
+    !shouldFetchByArtikul && debouncedSearch.length >= MIN_SEARCH_LENGTH;
+
+  const artsSearchQuery = useQuery({
+    queryKey: [...artsKeys.all, "ask-resolve", { search: debouncedSearch }],
+    queryFn: ({ signal }) =>
+      getArtsByParams({
+        page: 1,
+        limit: 10,
+        search: debouncedSearch,
+        signal,
+      }),
+    enabled: shouldSearchArts,
+  });
+
+  const searchCandidates: ArtDto[] = shouldSearchArts
+    ? (artsSearchQuery.data?.data ?? [])
+    : [];
+  const isSearchLoading = shouldSearchArts && artsSearchQuery.isFetching;
+  const hasSearchSettled =
+    shouldSearchArts &&
+    !artsSearchQuery.isFetching &&
+    artsSearchQuery.isFetched;
+  const isSearchEmpty = hasSearchSettled && searchCandidates.length === 0;
+
+  const lastAutoResolvedRef = useRef<string | null>(null);
 
   useEffect(() => {
-    if (shouldSearchArt && artData) {
-      setCurrentArtData(artData);
-    } else if (!shouldSearchArt) {
-      setCurrentArtData(undefined);
+    if (!shouldSearchArts || artsSearchQuery.isFetching) {
+      return;
     }
-
-    if (
-      artikulDigitCount < previousArtikulDigitCount &&
-      artikulDigitCount < 8
-    ) {
-      setCurrentArtData(undefined);
+    if (searchCandidates.length !== 1) {
+      return;
     }
+    const only = searchCandidates[0];
+    const formatted = formatArtikulInput(only.artikul);
+    if (lastAutoResolvedRef.current === formatted) {
+      return;
+    }
+    lastAutoResolvedRef.current = formatted;
+    setValue("artikul", formatted, {
+      shouldValidate: true,
+      shouldDirty: true,
+      shouldTouch: true,
+    });
+    clearErrors("artikul");
+  }, [
+    shouldSearchArts,
+    artsSearchQuery.isFetching,
+    searchCandidates,
+    setValue,
+    clearErrors,
+  ]);
 
-    setPreviousArtikulDigitCount(artikulDigitCount);
-  }, [artikulDigitCount, artData, previousArtikulDigitCount, shouldSearchArt]);
-
-  // Обработка изменения артикула
   const handleArtikulChange = (value: string) => {
-    setValue("artikul", value, { shouldValidate: true });
+    lastAutoResolvedRef.current = null;
+    setValue("artikul", value, {
+      shouldValidate: true,
+      shouldDirty: true,
+    });
+  };
+
+  const handleSelectCandidate = (art: ArtDto) => {
+    const formatted = formatArtikulInput(art.artikul);
+    lastAutoResolvedRef.current = formatted;
+    setValue("artikul", formatted, {
+      shouldValidate: true,
+      shouldDirty: true,
+      shouldTouch: true,
+    });
+    clearErrors("artikul");
   };
 
   const onSubmit = async (data: CreateAskFormData) => {
@@ -103,11 +155,11 @@ export function CreateAskForm({
     try {
       const createData: CreateAskRequest = {
         artikul: formatArtikulInput(data.artikul.trim()),
-        nameukr: currentArtData?.nameukr,
+        nameukr: artData?.nameukr,
         quant: data.quant && data.quant.trim() ? Number(data.quant) : undefined,
         com: data.com && data.com.trim() ? data.com.trim() : undefined,
         sklad: data.sklad,
-        zone: currentArtData?.zone,
+        zone: artData?.zone,
         askerId: user._id,
       };
 
@@ -134,8 +186,13 @@ export function CreateAskForm({
       artikul={artikul}
       onArtikulChange={handleArtikulChange}
       isSubmitting={isFormSubmitting}
-      isArtLoading={isArtLoading}
-      artData={currentArtData}
+      isArtLoading={isArtLoading || isSearchLoading}
+      artData={artData}
+      searchCandidates={
+        searchCandidates.length > 1 ? searchCandidates : undefined
+      }
+      isSearchEmpty={isSearchEmpty}
+      onSelectCandidate={handleSelectCandidate}
       onSubmit={onSubmit}
       onCancel={onCancel}
     />

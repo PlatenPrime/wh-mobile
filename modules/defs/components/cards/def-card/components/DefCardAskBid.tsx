@@ -4,18 +4,25 @@ import { SemanticColors } from "@/constants/theme";
 import { formatDateTime } from "@/modules/asks/utils/format-date";
 import type { ExistingAsk } from "@/modules/defs/api/types/dto";
 import { useTheme } from "@/providers/theme-provider";
-import { View } from "react-native";
+import { useRouter } from "expo-router";
+import { Pressable, View } from "react-native";
 
 interface DefCardAskBidProps {
   ask: ExistingAsk;
 }
 
 export function DefCardAskBid({ ask }: DefCardAskBidProps) {
+  const router = useRouter();
   const { resolvedTheme } = useTheme();
   const theme = resolvedTheme === "dark" ? "dark" : "light";
 
   return (
-    <View
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel="Відкрити заявку"
+      onPress={() => {
+        router.push(`/(tabs)/refiling/asks/${ask._id}`);
+      }}
       className="rounded-md border p-2"
       style={{
         borderColor: theme === "dark" ? "rgba(196, 181, 253, 0.2)" : "#e9d5ff",
@@ -43,6 +50,9 @@ export function DefCardAskBid({ ask }: DefCardAskBidProps) {
           {formatDateTime(ask.createdAt)}
         </ThemedText>
       </View>
-    </View>
+      <ThemedText className="mt-1 text-xs font-semibold text-info-600">
+        Відкрити заявку →
+      </ThemedText>
+    </Pressable>
   );
 }

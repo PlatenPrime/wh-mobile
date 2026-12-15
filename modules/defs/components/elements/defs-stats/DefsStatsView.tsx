@@ -1,9 +1,25 @@
+import { ThemedButton } from "@/components/themed/themed-button";
 import { ThemedText } from "@/components/themed/themed-text";
 import { ThemedView } from "@/components/themed/themed-view";
 import { useTheme } from "@/providers/theme-provider";
-import { TouchableOpacity, View } from "react-native";
+import { ActivityIndicator, TouchableOpacity, View } from "react-native";
 
 export type DeficitFilter = "all" | "critical" | "limited";
+
+const LEGEND_ITEMS = [
+  {
+    key: "critical",
+    label: "Критичний",
+    detail: "залишок вітрини не вищий за складський",
+    color: "#ef4444",
+  },
+  {
+    key: "limited",
+    label: "В ліміті",
+    detail: "вище складу, але в межах art.limit",
+    color: "#eab308",
+  },
+] as const;
 
 interface DefsStatsViewProps {
   stats: {
@@ -12,6 +28,9 @@ interface DefsStatsViewProps {
     nearLimit: number;
   };
   calculatedAt: string;
+  isStaleSnapshot?: boolean;
+  isRefreshing?: boolean;
+  onRefresh?: () => void;
   activeFilter: DeficitFilter;
   onFilterChange: (filter: DeficitFilter) => void;
 }
@@ -19,6 +38,9 @@ interface DefsStatsViewProps {
 export function DefsStatsView({
   stats,
   calculatedAt,
+  isStaleSnapshot = false,
+  isRefreshing = false,
+  onRefresh,
   activeFilter,
   onFilterChange,
 }: DefsStatsViewProps) {
@@ -102,7 +124,51 @@ export function DefsStatsView({
 
   return (
     <View className="gap-2">
-      <ThemedText className="text-sm opacity-70">{calculatedAt}</ThemedText>
+      <View className="flex-row items-center justify-between gap-2">
+        <ThemedText
+          className={`min-w-0 flex-1 text-sm ${isStaleSnapshot ? "opacity-90" : "opacity-70"}`}
+        >
+          {calculatedAt}
+        </ThemedText>
+        {onRefresh ? (
+          <ThemedButton
+            variant="outline"
+            size="sm"
+            onPress={onRefresh}
+            disabled={isRefreshing}
+            className="px-3"
+          >
+            {isRefreshing ? (
+              <ActivityIndicator size="small" />
+            ) : (
+              <ThemedText className="text-sm font-semibold">Оновити</ThemedText>
+            )}
+          </ThemedButton>
+        ) : null}
+      </View>
+
+      <View className="gap-1 rounded-lg border border-outline-50 bg-background-50 px-2 py-1.5">
+        {LEGEND_ITEMS.map((item) => (
+          <View key={item.key} className="flex-row items-center gap-2">
+            <View
+              style={{
+                width: 8,
+                height: 8,
+                borderRadius: 4,
+                backgroundColor: item.color,
+              }}
+            />
+            <ThemedText className="text-xs">
+              <ThemedText className="text-xs font-semibold">
+                {item.label}
+              </ThemedText>
+              {" — "}
+              {item.detail}
+            </ThemedText>
+          </View>
+        ))}
+      </View>
+
       <View className="flex-row gap-2">
         {renderCard("all", "Дефіцитів:", stats.deficits)}
         {renderCard("critical", "Критичних:", stats.critical)}

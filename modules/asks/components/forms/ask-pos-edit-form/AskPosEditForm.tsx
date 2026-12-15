@@ -52,21 +52,6 @@ export function AskPosEditForm({
   const updateAskActionsMutation = useUpdateAskActionsByIdMutation();
 
   const handleRemovedQuantChange = (value: string) => {
-    // #region agent log
-    fetch("http://127.0.0.1:7242/ingest/95c9df87-1dd6-4841-9332-e064e1013b10", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        location: "AskPosEditForm.tsx:53",
-        message: "handleRemovedQuantChange called",
-        data: { value },
-        timestamp: Date.now(),
-        sessionId: "debug-session",
-        runId: "run1",
-        hypothesisId: "A",
-      }),
-    }).catch(() => {});
-    // #endregion
     handleRemovedQuantChangeUtil({ name: "removedQuant", value, setValue });
   };
 
@@ -75,25 +60,6 @@ export function AskPosEditForm({
   };
 
   const onSubmit = async (data: AskPosEditFormData) => {
-    // #region agent log
-    fetch("http://127.0.0.1:7242/ingest/95c9df87-1dd6-4841-9332-e064e1013b10", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        location: "AskPosEditForm.tsx:61",
-        message: "onSubmit called",
-        data: {
-          removedQuant: data.removedQuant,
-          removedBoxes: data.removedBoxes,
-          hasUser: !!user,
-        },
-        timestamp: Date.now(),
-        sessionId: "debug-session",
-        runId: "run1",
-        hypothesisId: "E",
-      }),
-    }).catch(() => {});
-    // #endregion
     if (!user) {
       console.error("User not found");
       return;
@@ -104,11 +70,9 @@ export function AskPosEditForm({
       const removedBoxesNum =
         data.removedBoxes === "" ? 0 : parseInt(data.removedBoxes, 10);
 
-      // Вычисляем новые значения
       const newQuant = pos.quant - removedQuantNum;
       const newBoxes = pos.boxes - removedBoxesNum;
 
-      // Проверяем, что новые значения не отрицательные
       if (newQuant < 0) {
         throw new Error("Не можна зняти більше товару, ніж є в наявності");
       }
@@ -125,7 +89,6 @@ export function AskPosEditForm({
         pos,
       });
 
-      // Фіксуємо подію підтягування до оновлення складу
       const palletData = pos.palletData;
       const { pullQuant, pullBoxes, shouldCreatePull } = pullQuantities({
         removedQuant: removedQuantNum,
@@ -137,25 +100,6 @@ export function AskPosEditForm({
           throw new Error("Не знайдено валідну палету для підтягування");
         }
 
-        // Оновлюємо позицію
-        // #region agent log
-        fetch(
-          "http://127.0.0.1:7242/ingest/95c9df87-1dd6-4841-9332-e064e1013b10",
-          {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              location: "AskPosEditForm.tsx:105",
-              message: "Before updatePosMutation",
-              data: { posId: pos._id, newQuant, newBoxes },
-              timestamp: Date.now(),
-              sessionId: "debug-session",
-              runId: "run1",
-              hypothesisId: "E",
-            }),
-          },
-        ).catch(() => {});
-        // #endregion
         await updatePosMutation.mutateAsync({
           id: pos._id,
           data: {
@@ -164,24 +108,6 @@ export function AskPosEditForm({
             sklad: pos.sklad,
           },
         });
-        // #region agent log
-        fetch(
-          "http://127.0.0.1:7242/ingest/95c9df87-1dd6-4841-9332-e064e1013b10",
-          {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              location: "AskPosEditForm.tsx:113",
-              message: "After updatePosMutation",
-              data: { success: true },
-              timestamp: Date.now(),
-              sessionId: "debug-session",
-              runId: "run1",
-              hypothesisId: "E",
-            }),
-          },
-        ).catch(() => {});
-        // #endregion
 
         await pullAskMutation.mutateAsync({
           solverId: user._id,
@@ -211,7 +137,6 @@ export function AskPosEditForm({
     pullAskMutation.isPending ||
     updateAskActionsMutation.isPending;
 
-  // Вычисляем остатки
   const remainingQuant =
     pos.quant - (removedQuant === "" ? 0 : parseInt(removedQuant, 10));
   const remainingBoxes =

@@ -387,61 +387,55 @@ Scheme `mobile` из [app.json](app.json): карточка артикула, п
 
 ## Заявки, pulls, дефициты
 
-### 59. Один список заявок с фильтрами
+### DONE: 59. Один список заявок с фильтрами
 
 Статус, дата, артикул и склад на экране [app/(tabs)/refiling/asks.tsx](<app/(tabs)/refiling/asks.tsx>). Сейчас дата, артикул и общий список разъехались по сервисам `getAsksByDate`, `getAsksByArtikul`, `getAskById` в `modules/asks/api/services/queries`.
 
 Зачем: «открытые за сегодня по этому артикулу» — один экран, не три входа.
 
-### 60. Заявка принимает артикул и штрихкод
+### DONE: 60. Заявка принимает артикул и штрихкод
 
 [CreateAskForm](modules/asks/components/forms/create-ask-form/CreateAskForm.tsx) уже подгружает арт по введённому артикулу. Подключить тот же поиск, что в шаге 52: маска артикула остаётся артикулом, остальное идёт в `GET arts?search=` (включая `Art.bar`). Кнопку камеры на форме в серии 13–24 не добавляем — скан этикетки для заявки позже, отдельно от каталога (шаг 23).
 
 Зачем: заявку создают с этикетки в руках тем же контрактом поиска, что и позицию.
 
-### 61. Pull: крупные количества
+### DONE: 61. Pull: крупные количества
 
 Кнопки плюс и минус на [modules/asks/components/forms/ask-pos-edit-form/AskPosEditFormView.tsx](modules/asks/components/forms/ask-pos-edit-form/AskPosEditFormView.tsx) крупнее зоны пальца в перчатке, haptic на шаг. Уход количества ниже нуля только отдельным явным режимом, не обычным минусом. Схема уже пускает отрицательные целые в [modules/asks/components/forms/ask-pos-edit-form/schema.ts](modules/asks/components/forms/ask-pos-edit-form/schema.ts) — обычный режим это закрывает.
 
 Зачем: снятие с паллеты не требует прицела по маленькому полю.
 
-### 62. Очередь pulls по маршруту обхода
+### DONE: 62. Очередь pulls по маршруту обхода
 
 Группы `positionsBySector` в ответе `GET asks/pulls` сортировать по сектору так, как ходят по складу, а не по алфавиту названия. Экран — [app/(tabs)/refiling/pulls.tsx](<app/(tabs)/refiling/pulls.tsx>), карточка — [modules/asks/components/cards/pulls-position-card/PullsPositionCardView.tsx](modules/asks/components/cards/pulls-position-card/PullsPositionCardView.tsx).
 
 Зачем: список ведёт по рядам, а не заставляет возвращаться в начало склада.
 
-### 63. Один badge статуса
-
-Компонент [modules/asks/components/elements/ask-status-badge](modules/asks/components/elements/ask-status-badge) используется на списке заявок, на карточке заявки и на строке pull. Новые статусы добавляются в нём одном.
-
-Зачем: «новая» и «в работе» не раскрашены по-разному на соседних экранах.
-
-### 64. Последний снимок дефицитов на устройстве
+### DONE: 64. Последний снимок дефицитов на устройстве
 
 `GET defs/latest` тяжёлый, таймаут 60 с в [getLatestDefs](modules/defs/api/services/queries/getLatestDefs.ts). Сохранять последний успешный снимок и показывать его с пометкой времени, пока новый запрос идёт или оборвался. Скелет уже есть: [modules/defs/components/containers/defs-container/DefsContainerSkeleton.tsx](modules/defs/components/containers/defs-container/DefsContainerSkeleton.tsx).
 
 Зачем: обрыв на 60-й секунде не оставляет смену без списка дефицита, который только что смотрели.
 
-### 65. Из дефицита — в артикул, заявку и паллету
+### DONE: 65. Из дефицита — в артикул и заявку
 
-Карточка дефицита ведёт на `arts/[artikul]`, на открытую заявку `existingAsk`, если она есть, и на паллету def-позиции. Связи перечислены в [doc/backend/domain-model.md](doc/backend/domain-model.md). Количество на карточке уже подписано для доступности в [modules/defs/components/cards/def-card/components/DefCardQuants.tsx](modules/defs/components/cards/def-card/components/DefCardQuants.tsx).
+Карточка дефицита ведёт на `arts/[artikul]` и на открытую заявку `existingAsk`, если она есть (`existingAsk._id` → `refiling/asks/[id]`). Количество на карточке уже подписано для доступности в [modules/defs/components/cards/def-card/components/DefCardQuants.tsx](modules/defs/components/cards/def-card/components/DefCardQuants.tsx). Ссылку на паллету не делаем: в `DeficitItem` нет id паллеты.
 
 Зачем: дефицит — начало действия, а не тупик из цифр.
 
-### 66. Легенда critical и limited
+### DONE: 66. Легенда critical и limited
 
 На экране [app/(tabs)/refiling/defs.tsx](<app/(tabs)/refiling/defs.tsx>) короткая легенда двух статусов теми же цветами, что бейдж карточки. Формулировки совпадают с шагом 41.
 
 Зачем: цвет без легенды на первом выходе смены ничего не значит.
 
-### 67. Ручное обновление и подпись снимка
+### DONE: 67. Ручное обновление и подпись снимка
 
 Кнопка обновить на дефицитах и текст «снимок от …» из даты ответа, не из часов телефона. Рядом с кэшем шага 64: кэш показывается как прошлый снимок, кнопка запрашивает новый.
 
 Зачем: видно, решение принимается по свежим данным или по утреннему снимку.
 
-### 68. Pull, complete и reject обновляют связанные кэши
+### DONE: 68. Pull, complete и reject обновляют связанные кэши
 
 `useCompleteAskMutation` и `useRejectAskMutation` инвалидируют заявки и `["defs", "latest"]`. `usePullAskMutation` инвалидирует заявки и `["asks", "pulls"]`, но не дефициты и не позиции артикула. Добавить инвалидацию позиций артикула на все три мутации и инвалидацию дефицитов на pull. Файлы лежат в `modules/asks/api/hooks/mutations/`.
 

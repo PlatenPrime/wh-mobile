@@ -1,3 +1,5 @@
+import { NumericDraftField } from "@/components/shared/numeric-draft-field";
+import { SharikImage } from "@/components/shared/sharik-image";
 import {
   ThemedBox,
   ThemedButton,
@@ -8,16 +10,15 @@ import {
   ThemedPressable,
   ThemedText,
   ThemedView,
+  ThemedVStack,
 } from "@/components/themed";
-import { NumericDraftField } from "@/components/shared/numeric-draft-field";
 import { sklads } from "@/constants/sklad";
 import { SemanticColors } from "@/constants/theme";
 import { useIconColor } from "@/hooks/use-icon-color";
-import { SharikImage } from "@/components/shared/sharik-image";
 import type { ArtDto } from "@/modules/arts/api/types/dto";
 import type { CreateAskFormData } from "@/modules/asks/components/forms/create-ask-form/schema";
 import { useTheme } from "@/providers/theme-provider";
-import { filterArtikulInput, formatArtikulInput } from "@/utils/artikul-input";
+import { formatArtikulInput, isCompleteArtikul } from "@/utils/artikul-input";
 import { filterDigitsInput, normalizeDigitsInput } from "@/utils/quant-input";
 import type { UseFormReturn } from "react-hook-form";
 import { Controller } from "react-hook-form";
@@ -30,6 +31,9 @@ interface CreateAskFormViewProps {
   isSubmitting: boolean;
   isArtLoading: boolean;
   artData?: ArtDto;
+  searchCandidates?: ArtDto[];
+  isSearchEmpty?: boolean;
+  onSelectCandidate?: (art: ArtDto) => void;
   onSubmit: (data: CreateAskFormData) => void;
   onCancel?: () => void;
 }
@@ -41,6 +45,9 @@ export function CreateAskFormView({
   isSubmitting,
   isArtLoading,
   artData,
+  searchCandidates,
+  isSearchEmpty = false,
+  onSelectCandidate,
   onSubmit,
   onCancel,
 }: CreateAskFormViewProps) {
@@ -54,7 +61,6 @@ export function CreateAskFormView({
   const theme = resolvedTheme === "dark" ? "dark" : "light";
   const placeholder = SemanticColors.placeholder[theme];
 
-  // Информация об артикуле
   const renderArtInfo = () => {
     if (!artData) return null;
 
@@ -81,34 +87,44 @@ export function CreateAskFormView({
 
   return (
     <ThemedBox className="gap-4">
-      {/* Информация об артикуле */}
       {renderArtInfo()}
 
-      {/* Поле артикула */}
       <ThemedBox className="gap-2">
         <ThemedText type="defaultSemiBold" className="text-sm">
-          Артикул *
+          Артикул / штрихкод *
         </ThemedText>
         <Controller
           control={control}
           name="artikul"
           render={({ field: { onChange, onBlur, value } }) => (
-            <NumericDraftField
-              value={value || ""}
-              onChange={(next) => {
-                onChange(next);
-                onArtikulChange(next);
-              }}
-              onBlur={onBlur}
-              filter={filterArtikulInput}
-              normalize={formatArtikulInput}
-              placeholder="1111-1111"
-              placeholderTextColor={placeholder}
-              maxLength={9}
-              autoFocus
-              editable={!isSubmitting}
-              error={!!errors.artikul}
-            />
+            <ThemedInput
+              className={`rounded-lg border bg-background-0 ${
+                errors.artikul ? "border-error-500" : "border-outline-50"
+              }`}
+            >
+              <ThemedInputField
+                value={value || ""}
+                onChangeText={(next) => {
+                  onChange(next);
+                  onArtikulChange(next);
+                }}
+                onBlur={() => {
+                  if (isCompleteArtikul(value || "")) {
+                    const formatted = formatArtikulInput(value || "");
+                    onChange(formatted);
+                    onArtikulChange(formatted);
+                  }
+                  onBlur();
+                }}
+                placeholder="1111-1111 або штрихкод"
+                placeholderTextColor={placeholder}
+                editable={!isSubmitting}
+                autoCapitalize="none"
+                autoCorrect={false}
+                autoFocus
+                className="text-typography-900"
+              />
+            </ThemedInput>
           )}
         />
         {errors.artikul && (
@@ -121,9 +137,40 @@ export function CreateAskFormView({
             Пошук артикула...
           </ThemedText>
         )}
+        {isSearchEmpty && (
+          <ThemedText type="default" className="text-xs text-error-600">
+            Нічого не знайдено за цим кодом
+          </ThemedText>
+        )}
+        {searchCandidates &&
+        searchCandidates.length > 0 &&
+        onSelectCandidate ? (
+          <ThemedVStack className="gap-1 rounded-lg border border-outline-50 p-2">
+            <ThemedText type="default" className="mb-1 text-xs opacity-70">
+              Оберіть артикул
+            </ThemedText>
+            {searchCandidates.map((art) => (
+              <ThemedPressable
+                key={art._id ?? art.artikul}
+                onPress={() => onSelectCandidate(art)}
+                className="rounded-md bg-background-50 px-3 py-2"
+              >
+                <ThemedText type="defaultSemiBold" className="text-sm">
+                  {art.artikul}
+                </ThemedText>
+                <ThemedText
+                  type="default"
+                  className="text-xs opacity-70"
+                  numberOfLines={1}
+                >
+                  {art.nameukr ?? art.bar ?? ""}
+                </ThemedText>
+              </ThemedPressable>
+            ))}
+          </ThemedVStack>
+        ) : null}
       </ThemedBox>
 
-      {/* Поле количества */}
       <ThemedBox className="gap-2">
         <ThemedText type="defaultSemiBold" className="text-sm">
           Кількість
@@ -152,7 +199,6 @@ export function CreateAskFormView({
         )}
       </ThemedBox>
 
-      {/* Поле комментария */}
       <ThemedBox className="gap-2">
         <ThemedText type="defaultSemiBold" className="text-sm">
           Коментар
@@ -188,7 +234,6 @@ export function CreateAskFormView({
         )}
       </ThemedBox>
 
-      {/* Поле склада */}
       <ThemedBox className="gap-2">
         <ThemedText type="defaultSemiBold" className="text-sm">
           Склад

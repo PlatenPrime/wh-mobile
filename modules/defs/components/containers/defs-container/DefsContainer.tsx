@@ -3,19 +3,22 @@ import { DefsContainerView } from "./DefsContainerView";
 
 interface DefsContainerProps {
   defsData: Def;
-  refreshing?: boolean;
+  isStaleSnapshot?: boolean;
+  isRefreshing?: boolean;
   onRefresh?: () => void;
 }
 
 export function DefsContainer({
   defsData,
-  refreshing,
+  isStaleSnapshot,
+  isRefreshing,
   onRefresh,
 }: DefsContainerProps) {
   return (
     <DefsContainerView
       defsData={defsData}
-      refreshing={refreshing}
+      isStaleSnapshot={isStaleSnapshot}
+      refreshing={isRefreshing}
       onRefresh={onRefresh}
     />
   );
