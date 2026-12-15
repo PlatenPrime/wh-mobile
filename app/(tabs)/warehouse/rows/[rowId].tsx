@@ -14,7 +14,7 @@ interface RowDetailContentProps {
 
 function RowDetailContent({ row, rowId }: RowDetailContentProps) {
   return (
-    <View className="flex-1 p-4">
+    <View className="flex-1">
       <RowDetailHeaderActions row={row} />
       <PalletsByRowFetcher rowId={rowId} />
     </View>

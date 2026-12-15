@@ -34,12 +34,13 @@ export function PalletCardView({
   return (
     <ThemedPressable
       onPress={onPress}
-      className={compact ? "flex-1" : undefined}
+      className={compact ? "h-full w-full flex-1" : undefined}
     >
       <ThemedCard
         variant="outlined"
         className={cn(
           LIST_CARD_PADDING_CLASS,
+          compact && "h-full w-full flex-1",
           isEmpty && "border-rose-500/40",
           isDef && !isEmpty && "border-amber-500/40",
           isDef && isEmpty && "border-rose-500/40",
@@ -48,8 +49,11 @@ export function PalletCardView({
         <ThemedVStack className="gap-2">
           <ThemedHStack className="items-start justify-between gap-1">
             <ThemedText
-              type="title"
-              className={cn("flex-1", compact ? "text-base" : "text-lg")}
+              type={compact ? "defaultSemiBold" : "title"}
+              className={cn(
+                "flex-1",
+                compact ? "text-sm leading-5" : "text-lg",
+              )}
               numberOfLines={compact ? 2 : 1}
             >
               {title}

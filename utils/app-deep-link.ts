@@ -5,21 +5,21 @@ function createAppDeepLink(path: string): string {
 }
 
 /**
- * Deep link на карточку артикула: mobile://arts/<artikul>
+ * Deep link на карточку артикула: whmobile://arts/<artikul>
  */
 export function createArtDeepLink(artikul: string): string {
   return createAppDeepLink(`/arts/${encodeURIComponent(artikul)}`);
 }
 
 /**
- * Deep link на паллету: mobile://warehouse/pallets/<palletId>
+ * Deep link на паллету: whmobile://warehouse/pallets/<palletId>
  */
 export function createPalletDeepLink(palletId: string): string {
   return createAppDeepLink(`/warehouse/pallets/${palletId}`);
 }
 
 /**
- * Deep link на заявку: mobile://refiling/asks/<id>
+ * Deep link на заявку: whmobile://refiling/asks/<id>
  */
 export function createAskDeepLink(id: string): string {
   return createAppDeepLink(`/refiling/asks/${id}`);

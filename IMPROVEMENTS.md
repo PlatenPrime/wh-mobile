@@ -10,7 +10,7 @@
 
 Артикул открывается по бизнес-ключу `artikul` на маршруте [app/(tabs)/arts/[artikul].tsx](<app/(tabs)/arts/[artikul].tsx>). Список ищет текст через `GET arts?search=` в [modules/arts/api/services/queries/getArtsByParams.ts](modules/arts/api/services/queries/getArtsByParams.ts). Поле ввода — [modules/arts/components/shared/search-panel/SearchPanel.tsx](modules/arts/components/shared/search-panel/SearchPanel.tsx). Отдельного эндпоинта и инпута «только штрихкод» нет и не планируется: сервер уже матчит название и `Art.bar` тем же `search`.
 
-В [modules/arts/api/types/dto.ts](modules/arts/api/types/dto.ts) у `ArtDto` есть `artikul`, `nameukr`, `namerus`, строка `zone`, опциональные `bar`, `limit` и `marker`, снимок `btradeStock`. Штрихкод `bar` у зоны — другое поле: число в [modules/zones/api/types/dto.ts](modules/zones/api/types/dto.ts). Сканер камеры в зависимостях не подключён, в [app.json](app.json) нет разрешения камеры. Scheme deep link уже есть: `mobile`.
+В [modules/arts/api/types/dto.ts](modules/arts/api/types/dto.ts) у `ArtDto` есть `artikul`, `nameukr`, `namerus`, строка `zone`, опциональные `bar`, `limit` и `marker`, снимок `btradeStock`. Штрихкод `bar` у зоны — другое поле: число в [modules/zones/api/types/dto.ts](modules/zones/api/types/dto.ts). Сканер камеры в зависимостях не подключён, в [app.json](app.json) нет разрешения камеры. Scheme deep link уже есть: `whmobile`.
 
 На складе этикетка — самый быстрый ключ к товару. Нужна одна иконка камеры у поля поиска: скан подставляет код в ту же строку, что и ручной ввод.
 
@@ -133,9 +133,9 @@ flowchart LR
 
 ### 15. Без маршрута `/arts/bar/[bar]` — DONE
 
-Не создавать `app/(tabs)/arts/bar/[bar].tsx` и не вешать deep link `mobile://arts/bar/<код>`. Deep link scheme `mobile` в [app.json](app.json) остаётся для других экранов. Этикетка открывает каталог через поиск, карточка — через существующий `arts/[artikul]`.
+Не создавать `app/(tabs)/arts/bar/[bar].tsx` и не вешать deep link `whmobile://arts/bar/<код>`. Deep link scheme `whmobile` в [app.json](app.json) остаётся для других экранов. Этикетка открывает каталог через поиск, карточка — через существующий `arts/[artikul]`.
 
-Реализовано: в [app/(tabs)/arts](<app/(tabs)/arts>) только `index`, `dashboard`, `update`, `utils`, `[artikul]`; маршрута `bar/[bar]` и deep link `mobile://arts/bar/...` нет. Scheme `mobile` в [app.json](app.json) без изменений.
+Реализовано: в [app/(tabs)/arts](<app/(tabs)/arts>) только `index`, `dashboard`, `update`, `utils`, `[artikul]`; маршрута `bar/[bar]` и deep link `whmobile://arts/bar/...` нет. Scheme `whmobile` в [app.json](app.json).
 
 Зачем: один путь «нашёл в списке → открыл карточку», без второго URL-контракта.
 
@@ -229,7 +229,7 @@ flowchart LR
 
 ### 30. Deep links на артикул, паллету и заявку — DONE
 
-Scheme `mobile` из [app.json](app.json): карточка артикула, паллета `warehouse/pallets/[palletId]`, заявка `refiling/asks/[id]`. Ссылки собираются в [utils/app-deep-link.ts](utils/app-deep-link.ts); «Поділитися посиланням» в шапках артикула, паллеты и заявки. Deep link на штрихкод артикула не вводим (шаг 15).
+Scheme `whmobile` из [app.json](app.json): карточка артикула, паллета `warehouse/pallets/[palletId]`, заявка `refiling/asks/[id]`. Ссылки собираются в [utils/app-deep-link.ts](utils/app-deep-link.ts); «Поділитися посиланням» в шапках артикула, паллеты и заявки. Deep link на штрихкод артикула не вводим (шаг 15).
 
 Зачем: сменщик отправляет коллеге конкретную паллету, а не путь «таб Склад, потом ряды».
 
@@ -445,61 +445,61 @@ Scheme `mobile` из [app.json](app.json): карточка артикула, п
 
 ## Внешний вид
 
-### 69. Один набор цветовых токенов
+### DONE: 69. Один набор цветовых токенов
 
 Свести цвета к [constants/theme](constants/theme) (`SemanticColors`) и классам NativeWind. Устаревшие версии в гайде закрывает шаг 11. Новые экраны, включая сканер, не вводят третий источник цвета.
 
 Зачем: тёмная тема и подсветка ошибки правятся в одном месте.
 
-### 70. Тёмная тема на складе, в модалке и в tab bar
+### DONE: 70. Тёмная тема на складе, в модалке и в tab bar
 
 Пройти карточки ряда, паллеты и зоны, [ArtImageModal](components/shared/art-image-modal/ArtImageModal.tsx) и фон tab bar. Tab bar уже берёт `SemanticColors.card.bg` в [app/(tabs)/_layout.tsx](<app/(tabs)/_layout.tsx>), модалка и стекло карточек — отдельно. Тема переключается в [providers/theme-provider.tsx](providers/theme-provider.tsx).
 
 Зачем: ночная смена не получает белую простыню поверх тёмного приложения.
 
-### 71. Подписи интерфейса на украинском
+### DONE: 71. Подписи интерфейса на украинском
 
 Пользовательские строки — украинские, как табы «Головна», «Артикули», «Склад», «Поповнення». Английский заголовок «Arts Utils» уходит вместе с шагом 28. Новые тексты сканера, пустых состояний и ошибок сразу на украинском.
 
 Зачем: смена не читает смесь языков на соседних экранах.
 
-### 72. Иконка таба берёт цвет из props
+### DONE: 72. Иконка таба берёт цвет из props
 
 В [app/(tabs)/_layout.tsx](<app/(tabs)/_layout.tsx>) у иконок захардкожен `SemanticColors.iconColors.*`, аргумент `color` от таб-бара не используется. Активная и неактивная иконка начинают отличаться. `tabBarActiveTintColor` уже задан и сейчас влияет только на подпись.
 
 Зачем: неактивный таб выглядит неактивным.
 
-### 73. Крупнее зоны нажатия нижних табов
+### DONE: 73. Крупнее зоны нажатия нижних табов
 
 Подписи 12 px и высота по умолчанию малы для работы в перчатках. Увеличить зону нажатия у `HapticTab`, не пряча подписи. Сканер и кнопки количества из шага 61 проверять той же меркой.
 
 Зачем: промах по табу в перчатках открывает не тот раздел.
 
-### 74. Hero и стекло — на главной и в пустых состояниях
+### DONE: 74. Hero и стекло — на главной и в пустых состояниях
 
 `useHeroGradient` и `GlassCard` оставить на главной и на пустых экранах. В длинных списках артикулов, позиций и pulls — плоская карточка без размытия на каждую строку. Стекло на каждой зоне сегмента уже есть в `ZoneBySegmentCardView` и вместе с вложенным списком артикулов тяжелее, чем нужно (шаг 55).
 
 Зачем: список на сотни строк не платит за размытие каждой карточки.
 
-### 75. Общие отступы и состояние нажатия списков
+### DONE: 75. Общие отступы и состояние нажатия списков
 
 Один вертикальный ритм, pressed-state и разделитель для грида артикулов, списков зон, рядов, паллет и позиций. Списки уже на `ThemedFlatList`, карточки расходятся по отступам.
 
 Зачем: переход между табами не меняет «плотность» интерфейса.
 
-### 76. Один диалог удаления
+### DONE: 76. Один диалог удаления
 
 Общий диалог: название сущности, последствия, подтверждение. Образец — [modules/zones/components/dialogs/delete-zone-dialog/DeleteZoneDialog.tsx](modules/zones/components/dialogs/delete-zone-dialog/DeleteZoneDialog.tsx). Подключить ряд, паллету, позицию и заявку вместо отдельных текстов «удалить?».
 
 Зачем: разрушающее действие выглядит одинаково и всегда называет, что именно исчезнет.
 
-### 77. Формат чисел
+### DONE: 77. Формат чисел
 
 `quant`, `boxes`, цена и остаток Btrade с разделителем разрядов и без лишних дробей. Одна функция на карточки позиции, дефицита, артикула и заявки. Сырой `number` в тексте не оставлять.
 
 Зачем: `12000` и `12 000` не читаются по-разному на соседних карточках.
 
-### 78. Иконка Android из разных слоёв
+### DONE: 78. Иконка Android из разных слоёв
 
 В [app.json](app.json) `foregroundImage`, `backgroundImage` и `monochromeImage` указывают на один файл `./assets/images/logo-btw.png`. Развести знак и фон, проверить маску adaptive icon и тёмный splash (он уже отдельный: белый и чёрный).
 
