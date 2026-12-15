@@ -1,7 +1,9 @@
 import type { HeaderAction } from "@/components/layout/header";
 import { useRegisterHeaderActions } from "@/components/layout/header";
+import { RoleType } from "@/constants/roles";
 import type { ZoneDto } from "@/modules/zones/api/types/dto";
 import { ZoneDetailHeaderActionsView } from "@/modules/zones/components/actions/zone-detail-header-actions/ZoneDetailHeaderActionsView";
+import { useDeleteZoneDialog } from "@/modules/zones/components/dialogs/delete-zone-dialog/useDeleteZoneDialog";
 import { useRouter } from "expo-router";
 import { useCallback, useMemo, useState } from "react";
 
@@ -14,19 +16,19 @@ export function ZoneDetailHeaderActions({
 }: ZoneDetailHeaderActionsProps) {
   const router = useRouter();
   const [updateDialogOpen, setUpdateDialogOpen] = useState(false);
-  const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
 
   const openUpdateDialog = useCallback(() => {
     setUpdateDialogOpen(true);
   }, []);
 
-  const openDeleteDialog = useCallback(() => {
-    setDeleteDialogOpen(true);
-  }, []);
-
   const handleDeleteSuccess = useCallback(() => {
     router.back();
   }, [router]);
+
+  const { handleDelete } = useDeleteZoneDialog({
+    zone,
+    onSuccess: handleDeleteSuccess,
+  });
 
   const headerActions = useMemo<HeaderAction[]>(
     () => [
@@ -37,6 +39,7 @@ export function ZoneDetailHeaderActions({
         iconColor: "blue",
         textColor: "blue",
         variant: "default",
+        minRole: RoleType.ADMIN,
         onClick: openUpdateDialog,
       },
       {
@@ -46,10 +49,16 @@ export function ZoneDetailHeaderActions({
         iconColor: "red",
         textColor: "red",
         variant: "destructive",
-        onClick: openDeleteDialog,
+        minRole: RoleType.PRIME,
+        confirmation: {
+          title: `Видалити зону "${zone.title}"?`,
+          message: `Ви впевнені, що хочете видалити зону "${zone.title}"? Цю дію неможливо скасувати.`,
+          confirmLabel: "Видалити",
+        },
+        onClick: handleDelete,
       },
     ],
-    [openDeleteDialog, openUpdateDialog],
+    [handleDelete, openUpdateDialog, zone.title],
   );
 
   useRegisterHeaderActions(headerActions);
@@ -59,9 +68,6 @@ export function ZoneDetailHeaderActions({
       zone={zone}
       updateDialogOpen={updateDialogOpen}
       onUpdateDialogOpenChange={setUpdateDialogOpen}
-      deleteDialogOpen={deleteDialogOpen}
-      onDeleteDialogOpenChange={setDeleteDialogOpen}
-      onDeleteSuccess={handleDeleteSuccess}
     />
   );
 }

@@ -1,7 +1,14 @@
+import type { RoleType } from "@/constants/roles";
 import type { Href } from "expo-router";
 
 export type HeaderActionVariant =
   "default" | "destructive" | "super-destructive";
+
+export interface HeaderActionConfirmation {
+  title: string;
+  message: string;
+  confirmLabel?: string;
+}
 
 export interface BreadcrumbItem {
   label: string;
@@ -55,7 +62,11 @@ export interface HeaderAction {
   iconColor?: HeaderActionIconColor;
   textColor?: HeaderActionTextColor;
   variant?: HeaderActionVariant;
-  onClick: () => void;
+  /** Minimum role required to show this action in the header menu. */
+  minRole?: RoleType;
+  /** When set, the menu shows a shared confirm dialog before calling onClick. */
+  confirmation?: HeaderActionConfirmation;
+  onClick: () => void | Promise<void>;
 }
 
 export interface HeaderActionsContextValue {

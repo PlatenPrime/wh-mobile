@@ -1,5 +1,6 @@
 import type { HeaderAction } from "@/components/layout/header";
 import { useRegisterHeaderActions } from "@/components/layout/header";
+import { RoleType } from "@/constants/roles";
 import { useShareAppLink } from "@/hooks/use-share-app-link";
 import type { ArtDto } from "@/modules/arts/api/types/dto";
 import { ArtHeaderActionsView } from "@/modules/arts/components/actions/art-header-actions/ArtHeaderActionsView";
@@ -34,6 +35,7 @@ export function ArtHeaderActions({ artData }: ArtHeaderActionsProps) {
         label: "Поділитися посиланням",
         icon: "share",
         variant: "default",
+        minRole: RoleType.USER,
         onClick: shareArtLink,
       },
       {
@@ -43,6 +45,7 @@ export function ArtHeaderActions({ artData }: ArtHeaderActionsProps) {
         iconColor: "blue",
         textColor: "blue",
         variant: "default",
+        minRole: RoleType.ADMIN,
         onClick: openUpdateLimitDialog,
       },
       {
@@ -52,6 +55,7 @@ export function ArtHeaderActions({ artData }: ArtHeaderActionsProps) {
         iconColor: "emerald",
         textColor: "emerald",
         variant: "default",
+        minRole: RoleType.USER,
         onClick: openCreateAskDialog,
       },
     ],

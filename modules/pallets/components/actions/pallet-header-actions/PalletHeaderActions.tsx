@@ -1,8 +1,12 @@
 import type { HeaderAction } from "@/components/layout/header";
 import { useRegisterHeaderActions } from "@/components/layout/header";
+import { RoleType } from "@/constants/roles";
 import { useShareAppLink } from "@/hooks/use-share-app-link";
 import type { IPallet } from "@/modules/pallets/api/types";
 import { PalletHeaderActionsView } from "@/modules/pallets/components/actions/pallet-header-actions/PalletHeaderActionsView";
+import { useClearPalletDialog } from "@/modules/pallets/components/dialogs/clear-pallet-dialog/useClearPalletDialog";
+import { useDeletePalletDialog } from "@/modules/pallets/components/dialogs/delete-pallet-dialog/useDeletePalletDialog";
+import { useDeletePalletEmptyPosesDialog } from "@/modules/pallets/components/dialogs/delete-pallet-empty-poses-dialog/useDeletePalletEmptyPosesDialog";
 import { createPalletDeepLink } from "@/utils/app-deep-link";
 import { useRouter } from "expo-router";
 import { useCallback, useMemo, useState } from "react";
@@ -14,26 +18,10 @@ interface PalletHeaderActionsProps {
 export function PalletHeaderActions({ pallet }: PalletHeaderActionsProps) {
   const router = useRouter();
   const shareAppLink = useShareAppLink();
-  const [clearDialogOpen, setClearDialogOpen] = useState(false);
-  const [deleteEmptyPosesDialogOpen, setDeleteEmptyPosesDialogOpen] =
-    useState(false);
   const [moveDialogOpen, setMoveDialogOpen] = useState(false);
-  const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
 
   const openMoveDialog = useCallback(() => {
     setMoveDialogOpen(true);
-  }, []);
-
-  const openDeleteEmptyPosesDialog = useCallback(() => {
-    setDeleteEmptyPosesDialogOpen(true);
-  }, []);
-
-  const openClearDialog = useCallback(() => {
-    setClearDialogOpen(true);
-  }, []);
-
-  const openDeleteDialog = useCallback(() => {
-    setDeleteDialogOpen(true);
   }, []);
 
   const sharePalletLink = useCallback(() => {
@@ -44,6 +32,14 @@ export function PalletHeaderActions({ pallet }: PalletHeaderActionsProps) {
     router.back();
   }, [router]);
 
+  const { handleClear } = useClearPalletDialog({ pallet });
+  const { handleDelete: handleDeleteEmptyPoses } =
+    useDeletePalletEmptyPosesDialog({ pallet });
+  const { handleDelete } = useDeletePalletDialog({
+    pallet,
+    onSuccess: handleDeleteSuccess,
+  });
+
   const headerActions = useMemo<HeaderAction[]>(
     () => [
       {
@@ -51,6 +47,7 @@ export function PalletHeaderActions({ pallet }: PalletHeaderActionsProps) {
         label: "Поділитися посиланням",
         icon: "share",
         variant: "default",
+        minRole: RoleType.USER,
         onClick: sharePalletLink,
       },
       {
@@ -60,6 +57,7 @@ export function PalletHeaderActions({ pallet }: PalletHeaderActionsProps) {
         iconColor: "purple",
         textColor: "purple",
         variant: "default",
+        minRole: RoleType.EDITOR,
         onClick: openMoveDialog,
       },
       {
@@ -69,7 +67,13 @@ export function PalletHeaderActions({ pallet }: PalletHeaderActionsProps) {
         iconColor: "red",
         textColor: "red",
         variant: "destructive",
-        onClick: openDeleteEmptyPosesDialog,
+        minRole: RoleType.EDITOR,
+        confirmation: {
+          title: "Очистити порожні позиції?",
+          message: `Ви впевнені, що хочете очистити порожні позиції палети "${pallet.title}"? Цю дію неможливо скасувати.`,
+          confirmLabel: "Очистити порожні",
+        },
+        onClick: handleDeleteEmptyPoses,
       },
       {
         id: "clear-pallet",
@@ -78,7 +82,13 @@ export function PalletHeaderActions({ pallet }: PalletHeaderActionsProps) {
         iconColor: "rose",
         textColor: "rose",
         variant: "super-destructive",
-        onClick: openClearDialog,
+        minRole: RoleType.EDITOR,
+        confirmation: {
+          title: `Видалити всі позиції палети "${pallet.title}"?`,
+          message: `Ви впевнені, що хочете видалити всі позиції палети "${pallet.title}"? Цю дію неможливо скасувати, вона також призведе до видалення всіх пов'язаних позицій.`,
+          confirmLabel: "Видалити",
+        },
+        onClick: handleClear,
       },
       {
         id: "delete-pallet",
@@ -87,14 +97,21 @@ export function PalletHeaderActions({ pallet }: PalletHeaderActionsProps) {
         iconColor: "red",
         textColor: "red",
         variant: "super-destructive",
-        onClick: openDeleteDialog,
+        minRole: RoleType.PRIME,
+        confirmation: {
+          title: `Видалити палету "${pallet.title}"?`,
+          message: `Ви впевнені, що хочете видалити палету "${pallet.title}"? Цю дію неможливо скасувати, вона також призведе до видалення всіх пов'язаних позицій.`,
+          confirmLabel: "Видалити",
+        },
+        onClick: handleDelete,
       },
     ],
     [
-      openClearDialog,
-      openDeleteDialog,
-      openDeleteEmptyPosesDialog,
+      handleClear,
+      handleDelete,
+      handleDeleteEmptyPoses,
       openMoveDialog,
+      pallet.title,
       sharePalletLink,
     ],
   );
@@ -104,15 +121,8 @@ export function PalletHeaderActions({ pallet }: PalletHeaderActionsProps) {
   return (
     <PalletHeaderActionsView
       pallet={pallet}
-      clearDialogOpen={clearDialogOpen}
-      onClearDialogOpenChange={setClearDialogOpen}
-      deleteEmptyPosesDialogOpen={deleteEmptyPosesDialogOpen}
-      onDeleteEmptyPosesDialogOpenChange={setDeleteEmptyPosesDialogOpen}
       moveDialogOpen={moveDialogOpen}
       onMoveDialogOpenChange={setMoveDialogOpen}
-      deleteDialogOpen={deleteDialogOpen}
-      onDeleteDialogOpenChange={setDeleteDialogOpen}
-      onDeleteSuccess={handleDeleteSuccess}
     />
   );
 }

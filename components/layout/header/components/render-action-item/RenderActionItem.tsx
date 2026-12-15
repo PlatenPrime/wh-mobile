@@ -20,10 +20,10 @@ export function RenderActionItem({
   textColorClass,
   setModalVisible,
 }: RenderActionItemProps) {
-  const handleActionClick = (onClick: () => void) => {
+  const handleActionClick = (onClick: () => void | Promise<void>) => {
     setModalVisible(false);
     setTimeout(() => {
-      onClick();
+      void onClick();
     }, 100);
   };
 

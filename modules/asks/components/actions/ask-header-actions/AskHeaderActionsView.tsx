@@ -1,5 +1,4 @@
 import { CompleteAskDialog } from "@/modules/asks/components/dialogs/complete-ask-dialog/CompleteAskDialog";
-import { DeleteAskDialog } from "@/modules/asks/components/dialogs/delete-ask-dialog/DeleteAskDialog";
 import { RejectAskDialog } from "@/modules/asks/components/dialogs/reject-ask-dialog/RejectAskDialog";
 
 interface AskHeaderActionsViewProps {
@@ -9,11 +8,8 @@ interface AskHeaderActionsViewProps {
   onCompleteDialogOpenChange: (open: boolean) => void;
   rejectDialogOpen: boolean;
   onRejectDialogOpenChange: (open: boolean) => void;
-  deleteDialogOpen: boolean;
-  onDeleteDialogOpenChange: (open: boolean) => void;
   onCompleteSuccess: () => void;
   onRejectSuccess: () => void;
-  onDeleteSuccess: () => void;
 }
 
 export function AskHeaderActionsView({
@@ -23,11 +19,8 @@ export function AskHeaderActionsView({
   onCompleteDialogOpenChange,
   rejectDialogOpen,
   onRejectDialogOpenChange,
-  deleteDialogOpen,
-  onDeleteDialogOpenChange,
   onCompleteSuccess,
   onRejectSuccess,
-  onDeleteSuccess,
 }: AskHeaderActionsViewProps) {
   return (
     <>
@@ -44,13 +37,6 @@ export function AskHeaderActionsView({
         open={rejectDialogOpen}
         onOpenChange={onRejectDialogOpenChange}
         onSuccess={onRejectSuccess}
-      />
-      <DeleteAskDialog
-        askId={askId}
-        artikul={artikul}
-        open={deleteDialogOpen}
-        onOpenChange={onDeleteDialogOpenChange}
-        onSuccess={onDeleteSuccess}
       />
     </>
   );

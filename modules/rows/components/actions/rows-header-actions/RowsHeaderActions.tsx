@@ -1,5 +1,6 @@
 import type { HeaderAction } from "@/components/layout/header";
 import { useRegisterHeaderActions } from "@/components/layout/header";
+import { RoleType } from "@/constants/roles";
 import { RowsHeaderActionsView } from "@/modules/rows/components/actions/rows-header-actions/RowsHeaderActionsView";
 import { useCallback, useMemo, useState } from "react";
 
@@ -23,6 +24,7 @@ export function RowsHeaderActions() {
         iconColor: "emerald",
         textColor: "emerald",
         variant: "default",
+        minRole: RoleType.ADMIN,
         onClick: openCreateDialog,
       },
     ],

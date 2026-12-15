@@ -1,8 +1,10 @@
 import type { HeaderAction } from "@/components/layout/header";
 import { useRegisterHeaderActions } from "@/components/layout/header";
+import { RoleType } from "@/constants/roles";
 import { useShareAppLink } from "@/hooks/use-share-app-link";
 import type { AskDto } from "@/modules/asks/api/types/dto";
 import { AskHeaderActionsView } from "@/modules/asks/components/actions/ask-header-actions/AskHeaderActionsView";
+import { useDeleteAskDialog } from "@/modules/asks/components/dialogs/delete-ask-dialog/useDeleteAskDialog";
 import { createAskDeepLink } from "@/utils/app-deep-link";
 import { useRouter } from "expo-router";
 import { useCallback, useMemo, useState } from "react";
@@ -16,7 +18,6 @@ export function AskHeaderActions({ askData }: AskHeaderActionsProps) {
   const shareAppLink = useShareAppLink();
   const [completeDialogOpen, setCompleteDialogOpen] = useState(false);
   const [rejectDialogOpen, setRejectDialogOpen] = useState(false);
-  const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
 
   const openCompleteDialog = useCallback(() => {
     setCompleteDialogOpen(true);
@@ -24,10 +25,6 @@ export function AskHeaderActions({ askData }: AskHeaderActionsProps) {
 
   const openRejectDialog = useCallback(() => {
     setRejectDialogOpen(true);
-  }, []);
-
-  const openDeleteDialog = useCallback(() => {
-    setDeleteDialogOpen(true);
   }, []);
 
   const shareAskLink = useCallback(() => {
@@ -44,8 +41,12 @@ export function AskHeaderActions({ askData }: AskHeaderActionsProps) {
 
   const onDeleteSuccess = useCallback(() => {
     router.back();
-    setDeleteDialogOpen(false);
   }, [router]);
+
+  const { handleDelete } = useDeleteAskDialog({
+    askId: askData._id,
+    onSuccess: onDeleteSuccess,
+  });
 
   const headerActions = useMemo<HeaderAction[]>(
     () => [
@@ -54,6 +55,7 @@ export function AskHeaderActions({ askData }: AskHeaderActionsProps) {
         label: "Поділитися посиланням",
         icon: "share",
         variant: "default",
+        minRole: RoleType.USER,
         onClick: shareAskLink,
       },
       {
@@ -63,6 +65,7 @@ export function AskHeaderActions({ askData }: AskHeaderActionsProps) {
         iconColor: "emerald",
         textColor: "emerald",
         variant: "default",
+        minRole: RoleType.EDITOR,
         onClick: openCompleteDialog,
       },
       {
@@ -72,6 +75,7 @@ export function AskHeaderActions({ askData }: AskHeaderActionsProps) {
         iconColor: "rose",
         textColor: "rose",
         variant: "destructive",
+        minRole: RoleType.EDITOR,
         onClick: openRejectDialog,
       },
       {
@@ -81,10 +85,22 @@ export function AskHeaderActions({ askData }: AskHeaderActionsProps) {
         iconColor: "red",
         textColor: "red",
         variant: "destructive",
-        onClick: openDeleteDialog,
+        minRole: RoleType.EDITOR,
+        confirmation: {
+          title: `Видалити запит ${askData.artikul}?`,
+          message: `Ви впевнені, що хочете видалити запит ${askData.artikul}? Цю дію неможливо скасувати.`,
+          confirmLabel: "Видалити",
+        },
+        onClick: handleDelete,
       },
     ],
-    [openCompleteDialog, openDeleteDialog, openRejectDialog, shareAskLink],
+    [
+      askData.artikul,
+      handleDelete,
+      openCompleteDialog,
+      openRejectDialog,
+      shareAskLink,
+    ],
   );
 
   useRegisterHeaderActions(headerActions);
@@ -97,11 +113,8 @@ export function AskHeaderActions({ askData }: AskHeaderActionsProps) {
       onCompleteDialogOpenChange={setCompleteDialogOpen}
       rejectDialogOpen={rejectDialogOpen}
       onRejectDialogOpenChange={setRejectDialogOpen}
-      deleteDialogOpen={deleteDialogOpen}
-      onDeleteDialogOpenChange={setDeleteDialogOpen}
       onCompleteSuccess={onCompleteSuccess}
       onRejectSuccess={onRejectSuccess}
-      onDeleteSuccess={onDeleteSuccess}
     />
   );
 }

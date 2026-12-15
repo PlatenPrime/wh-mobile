@@ -233,9 +233,9 @@ Scheme `mobile` из [app.json](app.json): карточка артикула, п
 
 Зачем: сменщик отправляет коллеге конкретную паллету, а не путь «таб Склад, потом ряды».
 
-### 31. Один контракт действий в шапке
+### 31. Один контракт действий в шапке — DONE
 
-Общий тип «кнопки справа в `PageLayout`»: подпись, роль, подтверждение. Сейчас отдельные слоты у зон, рядов, паллет и заявок, например [modules/zones/components/actions/zone-detail-header-actions/ZoneDetailHeaderActions.tsx](modules/zones/components/actions/zone-detail-header-actions/ZoneDetailHeaderActions.tsx) и [modules/asks/components/actions/ask-header-actions](modules/asks/components/actions/ask-header-actions). Сканер артикула в этой серии живёт у [SearchPanel](modules/arts/components/shared/search-panel/SearchPanel.tsx) (шаг 23), не в шапке карточки; новые действия шапки всё равно садятся в общий слот рядом с [ArtHeaderActions](modules/arts/components/actions/art-header-actions/ArtHeaderActions.tsx).
+`HeaderAction` в [components/layout/header/types.ts](components/layout/header/types.ts): `label`, `minRole`, `confirmation`; меню фильтрует по роли и показывает общий [ConfirmHeaderActionDialog](components/layout/header/ConfirmHeaderActionDialog.tsx). Доменные `*HeaderActions` регистрируют действия через этот контракт; form-диалоги (create/edit/move/complete) остаются своими. Сканер артикула — у [SearchPanel](modules/arts/components/shared/search-panel/SearchPanel.tsx), не в шапке.
 
 Зачем: новое действие не плодит ещё один способ повесить иконку в шапку.
 

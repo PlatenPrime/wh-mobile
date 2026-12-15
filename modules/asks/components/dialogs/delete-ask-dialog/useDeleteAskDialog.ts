@@ -28,6 +28,7 @@ export function useDeleteAskDialog({
       onSuccess?.();
     } catch (error) {
       console.error("Помилка видалення запиту:", error);
+      throw error;
     }
   };
 

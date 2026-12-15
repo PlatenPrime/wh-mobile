@@ -1,5 +1,6 @@
 import type { HeaderAction } from "@/components/layout/header";
 import { useRegisterHeaderActions } from "@/components/layout/header";
+import { RoleType } from "@/constants/roles";
 import type { RowDto } from "@/modules/rows/api/types/dto";
 import { RowDetailHeaderActionsView } from "@/modules/rows/components/actions/row-detail-header-actions/RowDetailHeaderActionsView";
 import { useCallback, useMemo, useState } from "react";
@@ -28,6 +29,7 @@ export function RowDetailHeaderActions({ row }: RowDetailHeaderActionsProps) {
         iconColor: "emerald",
         textColor: "emerald",
         variant: "default",
+        minRole: RoleType.EDITOR,
         onClick: openCreateDialog,
       },
     ],
