@@ -5,17 +5,21 @@ import {
   ThemedInputSlot,
 } from "@/components/themed";
 import { useIconColor } from "@/hooks/use-icon-color";
+import { ActivityIndicator } from "react-native";
 
 interface SearchPanelProps {
   search: string;
   onSearchChange: (text: string) => void;
   placeholder?: string;
+  /** True while debounce has not fired yet or the search query is in flight. */
+  isPending?: boolean;
 }
 
 export function SearchPanel({
   search,
   onSearchChange,
   placeholder = "Пошук артикулів...",
+  isPending = false,
 }: SearchPanelProps) {
   const iconColor = useIconColor();
 
@@ -38,6 +42,11 @@ export function SearchPanel({
         onChangeText={onSearchChange}
         placeholder={placeholder}
       />
+      {isPending ? (
+        <ThemedInputSlot>
+          <ActivityIndicator size="small" color={iconColor} />
+        </ThemedInputSlot>
+      ) : null}
     </ThemedInput>
   );
 }

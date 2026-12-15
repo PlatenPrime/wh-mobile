@@ -13,7 +13,7 @@ import {
   ThemedView,
 } from "@/components/themed";
 import { SemanticColors } from "@/constants/theme";
-import { useDebounce } from "@/hooks/useDebounce";
+import { SEARCH_DEBOUNCE_MS, useDebounce } from "@/hooks/useDebounce";
 import { useIconColor } from "@/hooks/use-icon-color";
 import { useEmptyPalletsQuery } from "@/modules/pallets/api/hooks/queries/useEmptyPalletsQuery";
 import type { IPallet } from "@/modules/pallets/api/types";
@@ -39,7 +39,7 @@ export function MovePalletPosesForm({
   onSubmitReady,
 }: MovePalletPosesFormProps) {
   const [search, setSearch] = useState("");
-  const debouncedSearch = useDebounce(search, 300);
+  const debouncedSearch = useDebounce(search, SEARCH_DEBOUNCE_MS);
   const [selectedPalletId, setSelectedPalletId] = useState<string>("");
   const iconColor = useIconColor();
   const { resolvedTheme } = useTheme();

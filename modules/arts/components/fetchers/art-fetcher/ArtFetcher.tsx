@@ -1,10 +1,12 @@
-import { ErrorView } from "@/components/error-view/ErrorView";
 import { EmptyView } from "@/components/empty-view/EmptyView";
+import { ErrorView } from "@/components/error-view/ErrorView";
+import { artsKeys } from "@/modules/arts/api/hooks/queryKeys";
 import { useOneArtQuery } from "@/modules/arts/api/hooks/queries/useOneArtQuery";
 import type { ArtDto } from "@/modules/arts/api/types/dto";
-import type { ComponentType } from "react";
 import { ArtContainer } from "@/modules/arts/components/containers/art-container/ArtContainer";
 import { ArtContainerSkeleton } from "@/modules/arts/components/containers/art-container/ArtContainerSkeleton";
+import { useQueryClient } from "@tanstack/react-query";
+import { useCallback, useState, type ComponentType } from "react";
 
 interface ArtFetcherProps {
   artikul: string;
@@ -21,6 +23,9 @@ export function ArtFetcher({
   ContainerComponent = ArtContainer,
   SkeletonComponent = ArtContainerSkeleton,
 }: ArtFetcherProps) {
+  const queryClient = useQueryClient();
+  const [isManualRefreshing, setIsManualRefreshing] = useState(false);
+
   const {
     data: artData,
     isLoading,
@@ -28,6 +33,24 @@ export function ArtFetcher({
     refetch,
     isRefetching,
   } = useOneArtQuery(artikul);
+
+  const handleRefresh = useCallback(async () => {
+    setIsManualRefreshing(true);
+    try {
+      await Promise.all([
+        queryClient.refetchQueries({ queryKey: artsKeys.detail(artikul) }),
+        queryClient.refetchQueries({ queryKey: artsKeys.btrade(artikul) }),
+        queryClient.refetchQueries({
+          queryKey: ["poses", { by: "artikul", artikul }],
+        }),
+        queryClient.refetchQueries({
+          queryKey: ["asks", "by-artikul", { artikul }],
+        }),
+      ]);
+    } finally {
+      setIsManualRefreshing(false);
+    }
+  }, [artikul, queryClient]);
 
   if (isLoading) return <SkeletonComponent />;
 
@@ -48,8 +71,10 @@ export function ArtFetcher({
   return (
     <ContainerComponent
       artData={artData}
-      refreshing={isRefetching}
-      onRefresh={() => void refetch()}
+      refreshing={isManualRefreshing || isRefetching}
+      onRefresh={() => {
+        void handleRefresh();
+      }}
     />
   );
 }

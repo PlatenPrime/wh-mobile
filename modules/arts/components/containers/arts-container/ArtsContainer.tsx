@@ -1,4 +1,3 @@
-import { useState } from "react";
 import type { ArtDto } from "@/modules/arts/api/types/dto";
 import { ArtsContainerView } from "./ArtsContainerView";
 
@@ -9,6 +8,7 @@ interface ArtsContainerProps {
   fetchNextPage: () => void;
   search: string;
   onSearchChange: React.Dispatch<React.SetStateAction<string>>;
+  isSearchPending?: boolean;
   refreshing?: boolean;
   onRefresh?: () => void;
 }
@@ -20,6 +20,7 @@ export function ArtsContainer({
   fetchNextPage,
   search,
   onSearchChange,
+  isSearchPending,
   refreshing,
   onRefresh,
 }: ArtsContainerProps) {
@@ -35,6 +36,7 @@ export function ArtsContainer({
       isFetchingNextPage={isFetchingNextPage}
       search={search}
       onSearchChange={onSearchChange}
+      isSearchPending={isSearchPending}
       onEndReached={handleEndReached}
       refreshing={refreshing}
       onRefresh={onRefresh}

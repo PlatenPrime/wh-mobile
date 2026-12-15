@@ -15,6 +15,7 @@ interface ArtsFetcherProps {
     fetchNextPage: () => void;
     search: string;
     onSearchChange: React.Dispatch<React.SetStateAction<string>>;
+    isSearchPending?: boolean;
     refreshing?: boolean;
     onRefresh?: () => void;
   }>;
@@ -34,16 +35,21 @@ export function ArtsFetcher({
   const {
     data,
     isLoading,
+    isFetching,
     isFetchingNextPage,
     fetchNextPage,
     hasNextPage,
     error,
     refetch,
     isRefetching,
+    debouncedSearch,
   } = useArtsInfiniteQuery({
     limit,
     search,
   });
+
+  const isSearchPending =
+    search !== debouncedSearch || (isFetching && !isFetchingNextPage);
 
   if (isLoading) return <SkeletonComponent />;
 
@@ -71,6 +77,7 @@ export function ArtsFetcher({
       fetchNextPage={fetchNextPage}
       search={search}
       onSearchChange={setSearch}
+      isSearchPending={isSearchPending}
       refreshing={isRefetching}
       onRefresh={() => void refetch()}
     />

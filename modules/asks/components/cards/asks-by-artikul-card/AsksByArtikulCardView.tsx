@@ -16,7 +16,10 @@ export function AsksByArtikulCardView({ ask }: AsksByArtikulCardViewProps) {
   const formattedDate = formatDateTime(ask.createdAt);
 
   const handlePress = () => {
-    router.push(`/(tabs)/refiling/asks/${ask._id}` as any);
+    router.push({
+      pathname: "/(tabs)/refiling/asks/[id]",
+      params: { id: ask._id },
+    });
   };
 
   return (

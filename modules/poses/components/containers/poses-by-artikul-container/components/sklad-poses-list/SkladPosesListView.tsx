@@ -1,14 +1,15 @@
-import { ThemedText } from "@/components/themed/themed-text";
+import { GlassCard } from "@/components/shared/glass-card";
 import {
   ThemedBox,
   ThemedHStack,
-  ThemedVStack,
   ThemedIcon,
+  ThemedVStack,
 } from "@/components/themed";
-import { GlassCard } from "@/components/shared/glass-card";
+import { ThemedText } from "@/components/themed/themed-text";
 import { useIconColor } from "@/hooks/use-icon-color";
 import type { IPos, WarehouseData } from "@/modules/poses/api/types";
-import type { ReactNode } from "react";
+import { groupPosesByRow } from "@/modules/poses/logic/group-poses-by-row";
+import { useMemo, type ReactNode } from "react";
 
 interface SkladPosesListViewProps {
   skladData: WarehouseData;
@@ -27,6 +28,10 @@ export function SkladPosesListView({
   additionalProps,
 }: SkladPosesListViewProps) {
   const iconColor = useIconColor();
+  const rowGroups = useMemo(
+    () => groupPosesByRow(skladData.poses ?? []),
+    [skladData.poses],
+  );
 
   if (!skladData.poses?.length) {
     return (
@@ -73,15 +78,22 @@ export function SkladPosesListView({
           </ThemedBox>
         </ThemedHStack>
 
-        {skladData.poses?.length > 0 && (
-          <ThemedVStack className="gap-4">
-            {skladData.poses.map((pos) => (
-              <ThemedBox key={pos._id}>
-                {renderPos(pos, additionalProps)}
-              </ThemedBox>
-            ))}
-          </ThemedVStack>
-        )}
+        <ThemedVStack className="gap-4">
+          {rowGroups.map((group) => (
+            <ThemedVStack key={group.rowTitle} className="gap-2">
+              <ThemedText type="defaultSemiBold" className="text-sm opacity-80">
+                {group.rowTitle}
+              </ThemedText>
+              <ThemedVStack className="gap-4">
+                {group.poses.map((pos) => (
+                  <ThemedBox key={pos._id}>
+                    {renderPos(pos, additionalProps)}
+                  </ThemedBox>
+                ))}
+              </ThemedVStack>
+            </ThemedVStack>
+          ))}
+        </ThemedVStack>
       </ThemedVStack>
     </GlassCard>
   );

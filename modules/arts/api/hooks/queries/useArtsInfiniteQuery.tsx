@@ -1,4 +1,4 @@
-import { useDebounce } from "@/hooks/useDebounce";
+import { SEARCH_DEBOUNCE_MS, useDebounce } from "@/hooks/useDebounce";
 import { artsKeys } from "@/modules/arts/api/hooks/queryKeys";
 import { getArtsByParams } from "@/modules/arts/api/services/queries/getArtsByParams";
 import { keepPreviousData, useInfiniteQuery } from "@tanstack/react-query";
@@ -16,9 +16,9 @@ export function useArtsInfiniteQuery({
   filters = {},
   enabled = true,
 }: UseArtsInfiniteQueryParams) {
-  const debouncedSearch = useDebounce(search, 500);
+  const debouncedSearch = useDebounce(search, SEARCH_DEBOUNCE_MS);
 
-  return useInfiniteQuery({
+  const query = useInfiniteQuery({
     queryKey: artsKeys.infinite({
       limit,
       search: debouncedSearch,
@@ -41,4 +41,6 @@ export function useArtsInfiniteQuery({
     staleTime: 5 * 60 * 1000,
     placeholderData: keepPreviousData,
   });
+
+  return { ...query, debouncedSearch };
 }

@@ -44,7 +44,10 @@ export function ArtsGridView({
 
   if (!arts || arts.length === 0) {
     return (
-      <EmptyView title="Нічого не знайдено" message="Спробуйте інший запит" />
+      <EmptyView
+        title="Нічого не знайдено"
+        message="Шукайте артикул (1234-5678 або 8 цифр), назву чи штрихкод етикетки — усе в одному полі"
+      />
     );
   }
 

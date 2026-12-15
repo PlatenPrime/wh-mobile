@@ -269,24 +269,6 @@ Scheme `mobile` из [app.json](app.json): карточка артикула, п
 
 Зачем: общий клиент из шага 1 легко сбивает дебаунс, и список начинает бить API на каждый символ.
 
-### 36. Подсветка совпадения
-
-В сетке подсвечивать кусок `artikul`, `nameukr` и `namerus`, который совпал с `search`. Карточка — [modules/arts/components/cards/arts-grid-card/ArtsGridCardView.tsx](modules/arts/components/cards/arts-grid-card/ArtsGridCardView.tsx).
-
-Зачем: при коротком запросе видно, почему строка попала в выдачу.
-
-### 37. Фильтры каталога
-
-Зона, наличие лимита, маркер, нулевой `btradeStock.value`. Фильтры уже предусмотрены типом `filters` в [getArtsByParams](modules/arts/api/services/queries/getArtsByParams.ts) и ключом infinite-query, но экран их не выставляет. Рядом с поиском, по образцу сортировки зон в [modules/zones/components/controls/zones-controls/ZonesControls.tsx](modules/zones/components/controls/zones-controls/ZonesControls.tsx).
-
-Зачем: «товары зоны без лимита» не решаются прокруткой всего каталога.
-
-### 38. Сортировка каталога
-
-Артикул, название, остаток Btrade, зона. Параметры уходят в тот же query, что фильтры шага 37. Направление как у зон: `asc` / `desc`.
-
-Зачем: обход зоны и поиск нулевых остатков не зависят от порядка, который вернул сервер по умолчанию.
-
 ### 39. Строка зоны ведёт на layout
 
 Если `Art.zone` совпала с `Zone.title`, карточка артикула открывает зону `warehouse/zones/[id]`. Строка зоны — не ObjectId, это зафиксировано в [doc/backend/entities/art.md](doc/backend/entities/art.md). Несовпадение не рисует мёртвую ссылку: текст остаётся текстом, дыры собирает шаг 56.
@@ -294,12 +276,6 @@ Scheme `mobile` из [app.json](app.json): карточка артикула, п
 Куда вешать ссылку: [modules/arts/components/elements/art-zone/ArtZone.tsx](modules/arts/components/elements/art-zone/ArtZone.tsx).
 
 Зачем: с товара сразу видно место на карте склада.
-
-### 40. Дата снимка остатка Btrade
-
-`btradeStock.date` показывать языком смены («сьогодні, 14:20»), старый снимок подсвечивать. Поле есть в `BtradeStockDto` в [modules/arts/api/types/dto.ts](modules/arts/api/types/dto.ts). Живые цена и количество — отдельный запрос [modules/arts/api/services/queries/getBtradeArtDataByArtikul.ts](modules/arts/api/services/queries/getBtradeArtDataByArtikul.ts), его дату не путать с датой снимка.
-
-Зачем: решение «добрать товар» не опирается на остаток прошлой недели, который выглядит как сегодняшний.
 
 ### 41. Лимит и пороги дефицита — одни и те же
 

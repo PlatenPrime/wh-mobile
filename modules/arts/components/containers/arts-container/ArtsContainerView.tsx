@@ -15,6 +15,7 @@ interface ArtsContainerViewProps {
   isFetchingNextPage: boolean;
   search: string;
   onSearchChange: (text: string) => void;
+  isSearchPending?: boolean;
   onEndReached?: () => void;
   refreshing?: boolean;
   onRefresh?: () => void;
@@ -25,6 +26,7 @@ export function ArtsContainerView({
   isFetchingNextPage,
   search,
   onSearchChange,
+  isSearchPending = false,
   onEndReached,
   refreshing,
   onRefresh,
@@ -82,6 +84,7 @@ export function ArtsContainerView({
               search={search}
               onSearchChange={onSearchChange}
               placeholder="Пошук артикулів..."
+              isPending={isSearchPending}
             />
           </View>
           <Pressable
