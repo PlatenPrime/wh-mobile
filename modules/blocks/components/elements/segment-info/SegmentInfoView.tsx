@@ -1,4 +1,5 @@
 import { GlassCard } from "@/components/shared/glass-card";
+import { SectorHint } from "@/components/shared/sector-hint/SectorHint";
 import {
   ThemedBox,
   ThemedHStack,
@@ -44,14 +45,7 @@ export function SegmentInfoView({
             </ThemedText>
           </ThemedHStack>
 
-          <ThemedHStack className="items-center justify-start gap-2">
-            <ThemedText type="default" className="text-sm">
-              Сектор:
-            </ThemedText>
-            <ThemedText type="defaultSemiBold" className="text-sm">
-              {sector}
-            </ThemedText>
-          </ThemedHStack>
+          <SectorHint sector={sector} />
 
           <ThemedHStack className="items-center justify-start gap-2">
             <ThemedText type="default" className="text-sm">

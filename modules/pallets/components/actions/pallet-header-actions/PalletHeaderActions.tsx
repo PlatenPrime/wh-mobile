@@ -69,7 +69,7 @@ export function PalletHeaderActions({ pallet }: PalletHeaderActionsProps) {
         variant: "destructive",
         minRole: RoleType.EDITOR,
         confirmation: {
-          title: "Очистити порожні позиції?",
+          title: `Очистити порожні позиції палети "${pallet.title}"?`,
           message: `Ви впевнені, що хочете очистити порожні позиції палети "${pallet.title}"? Цю дію неможливо скасувати.`,
           confirmLabel: "Очистити порожні",
         },

@@ -1,6 +1,11 @@
 import type { IPallet } from "@/modules/pallets/api/types";
 
+import { SEARCH_DEBOUNCE_MS, useDebounce } from "@/hooks/useDebounce";
+import { artsKeys } from "@/modules/arts/api/hooks/queryKeys";
 import { useOneArtQuery } from "@/modules/arts/api/hooks/queries/useOneArtQuery";
+import { getArtsByParams } from "@/modules/arts/api/services/queries/getArtsByParams";
+import type { ArtDto } from "@/modules/arts/api/types/dto";
+import { normalizeBar } from "@/modules/arts/logic/normalize-bar";
 import { useCreatePosMutation } from "@/modules/poses/api/hooks/mutations/useCreatePosMutation";
 import { useUpdatePosByIdMutation } from "@/modules/poses/api/hooks/mutations/useUpdatePosByIdMutation";
 import { CreatePosFormView } from "@/modules/poses/components/forms/create-pos-form/CreatePosFormView";
@@ -11,7 +16,11 @@ import {
 } from "@/modules/poses/components/forms/create-pos-form/schema";
 import { formatArtikulInput, isCompleteArtikul } from "@/utils/artikul-input";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useQuery } from "@tanstack/react-query";
+import { useEffect, useRef } from "react";
 import { useForm } from "react-hook-form";
+
+const MIN_SEARCH_LENGTH = 3;
 
 interface CreatePosFormProps {
   pallet: IPallet;
@@ -27,13 +36,16 @@ export function CreatePosForm({
   const form = useForm<CreatePosFormData>({
     resolver: zodResolver(createPosFormSchema),
     defaultValues: createPosFormDefaultValues,
-    mode: "onChange",
+    // Draft barcode stays typable; completeness errors only after submit/revalidate.
+    mode: "onSubmit",
+    reValidateMode: "onChange",
   });
 
   const {
     watch,
     setValue,
     reset,
+    clearErrors,
     formState: { isSubmitting },
   } = form;
   const artikul = watch("artikul");
@@ -41,13 +53,69 @@ export function CreatePosForm({
   const createPosMutation = useCreatePosMutation(pallet);
   const updatePosMutation = useUpdatePosByIdMutation();
 
-  const shouldSearchArt = isCompleteArtikul(artikul);
-  const searchArtikul = shouldSearchArt
+  const shouldFetchByArtikul = isCompleteArtikul(artikul);
+  const searchArtikul = shouldFetchByArtikul
     ? formatArtikulInput(artikul)
     : undefined;
   const artQuery = useOneArtQuery(searchArtikul);
   const artData = artQuery.data ?? undefined;
-  const isArtLoading = artQuery.isPending;
+  const isArtLoading = artQuery.isPending && shouldFetchByArtikul;
+
+  const normalizedDraft = normalizeBar(artikul);
+  const debouncedSearch = useDebounce(normalizedDraft, SEARCH_DEBOUNCE_MS);
+  const shouldSearchArts =
+    !shouldFetchByArtikul && debouncedSearch.length >= MIN_SEARCH_LENGTH;
+
+  const artsSearchQuery = useQuery({
+    queryKey: [...artsKeys.all, "pos-resolve", { search: debouncedSearch }],
+    queryFn: ({ signal }) =>
+      getArtsByParams({
+        page: 1,
+        limit: 10,
+        search: debouncedSearch,
+        signal,
+      }),
+    enabled: shouldSearchArts,
+  });
+
+  const searchCandidates: ArtDto[] = shouldSearchArts
+    ? (artsSearchQuery.data?.data ?? [])
+    : [];
+  const isSearchLoading = shouldSearchArts && artsSearchQuery.isFetching;
+  const hasSearchSettled =
+    shouldSearchArts &&
+    !artsSearchQuery.isFetching &&
+    artsSearchQuery.isFetched;
+  const isSearchEmpty = hasSearchSettled && searchCandidates.length === 0;
+
+  const lastAutoResolvedRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (!shouldSearchArts || artsSearchQuery.isFetching) {
+      return;
+    }
+    if (searchCandidates.length !== 1) {
+      return;
+    }
+    const only = searchCandidates[0];
+    const formatted = formatArtikulInput(only.artikul);
+    if (lastAutoResolvedRef.current === formatted) {
+      return;
+    }
+    lastAutoResolvedRef.current = formatted;
+    setValue("artikul", formatted, {
+      shouldValidate: true,
+      shouldDirty: true,
+      shouldTouch: true,
+    });
+    clearErrors("artikul");
+  }, [
+    shouldSearchArts,
+    artsSearchQuery.isFetching,
+    searchCandidates,
+    setValue,
+    clearErrors,
+  ]);
 
   const existingPos = pallet.poses.find(
     (pos) =>
@@ -86,6 +154,7 @@ export function CreatePosForm({
       return;
     }
 
+    // Completeness is enforced by createPosFormSchema via handleSubmit.
     const formattedArtikul = formatArtikulInput(data.artikul);
 
     try {
@@ -124,7 +193,22 @@ export function CreatePosForm({
   };
 
   const handleArtikulChange = (value: string) => {
-    setValue("artikul", value, { shouldValidate: true });
+    lastAutoResolvedRef.current = null;
+    setValue("artikul", value, {
+      shouldValidate: true,
+      shouldDirty: true,
+    });
+  };
+
+  const handleSelectCandidate = (art: ArtDto) => {
+    const formatted = formatArtikulInput(art.artikul);
+    lastAutoResolvedRef.current = formatted;
+    setValue("artikul", formatted, {
+      shouldValidate: true,
+      shouldDirty: true,
+      shouldTouch: true,
+    });
+    clearErrors("artikul");
   };
 
   const isFormSubmitting =
@@ -138,9 +222,14 @@ export function CreatePosForm({
       onQuantChange={handleQuantChange}
       onBoxesChange={handleBoxesChange}
       isSubmitting={isFormSubmitting}
-      isArtLoading={isArtLoading}
+      isArtLoading={isArtLoading || isSearchLoading}
       artData={artData ?? undefined}
       existingPos={existingPos}
+      searchCandidates={
+        searchCandidates.length > 1 ? searchCandidates : undefined
+      }
+      isSearchEmpty={isSearchEmpty}
+      onSelectCandidate={handleSelectCandidate}
       onSubmit={onSubmit}
       onCancel={onCancel}
     />

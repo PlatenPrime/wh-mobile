@@ -17,6 +17,7 @@ import { SEARCH_DEBOUNCE_MS, useDebounce } from "@/hooks/useDebounce";
 import { useIconColor } from "@/hooks/use-icon-color";
 import { useEmptyPalletsQuery } from "@/modules/pallets/api/hooks/queries/useEmptyPalletsQuery";
 import type { IPallet } from "@/modules/pallets/api/types";
+import { useRecentMovePalletTargets } from "@/modules/pallets/hooks/use-recent-move-pallet-targets";
 import { useTheme } from "@/providers/theme-provider";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { ActivityIndicator } from "react-native";
@@ -45,10 +46,16 @@ export function MovePalletPosesForm({
   const { resolvedTheme } = useTheme();
   const theme = resolvedTheme === "dark" ? "dark" : "light";
   const placeholder = SemanticColors.placeholder[theme];
+  const { recents, pushRecent } = useRecentMovePalletTargets();
 
   const palletsQuery = useEmptyPalletsQuery();
   const pallets = palletsQuery.data;
   const isLoading = palletsQuery.isLoading;
+
+  const recentTargets = useMemo(
+    () => recents.filter((item) => item.id !== fromPallet._id).slice(0, 5),
+    [recents, fromPallet._id],
+  );
 
   const filteredPallets = useMemo(() => {
     if (!pallets) return [] as IPallet[];
@@ -75,8 +82,9 @@ export function MovePalletPosesForm({
     if (!isEmpty) {
       return;
     }
+    void pushRecent({ id: selected._id, title: selected.title });
     onSuccess(selected._id);
-  }, [selectedPalletId, pallets, onSuccess]);
+  }, [selectedPalletId, pallets, onSuccess, pushRecent]);
 
   const isSubmitDisabled = !selectedPalletId || isSubmitting;
 
@@ -92,6 +100,40 @@ export function MovePalletPosesForm({
         <ThemedText type="default" className="text-sm">
           Цільова паллета
         </ThemedText>
+
+        {recentTargets.length > 0 ? (
+          <ThemedVStack className="gap-1.5">
+            <ThemedText type="default" className="text-xs opacity-70">
+              Останні цілі
+            </ThemedText>
+            <ThemedHStack className="flex-wrap gap-2">
+              {recentTargets.map((target) => {
+                const isSelected = selectedPalletId === target.id;
+                return (
+                  <ThemedPressable
+                    key={target.id}
+                    onPress={() => setSelectedPalletId(target.id)}
+                    disabled={isSubmitting}
+                    className={`rounded-md border px-3 py-1.5 ${
+                      isSelected
+                        ? "border-info-500 bg-info-50/25"
+                        : "border-outline-50 bg-background-50"
+                    }`}
+                  >
+                    <ThemedText
+                      type="default"
+                      className={`text-sm ${
+                        isSelected ? "text-info-700" : "text-typography-900"
+                      }`}
+                    >
+                      {target.title}
+                    </ThemedText>
+                  </ThemedPressable>
+                );
+              })}
+            </ThemedHStack>
+          </ThemedVStack>
+        ) : null}
 
         <ThemedInput className="rounded-lg border border-outline-50 bg-background-50">
           <ThemedInputField

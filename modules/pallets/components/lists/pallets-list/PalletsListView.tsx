@@ -30,9 +30,11 @@ export function PalletsListView({
   return (
     <ThemedFlatList
       data={pallets}
+      numColumns={2}
+      columnWrapperClassName="gap-2"
       renderItem={({ item }) => (
-        <ThemedBox className="mb-2">
-          <PalletCard pallet={item} rowId={rowId} />
+        <ThemedBox className="mb-2 flex-1">
+          <PalletCard pallet={item} rowId={rowId} compact />
         </ThemedBox>
       )}
       keyExtractor={(item) => item._id}

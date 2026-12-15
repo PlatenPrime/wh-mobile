@@ -9,11 +9,26 @@ export function useDeletePosMutation(pos: IPos) {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["poses"] });
       queryClient.invalidateQueries({
+        queryKey: ["poses", { by: "pallet", palletId: pos.pallet }],
+      });
+      queryClient.invalidateQueries({
         queryKey: ["pallet", { palletId: pos.pallet }],
+      });
+      queryClient.invalidateQueries({
+        queryKey: ["pallet", { id: pos.pallet }],
+      });
+      queryClient.invalidateQueries({ queryKey: ["pallets"] });
+      queryClient.invalidateQueries({
+        queryKey: ["pallets", { by: "row", rowId: pos.row }],
       });
       queryClient.invalidateQueries({
         queryKey: ["row", { rowId: pos.row }],
       });
+      if (pos.rowTitle) {
+        queryClient.invalidateQueries({
+          queryKey: ["row", { rowTitle: pos.rowTitle }],
+        });
+      }
     },
     onError: () => {},
   });

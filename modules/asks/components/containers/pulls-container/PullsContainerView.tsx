@@ -1,5 +1,6 @@
+import { SectorHint } from "@/components/shared/sector-hint/SectorHint";
 import { ThemedText } from "@/components/themed/themed-text";
-import { ThemedVStack, ThemedHStack } from "@/components/themed";
+import { ThemedVStack, ThemedHStack, ThemedBox } from "@/components/themed";
 import type { GetAsksPullsResponse } from "@/modules/asks/api/types/dto";
 import { PullsPositionCard } from "@/modules/asks/components/cards/pulls-position-card/PullsPositionCard";
 import { ScrollView, RefreshControl, ActivityIndicator } from "react-native";
@@ -17,10 +18,8 @@ export function PullsContainerView({
   refreshing = false,
   onRefresh,
 }: PullsContainerViewProps) {
-  // Преобразуем все позиции из всех секторов в плоский список
-  const allPositions = data.positionsBySector.flatMap(
-    (sectorGroup) => sectorGroup.positions,
-  );
+  const sectorGroups = data.positionsBySector;
+  const hasPositions = sectorGroups.some((group) => group.positions.length > 0);
 
   return (
     <ScrollView
@@ -44,21 +43,30 @@ export function PullsContainerView({
         </ThemedHStack>
       </ThemedVStack>
 
-      {allPositions.length === 0 ? (
+      {!hasPositions ? (
         <ThemedText type="default" className="py-8 text-center opacity-70">
           Немає позицій для зняття
         </ThemedText>
       ) : (
         <ThemedVStack
-          className="gap-4"
+          className="gap-6"
           style={{ opacity: isFetching ? 0.6 : 1 }}
         >
-          {allPositions.map((position) => (
-            <PullsPositionCard
-              key={`${position._id}-${position.askId}`}
-              position={position}
-            />
-          ))}
+          {sectorGroups.map((sectorGroup) =>
+            sectorGroup.positions.length === 0 ? null : (
+              <ThemedVStack key={sectorGroup.sector} className="gap-3">
+                <ThemedBox className="gap-1 border-b border-outline-50 pb-2">
+                  <SectorHint sector={sectorGroup.sector} />
+                </ThemedBox>
+                {sectorGroup.positions.map((position) => (
+                  <PullsPositionCard
+                    key={`${position._id}-${position.askId}`}
+                    position={position}
+                  />
+                ))}
+              </ThemedVStack>
+            ),
+          )}
         </ThemedVStack>
       )}
     </ScrollView>

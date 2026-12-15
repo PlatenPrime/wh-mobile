@@ -3,19 +3,24 @@ import {
   ThemedButton,
   ThemedHStack,
   ThemedIcon,
+  ThemedInput,
+  ThemedInputField,
   ThemedPressable,
   ThemedText,
   ThemedView,
+  ThemedVStack,
 } from "@/components/themed";
 import { NumericDraftField } from "@/components/shared/numeric-draft-field";
 import { SharikImage } from "@/components/shared/sharik-image";
 import { sklads } from "@/constants/sklad";
 import { SemanticColors } from "@/constants/theme";
 import { useIconColor } from "@/hooks/use-icon-color";
+import { ArtBar } from "@/modules/arts/components/elements/art-bar/ArtBar";
+import { ArtZone } from "@/modules/arts/components/elements/art-zone/ArtZone";
 import type { ArtDto } from "@/modules/arts/api/types/dto";
 import type { IPos } from "@/modules/poses/api/types";
 import { useTheme } from "@/providers/theme-provider";
-import { filterArtikulInput, formatArtikulInput } from "@/utils/artikul-input";
+import { formatArtikulInput, isCompleteArtikul } from "@/utils/artikul-input";
 import { filterDigitsInput, normalizeDigitsInput } from "@/utils/quant-input";
 import type { UseFormReturn } from "react-hook-form";
 import { Controller } from "react-hook-form";
@@ -32,6 +37,9 @@ interface CreatePosFormViewProps {
   isArtLoading: boolean;
   artData?: ArtDto;
   existingPos?: IPos;
+  searchCandidates?: ArtDto[];
+  isSearchEmpty?: boolean;
+  onSelectCandidate?: (art: ArtDto) => void;
   onSubmit: (data: CreatePosFormData) => void;
   onCancel?: () => void;
   hideActions?: boolean;
@@ -47,6 +55,9 @@ export function CreatePosFormView({
   isArtLoading,
   artData,
   existingPos,
+  searchCandidates,
+  isSearchEmpty = false,
+  onSelectCandidate,
   onSubmit,
   onCancel,
   hideActions = false,
@@ -55,7 +66,7 @@ export function CreatePosFormView({
     control,
     handleSubmit,
     watch,
-    formState: { errors, isValid },
+    formState: { errors },
   } = form;
 
   const iconColor = useIconColor();
@@ -64,47 +75,17 @@ export function CreatePosFormView({
   const placeholder = SemanticColors.placeholder[theme];
   const watchedValues = watch();
 
-  // Проверка валидности формы для активации кнопки
-  const artikulValid =
-    artikul.trim().length === 9 && /^\d{4}-\d{4}$/.test(artikul.trim());
+  // Same rule as createPosFormSchema.artikul refine — keep button in sync with submit.
+  const artikulResolved = isCompleteArtikul(artikul);
   const quantValid =
     typeof watchedValues.quant === "number" && watchedValues.quant > 0;
   const boxesValid =
     typeof watchedValues.boxes === "number" && watchedValues.boxes > 0;
   const skladValid = watchedValues.sklad && watchedValues.sklad.length > 0;
 
-  const isFormValid = artikulValid && quantValid && boxesValid && skladValid;
+  const canSubmit =
+    artikulResolved && quantValid && boxesValid && Boolean(skladValid);
 
-  // #region agent log
-  fetch("http://127.0.0.1:7242/ingest/95c9df87-1dd6-4841-9332-e064e1013b10", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      location: "CreatePosFormView.tsx:77",
-      message: "Form validation check",
-      data: {
-        isFormValid,
-        artikulValid,
-        quantValid,
-        boxesValid,
-        skladValid,
-        artikul,
-        artikulLength: artikul.trim().length,
-        quant: watchedValues.quant,
-        boxes: watchedValues.boxes,
-        sklad: watchedValues.sklad,
-        errors: Object.keys(errors),
-        formIsValid: isValid,
-      },
-      timestamp: Date.now(),
-      sessionId: "debug-session",
-      runId: "run1",
-      hypothesisId: "C",
-    }),
-  }).catch(() => {});
-  // #endregion
-
-  // Информация об артикуле — место резервируется всегда, чтобы разметка не дергалась
   const renderArtInfo = () => {
     return (
       <ThemedBox
@@ -112,28 +93,36 @@ export function CreatePosFormView({
         style={{ minHeight: 120 }}
       >
         {artData ? (
-          <ThemedHStack className="items-center gap-3">
-            <SharikImage
-              artikul={artikul}
-              size="prev"
-              style={{ width: 60, height: 60, borderRadius: 8 }}
-            />
-            <ThemedBox className="flex-1">
-              <ThemedText type="defaultSemiBold" className="text-sm">
-                {artData.artikul}
-              </ThemedText>
-              <ThemedText type="default" className="text-xs opacity-70">
-                {artData.nameukr?.slice(10) ?? artikul}
-              </ThemedText>
-            </ThemedBox>
-          </ThemedHStack>
+          <ThemedVStack className="gap-2">
+            <ThemedHStack className="items-center gap-3">
+              <SharikImage
+                artikul={artData.artikul}
+                size="prev"
+                style={{ width: 60, height: 60, borderRadius: 8 }}
+              />
+              <ThemedBox className="flex-1">
+                <ThemedText type="defaultSemiBold" className="text-sm">
+                  {artData.artikul}
+                </ThemedText>
+                <ThemedText
+                  type="default"
+                  className="text-xs opacity-70"
+                  numberOfLines={2}
+                >
+                  {artData.nameukr ?? artData.artikul}
+                </ThemedText>
+              </ThemedBox>
+            </ThemedHStack>
+            <ArtZone artData={artData} />
+            <ArtBar bar={artData.bar} />
+          </ThemedVStack>
         ) : (
           <ThemedBox className="flex-1 items-center justify-center">
             <ThemedText
               type="default"
               className="text-center text-sm opacity-70"
             >
-              Введіть артикул для перегляду
+              Введіть артикул або штрихкод для перегляду
             </ThemedText>
           </ThemedBox>
         )}
@@ -143,33 +132,43 @@ export function CreatePosFormView({
 
   return (
     <ThemedBox className="gap-4">
-      {/* Информация об артикуле */}
       {renderArtInfo()}
 
-      {/* Поле артикула */}
       <ThemedBox className="gap-2">
         <ThemedText type="defaultSemiBold" className="text-sm">
-          Артикул *
+          Артикул / штрихкод *
         </ThemedText>
         <Controller
           control={control}
           name="artikul"
           render={({ field: { onChange, onBlur, value } }) => (
-            <NumericDraftField
-              value={value || ""}
-              onChange={(next) => {
-                onChange(next);
-                onArtikulChange(next);
-              }}
-              onBlur={onBlur}
-              filter={filterArtikulInput}
-              normalize={formatArtikulInput}
-              placeholder="1111-1111"
-              placeholderTextColor={placeholder}
-              maxLength={9}
-              editable={!isSubmitting}
-              error={!!errors.artikul}
-            />
+            <ThemedInput
+              className={`rounded-lg border bg-background-0 ${
+                errors.artikul ? "border-error-500" : "border-outline-50"
+              }`}
+            >
+              <ThemedInputField
+                value={value || ""}
+                onChangeText={(next) => {
+                  onChange(next);
+                  onArtikulChange(next);
+                }}
+                onBlur={() => {
+                  if (isCompleteArtikul(value || "")) {
+                    const formatted = formatArtikulInput(value || "");
+                    onChange(formatted);
+                    onArtikulChange(formatted);
+                  }
+                  onBlur();
+                }}
+                placeholder="1111-1111 або штрихкод"
+                placeholderTextColor={placeholder}
+                editable={!isSubmitting}
+                autoCapitalize="none"
+                autoCorrect={false}
+                className="text-typography-900"
+              />
+            </ThemedInput>
           )}
         />
         {errors.artikul && (
@@ -182,9 +181,40 @@ export function CreatePosFormView({
             Пошук артикула...
           </ThemedText>
         )}
+        {isSearchEmpty && (
+          <ThemedText type="default" className="text-xs text-error-600">
+            Нічого не знайдено за цим кодом
+          </ThemedText>
+        )}
+        {searchCandidates &&
+        searchCandidates.length > 0 &&
+        onSelectCandidate ? (
+          <ThemedVStack className="gap-1 rounded-lg border border-outline-50 p-2">
+            <ThemedText type="default" className="mb-1 text-xs opacity-70">
+              Оберіть артикул
+            </ThemedText>
+            {searchCandidates.map((art) => (
+              <ThemedPressable
+                key={art._id ?? art.artikul}
+                onPress={() => onSelectCandidate(art)}
+                className="rounded-md bg-background-50 px-3 py-2"
+              >
+                <ThemedText type="defaultSemiBold" className="text-sm">
+                  {art.artikul}
+                </ThemedText>
+                <ThemedText
+                  type="default"
+                  className="text-xs opacity-70"
+                  numberOfLines={1}
+                >
+                  {art.nameukr ?? art.bar ?? ""}
+                </ThemedText>
+              </ThemedPressable>
+            ))}
+          </ThemedVStack>
+        ) : null}
       </ThemedBox>
 
-      {/* Поле количества товара */}
       <ThemedBox className="gap-2">
         <ThemedText type="defaultSemiBold" className="text-sm">
           Кількість товару *
@@ -223,7 +253,6 @@ export function CreatePosFormView({
         )}
       </ThemedBox>
 
-      {/* Поле количества коробок */}
       <ThemedBox className="gap-2">
         <ThemedText type="defaultSemiBold" className="text-sm">
           Кількість коробок *
@@ -262,7 +291,6 @@ export function CreatePosFormView({
         )}
       </ThemedBox>
 
-      {/* Поле склада */}
       <ThemedBox className="gap-2">
         <ThemedText type="defaultSemiBold" className="text-sm">
           Склад *
@@ -317,7 +345,6 @@ export function CreatePosFormView({
         )}
       </ThemedBox>
 
-      {/* Уведомление о существующей позиции */}
       {existingPos && (
         <ThemedView className="rounded-lg border border-info-500 bg-info-50 p-3">
           <ThemedText type="default" className="text-xs text-info-700">
@@ -327,7 +354,6 @@ export function CreatePosFormView({
         </ThemedView>
       )}
 
-      {/* Ошибки формы */}
       {errors.root && (
         <ThemedView className="rounded-lg border border-error-500 bg-error-50 p-3">
           <ThemedText type="default" className="text-xs text-error-700">
@@ -336,7 +362,6 @@ export function CreatePosFormView({
         </ThemedView>
       )}
 
-      {/* Кнопки */}
       {!hideActions && (
         <ThemedHStack className="gap-2">
           {onCancel && (
@@ -351,7 +376,7 @@ export function CreatePosFormView({
           )}
           <ThemedButton
             onPress={handleSubmit(onSubmit)}
-            disabled={isSubmitting}
+            disabled={isSubmitting || !canSubmit}
             variant="create"
             className="flex-1"
           >

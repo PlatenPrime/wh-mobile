@@ -9,6 +9,7 @@ interface DeletePosDialogViewProps {
   onClose: () => void;
   onDelete: () => Promise<void>;
   isDeleting: boolean;
+  emptyPos?: boolean;
 }
 
 export function DeletePosDialogView({
@@ -17,27 +18,33 @@ export function DeletePosDialogView({
   onClose,
   onDelete,
   isDeleting,
+  emptyPos = false,
 }: DeletePosDialogViewProps) {
+  const title = emptyPos
+    ? `Прибрати порожню позицію "${pos.artikul}"?`
+    : `Видалити позицію "${pos.artikul}"?`;
+  const description = emptyPos
+    ? `Позиція "${pos.artikul}" порожня (0 коробок і 0 шт). Прибрати її з палети?`
+    : `Ви впевнені, що хочете видалити позицію "${pos.artikul}"? Цю дію неможливо скасувати.`;
+  const submitText = emptyPos ? "Прибрати" : "Видалити";
+
   return (
     <FormDialog
       visible={visible}
       onClose={onClose}
-      title={`Видалити позицію "${pos.artikul}"?`}
+      title={title}
       footer={
         <DialogActions
           onCancel={onClose}
           onSubmit={onDelete}
           cancelText="Скасувати"
-          submitText="Видалити"
+          submitText={submitText}
           isSubmitting={isDeleting}
           variant="destructive"
         />
       }
     >
-      <DialogDescription>
-        Ви впевнені, що хочете видалити позицію "{pos.artikul}"? Цю дію
-        неможливо скасувати.
-      </DialogDescription>
+      <DialogDescription>{description}</DialogDescription>
     </FormDialog>
   );
 }

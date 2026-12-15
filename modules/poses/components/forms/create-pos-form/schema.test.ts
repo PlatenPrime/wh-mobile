@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createPosFormSchema } from "./schema";
+import { ARTIKUL_INCOMPLETE_MESSAGE, createPosFormSchema } from "./schema";
 
 const baseValid = {
   quant: 1,
@@ -19,21 +19,26 @@ describe("createPosFormSchema artikul", () => {
     ).toBe(true);
   });
 
-  it("rejects empty string and incomplete artikul", () => {
+  it("rejects empty string", () => {
     expect(
       createPosFormSchema.safeParse({ ...baseValid, artikul: "" }).success,
     ).toBe(false);
-    expect(
-      createPosFormSchema.safeParse({ ...baseValid, artikul: "1234" }).success,
-    ).toBe(false);
   });
 
-  it("does not treat a barcode-like value as a valid artikul", () => {
+  it("rejects barcode draft until search resolves to a complete artikul", () => {
+    const result = createPosFormSchema.safeParse({
+      ...baseValid,
+      artikul: "4820001234567",
+    });
+    expect(result.success).toBe(false);
+    if (!result.success) {
+      expect(result.error.issues[0]?.message).toBe(ARTIKUL_INCOMPLETE_MESSAGE);
+    }
+  });
+
+  it("rejects incomplete artikul", () => {
     expect(
-      createPosFormSchema.safeParse({
-        ...baseValid,
-        artikul: "4820001234567",
-      }).success,
+      createPosFormSchema.safeParse({ ...baseValid, artikul: "1234" }).success,
     ).toBe(false);
   });
 });

@@ -14,11 +14,17 @@ interface BarcodeScannerProps {
   onClose: () => void;
   /** Raw barcode payload. Caller normalizes and writes search. */
   onScan: (raw: string) => void;
+  /** Screen title above the frame (default: art label). */
+  title?: string;
+  /** Hint under the frame. */
+  hint?: string;
 }
 
 interface ScannerSessionProps {
   onClose: () => void;
   onScan: (raw: string) => void;
+  title: string;
+  hint: string;
 }
 
 /**
@@ -29,6 +35,8 @@ export function BarcodeScanner({
   visible,
   onClose,
   onScan,
+  title = "Сканувати артикул",
+  hint = "Наведіть рамку на штрихкод товару",
 }: BarcodeScannerProps) {
   return (
     <Modal
@@ -37,12 +45,19 @@ export function BarcodeScanner({
       onRequestClose={onClose}
       statusBarTranslucent
     >
-      {visible ? <ScannerSession onClose={onClose} onScan={onScan} /> : null}
+      {visible ? (
+        <ScannerSession
+          onClose={onClose}
+          onScan={onScan}
+          title={title}
+          hint={hint}
+        />
+      ) : null}
     </Modal>
   );
 }
 
-function ScannerSession({ onClose, onScan }: ScannerSessionProps) {
+function ScannerSession({ onClose, onScan, title, hint }: ScannerSessionProps) {
   const insets = useSafeAreaInsets();
   const [isTorchEnabled, setIsTorchEnabled] = useState(false);
   const [mountError, setMountError] = useState<string | null>(null);
@@ -115,6 +130,13 @@ function ScannerSession({ onClose, onScan }: ScannerSessionProps) {
               darkColor={SemanticColors.white}
             />
           </Pressable>
+          <ThemedText
+            type="defaultSemiBold"
+            className="flex-1 text-center text-white"
+            numberOfLines={1}
+          >
+            {title}
+          </ThemedText>
           <Pressable
             accessibilityRole="button"
             accessibilityLabel={
@@ -136,9 +158,12 @@ function ScannerSession({ onClose, onScan }: ScannerSessionProps) {
 
         <View
           pointerEvents="none"
-          className="flex-1 items-center justify-center"
+          className="flex-1 items-center justify-center gap-4"
         >
           <View className="h-44 w-4/5 rounded-2xl border-2 border-white" />
+          <ThemedText className="px-8 text-center text-sm text-white">
+            {hint}
+          </ThemedText>
         </View>
       </View>
     </View>

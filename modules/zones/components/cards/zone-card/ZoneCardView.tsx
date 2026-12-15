@@ -1,4 +1,5 @@
 import { GlassCard } from "@/components/shared/glass-card";
+import { SectorHint } from "@/components/shared/sector-hint/SectorHint";
 import {
   ThemedBox,
   ThemedHStack,
@@ -35,14 +36,9 @@ export function ZoneCardView({
                 type="default"
                 className="text-sm text-typography-500"
               >
-                Штрих-код: {bar}
+                Штрихкод зони: {bar}
               </ThemedText>
-              <ThemedText
-                type="default"
-                className="text-sm text-typography-500"
-              >
-                Сектор: {sector}
-              </ThemedText>
+              <SectorHint sector={sector} />
             </ThemedBox>
           </ThemedBox>
         </ThemedPressable>

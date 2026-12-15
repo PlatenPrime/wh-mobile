@@ -7,9 +7,14 @@ import { PalletCardView } from "./PalletCardView";
 interface PalletCardProps {
   pallet: PalletShortDto;
   rowId: string;
+  compact?: boolean;
 }
 
-export function PalletCard({ pallet, rowId }: PalletCardProps) {
+export function PalletCard({
+  pallet,
+  rowId,
+  compact = false,
+}: PalletCardProps) {
   const router = useRouter();
   const iconColor = useIconColor();
 
@@ -37,10 +42,11 @@ export function PalletCard({ pallet, rowId }: PalletCardProps) {
       title={pallet.title}
       sector={pallet.sector}
       isEmpty={isEmpty}
-      isDef={pallet.isDef}
+      isDef={Boolean(pallet.isDef)}
       onPress={handlePress}
       menu={menu}
       iconColor={iconColor}
+      compact={compact}
     />
   );
 }

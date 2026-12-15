@@ -1,6 +1,7 @@
 import { GlassCard } from "@/components/shared/glass-card";
-import { ThemedBox, ThemedHStack } from "@/components/themed";
+import { ThemedBox, ThemedHStack, ThemedPressable } from "@/components/themed";
 import { ArtImageLink } from "@/components/shared/art-image-link";
+import { ThemedText } from "@/components/themed/themed-text";
 import type { IPos } from "@/modules/poses/api/types";
 import { View } from "react-native";
 import { PosInfoItem } from "./components/pos-info-item/PosInfoItem";
@@ -9,9 +10,17 @@ interface PosCardViewProps {
   pos: IPos;
   skladName: string;
   menu?: React.ReactNode;
+  onRemoveEmpty?: () => void;
 }
 
-export function PosCardView({ pos, skladName, menu }: PosCardViewProps) {
+export function PosCardView({
+  pos,
+  skladName,
+  menu,
+  onRemoveEmpty,
+}: PosCardViewProps) {
+  const isEmpty = pos.quant === 0 && pos.boxes === 0;
+
   return (
     <GlassCard className="p-2">
       {/* Header with image, title and menu */}
@@ -47,6 +56,17 @@ export function PosCardView({ pos, skladName, menu }: PosCardViewProps) {
           />
         </ThemedBox>
       </ThemedBox>
+
+      {isEmpty && onRemoveEmpty ? (
+        <ThemedPressable
+          onPress={onRemoveEmpty}
+          className="mt-2 items-center rounded-md bg-rose-500/15 px-3 py-2"
+        >
+          <ThemedText type="default" className="text-sm text-rose-600">
+            Прибрати порожню
+          </ThemedText>
+        </ThemedPressable>
+      ) : null}
     </GlassCard>
   );
 }

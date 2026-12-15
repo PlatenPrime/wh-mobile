@@ -54,7 +54,7 @@ export function MovePalletPosesDialogView({
     <FormDialog
       visible={visible}
       onClose={onClose}
-      title="Перемістити позиції"
+      title={`Перемістити позиції палети "${pallet.title}"`}
       footer={
         !isSourceEmpty ? (
           <DialogActions

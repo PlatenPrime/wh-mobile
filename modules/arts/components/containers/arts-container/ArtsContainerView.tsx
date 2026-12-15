@@ -127,6 +127,8 @@ export function ArtsContainerView({
         visible={isScannerOpen}
         onClose={handleCloseScanner}
         onScan={handleScan}
+        title="Сканувати артикул"
+        hint="Наведіть рамку на штрихкод товару"
       />
     </View>
   );

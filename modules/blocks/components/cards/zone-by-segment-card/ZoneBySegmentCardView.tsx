@@ -6,11 +6,7 @@ import {
   ThemedText,
   ThemedVStack,
 } from "@/components/themed";
-import { ArtsByZoneFetcher } from "@/modules/arts/components/fetchers/arts-by-zone-fetcher/ArtsByZoneFetcher";
-import {
-  ArtsByZoneContainer,
-  ArtsByZoneContainerSkeleton,
-} from "@/modules/zones/components/containers/arts-by-zone-container";
+import { SectorHint } from "@/components/shared/sector-hint/SectorHint";
 import { useRouter } from "expo-router";
 
 export interface ZoneSegmentNavContext {
@@ -74,33 +70,17 @@ export function ZoneBySegmentCardView({
             <ThemedBox className="gap-1">
               <ThemedHStack className="items-center justify-start gap-2">
                 <ThemedText type="default" className="text-sm">
-                  Штрих-код:
+                  Штрихкод зони:
                 </ThemedText>
                 <ThemedText type="default" className="text-sm">
                   {bar}
                 </ThemedText>
               </ThemedHStack>
-              <ThemedHStack className="items-center justify-start gap-2">
-                <ThemedText type="default" className="text-sm">
-                  Сектор:
-                </ThemedText>
-                <ThemedText type="default" className="text-sm">
-                  {sector}
-                </ThemedText>
-              </ThemedHStack>
+              <SectorHint sector={sector} />
             </ThemedBox>
           </ThemedBox>
         </ThemedPressable>
       </GlassCard>
-      {zoneTitle && (
-        <ThemedBox className="pl-2">
-          <ArtsByZoneFetcher
-            zone={zoneTitle.trim()}
-            ContainerComponent={ArtsByZoneContainer}
-            SkeletonComponent={ArtsByZoneContainerSkeleton}
-          />
-        </ThemedBox>
-      )}
     </ThemedVStack>
   );
 }

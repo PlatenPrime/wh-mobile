@@ -32,6 +32,11 @@ export function useMovePalletPosesMutation({
       queryClient.invalidateQueries({
         queryKey: ["row", { rowId: pallet.row }],
       });
+      if (pallet.rowData?.title) {
+        queryClient.invalidateQueries({
+          queryKey: ["row", { rowTitle: pallet.rowData.title }],
+        });
+      }
 
       // Target keys: use returned pallet id when present, else mutation arg
       const targetId = data?._id ?? targetPalletId;
@@ -53,6 +58,11 @@ export function useMovePalletPosesMutation({
           queryClient.invalidateQueries({
             queryKey: ["row", { rowId: data.rowData._id }],
           });
+          if (data.rowData.title) {
+            queryClient.invalidateQueries({
+              queryKey: ["row", { rowTitle: data.rowData.title }],
+            });
+          }
         }
       }
     },

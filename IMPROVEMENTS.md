@@ -317,55 +317,49 @@ Scheme `mobile` из [app.json](app.json): карточка артикула, п
 
 ## Склад
 
-### 47. Поиск ряда и паллеты
-
-Тот же [SearchPanel](modules/arts/components/shared/search-panel/SearchPanel.tsx) на списках рядов и паллет, по полю `title`. У зон поиск уже есть в [modules/zones/components/fetchers/zones-fetcher/ZonesFetcher.tsx](modules/zones/components/fetchers/zones-fetcher/ZonesFetcher.tsx). У рядов список идёт без строки поиска: [modules/rows/components/fetchers/rows-fetcher/RowsFetcher.tsx](modules/rows/components/fetchers/rows-fetcher/RowsFetcher.tsx).
-
-Зачем: ряд и паллету находят так же, как артикул и зону.
-
-### 48. Ряд как сетка паллет
+### 48. Ряд как сетка паллет — DONE
 
 На экране ряда паллеты — сетка с `isEmpty` и `isDef`, не только вертикальный список. Краткие поля паллеты описаны в [doc/backend/entities/stock.md](doc/backend/entities/stock.md). Дефицитная и пустая читаются цветом и текстом, не одной иконкой.
 
 Зачем: обход ряда глазами быстрее списка одинаковых строк.
 
-### 49. Действия паллеты с подтверждением и свежим кэшем
+### 49. Действия паллеты с подтверждением и свежим кэшем — DONE
 
 Очистка, перенос позиций и удаление пустых позиций подтверждают название паллеты и после успеха обновляют кэш ряда. Мутации уже есть: [modules/pallets/api/services/mutations/clearPallet.ts](modules/pallets/api/services/mutations/clearPallet.ts), [movePalletPoses.ts](modules/pallets/api/services/mutations/movePalletPoses.ts), [deletePalletEmptyPoses.ts](modules/pallets/api/services/mutations/deletePalletEmptyPoses.ts). Инвалидация переноса уже трогает poses, pallets и row в `useMovePalletPosesMutation` — проверить, что список паллет ряда на экране берёт тот же ключ.
 
 Зачем: после переноса ряд, с которого ушли, не показывает старые позиции до перезахода.
 
-### 50. Пустая позиция — действие, не только цвет
+### 50. Пустая позиция — действие, не только цвет — DONE
 
 `quant === 0` и `boxes === 0` уже красят блок в [modules/poses/components/cards/pos-card/PosCardView.tsx](modules/poses/components/cards/pos-card/PosCardView.tsx). Добавить действие «убрать пустую» через существующее удаление [modules/poses/api/services/mutations/deletePos.ts](modules/poses/api/services/mutations/deletePos.ts), с именем артикула в подтверждении (шаг 85).
 
 Зачем: красная цифра без действия оставляет мусор на паллете.
 
-### 51. Создание позиции показывает товар
+### 51. Создание позиции показывает товар — DONE
 
 После ввода артикула форма уже запрашивает арт через `useOneArtQuery` в [modules/poses/components/forms/create-pos-form/CreatePosForm.tsx](modules/poses/components/forms/create-pos-form/CreatePosForm.tsx). Дорисовать фото (`prev`), строку зоны и `bar` из шага 24, пока человек вводит количество.
 
 Зачем: ошибка в одной цифре артикула видна до сохранения позиции.
 
-### 52. В форме позиции штрихкод резолвится через тот же `search`
+### 52. В форме позиции штрихкод резолвится через тот же `search` — DONE
 
 Строка, которая не совпала с маской артикула, идёт в `GET arts?search=` (шаг 13–14): один результат подставляет `artikul` в форму, несколько — выбор из списка, ноль — empty. Общая нормализация — шаг 18. Схема остаётся в [modules/poses/components/forms/create-pos-form/schema.ts](modules/poses/components/forms/create-pos-form/schema.ts), но больше не отвергает этикетку как «не артикул» до попытки поиска. Кнопку камеры на форме в серии 13–24 не добавляем (шаг 23 — только каталог).
 
 Зачем: на паллете ищут этикетку тем же контрактом, что каталог, а не вспоминают код Btrade.
 
-### 53. Перенос позиций помнит последние паллеты
+### 53. Перенос позиций помнит последние паллеты — DONE
 
-В [MovePalletPosesForm](modules/pallets/components/dialogs/move-pallet-poses-form/MovePalletPosesForm.tsx) над поиском — несколько последних целей. Если у паллеты появится свой штрихкод, его сканер подписывается «паллета» и не подставляет код в поиск артикулов (`Art.bar`). Пока своего кода у паллеты нет, сканер в этот диалог не добавлять.
+В [MovePalletPosesForm](modules/pallets/components/dialogs/move-pallet-poses-form/MovePalletPosesForm.tsx) над поиском — несколько последних целей (локально на устройстве). Сканер в этот диалог не добавлять.
 
-Зачем: перенос между двумя соседними паллетами не начинается с полного поиска каждый раз, и код паллеты не открывает товар.
+Зачем: перенос между двумя соседними паллетами не начинается с полного поиска каждый раз.
 
-### 54. Сканер зоны отдельно от сканера артикула
+### 54. Сканер зоны отдельно от сканера артикула — DONE
 
 Зона уже хранит числовой `bar`, сортируется по нему и показывает «Штрих-код» в [modules/zones/components/cards/zone-card/ZoneCardView.tsx](modules/zones/components/cards/zone-card/ZoneCardView.tsx). Сканер зоны открывает `warehouse/zones` по этому числу. Заголовок экрана и рамка говорят «зона»; сканер артикула (шаг 20–22) вставляет код в поиск каталога. Общий компонент камеры, разные подписи и разные действия после чтения.
 
 Зачем: одинаковые на вид этикетки полки и товара не ведут на чужой экран.
 
-### 55. Сегмент: переход к артикулам без простыни на карточке
+### 55. Сегмент: переход к артикулам без простыни на карточке — DONE
 
 Маршрут [app/(tabs)/warehouse/blocks/[id]/segments/[segId].tsx](<app/(tabs)/warehouse/blocks/[id]/segments/[segId].tsx>) тонкий и уже отдаёт данные в `SegmentFetcher`. Карточка зоны на сегменте показывает штрихкод зоны, сектор и сразу монтирует артикулы через `ArtsByZoneFetcher` в [ZoneBySegmentCardView](modules/blocks/components/cards/zone-by-segment-card/ZoneBySegmentCardView.tsx). Шаг: артикулы открывать переходом, а не длинным списком внутри каждой зоны сегмента; переход на зону без `as any` (шаг 12); подпись штрихкода на этой карточке явно «штрихкод зоны».
 
@@ -377,13 +371,13 @@ Scheme `mobile` из [app.json](app.json): карточка артикула, п
 
 Зачем: товар с опечаткой в зоне не пропадает из карты склада без следа.
 
-### 57. Сектор объяснён на экране
+### 57. Сектор объяснён на экране — DONE
 
 Рядом с числом сектора короткая подпись, что это `blockOrder * 1000 + segOrder`, как в [doc/backend/domain-model.md](doc/backend/domain-model.md). Показывать на зоне, сегменте и в группировке pulls. Не заставлять открывать markdown.
 
 Зачем: число `3002` само по себе не говорит, какой это блок и сегмент.
 
-### 58. Переключатель склада pogrebi / merezhi
+### 58. Переключатель склада pogrebi / merezhi — DONE
 
 На списках позиций и заявок явный склад, значение `sklad` из [doc/backend/entities/stock.md](doc/backend/entities/stock.md). Выбор запоминается на устройстве. Смешанный список остаётся отдельным режимом «оба», а не молчаливым умолчанием.
 

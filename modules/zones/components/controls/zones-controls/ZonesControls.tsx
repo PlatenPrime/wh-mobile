@@ -20,6 +20,8 @@ interface ZonesControlsProps {
   onSortByChange: (sortBy: "title" | "bar" | "sector" | "createdAt") => void;
   sortOrder: "asc" | "desc";
   onSortOrderChange: (sortOrder: "asc" | "desc") => void;
+  onOpenScanner?: () => void;
+  permissionMessage?: string | null;
 }
 
 const sortOptions: {
@@ -39,6 +41,8 @@ export function ZonesControls({
   onSortByChange,
   sortOrder,
   onSortOrderChange,
+  onOpenScanner,
+  permissionMessage,
 }: ZonesControlsProps) {
   const [sortModalVisible, setSortModalVisible] = useState(false);
   const iconColor = useIconColor();
@@ -47,11 +51,35 @@ export function ZonesControls({
 
   return (
     <ThemedBox className="gap-2 border-b border-outline-50 p-2">
-      <SearchPanel
-        search={search}
-        onSearchChange={onSearchChange}
-        placeholder="Пошук за назвою..."
-      />
+      <ThemedHStack className="items-center gap-2">
+        <ThemedBox className="flex-1">
+          <SearchPanel
+            search={search}
+            onSearchChange={onSearchChange}
+            placeholder="Пошук за назвою..."
+          />
+        </ThemedBox>
+        {onOpenScanner ? (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Сканувати штрихкод зони"
+            onPress={onOpenScanner}
+            className="h-12 w-12 items-center justify-center rounded-2xl border border-outline-100/80 bg-background-0/85"
+          >
+            <ThemedIcon
+              family="MaterialIcons"
+              name="photo-camera"
+              size={22}
+              color={iconColor}
+            />
+          </Pressable>
+        ) : null}
+      </ThemedHStack>
+      {permissionMessage ? (
+        <ThemedText type="default" className="text-error-500">
+          {permissionMessage}
+        </ThemedText>
+      ) : null}
 
       <ThemedHStack className="items-center justify-between gap-2">
         <Pressable
