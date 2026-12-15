@@ -1,17 +1,22 @@
 import { ThemedFlatList, ThemedBox } from "@/components/themed";
 import { RefreshControl } from "react-native";
 import type { ZoneWithSegmentDto } from "@/modules/blocks/api/types";
-import { ZoneBySegmentCard } from "@/modules/blocks/components/cards/zone-by-segment-card";
+import {
+  ZoneBySegmentCard,
+  type ZoneSegmentNavContext,
+} from "@/modules/blocks/components/cards/zone-by-segment-card";
 import { ThemedText } from "@/components/themed/themed-text";
 
 interface ZonesBySegmentListViewProps {
   zones: ZoneWithSegmentDto[] | undefined;
+  navContext?: ZoneSegmentNavContext;
   refreshing?: boolean;
   onRefresh?: () => void;
 }
 
 export function ZonesBySegmentListView({
   zones,
+  navContext,
   refreshing = false,
   onRefresh,
 }: ZonesBySegmentListViewProps) {
@@ -30,7 +35,7 @@ export function ZonesBySegmentListView({
       data={zones}
       renderItem={({ item }) => (
         <ThemedBox className="mb-2">
-          <ZoneBySegmentCard zone={item} />
+          <ZoneBySegmentCard zone={item} navContext={navContext} />
         </ThemedBox>
       )}
       keyExtractor={(item) => item._id}

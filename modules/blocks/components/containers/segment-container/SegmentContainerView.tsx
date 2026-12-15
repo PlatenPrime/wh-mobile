@@ -22,6 +22,13 @@ export function SegmentContainerView({
   refreshing,
   onRefresh,
 }: SegmentContainerViewProps) {
+  const navContext = {
+    blockId: segment.blockData?._id ?? segment.block,
+    blockTitle: segment.blockData?.title ?? "Блок",
+    segId: segment._id,
+    segmentLabel: `Сегмент ${segment.order}`,
+  };
+
   return (
     <ThemedVStack className="flex-1 gap-4 p-2">
       <SegmentInfo segment={segment} />
@@ -35,6 +42,7 @@ export function SegmentContainerView({
         <ThemedBox className="flex-1">
           <ZonesBySegmentList
             zones={zones}
+            navContext={navContext}
             refreshing={refreshing}
             onRefresh={onRefresh}
           />

@@ -60,7 +60,13 @@ export default function RowDetailScreen() {
   const row = data;
 
   return (
-    <PageLayout title={`Ряд:  ${row.title}`}>
+    <PageLayout
+      title={`Ряд:  ${row.title}`}
+      breadcrumbs={[
+        { label: "Ряди", href: "/(tabs)/warehouse/rows" },
+        { label: row.title },
+      ]}
+    >
       <RowDetailContent row={row} rowId={rowId} />
     </PageLayout>
   );

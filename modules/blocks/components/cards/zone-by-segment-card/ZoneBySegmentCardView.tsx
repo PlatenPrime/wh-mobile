@@ -13,11 +13,19 @@ import {
 } from "@/modules/zones/components/containers/arts-by-zone-container";
 import { useRouter } from "expo-router";
 
+export interface ZoneSegmentNavContext {
+  blockId: string;
+  blockTitle: string;
+  segId: string;
+  segmentLabel: string;
+}
+
 interface ZoneBySegmentCardViewProps {
   zoneId: string;
   zoneTitle: string;
   bar: number;
   sector: number;
+  navContext?: ZoneSegmentNavContext;
   onPress?: () => void;
 }
 
@@ -26,6 +34,7 @@ export function ZoneBySegmentCardView({
   zoneTitle,
   bar,
   sector,
+  navContext,
   onPress,
 }: ZoneBySegmentCardViewProps) {
   const router = useRouter();
@@ -33,12 +42,23 @@ export function ZoneBySegmentCardView({
   const handlePress = () => {
     if (onPress) {
       onPress();
-    } else {
-      router.push({
-        pathname: "/(tabs)/warehouse/zones/[id]",
-        params: { id: zoneId },
-      });
+      return;
     }
+
+    router.push({
+      pathname: "/(tabs)/warehouse/zones/[id]",
+      params: {
+        id: zoneId,
+        ...(navContext
+          ? {
+              blockId: navContext.blockId,
+              blockTitle: navContext.blockTitle,
+              segId: navContext.segId,
+              segmentLabel: navContext.segmentLabel,
+            }
+          : {}),
+      },
+    });
   };
 
   return (

@@ -1,5 +1,12 @@
+import type { Href } from "expo-router";
+
 export type HeaderActionVariant =
   "default" | "destructive" | "super-destructive";
+
+export interface BreadcrumbItem {
+  label: string;
+  href?: Href;
+}
 
 export type HeaderActionIconColor =
   | "red"

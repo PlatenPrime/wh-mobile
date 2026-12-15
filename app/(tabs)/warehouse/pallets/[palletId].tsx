@@ -49,8 +49,27 @@ export default function PalletDetailScreen() {
     refetch();
   };
 
+  const rowId = pallet.rowData?._id ?? pallet.row;
+  const rowTitle = pallet.rowData?.title ?? "Ряд";
+  const hasRowId = typeof rowId === "string" && rowId.length > 0;
+
   return (
-    <PageLayout title={`Палета: ${pallet.title}`}>
+    <PageLayout
+      title={`Палета: ${pallet.title}`}
+      breadcrumbs={[
+        { label: "Ряди", href: "/(tabs)/warehouse/rows" },
+        {
+          label: rowTitle,
+          href: hasRowId
+            ? {
+                pathname: "/(tabs)/warehouse/rows/[rowId]",
+                params: { rowId },
+              }
+            : undefined,
+        },
+        { label: pallet.title },
+      ]}
+    >
       <PalletContainer pallet={pallet} onPosCreated={handlePosCreated} />
     </PageLayout>
   );
