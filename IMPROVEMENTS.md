@@ -221,9 +221,9 @@ flowchart LR
 
 Зачем: с паллеты видно, в каком ряду она лежит, без запоминания стека.
 
-### 28. Убрать пустые экраны артикулов
+### 28. Убрать пустые экраны артикулов — DONE
 
-[app/(tabs)/arts/dashboard.tsx](<app/(tabs)/arts/dashboard.tsx>) и [app/(tabs)/arts/utils.tsx](<app/(tabs)/arts/utils.tsx>) показывают заглушку, у utils заголовок на английском «Arts Utils». Либо удалить маршруты из [app/(tabs)/arts/_layout.tsx](<app/(tabs)/arts/_layout.tsx>), либо наполнить их реальным содержимым. Пустой экран в стеке не оставлять.
+Удалены заглушки `dashboard`, `utils` и `update` из стека артикулов; в [app/(tabs)/arts/_layout.tsx](<app/(tabs)/arts/_layout.tsx>) остались только `index` и `[artikul]`.
 
 Зачем: deep link и кнопка «назад» не выбрасывают на пустую страницу.
 
