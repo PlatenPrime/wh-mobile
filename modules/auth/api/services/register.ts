@@ -6,6 +6,6 @@ export async function register(data: RegisterData) {
     method: "POST",
     body: data,
     auth: "none",
-    errorMessage: "Registration error",
+    errorMessage: "Помилка реєстрації",
   });
 }

@@ -4,6 +4,7 @@ import { ThemedIcon } from "@/components/themed";
 import type { IconFamily } from "@/components/types";
 import { SemanticColors } from "@/constants/theme";
 import { useIconColor } from "@/hooks/use-icon-color";
+import { formatDisplayNumber } from "@/utils/format-display-number";
 
 interface PosInfoItemProps {
   icon: string;
@@ -19,6 +20,8 @@ export function PosInfoItem({
   iconFamily = "MaterialIcons",
 }: PosInfoItemProps) {
   const iconColor = useIconColor();
+  const displayValue =
+    typeof value === "number" ? formatDisplayNumber(value) : value;
 
   return (
     <ThemedBox
@@ -37,7 +40,7 @@ export function PosInfoItem({
         className={`text-sm font-medium ${isError ? "text-error-600" : ""}`}
         numberOfLines={1}
       >
-        {value}
+        {displayValue}
       </ThemedText>
     </ThemedBox>
   );

@@ -6,7 +6,8 @@ import { AskStatusBadge } from "@/modules/asks/components/elements/ask-status-ba
 import { AskQuant } from "@/modules/asks/components/elements/ask-quant/AskQuant";
 import { AskCom } from "@/modules/asks/components/elements/ask-com/AskCom";
 import { AskSklad } from "@/modules/asks/components/elements/ask-sklad/AskSklad";
-import { GlassCard } from "@/components/shared/glass-card";
+import { ThemedCard } from "@/components/themed";
+import { LIST_CARD_PADDING_CLASS } from "@/constants/list-layout";
 import { Image } from "expo-image";
 import { formatDateTime } from "@/modules/asks/utils/format-date";
 
@@ -18,7 +19,7 @@ export function AsksListCardView({ ask }: AsksListCardViewProps) {
   const formattedDate = formatDateTime(ask.createdAt);
 
   return (
-    <GlassCard className="p-3">
+    <ThemedCard variant="outlined" className={LIST_CARD_PADDING_CLASS}>
       <View className="gap-2">
         <View className="flex-row items-start justify-between">
           <View className="flex-1">
@@ -57,6 +58,6 @@ export function AsksListCardView({ ask }: AsksListCardViewProps) {
           </ThemedText>
         </View>
       </View>
-    </GlassCard>
+    </ThemedCard>
   );
 }

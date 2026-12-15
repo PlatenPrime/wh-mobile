@@ -12,7 +12,6 @@ export default function TabLayout() {
   const { resolvedTheme } = useTheme();
   const themeMode = resolvedTheme === "dark" ? "dark" : "light";
 
-  // Обработчики для вкладок
   const handleArtsTabPress = useTabPressHandler("arts");
   const handleWarehouseTabPress = useTabPressHandler("warehouse");
   const handleRefilingTabPress = useTabPressHandler("refiling");
@@ -21,9 +20,15 @@ export default function TabLayout() {
     ios: {
       position: "absolute" as const,
       backgroundColor: SemanticColors.card.bg[themeMode],
+      minHeight: 64,
+      paddingTop: 4,
+      paddingBottom: 8,
     },
     default: {
       backgroundColor: SemanticColors.card.bg[themeMode],
+      minHeight: 60,
+      paddingTop: 4,
+      paddingBottom: 6,
     },
   });
 
@@ -36,8 +41,13 @@ export default function TabLayout() {
           headerShown: false,
           tabBarButton: HapticTab,
           tabBarStyle,
+          tabBarItemStyle: {
+            minHeight: 52,
+            paddingVertical: 4,
+          },
           tabBarLabelStyle: {
-            fontSize: 12,
+            fontSize: 14,
+            marginTop: 2,
           },
         }}
       >
@@ -52,7 +62,7 @@ export default function TabLayout() {
                 family="MaterialIcons"
                 name="home"
                 size={28}
-                color={SemanticColors.iconColors.teal}
+                color={typeof color === "string" ? color : undefined}
               />
             ),
           }}
@@ -68,7 +78,7 @@ export default function TabLayout() {
                 family="MaterialIcons"
                 name="article"
                 size={28}
-                color={SemanticColors.iconColors.sky}
+                color={typeof color === "string" ? color : undefined}
               />
             ),
           }}
@@ -87,7 +97,7 @@ export default function TabLayout() {
                 family="MaterialIcons"
                 name="warehouse"
                 size={28}
-                color={SemanticColors.iconColors.yellow}
+                color={typeof color === "string" ? color : undefined}
               />
             ),
           }}
@@ -106,7 +116,7 @@ export default function TabLayout() {
                 family="AntDesign"
                 name="down-square"
                 size={28}
-                color={SemanticColors.iconColors.purple}
+                color={typeof color === "string" ? color : undefined}
               />
             ),
           }}

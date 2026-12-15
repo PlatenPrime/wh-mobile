@@ -76,7 +76,7 @@ function AppContent() {
               <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
               <Stack.Screen
                 name="modal"
-                options={{ presentation: "modal", title: "Modal" }}
+                options={{ presentation: "modal", title: "Модальне вікно" }}
               />
             </Stack>
             <AppSidebar />

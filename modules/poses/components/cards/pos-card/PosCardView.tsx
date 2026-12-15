@@ -1,7 +1,12 @@
-import { GlassCard } from "@/components/shared/glass-card";
-import { ThemedBox, ThemedHStack, ThemedPressable } from "@/components/themed";
 import { ArtImageLink } from "@/components/shared/art-image-link";
+import {
+  ThemedBox,
+  ThemedCard,
+  ThemedHStack,
+  ThemedPressable,
+} from "@/components/themed";
 import { ThemedText } from "@/components/themed/themed-text";
+import { LIST_CARD_PADDING_CLASS } from "@/constants/list-layout";
 import type { IPos } from "@/modules/poses/api/types";
 import { View } from "react-native";
 import { PosInfoItem } from "./components/pos-info-item/PosInfoItem";
@@ -22,8 +27,7 @@ export function PosCardView({
   const isEmpty = pos.quant === 0 && pos.boxes === 0;
 
   return (
-    <GlassCard className="p-2">
-      {/* Header with image, title and menu */}
+    <ThemedCard variant="outlined" className={LIST_CARD_PADDING_CLASS}>
       <ThemedHStack className="mb-2 items-start justify-between">
         <ThemedBox className="flex-1">
           <ArtImageLink
@@ -35,7 +39,6 @@ export function PosCardView({
         {menu && <View>{menu}</View>}
       </ThemedHStack>
 
-      {/* Content with metrics */}
       <ThemedBox className="flex-row gap-2">
         <ThemedBox className="flex-1">
           <PosInfoItem icon="warehouse" value={skladName} />
@@ -62,11 +65,14 @@ export function PosCardView({
           onPress={onRemoveEmpty}
           className="mt-2 items-center rounded-md bg-rose-500/15 px-3 py-2"
         >
-          <ThemedText type="default" className="text-sm text-rose-600">
+          <ThemedText
+            type="default"
+            className="text-sm text-rose-600 dark:text-rose-400"
+          >
             Прибрати порожню
           </ThemedText>
         </ThemedPressable>
       ) : null}
-    </GlassCard>
+    </ThemedCard>
   );
 }

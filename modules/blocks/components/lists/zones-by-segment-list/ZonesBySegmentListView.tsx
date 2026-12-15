@@ -1,4 +1,8 @@
 import { ThemedFlatList, ThemedBox } from "@/components/themed";
+import {
+  LIST_CONTENT_CLASS,
+  LIST_ITEM_WRAPPER_CLASS,
+} from "@/constants/list-layout";
 import { RefreshControl } from "react-native";
 import type { ZoneWithSegmentDto } from "@/modules/blocks/api/types";
 import {
@@ -34,13 +38,13 @@ export function ZonesBySegmentListView({
     <ThemedFlatList
       data={zones}
       renderItem={({ item }) => (
-        <ThemedBox className="mb-2">
+        <ThemedBox className={LIST_ITEM_WRAPPER_CLASS}>
           <ZoneBySegmentCard zone={item} navContext={navContext} />
         </ThemedBox>
       )}
       keyExtractor={(item) => item._id}
       className="flex-1"
-      contentContainerClassName="p-2"
+      contentContainerClassName={LIST_CONTENT_CLASS}
       showsVerticalScrollIndicator={false}
       refreshControl={
         onRefresh ? (

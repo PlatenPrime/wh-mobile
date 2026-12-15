@@ -1,11 +1,12 @@
-import { GlassCard } from "@/components/shared/glass-card";
 import { SectorHint } from "@/components/shared/sector-hint/SectorHint";
 import {
   ThemedBox,
+  ThemedCard,
   ThemedHStack,
   ThemedPressable,
   ThemedText,
 } from "@/components/themed";
+import { LIST_CARD_PADDING_CLASS } from "@/constants/list-layout";
 import { View } from "react-native";
 
 interface ZoneCardViewProps {
@@ -24,7 +25,7 @@ export function ZoneCardView({
   menu,
 }: ZoneCardViewProps) {
   return (
-    <GlassCard className="p-4">
+    <ThemedCard variant="outlined" className={LIST_CARD_PADDING_CLASS}>
       <ThemedHStack className="items-center justify-between">
         <ThemedPressable onPress={onPress} className="flex-1">
           <ThemedBox className="min-w-0 flex-1 gap-2">
@@ -44,6 +45,6 @@ export function ZoneCardView({
         </ThemedPressable>
         {menu && <View>{menu}</View>}
       </ThemedHStack>
-    </GlassCard>
+    </ThemedCard>
   );
 }

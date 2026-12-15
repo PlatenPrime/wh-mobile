@@ -1,6 +1,4 @@
-import { DialogActions } from "@/components/shared/dialog/dialog-actions/DialogActions";
-import { DialogDescription } from "@/components/shared/dialog/dialog-description/DialogDescription";
-import { FormDialog } from "@/components/shared/dialog/form-dialog";
+import { ConfirmDeleteDialog } from "@/components/shared/dialog/confirm-delete-dialog";
 import type { IPallet } from "@/modules/pallets/api/types";
 
 interface DeletePalletDialogViewProps {
@@ -19,26 +17,13 @@ export function DeletePalletDialogView({
   isDeleting,
 }: DeletePalletDialogViewProps) {
   return (
-    <FormDialog
+    <ConfirmDeleteDialog
       visible={visible}
       onClose={onClose}
+      onConfirm={onDelete}
+      isDeleting={isDeleting}
       title={`Видалити палету "${pallet.title}"?`}
-      footer={
-        <DialogActions
-          onCancel={onClose}
-          onSubmit={onDelete}
-          cancelText="Скасувати"
-          submitText="Видалити"
-          isSubmitting={isDeleting}
-          variant="destructive"
-        />
-      }
-    >
-      <DialogDescription>
-        Ви впевнені, що хочете видалити палету "{pallet.title}"? Цю дію
-        неможливо скасувати, вона також призведе до видалення всіх пов'язаних
-        позицій.
-      </DialogDescription>
-    </FormDialog>
+      description={`Ви впевнені, що хочете видалити палету "${pallet.title}"? Цю дію неможливо скасувати, вона також призведе до видалення всіх пов'язаних позицій.`}
+    />
   );
 }

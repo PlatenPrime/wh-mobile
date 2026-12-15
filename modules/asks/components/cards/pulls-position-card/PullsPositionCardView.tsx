@@ -1,17 +1,19 @@
 import { ArtImageLink } from "@/components/shared/art-image-link";
-import { GlassCard } from "@/components/shared/glass-card";
 import {
   ThemedButton,
+  ThemedCard,
   ThemedHStack,
   ThemedIcon,
   ThemedText as ThemedTextButton,
   ThemedVStack,
 } from "@/components/themed";
 import { ThemedText } from "@/components/themed/themed-text";
+import { LIST_CARD_PADDING_CLASS } from "@/constants/list-layout";
 import { SemanticColors } from "@/constants/theme";
 import type { IPositionForPullsPage } from "@/modules/asks/api/types/dto";
 import { AskPosEditDialog } from "@/modules/asks/components/dialogs/ask-pos-edit-dialog/AskPosEditDialog";
 import type { IPos } from "@/modules/poses/api/types";
+import { formatDisplayNumber } from "@/utils/format-display-number";
 
 interface PullsPositionCardViewProps {
   position: IPositionForPullsPage;
@@ -32,7 +34,7 @@ export function PullsPositionCardView({
 
   return (
     <>
-      <GlassCard className="p-2">
+      <ThemedCard variant="outlined" className={LIST_CARD_PADDING_CLASS}>
         <ThemedVStack className="gap-2">
           <ThemedHStack className="items-center justify-between gap-2">
             <ThemedText
@@ -85,7 +87,7 @@ export function PullsPositionCardView({
                 color={SemanticColors.iconColors.blue}
               />
               <ThemedText type="default" className="text-xs">
-                {position.quant}
+                {formatDisplayNumber(position.quant)}
               </ThemedText>
             </ThemedHStack>
 
@@ -98,7 +100,7 @@ export function PullsPositionCardView({
                   color={SemanticColors.iconColors.green}
                 />
                 <ThemedText type="default" className="text-xs">
-                  {position.plannedQuant}
+                  {formatDisplayNumber(position.plannedQuant)}
                 </ThemedText>
               </ThemedHStack>
             ) : null}
@@ -112,13 +114,13 @@ export function PullsPositionCardView({
                   color={SemanticColors.iconColors.amber}
                 />
                 <ThemedText type="default" className="text-xs">
-                  {position.askRemainingQuantity}
+                  {formatDisplayNumber(position.askRemainingQuantity)}
                 </ThemedText>
               </ThemedHStack>
             ) : null}
           </ThemedHStack>
         </ThemedVStack>
-      </GlassCard>
+      </ThemedCard>
 
       <AskPosEditDialog
         pos={pos}

@@ -1,6 +1,4 @@
-import { DialogActions } from "@/components/shared/dialog/dialog-actions/DialogActions";
-import { DialogDescription } from "@/components/shared/dialog/dialog-description/DialogDescription";
-import { FormDialog } from "@/components/shared/dialog/form-dialog";
+import { ConfirmDeleteDialog } from "@/components/shared/dialog/confirm-delete-dialog";
 import type { RowDto } from "@/modules/rows/api/types/dto";
 
 interface DeleteRowDialogViewProps {
@@ -19,26 +17,13 @@ export function DeleteRowDialogView({
   isDeleting,
 }: DeleteRowDialogViewProps) {
   return (
-    <FormDialog
+    <ConfirmDeleteDialog
       visible={visible}
       onClose={onClose}
+      onConfirm={onDelete}
+      isDeleting={isDeleting}
       title={`Видалити ряд "${row.title}"?`}
-      footer={
-        <DialogActions
-          onCancel={onClose}
-          onSubmit={onDelete}
-          cancelText="Скасувати"
-          submitText="Видалити"
-          isSubmitting={isDeleting}
-          variant="destructive"
-        />
-      }
-    >
-      <DialogDescription>
-        Ви впевнені, що хочете видалити ряд "{row.title}"? Цю дію неможливо
-        скасувати, вона також призведе до видалення всіх пов'язаних палет та
-        позицій.
-      </DialogDescription>
-    </FormDialog>
+      description={`Ви впевнені, що хочете видалити ряд "${row.title}"? Цю дію неможливо скасувати, вона також призведе до видалення всіх пов'язаних палет та позицій.`}
+    />
   );
 }

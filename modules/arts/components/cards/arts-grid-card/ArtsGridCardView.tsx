@@ -1,9 +1,10 @@
 import { ArtImageModal } from "@/components/shared/art-image-modal/ArtImageModal";
-import { GlassCard } from "@/components/shared/glass-card";
 import { SharikImage } from "@/components/shared/sharik-image";
+import { ThemedCard, ThemedPressable } from "@/components/themed";
 import { ThemedText } from "@/components/themed/themed-text";
+import { LIST_CARD_PADDING_CLASS } from "@/constants/list-layout";
 import { ArtBar } from "@/modules/arts/components/elements/art-bar/ArtBar";
-import { TouchableOpacity, View } from "react-native";
+import { View } from "react-native";
 
 interface ArtsGridCardViewProps {
   artikul: string;
@@ -26,16 +27,19 @@ export function ArtsGridCardView({
 }: ArtsGridCardViewProps) {
   return (
     <>
-      <GlassCard className="flex-row items-center p-3">
-        <TouchableOpacity onPress={onImagePress} activeOpacity={0.7}>
+      <ThemedCard
+        variant="outlined"
+        className={`flex-row items-center ${LIST_CARD_PADDING_CLASS}`}
+      >
+        <ThemedPressable onPress={onImagePress} accessibilityRole="button">
           <SharikImage
             artikul={artikul}
             size="prev"
             style={{ width: 60, height: 60, borderRadius: 8 }}
           />
-        </TouchableOpacity>
-        <View className="ml-3 flex-1">
-          <TouchableOpacity onPress={onPress} activeOpacity={0.7}>
+        </ThemedPressable>
+        <ThemedPressable onPress={onPress} className="ml-3 flex-1">
+          <View>
             <ThemedText type="defaultSemiBold" className="mb-1 text-base">
               {artikul}
             </ThemedText>
@@ -46,10 +50,10 @@ export function ArtsGridCardView({
             >
               {nameukr}
             </ThemedText>
-          </TouchableOpacity>
-          <ArtBar bar={bar} />
-        </View>
-      </GlassCard>
+            <ArtBar bar={bar} />
+          </View>
+        </ThemedPressable>
+      </ThemedCard>
 
       <ArtImageModal
         artikul={artikul}

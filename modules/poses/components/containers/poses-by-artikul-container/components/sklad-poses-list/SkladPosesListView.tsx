@@ -9,6 +9,7 @@ import { ThemedText } from "@/components/themed/themed-text";
 import { useIconColor } from "@/hooks/use-icon-color";
 import type { IPos, WarehouseData } from "@/modules/poses/api/types";
 import { groupPosesByRow } from "@/modules/poses/logic/group-poses-by-row";
+import { formatDisplayNumber } from "@/utils/format-display-number";
 import { useMemo, type ReactNode } from "react";
 
 interface SkladPosesListViewProps {
@@ -59,7 +60,7 @@ export function SkladPosesListView({
                 color={iconColor}
               />
               <ThemedText type="default" className="font-semibold">
-                {skladData.boxes || 0}
+                {formatDisplayNumber(skladData.boxes || 0)}
               </ThemedText>
             </ThemedHStack>
           </ThemedBox>
@@ -72,7 +73,7 @@ export function SkladPosesListView({
                 color={iconColor}
               />
               <ThemedText type="default" className="font-semibold">
-                {skladData.quant || 0}
+                {formatDisplayNumber(skladData.quant || 0)}
               </ThemedText>
             </ThemedHStack>
           </ThemedBox>

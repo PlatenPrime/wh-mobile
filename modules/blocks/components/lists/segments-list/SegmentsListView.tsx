@@ -1,4 +1,8 @@
 import { ThemedFlatList, ThemedBox, ThemedVStack } from "@/components/themed";
+import {
+  LIST_CONTENT_CLASS,
+  LIST_ITEM_WRAPPER_CLASS,
+} from "@/constants/list-layout";
 import { RefreshControl } from "react-native";
 import type { SegmentDto } from "@/modules/blocks/api/types";
 import { SegmentCard } from "@/modules/blocks/components/cards/segment-card";
@@ -39,12 +43,12 @@ export function SegmentsListView({
     <ThemedFlatList
       data={segments}
       renderItem={({ item }) => (
-        <ThemedBox className="mb-2">
+        <ThemedBox className={LIST_ITEM_WRAPPER_CLASS}>
           <SegmentCard segment={item} blockId={blockId} />
         </ThemedBox>
       )}
       keyExtractor={(item) => item._id}
-      contentContainerClassName="p-2"
+      contentContainerClassName={LIST_CONTENT_CLASS}
       showsVerticalScrollIndicator={false}
       ListHeaderComponent={
         headerComponent ? (

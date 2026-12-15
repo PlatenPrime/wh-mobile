@@ -1,12 +1,11 @@
 import { EmptyView } from "@/components/empty-view/EmptyView";
-import { ThemedButton } from "@/components/themed/themed-button";
-import { ThemedText } from "@/components/themed/themed-text";
+import { ErrorView } from "@/components/error-view/ErrorView";
 import { useLatestDefsQuery } from "@/modules/defs/api/hooks/queries/useLatestDefsQuery";
 import { DefsContainer } from "@/modules/defs/components/containers/defs-container/DefsContainer";
 import { DefsContainerSkeleton } from "@/modules/defs/components/containers/defs-container/DefsContainerSkeleton";
 import { useLatestDefsSnapshot } from "@/modules/defs/hooks/use-latest-defs-snapshot";
 import { useEffect } from "react";
-import { ScrollView, View } from "react-native";
+import { ScrollView } from "react-native";
 
 export function DefsContent() {
   const defsQuery = useLatestDefsQuery();
@@ -41,25 +40,10 @@ export function DefsContent() {
 
     if (defsQuery.error) {
       return (
-        <View className="flex-1 items-center justify-center gap-2 p-4">
-          <ThemedText type="default" className="text-center">
-            Помилка завантаження дефіцитів
-          </ThemedText>
-          <ThemedText type="default" className="text-center opacity-70">
-            {defsQuery.error instanceof Error
-              ? defsQuery.error.message
-              : "Спробуйте оновити екран"}
-          </ThemedText>
-          <ThemedButton
-            variant="default"
-            onPress={() => void defsQuery.refetch()}
-            className="mt-2 px-4"
-          >
-            <ThemedText type="default" className="text-typography-0">
-              Повторити
-            </ThemedText>
-          </ThemedButton>
-        </View>
+        <ErrorView
+          error={defsQuery.error}
+          onRetry={() => void defsQuery.refetch()}
+        />
       );
     }
 

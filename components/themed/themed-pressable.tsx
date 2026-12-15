@@ -9,6 +9,8 @@ import {
 import { tva, type VariantProps } from "@/lib/tv";
 import { useTheme } from "@/providers/theme-provider";
 
+const PRESSED_OPACITY = 0.7;
+
 const pressableStyle = tva({
   base: "data-[focus-visible=true]:outline-none data-[focus-visible=true]:ring-indicator-info data-[focus-visible=true]:ring-2 data-[disabled=true]:opacity-40",
 });
@@ -30,7 +32,6 @@ const ThemedPressable = React.forwardRef<
   const { resolvedTheme } = useTheme();
   const isDark = resolvedTheme === "dark";
 
-  // Используем кастомные цвета только если они предоставлены
   const customStyle =
     lightColor || darkColor
       ? {
@@ -40,13 +41,13 @@ const ThemedPressable = React.forwardRef<
         }
       : undefined;
 
-  const resolvedStyle =
-    customStyle && style
-      ? typeof style === "function"
-        ? (state: PressableStateCallbackType) =>
-            StyleSheet.flatten([customStyle, style(state)])
-        : [customStyle, style]
-      : (customStyle ?? style);
+  const resolvedStyle = (state: PressableStateCallbackType) => {
+    const pressedStyle = state.pressed ? { opacity: PRESSED_OPACITY } : null;
+    const userStyle =
+      typeof style === "function" ? style(state) : (style ?? null);
+
+    return StyleSheet.flatten([customStyle, pressedStyle, userStyle]);
+  };
 
   return (
     <RNPressable

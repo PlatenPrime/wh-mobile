@@ -1,4 +1,5 @@
 import { View } from "react-native";
+import { LIST_STACK_GAP_CLASS } from "@/constants/list-layout";
 import type { Def } from "@/modules/defs/api/types/dto";
 import { DefCard } from "@/modules/defs/components/cards/def-card/DefCard";
 import type { DeficitFilter } from "@/modules/defs/components/elements/defs-stats/DefsStatsView";
@@ -24,7 +25,7 @@ export function DefsGridView({ defsData, filter }: DefsGridViewProps) {
   }
 
   return (
-    <View className="gap-2">
+    <View className={LIST_STACK_GAP_CLASS}>
       {filteredDeficits.map(([artikul, defItem]) => (
         <DefCard key={artikul} artikul={artikul} defItem={defItem} />
       ))}

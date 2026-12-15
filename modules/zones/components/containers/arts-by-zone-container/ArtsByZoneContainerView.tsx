@@ -1,5 +1,9 @@
 import { ThemedVStack, ThemedBox } from "@/components/themed";
 import { ThemedText } from "@/components/themed/themed-text";
+import {
+  LIST_ITEM_WRAPPER_CLASS,
+  LIST_STACK_GAP_CLASS,
+} from "@/constants/list-layout";
 import type { ArtDto } from "@/modules/arts/api/types/dto";
 import { ArtsGridCard } from "@/modules/arts/components/cards/arts-grid-card/ArtsGridCard";
 
@@ -13,7 +17,7 @@ export function ArtsByZoneContainerView({
   total,
 }: ArtsByZoneContainerViewProps) {
   return (
-    <ThemedVStack className="gap-2">
+    <ThemedVStack className={LIST_STACK_GAP_CLASS}>
       <ThemedText type="defaultSemiBold" className="text-center text-lg">
         Артикули
       </ThemedText>
@@ -24,9 +28,9 @@ export function ArtsByZoneContainerView({
           </ThemedText>
         </ThemedBox>
       ) : (
-        <ThemedVStack className="gap-2">
+        <ThemedVStack className={LIST_STACK_GAP_CLASS}>
           {data.map((art) => (
-            <ThemedBox key={art.artikul} className="mb-2">
+            <ThemedBox key={art.artikul} className={LIST_ITEM_WRAPPER_CLASS}>
               <ArtsGridCard art={art} />
             </ThemedBox>
           ))}

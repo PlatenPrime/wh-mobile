@@ -1,4 +1,8 @@
 import { ThemedFlatList, ThemedBox } from "@/components/themed";
+import {
+  LIST_CONTENT_CLASS,
+  LIST_ITEM_WRAPPER_CLASS,
+} from "@/constants/list-layout";
 import { RefreshControl } from "react-native";
 import type { IPos } from "@/modules/poses/api/types";
 import { PosCard } from "@/modules/poses/components/cards/pos-card/PosCard";
@@ -29,12 +33,12 @@ export function PosesListView({
     <ThemedFlatList
       data={poses}
       renderItem={({ item }) => (
-        <ThemedBox className="mb-2">
+        <ThemedBox className={LIST_ITEM_WRAPPER_CLASS}>
           <PosCard pos={item} />
         </ThemedBox>
       )}
       keyExtractor={(item) => item._id}
-      contentContainerClassName="p-2"
+      contentContainerClassName={LIST_CONTENT_CLASS}
       showsVerticalScrollIndicator={false}
       refreshControl={
         onRefresh ? (

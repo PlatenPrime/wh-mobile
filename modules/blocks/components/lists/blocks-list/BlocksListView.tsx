@@ -1,4 +1,8 @@
 import { ThemedFlatList, ThemedBox } from "@/components/themed";
+import {
+  LIST_CONTENT_CLASS,
+  LIST_ITEM_WRAPPER_CLASS,
+} from "@/constants/list-layout";
 import { RefreshControl } from "react-native";
 import type { BlockDto } from "@/modules/blocks/api/types";
 import { BlockCard } from "@/modules/blocks/components/cards/block-card";
@@ -29,12 +33,12 @@ export function BlocksListView({
     <ThemedFlatList
       data={blocks}
       renderItem={({ item }) => (
-        <ThemedBox className="mb-2">
+        <ThemedBox className={LIST_ITEM_WRAPPER_CLASS}>
           <BlockCard block={item} />
         </ThemedBox>
       )}
       keyExtractor={(item) => item._id}
-      contentContainerClassName="p-2"
+      contentContainerClassName={LIST_CONTENT_CLASS}
       showsVerticalScrollIndicator={false}
       refreshControl={
         onRefresh ? (

@@ -1,4 +1,8 @@
 import { ThemedFlatList, ThemedBox } from "@/components/themed";
+import {
+  LIST_CONTENT_CLASS,
+  LIST_ITEM_WRAPPER_CLASS,
+} from "@/constants/list-layout";
 import { RefreshControl } from "react-native";
 import type { PalletShortDto } from "@/modules/pallets/api/types";
 import { PalletCard } from "@/modules/pallets/components/cards/pallet-card/PalletCard";
@@ -33,12 +37,12 @@ export function PalletsListView({
       numColumns={2}
       columnWrapperClassName="gap-2"
       renderItem={({ item }) => (
-        <ThemedBox className="mb-2 flex-1">
+        <ThemedBox className={`${LIST_ITEM_WRAPPER_CLASS} flex-1`}>
           <PalletCard pallet={item} rowId={rowId} compact />
         </ThemedBox>
       )}
       keyExtractor={(item) => item._id}
-      contentContainerClassName="p-2"
+      contentContainerClassName={LIST_CONTENT_CLASS}
       showsVerticalScrollIndicator={false}
       refreshControl={
         onRefresh ? (

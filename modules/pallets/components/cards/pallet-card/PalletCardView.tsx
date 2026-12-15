@@ -1,8 +1,14 @@
-import { ThemedBox, ThemedHStack, ThemedVStack } from "@/components/themed";
+import {
+  ThemedBox,
+  ThemedCard,
+  ThemedHStack,
+  ThemedPressable,
+  ThemedVStack,
+} from "@/components/themed";
 import { ThemedText } from "@/components/themed/themed-text";
-import { GlassCard } from "@/components/shared/glass-card";
+import { LIST_CARD_PADDING_CLASS } from "@/constants/list-layout";
 import { cn } from "@/lib/utils";
-import { Pressable, View } from "react-native";
+import { View } from "react-native";
 
 interface PalletCardViewProps {
   title: string;
@@ -26,10 +32,14 @@ export function PalletCardView({
   compact = false,
 }: PalletCardViewProps) {
   return (
-    <Pressable onPress={onPress} className={compact ? "flex-1" : undefined}>
-      <GlassCard
+    <ThemedPressable
+      onPress={onPress}
+      className={compact ? "flex-1" : undefined}
+    >
+      <ThemedCard
+        variant="outlined"
         className={cn(
-          compact ? "p-3" : "p-4",
+          LIST_CARD_PADDING_CLASS,
           isEmpty && "border-rose-500/40",
           isDef && !isEmpty && "border-amber-500/40",
           isDef && isEmpty && "border-rose-500/40",
@@ -56,21 +66,27 @@ export function PalletCardView({
           <ThemedHStack className="flex-wrap items-center gap-1.5">
             {isEmpty && (
               <ThemedBox className="rounded-md bg-rose-500/15 px-2 py-1">
-                <ThemedText type="default" className="text-xs text-rose-600">
+                <ThemedText
+                  type="default"
+                  className="text-xs text-rose-600 dark:text-rose-400"
+                >
                   порожня
                 </ThemedText>
               </ThemedBox>
             )}
             {isDef && (
               <ThemedBox className="rounded-md bg-amber-500/15 px-2 py-1">
-                <ThemedText type="default" className="text-xs text-amber-700">
+                <ThemedText
+                  type="default"
+                  className="text-xs text-amber-700 dark:text-amber-400"
+                >
                   дефіцит
                 </ThemedText>
               </ThemedBox>
             )}
           </ThemedHStack>
         </ThemedVStack>
-      </GlassCard>
-    </Pressable>
+      </ThemedCard>
+    </ThemedPressable>
   );
 }

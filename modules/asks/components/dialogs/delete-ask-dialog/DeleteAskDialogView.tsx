@@ -1,6 +1,4 @@
-import { DialogActions } from "@/components/shared/dialog/dialog-actions/DialogActions";
-import { FormDialog } from "@/components/shared/dialog/form-dialog";
-import { ThemedText } from "@/components/themed/themed-text";
+import { ConfirmDeleteDialog } from "@/components/shared/dialog/confirm-delete-dialog";
 
 interface DeleteAskDialogViewProps {
   artikul: string;
@@ -18,25 +16,13 @@ export function DeleteAskDialogView({
   visible,
 }: DeleteAskDialogViewProps) {
   return (
-    <FormDialog
+    <ConfirmDeleteDialog
       visible={visible}
       onClose={onCancel}
+      onConfirm={onDelete}
+      isDeleting={isDeleting}
       title={`Видалити запит ${artikul}?`}
-      footer={
-        <DialogActions
-          onCancel={onCancel}
-          onSubmit={onDelete}
-          cancelText="Скасувати"
-          submitText="Видалити"
-          isSubmitting={isDeleting}
-          variant="destructive"
-        />
-      }
-    >
-      <ThemedText type="default" className="text-sm opacity-70">
-        Ви впевнені, що хочете видалити запит {artikul}? Цю дію неможливо
-        скасувати.
-      </ThemedText>
-    </FormDialog>
+      description={`Ви впевнені, що хочете видалити запит ${artikul}? Цю дію неможливо скасувати.`}
+    />
   );
 }

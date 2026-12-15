@@ -1,6 +1,4 @@
-import { DialogActions } from "@/components/shared/dialog/dialog-actions/DialogActions";
-import { DialogDescription } from "@/components/shared/dialog/dialog-description/DialogDescription";
-import { FormDialog } from "@/components/shared/dialog/form-dialog";
+import { ConfirmDeleteDialog } from "@/components/shared/dialog/confirm-delete-dialog";
 import type { IPos } from "@/modules/poses/api/types";
 
 interface DeletePosDialogViewProps {
@@ -29,22 +27,14 @@ export function DeletePosDialogView({
   const submitText = emptyPos ? "Прибрати" : "Видалити";
 
   return (
-    <FormDialog
+    <ConfirmDeleteDialog
       visible={visible}
       onClose={onClose}
+      onConfirm={onDelete}
+      isDeleting={isDeleting}
       title={title}
-      footer={
-        <DialogActions
-          onCancel={onClose}
-          onSubmit={onDelete}
-          cancelText="Скасувати"
-          submitText={submitText}
-          isSubmitting={isDeleting}
-          variant="destructive"
-        />
-      }
-    >
-      <DialogDescription>{description}</DialogDescription>
-    </FormDialog>
+      description={description}
+      submitText={submitText}
+    />
   );
 }

@@ -2,6 +2,7 @@ import { View } from "react-native";
 import { ThemedText } from "@/components/themed/themed-text";
 import { ThemedIcon } from "@/components/themed";
 import { SemanticColors } from "@/constants/theme";
+import { formatDisplayNumber } from "@/utils/format-display-number";
 
 interface ArtLimitProps {
   limit: number | undefined;
@@ -21,7 +22,7 @@ export function ArtLimit({ limit }: ArtLimitProps) {
         color={iconColor}
       />
       <ThemedText type="default" className="text-sm">
-        {limit}
+        {formatDisplayNumber(limit)}
       </ThemedText>
     </View>
   );

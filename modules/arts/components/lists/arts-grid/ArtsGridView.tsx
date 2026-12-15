@@ -1,6 +1,10 @@
 import { EmptyView } from "@/components/empty-view/EmptyView";
 import { ThemedFlatList, ThemedBox } from "@/components/themed";
 import {
+  LIST_CONTENT_CLASS,
+  LIST_ITEM_WRAPPER_CLASS,
+} from "@/constants/list-layout";
+import {
   clearPersistedScroll,
   usePersistedScroll,
 } from "@/hooks/use-persisted-scroll";
@@ -56,13 +60,13 @@ export function ArtsGridView({
       ref={listRef}
       data={arts}
       renderItem={({ item }) => (
-        <ThemedBox className="mb-2">
+        <ThemedBox className={LIST_ITEM_WRAPPER_CLASS}>
           <ArtsGridCard art={item} />
         </ThemedBox>
       )}
       keyExtractor={(item) => item.artikul}
       numColumns={1}
-      contentContainerClassName="p-2"
+      contentContainerClassName={LIST_CONTENT_CLASS}
       onEndReached={onEndReached}
       onEndReachedThreshold={onEndReachedThreshold}
       onScroll={onScroll}

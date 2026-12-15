@@ -24,7 +24,7 @@ export function PullsContainerView({
   return (
     <ScrollView
       className="flex-1"
-      contentContainerClassName="gap-4 p-4"
+      contentContainerClassName="gap-2 p-2"
       refreshControl={
         onRefresh ? (
           <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
@@ -49,12 +49,12 @@ export function PullsContainerView({
         </ThemedText>
       ) : (
         <ThemedVStack
-          className="gap-6"
+          className="gap-4"
           style={{ opacity: isFetching ? 0.6 : 1 }}
         >
           {sectorGroups.map((sectorGroup) =>
             sectorGroup.positions.length === 0 ? null : (
-              <ThemedVStack key={sectorGroup.sector} className="gap-3">
+              <ThemedVStack key={sectorGroup.sector} className="gap-2">
                 <ThemedBox className="gap-1 border-b border-outline-50 pb-2">
                   <SectorHint sector={sectorGroup.sector} />
                 </ThemedBox>

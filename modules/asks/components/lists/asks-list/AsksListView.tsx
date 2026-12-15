@@ -1,6 +1,7 @@
 import { View } from "react-native";
 import { ThemedText } from "@/components/themed/themed-text";
 import { ThemedBox } from "@/components/themed";
+import { LIST_STACK_GAP_CLASS } from "@/constants/list-layout";
 import type { AskDto } from "@/modules/asks/api/types/dto";
 import { AsksListCard } from "@/modules/asks/components/cards/asks-list-card/AsksListCard";
 
@@ -20,7 +21,7 @@ export function AsksListView({ asks }: AsksListViewProps) {
   }
 
   return (
-    <View className="gap-2">
+    <View className={LIST_STACK_GAP_CLASS}>
       {asks.map((ask) => (
         <AsksListCard key={ask._id} ask={ask} />
       ))}

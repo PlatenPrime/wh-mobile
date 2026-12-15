@@ -125,7 +125,7 @@ export function AsksContainerView({
     <ScrollView
       ref={listRef}
       className="flex-1"
-      contentContainerClassName="gap-4 p-4"
+      contentContainerClassName="gap-2 p-2"
       onScroll={onScroll}
       scrollEventThrottle={scrollEventThrottle}
       refreshControl={

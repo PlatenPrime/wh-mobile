@@ -1,4 +1,8 @@
 import { ThemedFlatList, ThemedBox } from "@/components/themed";
+import {
+  LIST_CONTENT_CLASS,
+  LIST_ITEM_WRAPPER_CLASS,
+} from "@/constants/list-layout";
 import { ThemedText } from "@/components/themed/themed-text";
 import { usePersistedScroll } from "@/hooks/use-persisted-scroll";
 import type { RowDto } from "@/modules/rows/api/types/dto";
@@ -37,12 +41,12 @@ export function RowsListView({
       ref={listRef}
       data={rows}
       renderItem={({ item }) => (
-        <ThemedBox className="mb-2">
+        <ThemedBox className={LIST_ITEM_WRAPPER_CLASS}>
           <RowCard row={item} />
         </ThemedBox>
       )}
       keyExtractor={(item) => item._id}
-      contentContainerClassName="p-2"
+      contentContainerClassName={LIST_CONTENT_CLASS}
       onScroll={onScroll}
       scrollEventThrottle={scrollEventThrottle}
       showsVerticalScrollIndicator={false}

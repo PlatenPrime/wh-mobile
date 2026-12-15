@@ -1,10 +1,11 @@
-import { GlassCard } from "@/components/shared/glass-card";
 import {
   ThemedBox,
+  ThemedCard,
   ThemedHStack,
   ThemedPressable,
   ThemedText,
 } from "@/components/themed";
+import { LIST_CARD_PADDING_CLASS } from "@/constants/list-layout";
 
 interface BlockCardViewProps {
   title: string;
@@ -20,7 +21,7 @@ export function BlockCardView({
   onPress,
 }: BlockCardViewProps) {
   return (
-    <GlassCard className="p-4">
+    <ThemedCard variant="outlined" className={LIST_CARD_PADDING_CLASS}>
       <ThemedPressable onPress={onPress}>
         <ThemedBox className="gap-2">
           <ThemedHStack className="items-center justify-between">
@@ -49,6 +50,6 @@ export function BlockCardView({
           </ThemedBox>
         </ThemedBox>
       </ThemedPressable>
-    </GlassCard>
+    </ThemedCard>
   );
 }

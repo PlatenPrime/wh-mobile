@@ -1,6 +1,4 @@
-import { DialogActions } from "@/components/shared/dialog/dialog-actions/DialogActions";
-import { DialogDescription } from "@/components/shared/dialog/dialog-description/DialogDescription";
-import { FormDialog } from "@/components/shared/dialog/form-dialog";
+import { ConfirmDeleteDialog } from "@/components/shared/dialog/confirm-delete-dialog";
 import type { ZoneDto } from "@/modules/zones/api/types/dto";
 
 interface DeleteZoneDialogViewProps {
@@ -19,25 +17,13 @@ export function DeleteZoneDialogView({
   isDeleting,
 }: DeleteZoneDialogViewProps) {
   return (
-    <FormDialog
+    <ConfirmDeleteDialog
       visible={visible}
       onClose={onClose}
+      onConfirm={onDelete}
+      isDeleting={isDeleting}
       title={`Видалити зону "${zone.title}"?`}
-      footer={
-        <DialogActions
-          onCancel={onClose}
-          onSubmit={onDelete}
-          cancelText="Скасувати"
-          submitText="Видалити"
-          isSubmitting={isDeleting}
-          variant="destructive"
-        />
-      }
-    >
-      <DialogDescription>
-        Ви впевнені, що хочете видалити зону "{zone.title}"? Цю дію неможливо
-        скасувати.
-      </DialogDescription>
-    </FormDialog>
+      description={`Ви впевнені, що хочете видалити зону "${zone.title}"? Цю дію неможливо скасувати.`}
+    />
   );
 }

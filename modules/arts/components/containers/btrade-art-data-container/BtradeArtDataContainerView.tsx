@@ -3,6 +3,7 @@ import { ThemedText } from "@/components/themed/themed-text";
 import { ThemedIcon } from "@/components/themed";
 import type { BtradeArtInfoDto } from "@/modules/arts/api/types/dto";
 import { SemanticColors } from "@/constants/theme";
+import { formatDisplayNumber } from "@/utils/format-display-number";
 
 interface BtradeArtDataContainerViewProps {
   data: BtradeArtInfoDto;
@@ -21,7 +22,7 @@ export function BtradeArtDataContainerView({
           color={SemanticColors.icon.warehouse}
         />
         <ThemedText type="default" className="text-sm">
-          {data.quantity}
+          {formatDisplayNumber(data.quantity)}
         </ThemedText>
       </View>
       <View className="flex-row items-center gap-2">
@@ -32,7 +33,7 @@ export function BtradeArtDataContainerView({
           color={SemanticColors.icon.money}
         />
         <ThemedText type="default" className="text-sm">
-          {data.price} грн
+          {formatDisplayNumber(data.price, { decimals: true })} грн
         </ThemedText>
       </View>
     </View>

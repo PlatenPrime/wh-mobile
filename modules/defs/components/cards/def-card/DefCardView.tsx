@@ -1,5 +1,6 @@
 import { ArtImageLink } from "@/components/shared/art-image-link";
-import { GlassCard } from "@/components/shared/glass-card";
+import { ThemedCard } from "@/components/themed";
+import { LIST_CARD_PADDING_CLASS } from "@/constants/list-layout";
 import type { DeficitItem } from "@/modules/defs/api/types/dto";
 import { DefAskButton } from "@/modules/defs/components/elements/def-ask-button/DefAskButton";
 import { DefCardAskBid } from "./components/DefCardAskBid";
@@ -14,7 +15,7 @@ interface DefCardViewProps {
 
 export function DefCardView({ artikul, defItem }: DefCardViewProps) {
   return (
-    <GlassCard className="p-3">
+    <ThemedCard variant="outlined" className={LIST_CARD_PADDING_CLASS}>
       <View className="gap-2">
         <View className="flex-row items-start justify-between">
           <View className="flex-1">
@@ -42,6 +43,6 @@ export function DefCardView({ artikul, defItem }: DefCardViewProps) {
           </View>
         </View>
       </View>
-    </GlassCard>
+    </ThemedCard>
   );
 }

@@ -1,12 +1,13 @@
 import { SharikImage } from "@/components/shared/sharik-image";
-import { ThemedIcon } from "@/components/themed";
-import { SemanticColors } from "@/constants/theme";
 import {
-  Modal,
-  TouchableOpacity,
-  TouchableWithoutFeedback,
-  View,
-} from "react-native";
+  ThemedIcon,
+  ThemedModal,
+  ThemedModalBackdrop,
+  ThemedPressable,
+  ThemedView,
+} from "@/components/themed";
+import { SemanticColors } from "@/constants/theme";
+import { TouchableWithoutFeedback, View } from "react-native";
 
 interface ArtImageModalProps {
   artikul: string;
@@ -15,8 +16,8 @@ interface ArtImageModalProps {
 }
 
 /**
- * Модальное окно с полноразмерным изображением артикула.
- * Открывается при клике на превью изображение в карточке.
+ * Модальне вікно з повнорозмірним зображенням артикула.
+ * Відкривається при натисканні на прев'ю в картці.
  */
 export function ArtImageModal({
   artikul,
@@ -24,44 +25,40 @@ export function ArtImageModal({
   onClose,
 }: ArtImageModalProps) {
   return (
-    <Modal
-      visible={visible}
-      transparent
-      animationType="fade"
-      onRequestClose={onClose}
-    >
-      <TouchableWithoutFeedback onPress={onClose}>
-        <View
-          className="flex-1 items-center justify-center"
-          style={{ backgroundColor: SemanticColors.shadow.backdropDark }}
-        >
-          <TouchableWithoutFeedback>
-            <View className="relative w-full max-w-md p-4">
-              <TouchableOpacity
-                onPress={onClose}
-                className="absolute right-2 top-2 z-10 rounded-full p-2"
-                style={{ backgroundColor: SemanticColors.shadow.backdrop }}
-                activeOpacity={0.7}
-              >
-                <ThemedIcon
-                  family="MaterialIcons"
-                  name="close"
-                  size={24}
-                  lightColor={SemanticColors.white}
-                  darkColor={SemanticColors.white}
-                />
-              </TouchableOpacity>
+    <ThemedModal isOpen={visible} onClose={onClose} className="p-4">
+      <ThemedModalBackdrop
+        onPress={onClose}
+        lightColor={SemanticColors.shadow.backdropDark}
+        darkColor={SemanticColors.shadow.backdropDark}
+      />
+      <TouchableWithoutFeedback>
+        <ThemedView className="relative w-full max-w-md bg-transparent p-0">
+          <ThemedPressable
+            onPress={onClose}
+            accessibilityRole="button"
+            accessibilityLabel="Закрити"
+            className="absolute right-2 top-2 z-10 rounded-full p-2"
+            style={{ backgroundColor: SemanticColors.shadow.backdrop }}
+          >
+            <ThemedIcon
+              family="MaterialIcons"
+              name="close"
+              size={24}
+              lightColor={SemanticColors.white}
+              darkColor={SemanticColors.white}
+            />
+          </ThemedPressable>
 
-              <SharikImage
-                artikul={artikul}
-                size="big"
-                style={{ width: "100%", aspectRatio: 1, borderRadius: 12 }}
-                contentFit="contain"
-              />
-            </View>
-          </TouchableWithoutFeedback>
-        </View>
+          <View className="w-full overflow-hidden rounded-xl">
+            <SharikImage
+              artikul={artikul}
+              size="big"
+              style={{ width: "100%", aspectRatio: 1 }}
+              contentFit="contain"
+            />
+          </View>
+        </ThemedView>
       </TouchableWithoutFeedback>
-    </Modal>
+    </ThemedModal>
   );
 }

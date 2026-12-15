@@ -1,3 +1,4 @@
+import { ConfirmDeleteDialog } from "@/components/shared/dialog/confirm-delete-dialog";
 import { DialogActions } from "@/components/shared/dialog/dialog-actions/DialogActions";
 import { DialogDescription } from "@/components/shared/dialog/dialog-description/DialogDescription";
 import { FormDialog } from "@/components/shared/dialog/form-dialog";
@@ -24,10 +25,22 @@ export function ConfirmHeaderActionDialog({
   onConfirm,
   onCancel,
 }: ConfirmHeaderActionDialogProps) {
-  const actionsVariant =
-    variant === "destructive" || variant === "super-destructive"
-      ? "destructive"
-      : "confirm";
+  const isDestructive =
+    variant === "destructive" || variant === "super-destructive";
+
+  if (isDestructive) {
+    return (
+      <ConfirmDeleteDialog
+        visible={visible}
+        title={title}
+        description={message}
+        submitText={confirmLabel}
+        isDeleting={isSubmitting}
+        onConfirm={onConfirm}
+        onClose={onCancel}
+      />
+    );
+  }
 
   return (
     <FormDialog
@@ -41,7 +54,7 @@ export function ConfirmHeaderActionDialog({
           cancelText="Скасувати"
           submitText={confirmLabel}
           isSubmitting={isSubmitting}
-          variant={actionsVariant}
+          variant="confirm"
         />
       }
     >

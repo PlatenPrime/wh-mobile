@@ -1,12 +1,13 @@
-import { GlassCard } from "@/components/shared/glass-card";
 import {
   ThemedBox,
+  ThemedCard,
   ThemedHStack,
   ThemedPressable,
   ThemedText,
   ThemedVStack,
 } from "@/components/themed";
 import { SectorHint } from "@/components/shared/sector-hint/SectorHint";
+import { LIST_CARD_PADDING_CLASS } from "@/constants/list-layout";
 import { useRouter } from "expo-router";
 
 export interface ZoneSegmentNavContext {
@@ -59,7 +60,7 @@ export function ZoneBySegmentCardView({
 
   return (
     <ThemedVStack className="gap-2">
-      <GlassCard className="p-4">
+      <ThemedCard variant="outlined" className={LIST_CARD_PADDING_CLASS}>
         <ThemedPressable onPress={handlePress}>
           <ThemedBox className="gap-2">
             <ThemedHStack className="items-center justify-between">
@@ -80,7 +81,7 @@ export function ZoneBySegmentCardView({
             </ThemedBox>
           </ThemedBox>
         </ThemedPressable>
-      </GlassCard>
+      </ThemedCard>
     </ThemedVStack>
   );
 }

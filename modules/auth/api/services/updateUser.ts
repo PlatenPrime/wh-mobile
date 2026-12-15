@@ -10,6 +10,6 @@ export async function updateUser(
     method: "PUT",
     body: data,
     auth: { token },
-    errorMessage: "Update error",
+    errorMessage: "Помилка оновлення профілю",
   });
 }

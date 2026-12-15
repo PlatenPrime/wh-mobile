@@ -5,6 +5,6 @@ export async function login(username: string, password: string) {
     method: "POST",
     body: { username, password },
     auth: "none",
-    errorMessage: "Login error",
+    errorMessage: "Помилка входу",
   });
 }

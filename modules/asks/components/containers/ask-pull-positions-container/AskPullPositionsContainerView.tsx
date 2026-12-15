@@ -7,6 +7,7 @@ import {
 } from "@/components/themed";
 import type { GetAskPullResponse } from "@/modules/asks/api/types/dto";
 import { getAskPullStatusMessage } from "@/modules/asks/utils/get-ask-pull-status-message/getAskPullStatusMessage";
+import { formatDisplayNumber } from "@/utils/format-display-number";
 import { ActivityIndicator } from "react-native";
 import { AskPullPositionCard } from "./components/ask-pull-position-card/AskPullPositionCard";
 import { AskPullStatusMessage } from "./components/ask-pull-status-message/AskPullStatusMessage";
@@ -45,7 +46,7 @@ export function AskPullPositionsContainerView({
                 size={16}
               />
               <ThemedText type="default" className="text-sm opacity-70">
-                Залишилось зняти: {data.remainingQuantity}
+                Залишилось зняти: {formatDisplayNumber(data.remainingQuantity)}
               </ThemedText>
             </ThemedHStack>
           )}
