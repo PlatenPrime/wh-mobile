@@ -6,33 +6,36 @@ import { ProtectedRoute } from "@/modules/auth/components/ProtectedRoute";
 import { Tabs } from "expo-router";
 import React, { useMemo } from "react";
 import { Platform } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 export default function TabLayout() {
   const colors = useThemeColors();
+  const insets = useSafeAreaInsets();
 
   const handleArtsTabPress = useTabPressHandler("arts");
   const handleWarehouseTabPress = useTabPressHandler("warehouse");
   const handleRefilingTabPress = useTabPressHandler("refiling");
 
-  const tabBarStyle = useMemo(
-    () =>
-      Platform.select({
-        ios: {
-          position: "absolute" as const,
-          backgroundColor: colors.card.bg,
-          minHeight: 64,
-          paddingTop: 4,
-          paddingBottom: 8,
-        },
-        default: {
-          backgroundColor: colors.card.bg,
-          minHeight: 60,
-          paddingTop: 4,
-          paddingBottom: 6,
-        },
-      }),
-    [colors.card.bg],
-  );
+  const tabBarStyle = useMemo(() => {
+    const paddingBottom = insets.bottom + 14;
+    const minHeight = 56 + insets.bottom;
+
+    return Platform.select({
+      ios: {
+        position: "absolute" as const,
+        backgroundColor: colors.card.bg,
+        minHeight,
+        paddingTop: 6,
+        paddingBottom,
+      },
+      default: {
+        backgroundColor: colors.card.bg,
+        minHeight,
+        paddingTop: 6,
+        paddingBottom,
+      },
+    });
+  }, [colors.card.bg, insets.bottom]);
 
   const screenOptions = useMemo(
     () => ({
@@ -43,7 +46,7 @@ export default function TabLayout() {
       tabBarStyle,
       tabBarItemStyle: {
         minHeight: 52,
-        paddingVertical: 4,
+        paddingVertical: 6,
       },
       tabBarLabelStyle: {
         fontSize: 14,

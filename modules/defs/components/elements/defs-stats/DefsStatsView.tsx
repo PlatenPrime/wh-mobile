@@ -10,13 +10,13 @@ const LEGEND_ITEMS = [
   {
     key: "critical",
     label: "Критичний",
-    detail: "залишок вітрини не вищий за складський",
+    detail: "на вітрині пусто або мінус",
     color: "#ef4444",
   },
   {
     key: "limited",
     label: "В ліміті",
-    detail: "вище складу, але в межах art.limit",
+    detail: "на вітрині ще є, але краще поповнити",
     color: "#eab308",
   },
 ] as const;

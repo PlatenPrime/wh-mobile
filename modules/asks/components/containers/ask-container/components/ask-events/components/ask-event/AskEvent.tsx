@@ -42,7 +42,6 @@ export function AskEvent({ event, index }: AskEventProps) {
     return null;
   }
 
-  const cardBg = SemanticColors.card.bg[theme];
   const cardBorder = SemanticColors.card.border[theme];
   const textIcon = theme === "dark" ? "#A3A3A3" : "#687076";
 
@@ -51,22 +50,21 @@ export function AskEvent({ event, index }: AskEventProps) {
       meta.iconColor as keyof typeof SemanticColors.iconColors
     ] || textIcon;
 
-  // Получаем цвета для accentBg и accentBorder через iconColors с opacity
   const accentBgColorKey = accentColorMap[meta.accentBgColor];
   const accentBorderColorKey = accentColorMap[meta.accentBorderColor];
 
   const accentBgColor = accentBgColorKey
-    ? hexToRgba(SemanticColors.iconColors[accentBgColorKey], 0.1)
-    : cardBg;
+    ? hexToRgba(SemanticColors.iconColors[accentBgColorKey], 0.08)
+    : "transparent";
 
   const accentBorderColor = accentBorderColorKey
-    ? hexToRgba(SemanticColors.iconColors[accentBorderColorKey], 0.3)
+    ? hexToRgba(SemanticColors.iconColors[accentBorderColorKey], 0.35)
     : cardBorder;
 
   return (
     <ThemedView
       key={event._id ?? `${event.eventName}-${event.date}-${index}`}
-      className="rounded-md border p-2"
+      className="rounded-md border bg-transparent p-2"
       style={{
         backgroundColor: accentBgColor,
         borderColor: accentBorderColor,

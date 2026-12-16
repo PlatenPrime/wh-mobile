@@ -3,7 +3,6 @@ import {
   LIST_CONTENT_CLASS,
   LIST_ITEM_WRAPPER_CLASS,
 } from "@/constants/list-layout";
-import { cn } from "@/lib/utils";
 import { RefreshControl } from "react-native";
 import type { PalletShortDto } from "@/modules/pallets/api/types";
 import { PalletCard } from "@/modules/pallets/components/cards/pallet-card/PalletCard";
@@ -36,13 +35,9 @@ export function PalletsListView({
     <ThemedFlatList
       className="flex-1"
       data={pallets}
-      numColumns={2}
-      columnWrapperClassName="items-stretch gap-2"
       renderItem={({ item }) => (
-        <ThemedBox
-          className={cn(LIST_ITEM_WRAPPER_CLASS, "min-w-0 flex-1 self-stretch")}
-        >
-          <PalletCard pallet={item} rowId={rowId} compact />
+        <ThemedBox className={LIST_ITEM_WRAPPER_CLASS}>
+          <PalletCard pallet={item} rowId={rowId} />
         </ThemedBox>
       )}
       keyExtractor={(item) => item._id}

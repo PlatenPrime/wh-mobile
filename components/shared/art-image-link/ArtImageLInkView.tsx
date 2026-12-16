@@ -7,6 +7,7 @@ import { ArtikulImageLinkTextContentPressable } from "./components/text-content/
 interface ArtImageLinkViewProps {
   artikul: string;
   nameukr: string;
+  zone?: string;
   isTextTouchable: boolean;
   onImagePress: () => void;
   onTextPress: () => void;
@@ -15,6 +16,7 @@ interface ArtImageLinkViewProps {
 export function ArtImageLinkView({
   artikul,
   nameukr,
+  zone,
   isTextTouchable,
   onImagePress,
   onTextPress,
@@ -32,10 +34,15 @@ export function ArtImageLinkView({
         <ArtikulImageLinkTextContentPressable
           artikul={artikul}
           nameukr={nameukr}
+          zone={zone}
           onTextPress={onTextPress}
         />
       ) : (
-        <ArtikulImageLinkTextContent artikul={artikul} nameukr={nameukr} />
+        <ArtikulImageLinkTextContent
+          artikul={artikul}
+          nameukr={nameukr}
+          zone={zone}
+        />
       )}
     </View>
   );

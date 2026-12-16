@@ -14,7 +14,7 @@ interface ArtDetailCardViewProps {
 
 export function ArtDetailCardView({ artData }: ArtDetailCardViewProps) {
   return (
-    <GlassCard className="p-4">
+    <GlassCard className="p-5">
       <View className="gap-3">
         <ArtImageLink artikul={artData.artikul} nameukr={artData.nameukr} />
 

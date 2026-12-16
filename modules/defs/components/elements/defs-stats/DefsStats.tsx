@@ -41,8 +41,8 @@ export function DefsStats({
   const calculatedAtLabel = useMemo(() => {
     const stamp = formatDateTime(defsData.calculatedAt);
     return isStaleSnapshot
-      ? `Попередній знімок від ${stamp}`
-      : `Знімок від ${stamp}`;
+      ? `Попередні дані від ${stamp}`
+      : `Дані від ${stamp}`;
   }, [defsData.calculatedAt, isStaleSnapshot]);
 
   return (

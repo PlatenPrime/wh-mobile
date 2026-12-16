@@ -5,12 +5,14 @@ import { ArtikulImageLinkTextContent } from "./ArtikulImageLinkTextContent";
 interface ArtikulImageLinkTextContentPressableProps {
   artikul: string;
   nameukr: string;
+  zone?: string;
   onTextPress: () => void;
 }
 
 export function ArtikulImageLinkTextContentPressable({
   artikul,
   nameukr,
+  zone,
   onTextPress,
 }: ArtikulImageLinkTextContentPressableProps) {
   return (
@@ -19,7 +21,11 @@ export function ArtikulImageLinkTextContentPressable({
       activeOpacity={0.7}
       style={{ flex: 1, minWidth: 0 }}
     >
-      <ArtikulImageLinkTextContent artikul={artikul} nameukr={nameukr} />
+      <ArtikulImageLinkTextContent
+        artikul={artikul}
+        nameukr={nameukr}
+        zone={zone}
+      />
     </TouchableOpacity>
   );
 }

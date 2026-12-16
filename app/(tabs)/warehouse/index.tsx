@@ -84,7 +84,7 @@ export default function WarehouseList() {
               >
                 <ThemedPressable
                   onPress={() => router.push(item.href)}
-                  className="flex-row items-center rounded-xl p-5"
+                  className="flex-row items-center p-5"
                 >
                   <ThemedIcon
                     family="MaterialIcons"

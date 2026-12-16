@@ -1,4 +1,3 @@
-import { SectorHint } from "@/components/shared/sector-hint/SectorHint";
 import { ThemedText } from "@/components/themed/themed-text";
 import { ThemedHStack, ThemedBox } from "@/components/themed";
 import {
@@ -13,17 +12,10 @@ import { PullsPositionCard } from "@/modules/asks/components/cards/pulls-positio
 import { useCallback, useMemo } from "react";
 import {
   ActivityIndicator,
+  FlatList,
   RefreshControl,
-  SectionList,
-  type SectionListData,
-  type SectionListRenderItemInfo,
+  type ListRenderItemInfo,
 } from "react-native";
-
-interface PullsSectorSection {
-  title: string;
-  sector: number;
-  data: IPositionForPullsPage[];
-}
 
 interface PullsContainerViewProps {
   data: GetAsksPullsResponse;
@@ -38,35 +30,15 @@ export function PullsContainerView({
   refreshing = false,
   onRefresh,
 }: PullsContainerViewProps) {
-  const sections = useMemo<PullsSectorSection[]>(
-    () =>
-      data.positionsBySector
-        .filter((group) => group.positions.length > 0)
-        .map((group) => ({
-          title: String(group.sector),
-          sector: group.sector,
-          data: group.positions,
-        })),
+  const positions = useMemo(
+    () => data.positionsBySector.flatMap((group) => group.positions),
     [data.positionsBySector],
   );
 
   const renderItem = useCallback(
-    ({ item }: SectionListRenderItemInfo<IPositionForPullsPage>) => (
+    ({ item }: ListRenderItemInfo<IPositionForPullsPage>) => (
       <ThemedBox className={LIST_ITEM_WRAPPER_CLASS}>
         <PullsPositionCard position={item} />
-      </ThemedBox>
-    ),
-    [],
-  );
-
-  const renderSectionHeader = useCallback(
-    ({
-      section,
-    }: {
-      section: SectionListData<IPositionForPullsPage, PullsSectorSection>;
-    }) => (
-      <ThemedBox className="mb-2 gap-1 border-b border-outline-50 pb-2">
-        <SectorHint sector={section.sector} />
       </ThemedBox>
     ),
     [],
@@ -102,16 +74,14 @@ export function PullsContainerView({
   );
 
   return (
-    <SectionList
+    <FlatList
       className="flex-1"
-      sections={sections}
+      data={positions}
       keyExtractor={keyExtractor}
       renderItem={renderItem}
-      renderSectionHeader={renderSectionHeader}
       ListHeaderComponent={listHeader}
       ListEmptyComponent={listEmpty}
       contentContainerClassName={LIST_CONTENT_CLASS}
-      stickySectionHeadersEnabled={false}
       showsVerticalScrollIndicator={false}
       keyboardShouldPersistTaps="handled"
       windowSize={7}

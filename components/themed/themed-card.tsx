@@ -10,12 +10,12 @@ const baseStyle = isWeb
   : "flex flex-col";
 
 const cardStyle = tva({
-  base: `${baseStyle} bg-background-0`,
+  base: baseStyle,
   variants: {
     variant: {
-      default: "rounded-lg",
-      outlined: "rounded-lg border border-outline-50",
-      elevated: "rounded-lg shadow-md",
+      default: "rounded-lg bg-background-0",
+      outlined: "rounded-lg border border-outline-100/80 bg-background-0/70",
+      elevated: "rounded-lg bg-background-0 shadow-md",
       glass: "",
     },
   },

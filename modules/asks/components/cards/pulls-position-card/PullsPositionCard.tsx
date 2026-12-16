@@ -9,6 +9,7 @@ interface PullsPositionCardProps {
 
 export function PullsPositionCard({ position }: PullsPositionCardProps) {
   const [open, setOpen] = useState(false);
+  const [completeOpen, setCompleteOpen] = useState(false);
 
   const pos: IPos = useMemo(
     () => ({
@@ -41,8 +42,16 @@ export function PullsPositionCard({ position }: PullsPositionCardProps) {
     setOpen(true);
   }, []);
 
+  const handleOpenComplete = useCallback(() => {
+    setCompleteOpen(true);
+  }, []);
+
   const handleSuccess = useCallback(() => {
     setOpen(false);
+  }, []);
+
+  const handleCompleteSuccess = useCallback(() => {
+    setCompleteOpen(false);
   }, []);
 
   return (
@@ -51,8 +60,12 @@ export function PullsPositionCard({ position }: PullsPositionCardProps) {
       pos={pos}
       open={open}
       setOpen={setOpen}
+      completeOpen={completeOpen}
+      setCompleteOpen={setCompleteOpen}
       onOpen={handleOpen}
+      onOpenComplete={handleOpenComplete}
       onSuccess={handleSuccess}
+      onCompleteSuccess={handleCompleteSuccess}
     />
   );
 }

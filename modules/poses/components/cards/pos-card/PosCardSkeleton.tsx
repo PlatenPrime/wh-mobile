@@ -1,8 +1,9 @@
 import { ThemedBox, ThemedHStack, ThemedCard } from "@/components/themed";
+import { LIST_CARD_PADDING_CLASS } from "@/constants/list-layout";
 
 export function PosCardSkeleton() {
   return (
-    <ThemedCard variant="outlined" className="p-2">
+    <ThemedCard variant="outlined" className={LIST_CARD_PADDING_CLASS}>
       {/* Header with image, title and menu */}
       <ThemedHStack className="mb-2 items-start justify-between">
         <ThemedBox className="flex-1">

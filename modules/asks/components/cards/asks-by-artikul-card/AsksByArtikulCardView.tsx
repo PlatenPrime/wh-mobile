@@ -1,11 +1,12 @@
 import { GlassCard } from "@/components/shared/glass-card";
+import { ThemedPressable } from "@/components/themed";
 import { ThemedText } from "@/components/themed/themed-text";
 import type { AskDto } from "@/modules/asks/api/types/dto";
 import { AskStatusBadge } from "@/modules/asks/components/elements/ask-status-badge/AskStatusBadge";
 import { formatDateTime } from "@/modules/asks/utils/format-date";
-import { useRouter } from "expo-router";
 import { Image } from "expo-image";
-import { TouchableOpacity, View } from "react-native";
+import { useRouter } from "expo-router";
+import { View } from "react-native";
 
 interface AsksByArtikulCardViewProps {
   ask: AskDto;
@@ -23,8 +24,8 @@ export function AsksByArtikulCardView({ ask }: AsksByArtikulCardViewProps) {
   };
 
   return (
-    <TouchableOpacity onPress={handlePress} activeOpacity={0.7}>
-      <GlassCard className="p-4">
+    <GlassCard className="p-5">
+      <ThemedPressable onPress={handlePress}>
         <View className="flex-row items-start justify-between gap-2">
           <View className="flex-1 gap-2">
             <ThemedText className="text-sm opacity-70">
@@ -49,7 +50,7 @@ export function AsksByArtikulCardView({ ask }: AsksByArtikulCardViewProps) {
             <AskStatusBadge status={ask.status} />
           </View>
         </View>
-      </GlassCard>
-    </TouchableOpacity>
+      </ThemedPressable>
+    </GlassCard>
   );
 }

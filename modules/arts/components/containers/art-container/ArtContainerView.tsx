@@ -20,7 +20,7 @@ export function ArtContainerView({
   return (
     <ScrollView
       className="flex-1"
-      contentContainerClassName="p-4 gap-4"
+      contentContainerClassName="p-5 gap-4"
       refreshControl={
         onRefresh ? (
           <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />

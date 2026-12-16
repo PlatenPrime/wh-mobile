@@ -53,7 +53,7 @@ export default function RefilingList() {
             >
               <ThemedPressable
                 onPress={() => handleNavigation(item.route)}
-                className="flex-row items-center rounded-xl p-5"
+                className="flex-row items-center p-5"
               >
                 <ThemedIcon
                   family="MaterialIcons"

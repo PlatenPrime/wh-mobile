@@ -7,7 +7,6 @@ import {
 } from "@/components/themed";
 import type { IconFamily } from "@/components/types";
 import { SemanticColors } from "@/constants/theme";
-import { hexToRgba } from "@/utils/color-utils";
 import Animated, { FadeInLeft } from "react-native-reanimated";
 import type { QuickAccessTrigger } from "./types";
 
@@ -32,8 +31,6 @@ export function QuickAccessPanelView({ triggers }: QuickAccessPanelViewProps) {
         <ThemedVStack className="gap-3">
           {triggers.map((trigger, index) => {
             const colorHex = SemanticColors.iconColors[trigger.color];
-            const backgroundColor = hexToRgba(colorHex, 0.15);
-            const borderColor = hexToRgba(colorHex, 0.9);
 
             return (
               <Animated.View
@@ -45,12 +42,7 @@ export function QuickAccessPanelView({ triggers }: QuickAccessPanelViewProps) {
               >
                 <ThemedPressable
                   onPress={trigger.onPress}
-                  className="flex-row items-center rounded-xl p-5"
-                  style={{
-                    backgroundColor,
-                    borderWidth: 1,
-                    borderColor,
-                  }}
+                  className="flex-row items-center rounded-xl bg-transparent p-5"
                 >
                   <ThemedIcon
                     family={

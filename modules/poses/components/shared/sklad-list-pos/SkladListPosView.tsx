@@ -18,15 +18,17 @@ export function SkladListPosView({ pos, onPress }: SkladListPosViewProps) {
     ? "text-error-600"
     : "text-typography-900";
   const containerColor =
-    isBoxesEmpty || isQuantEmpty ? "bg-error-50/25" : "bg-background-0";
+    isBoxesEmpty || isQuantEmpty ? "bg-error-500/10" : "bg-transparent";
   const containerBorderColor =
-    isBoxesEmpty || isQuantEmpty ? "border-error-500/25" : "border-outline-50";
+    isBoxesEmpty || isQuantEmpty
+      ? "border-error-500/40"
+      : "border-outline-100/60";
 
   return (
     <ThemedPressable onPress={onPress}>
       <ThemedBox
         className={cn(
-          "rounded-lg border p-2 px-3 py-2",
+          "rounded-lg border px-4 py-3",
           containerColor,
           containerBorderColor,
         )}

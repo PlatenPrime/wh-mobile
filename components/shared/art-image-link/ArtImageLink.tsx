@@ -7,6 +7,7 @@ import { ArtImageLinkView } from "./ArtImageLInkView";
 interface ArtImageLinkProps {
   artikul: ArtDto["artikul"];
   nameukr?: ArtDto["nameukr"];
+  zone?: string;
   link?: string;
   onPress?: () => void;
 }
@@ -14,6 +15,7 @@ interface ArtImageLinkProps {
 export function ArtImageLink({
   artikul,
   nameukr,
+  zone,
   link,
   onPress,
 }: ArtImageLinkProps) {
@@ -43,6 +45,7 @@ export function ArtImageLink({
       <ArtImageLinkView
         artikul={artikul}
         nameukr={nameukr || "..."}
+        zone={zone}
         isTextTouchable={isTextTouchable}
         onImagePress={handleImagePress}
         onTextPress={handleTextPress}

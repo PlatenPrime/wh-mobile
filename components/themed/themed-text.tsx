@@ -3,12 +3,14 @@ import { isWeb, tva } from "@/lib/tv";
 import { cn } from "@/lib/utils";
 import { useTheme } from "@/providers/theme-provider";
 import React from "react";
-import type { TextProps as RNTextProps } from "react-native";
-import { Text as RNText } from "react-native";
+import type { TextProps as RNTextProps, TextStyle } from "react-native";
+import { Text as RNText, StyleSheet } from "react-native";
+
+const TRANSPARENT_BG: TextStyle = { backgroundColor: "transparent" };
 
 const baseStyle = isWeb
   ? "font-sans tracking-sm my-0 bg-transparent border-0 box-border display-inline list-none margin-0 padding-0 position-relative text-start no-underline whitespace-pre-wrap word-wrap-break-word"
-  : "";
+  : "bg-transparent";
 
 const textStyle = tva({
   base: `text-typography-700 font-body ${baseStyle}`,
@@ -52,11 +54,12 @@ const textStyle = tva({
 
 // Map type to Tailwind classes with theme tokens
 const typeClasses = {
-  default: "text-base leading-6 text-typography-900",
-  defaultSemiBold: "text-base leading-6 font-semibold text-typography-900",
-  title: "text-3xl font-bold leading-8 text-typography-950",
-  subtitle: "text-xl font-bold text-typography-900",
-  link: "text-base leading-8 text-info-600",
+  default: "bg-transparent text-base leading-6 text-typography-900",
+  defaultSemiBold:
+    "bg-transparent text-base leading-6 font-semibold text-typography-900",
+  title: "bg-transparent text-3xl font-bold leading-8 text-typography-950",
+  subtitle: "bg-transparent text-xl font-bold text-typography-900",
+  link: "bg-transparent text-base leading-8 text-info-600",
 };
 
 export type ThemedTextProps = RNTextProps &
@@ -141,7 +144,11 @@ const ThemedText = React.forwardRef<
   return (
     <RNText
       className={finalClassName}
-      style={customStyle ? [customStyle, style] : style}
+      style={StyleSheet.flatten([
+        highlight ? null : TRANSPARENT_BG,
+        customStyle,
+        style,
+      ])}
       {...props}
       ref={ref}
     />

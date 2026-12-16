@@ -34,13 +34,13 @@ export function PalletCardView({
   return (
     <ThemedPressable
       onPress={onPress}
-      className={compact ? "h-full w-full flex-1" : undefined}
+      className={compact ? "w-full flex-1" : undefined}
     >
       <ThemedCard
         variant="outlined"
         className={cn(
           LIST_CARD_PADDING_CLASS,
-          compact && "h-full w-full flex-1",
+          compact && "w-full flex-1",
           isEmpty && "border-rose-500/40",
           isDef && !isEmpty && "border-amber-500/40",
           isDef && isEmpty && "border-rose-500/40",

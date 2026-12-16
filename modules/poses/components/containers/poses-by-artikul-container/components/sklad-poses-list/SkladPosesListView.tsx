@@ -36,7 +36,7 @@ export function SkladPosesListView({
 
   if (!skladData.poses?.length) {
     return (
-      <GlassCard className="p-4">
+      <GlassCard className="p-5">
         <ThemedText type="default" className="text-center">
           На складі {title} немає позицій з цим артикулом
         </ThemedText>
@@ -45,7 +45,7 @@ export function SkladPosesListView({
   }
 
   return (
-    <GlassCard className="p-4">
+    <GlassCard className="p-5">
       <ThemedVStack className="gap-2">
         <ThemedHStack className="items-center">
           <ThemedBox className="flex-1">

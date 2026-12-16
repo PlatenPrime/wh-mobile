@@ -5,7 +5,7 @@ import { AsksByArtikulContainerSkeleton } from "@/modules/asks/components/contai
 
 export function ArtContainerSkeleton() {
   return (
-    <ScrollView className="flex-1" contentContainerClassName="p-4 gap-4">
+    <ScrollView className="flex-1" contentContainerClassName="p-5 gap-4">
       <ArtDetailCardSkeleton />
       <PosesByArtikulContainerSkeleton />
       <AsksByArtikulContainerSkeleton />

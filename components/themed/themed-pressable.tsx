@@ -9,10 +9,12 @@ import {
 import { tva, type VariantProps } from "@/lib/tv";
 import { useTheme } from "@/providers/theme-provider";
 
+const TRANSPARENT_BG = { backgroundColor: "transparent" as const };
+/** Momentary press dim only — no permanent fill / nested glass layer. */
 const PRESSED_OPACITY = 0.7;
 
 const pressableStyle = tva({
-  base: "data-[focus-visible=true]:outline-none data-[focus-visible=true]:ring-indicator-info data-[focus-visible=true]:ring-2 data-[disabled=true]:opacity-40",
+  base: "bg-transparent data-[focus-visible=true]:outline-none data-[focus-visible=true]:ring-indicator-info data-[focus-visible=true]:ring-2 data-[disabled=true]:opacity-40",
 });
 
 export type ThemedPressableProps = RNPressableProps &
@@ -26,7 +28,7 @@ const ThemedPressable = React.forwardRef<
   React.ComponentRef<typeof RNPressable>,
   ThemedPressableProps
 >(function ThemedPressable(
-  { className, style, lightColor, darkColor, ...props },
+  { className, style, lightColor, darkColor, android_ripple, ...props },
   ref,
 ) {
   const { resolvedTheme } = useTheme();
@@ -39,7 +41,7 @@ const ThemedPressable = React.forwardRef<
             ? darkColor || lightColor
             : lightColor || darkColor,
         }
-      : undefined;
+      : TRANSPARENT_BG;
 
   const resolvedStyle = (state: PressableStateCallbackType) => {
     const pressedStyle = state.pressed ? { opacity: PRESSED_OPACITY } : null;
@@ -53,6 +55,9 @@ const ThemedPressable = React.forwardRef<
     <RNPressable
       {...props}
       ref={ref}
+      android_ripple={
+        android_ripple ?? { color: "rgba(0, 0, 0, 0.06)", borderless: false }
+      }
       className={pressableStyle({
         class: className,
       })}
