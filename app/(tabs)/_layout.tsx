@@ -1,62 +1,67 @@
 import { HapticTab } from "@/components/haptic-tab";
 import { ThemedIcon } from "@/components/themed";
-import { SemanticColors } from "@/constants/theme";
 import { useTabPressHandler } from "@/hooks/use-tab-press-handler";
+import { useThemeColors } from "@/hooks/use-theme-colors";
 import { ProtectedRoute } from "@/modules/auth/components/ProtectedRoute";
-import { useTheme } from "@/providers/theme-provider";
 import { Tabs } from "expo-router";
-import React from "react";
+import React, { useMemo } from "react";
 import { Platform } from "react-native";
 
 export default function TabLayout() {
-  const { resolvedTheme } = useTheme();
-  const themeMode = resolvedTheme === "dark" ? "dark" : "light";
+  const colors = useThemeColors();
 
   const handleArtsTabPress = useTabPressHandler("arts");
   const handleWarehouseTabPress = useTabPressHandler("warehouse");
   const handleRefilingTabPress = useTabPressHandler("refiling");
 
-  const tabBarStyle = Platform.select({
-    ios: {
-      position: "absolute" as const,
-      backgroundColor: SemanticColors.card.bg[themeMode],
-      minHeight: 64,
-      paddingTop: 4,
-      paddingBottom: 8,
-    },
-    default: {
-      backgroundColor: SemanticColors.card.bg[themeMode],
-      minHeight: 60,
-      paddingTop: 4,
-      paddingBottom: 6,
-    },
-  });
+  const tabBarStyle = useMemo(
+    () =>
+      Platform.select({
+        ios: {
+          position: "absolute" as const,
+          backgroundColor: colors.card.bg,
+          minHeight: 64,
+          paddingTop: 4,
+          paddingBottom: 8,
+        },
+        default: {
+          backgroundColor: colors.card.bg,
+          minHeight: 60,
+          paddingTop: 4,
+          paddingBottom: 6,
+        },
+      }),
+    [colors.card.bg],
+  );
+
+  const screenOptions = useMemo(
+    () => ({
+      tabBarInactiveTintColor: colors.card.text,
+      tabBarShowLabel: true,
+      headerShown: false,
+      tabBarButton: HapticTab,
+      tabBarStyle,
+      tabBarItemStyle: {
+        minHeight: 52,
+        paddingVertical: 4,
+      },
+      tabBarLabelStyle: {
+        fontSize: 14,
+        marginTop: 2,
+      },
+    }),
+    [colors.card.text, tabBarStyle],
+  );
 
   return (
     <ProtectedRoute>
-      <Tabs
-        screenOptions={{
-          tabBarInactiveTintColor: SemanticColors.card.text[themeMode],
-          tabBarShowLabel: true,
-          headerShown: false,
-          tabBarButton: HapticTab,
-          tabBarStyle,
-          tabBarItemStyle: {
-            minHeight: 52,
-            paddingVertical: 4,
-          },
-          tabBarLabelStyle: {
-            fontSize: 14,
-            marginTop: 2,
-          },
-        }}
-      >
+      <Tabs screenOptions={screenOptions}>
         <Tabs.Screen
           name="index"
           options={{
             title: "Головна",
             tabBarLabel: "Головна",
-            tabBarActiveTintColor: SemanticColors.iconColors.teal,
+            tabBarActiveTintColor: colors.iconColors.teal,
             tabBarIcon: ({ color }) => (
               <ThemedIcon
                 family="MaterialIcons"
@@ -72,7 +77,7 @@ export default function TabLayout() {
           options={{
             title: "Артикули",
             tabBarLabel: "Артикули",
-            tabBarActiveTintColor: SemanticColors.iconColors.sky,
+            tabBarActiveTintColor: colors.iconColors.sky,
             tabBarIcon: ({ color }) => (
               <ThemedIcon
                 family="MaterialIcons"
@@ -91,7 +96,7 @@ export default function TabLayout() {
           options={{
             title: "Склад",
             tabBarLabel: "Склад",
-            tabBarActiveTintColor: SemanticColors.iconColors.yellow,
+            tabBarActiveTintColor: colors.iconColors.yellow,
             tabBarIcon: ({ color }) => (
               <ThemedIcon
                 family="MaterialIcons"
@@ -110,7 +115,7 @@ export default function TabLayout() {
           options={{
             title: "Поповнення",
             tabBarLabel: "Поповнення",
-            tabBarActiveTintColor: SemanticColors.iconColors.purple,
+            tabBarActiveTintColor: colors.iconColors.purple,
             tabBarIcon: ({ color }) => (
               <ThemedIcon
                 family="AntDesign"

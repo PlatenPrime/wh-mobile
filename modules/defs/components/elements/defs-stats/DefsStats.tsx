@@ -1,7 +1,7 @@
 import { formatDateTime } from "@/modules/asks/utils/format-date";
 import type { Def } from "@/modules/defs/api/types/dto";
 import { getDeficitStatus } from "@/modules/defs/logic/get-deficit-status";
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { DefsStatsView, type DeficitFilter } from "./DefsStatsView";
 
 interface DefsStatsProps {
@@ -9,6 +9,7 @@ interface DefsStatsProps {
   isStaleSnapshot?: boolean;
   isRefreshing?: boolean;
   onRefresh?: () => void;
+  activeFilter: DeficitFilter;
   onFilterChange: (filter: DeficitFilter) => void;
 }
 
@@ -17,9 +18,9 @@ export function DefsStats({
   isStaleSnapshot = false,
   isRefreshing = false,
   onRefresh,
+  activeFilter,
   onFilterChange,
 }: DefsStatsProps) {
-  const [activeFilter, setActiveFilter] = useState<DeficitFilter>("all");
   const stats = useMemo(() => {
     const result = Object.values(defsData.result);
 
@@ -44,11 +45,6 @@ export function DefsStats({
       : `Знімок від ${stamp}`;
   }, [defsData.calculatedAt, isStaleSnapshot]);
 
-  const handleFilterChange = (filter: DeficitFilter) => {
-    setActiveFilter(filter);
-    onFilterChange(filter);
-  };
-
   return (
     <DefsStatsView
       stats={stats}
@@ -57,7 +53,7 @@ export function DefsStats({
       isRefreshing={isRefreshing}
       onRefresh={onRefresh}
       activeFilter={activeFilter}
-      onFilterChange={handleFilterChange}
+      onFilterChange={onFilterChange}
     />
   );
 }

@@ -14,20 +14,23 @@ import type { IPositionForPullsPage } from "@/modules/asks/api/types/dto";
 import { AskPosEditDialog } from "@/modules/asks/components/dialogs/ask-pos-edit-dialog/AskPosEditDialog";
 import type { IPos } from "@/modules/poses/api/types";
 import { formatDisplayNumber } from "@/utils/format-display-number";
+import { memo } from "react";
 
 interface PullsPositionCardViewProps {
   position: IPositionForPullsPage;
   pos: IPos;
   open: boolean;
   setOpen: (open: boolean) => void;
+  onOpen: () => void;
   onSuccess: () => void;
 }
 
-export function PullsPositionCardView({
+export const PullsPositionCardView = memo(function PullsPositionCardView({
   position,
   pos,
   open,
   setOpen,
+  onOpen,
   onSuccess,
 }: PullsPositionCardViewProps) {
   const zoneLabel = position.artZone ?? "—";
@@ -45,11 +48,7 @@ export function PullsPositionCardView({
             >
               {position.palletTitle}
             </ThemedText>
-            <ThemedButton
-              onPress={() => setOpen(true)}
-              variant="outline"
-              size="sm"
-            >
+            <ThemedButton onPress={onOpen} variant="outline" size="sm">
               <ThemedTextButton className="text-sm font-semibold">
                 Зняти товар
               </ThemedTextButton>
@@ -132,4 +131,4 @@ export function PullsPositionCardView({
       />
     </>
   );
-}
+});

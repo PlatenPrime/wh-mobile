@@ -1,4 +1,4 @@
-import { useTheme } from "@/providers/theme-provider";
+import { useThemeColors } from "@/hooks/use-theme-colors";
 
 /**
  * Хук для получения цвета иконки в зависимости от текущей темы
@@ -7,8 +7,5 @@ import { useTheme } from "@/providers/theme-provider";
  * @returns Цвет иконки для текущей темы
  */
 export function useIconColor(): string {
-  const { resolvedTheme } = useTheme();
-  // Используем text вместо icon для темной темы, так как icon слишком темный
-  // Light: #687076, Dark: #A3A3A3 (соответствуют text-typography-500)
-  return resolvedTheme === "dark" ? "#A3A3A3" : "#687076";
+  return useThemeColors().text.icon;
 }

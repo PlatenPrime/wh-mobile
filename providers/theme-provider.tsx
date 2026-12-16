@@ -1,11 +1,14 @@
+import { resolveSemanticColors, type ThemeColors } from "@/constants/theme";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import {
   createContext,
+  useCallback,
   useContext,
   useEffect,
+  useMemo,
   useState,
-  ReactNode,
+  type ReactNode,
 } from "react";
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useColorScheme as useRNColorScheme } from "react-native";
 
 type Theme = "dark" | "light" | "system";
@@ -20,12 +23,7 @@ type ThemeProviderState = {
   theme: Theme;
   setTheme: (theme: Theme) => void;
   resolvedTheme: "dark" | "light";
-};
-
-const initialState: ThemeProviderState = {
-  theme: "system",
-  setTheme: () => null,
-  resolvedTheme: "light",
+  colors: ThemeColors;
 };
 
 export const ThemeProviderContext = createContext<
@@ -42,7 +40,6 @@ export function ThemeProvider({
   const [theme, setThemeState] = useState<Theme>(defaultTheme);
   const [isLoaded, setIsLoaded] = useState(false);
 
-  // Загружаем сохраненную тему при монтировании
   useEffect(() => {
     const loadTheme = async () => {
       try {
@@ -65,17 +62,18 @@ export function ThemeProvider({
     loadTheme();
   }, [storageKey]);
 
-  // Сохраняем тему при изменении
-  const setTheme = async (newTheme: Theme) => {
-    try {
-      await AsyncStorage.setItem(storageKey, newTheme);
-      setThemeState(newTheme);
-    } catch (error) {
-      console.error("Ошибка сохранения темы:", error);
-    }
-  };
+  const setTheme = useCallback(
+    async (newTheme: Theme) => {
+      try {
+        await AsyncStorage.setItem(storageKey, newTheme);
+        setThemeState(newTheme);
+      } catch (error) {
+        console.error("Ошибка сохранения темы:", error);
+      }
+    },
+    [storageKey],
+  );
 
-  // Определяем разрешенную тему (с учетом системной)
   const resolvedTheme: "dark" | "light" =
     theme === "system"
       ? systemColorScheme === "dark"
@@ -83,13 +81,21 @@ export function ThemeProvider({
         : "light"
       : theme;
 
-  const value: ThemeProviderState = {
-    theme,
-    setTheme,
-    resolvedTheme,
-  };
+  const colors = useMemo(
+    () => resolveSemanticColors(resolvedTheme),
+    [resolvedTheme],
+  );
 
-  // Не рендерим до загрузки темы, чтобы избежать мигания
+  const value = useMemo<ThemeProviderState>(
+    () => ({
+      theme,
+      setTheme,
+      resolvedTheme,
+      colors,
+    }),
+    [theme, setTheme, resolvedTheme, colors],
+  );
+
   if (!isLoaded) {
     return null;
   }

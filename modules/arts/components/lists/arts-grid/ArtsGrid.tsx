@@ -1,4 +1,6 @@
 import type { ArtDto } from "@/modules/arts/api/types/dto";
+import { toArtGridListItem } from "@/modules/arts/components/cards/arts-grid-card/types";
+import { useMemo } from "react";
 import { ArtsGridView } from "./ArtsGridView";
 
 interface GridProps {
@@ -18,9 +20,14 @@ export function ArtsGrid({
   refreshing,
   onRefresh,
 }: GridProps) {
+  const items = useMemo(
+    () => (arts ? arts.map(toArtGridListItem) : undefined),
+    [arts],
+  );
+
   return (
     <ArtsGridView
-      arts={arts}
+      arts={items}
       search={search}
       onEndReached={onEndReached}
       onEndReachedThreshold={onEndReachedThreshold}

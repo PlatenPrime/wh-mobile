@@ -561,43 +561,43 @@ Scheme `whmobile` из [app.json](app.json): карточка артикула, 
 
 ## Скорость
 
-### 87. Грид артикулов как сетка, не как столбец
+### DONE: 87. Грид артикулов как сетка, не как столбец
 
 [ArtsGridView](modules/arts/components/lists/arts-grid/ArtsGridView.tsx) уже рендерит `ThemedFlatList`, но `renderItem` создаёт обёртку на каждый кадр, и это одна колонка. Шаг: стабильный `renderItem`, `numColumns` на ширине планшета, разумные `windowSize` и `initialNumToRender`.
 
 Зачем: каталог на тысячи артикулов не монтирует всё, что выше экрана, и использует ширину планшета.
 
-### 88. Превью картинок одного размера из кэша
+### DONE: 88. Превью картинок одного размера из кэша
 
 `expo-image` в гриде: фиксированные ширина и высота, кэш, только URL `prev` из [art-image-url.ts](modules/arts/constants/art-image-url.ts). Размер `big` остаётся в модалке шага 44.
 
 Зачем: прокрутка каталога не тянет большие JPEG.
 
-### 89. Мемо карточек pulls и дефицитов
+### DONE: 89. Мемо карточек pulls и дефицитов
 
 Обернуть карточки позиций pull и дефицита в `memo`, чтобы смена одной строки не перерисовывала сектор. Карточки: [PullsPositionCard](modules/asks/components/cards/pulls-position-card/PullsPositionCardView.tsx) и карточка дефицита рядом с [DefCardQuants](modules/defs/components/cards/def-card/components/DefCardQuants.tsx).
 
 Зачем: отметка одной позиции не дёргает весь обход.
 
-### 90. В строку списка — урезанный артикул
+### DONE: 90. В строку списка — урезанный артикул
 
 Элемент грида получает `artikul`, имена, `zone`, `bar`, URL превью. Полный `ArtDto` с `btradeStock` и `__v` в пропсы карточки не тащить, если грид их не рисует. Тип списка может остаться широким на границе запроса, узким — на границе карточки.
 
 Зачем: лишние поля в пропсах ломают `memo` из шага 89 на каждом обновлении снимка остатка.
 
-### 91. Prefetch карточки на нажатии
+### DONE: 91. Prefetch карточки на нажатии
 
 `onPressIn` по строке грида префетчит `["art", { artikul }]`. Хук запроса уже есть: [useOneArtQuery](modules/arts/api/hooks/queries/useOneArtQuery.tsx). Не префетчить весь видимый список.
 
 Зачем: карточка открывается из кэша, а не с пустым скелетом после каждого тапа.
 
-### 92. Виртуализация дефицитов и pulls по секторам
+### DONE: 92. Виртуализация дефицитов и pulls по секторам
 
 Длинные секции `positionsBySector` и список дефицитов рендерить виртуализированным списком секций, а не одним свитком всех карточек. Контейнер pulls — [modules/asks/components/containers/pulls-container](modules/asks/components/containers/pulls-container).
 
 Зачем: утренний дефицит на весь склад открывается без многосекундной паузы на мосту.
 
-### 93. Токены темы один раз на переключение
+### DONE: 93. Токены темы один раз на переключение
 
 `SemanticColors` для текущего режима считать при смене темы в [providers/theme-provider.tsx](providers/theme-provider.tsx), не собирать объекты цветов внутри каждого рендера карточки. Tab bar в [app/(tabs)/_layout.tsx](<app/(tabs)/_layout.tsx>) подписан на `resolvedTheme` и не должен пересчитывать стили чаще смены темы.
 

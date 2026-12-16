@@ -6,6 +6,7 @@ import { DefAskButton } from "@/modules/defs/components/elements/def-ask-button/
 import { DefCardAskBid } from "./components/DefCardAskBid";
 import { DefCardIndicator } from "./components/DefCardIndicator";
 import { DefCardQuants } from "./components/DefCardQuants";
+import { memo } from "react";
 import { View } from "react-native";
 
 interface DefCardViewProps {
@@ -13,7 +14,33 @@ interface DefCardViewProps {
   defItem: DeficitItem;
 }
 
-export function DefCardView({ artikul, defItem }: DefCardViewProps) {
+function areDefCardViewPropsEqual(
+  prev: DefCardViewProps,
+  next: DefCardViewProps,
+): boolean {
+  if (prev.artikul !== next.artikul) {
+    return false;
+  }
+
+  const a = prev.defItem;
+  const b = next.defItem;
+
+  return (
+    a.nameukr === b.nameukr &&
+    a.quant === b.quant &&
+    a.sharikQuant === b.sharikQuant &&
+    a.difQuant === b.difQuant &&
+    a.defLimit === b.defLimit &&
+    a.status === b.status &&
+    a.existingAsk?._id === b.existingAsk?._id &&
+    a.existingAsk?.status === b.existingAsk?.status
+  );
+}
+
+export const DefCardView = memo(function DefCardView({
+  artikul,
+  defItem,
+}: DefCardViewProps) {
   return (
     <ThemedCard variant="outlined" className={LIST_CARD_PADDING_CLASS}>
       <View className="gap-2">
@@ -45,4 +72,4 @@ export function DefCardView({ artikul, defItem }: DefCardViewProps) {
       </View>
     </ThemedCard>
   );
-}
+}, areDefCardViewPropsEqual);

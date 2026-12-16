@@ -8,15 +8,17 @@ import {
   clearPersistedScroll,
   usePersistedScroll,
 } from "@/hooks/use-persisted-scroll";
-import type { ArtDto } from "@/modules/arts/api/types/dto";
+import { useBreakpointValue } from "@/lib/breakpoints";
+import { cn } from "@/lib/utils";
 import { ArtsGridCard } from "@/modules/arts/components/cards/arts-grid-card/ArtsGridCard";
-import { useEffect, useRef, type ElementRef } from "react";
-import { FlatList, RefreshControl } from "react-native";
+import type { ArtGridListItem } from "@/modules/arts/components/cards/arts-grid-card/types";
+import { useCallback, useEffect, useRef, type ElementRef } from "react";
+import { FlatList, Platform, RefreshControl } from "react-native";
 
 const ARTS_SCROLL_KEY = "arts:index";
 
 interface ViewProps {
-  arts: ArtDto[] | undefined;
+  arts: ArtGridListItem[] | undefined;
   search?: string;
   onEndReached?: () => void;
   onEndReachedThreshold?: number;
@@ -33,8 +35,11 @@ export function ArtsGridView({
   onRefresh,
 }: ViewProps) {
   const { listRef, onScroll, scrollEventThrottle } =
-    usePersistedScroll<ElementRef<typeof FlatList<ArtDto>>>(ARTS_SCROLL_KEY);
+    usePersistedScroll<ElementRef<typeof FlatList<ArtGridListItem>>>(
+      ARTS_SCROLL_KEY,
+    );
   const previousSearchRef = useRef(search);
+  const numColumns = useBreakpointValue({ base: 1, md: 2 }) ?? 1;
 
   useEffect(() => {
     if (previousSearchRef.current === search) {
@@ -45,6 +50,22 @@ export function ArtsGridView({
     clearPersistedScroll(ARTS_SCROLL_KEY);
     listRef.current?.scrollToOffset?.({ offset: 0, animated: false });
   }, [listRef, search]);
+
+  const renderItem = useCallback(
+    ({ item }: { item: ArtGridListItem }) => (
+      <ThemedBox
+        className={cn(
+          LIST_ITEM_WRAPPER_CLASS,
+          numColumns > 1 && "min-w-0 flex-1 self-stretch",
+        )}
+      >
+        <ArtsGridCard item={item} />
+      </ThemedBox>
+    ),
+    [numColumns],
+  );
+
+  const keyExtractor = useCallback((item: ArtGridListItem) => item.artikul, []);
 
   if (!arts || arts.length === 0) {
     return (
@@ -57,16 +78,20 @@ export function ArtsGridView({
 
   return (
     <ThemedFlatList
+      key={`arts-grid-${numColumns}`}
       ref={listRef}
       data={arts}
-      renderItem={({ item }) => (
-        <ThemedBox className={LIST_ITEM_WRAPPER_CLASS}>
-          <ArtsGridCard art={item} />
-        </ThemedBox>
-      )}
-      keyExtractor={(item) => item.artikul}
-      numColumns={1}
+      renderItem={renderItem}
+      keyExtractor={keyExtractor}
+      numColumns={numColumns}
+      columnWrapperClassName={
+        numColumns > 1 ? "items-stretch gap-2" : undefined
+      }
       contentContainerClassName={LIST_CONTENT_CLASS}
+      windowSize={7}
+      initialNumToRender={12}
+      maxToRenderPerBatch={8}
+      removeClippedSubviews={Platform.OS === "android"}
       onEndReached={onEndReached}
       onEndReachedThreshold={onEndReachedThreshold}
       onScroll={onScroll}

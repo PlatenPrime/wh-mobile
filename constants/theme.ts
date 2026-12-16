@@ -59,6 +59,7 @@ export const SemanticColors = {
 
   // Цвета для диалогов и модальных окон
   // Tailwind токены: card.bg -> background-0, card.border -> outline-200
+  // text — контраст для диалога (не путать с card.text; значения зафиксированы для FormDialog)
   dialog: {
     bg: {
       light: "#ffffff", // Tailwind: bg-background-0
@@ -67,6 +68,10 @@ export const SemanticColors = {
     border: {
       light: "#DDDCDB", // Tailwind: border-outline-200
       dark: "#737474", // Tailwind: border-outline-200
+    },
+    text: {
+      light: "#11181C",
+      dark: "#E5E5E5",
     },
   },
 
@@ -167,6 +172,104 @@ export const SemanticColors = {
     rose: "#f43f5e",
   },
 } as const;
+
+export type ThemeMode = "light" | "dark";
+
+/** Resolved semantic tokens for one appearance mode (stable reference per mode). */
+export type ThemeColors = {
+  mode: ThemeMode;
+  primary: string;
+  info: string;
+  destructive: string;
+  disabled: string;
+  white: string;
+  black: string;
+  placeholder: string;
+  dialog: {
+    bg: string;
+    border: string;
+    text: string;
+  };
+  error: {
+    border: string;
+    text: string;
+    bg: string;
+  };
+  icon: typeof SemanticColors.icon;
+  switch: {
+    trackFalse: string;
+    trackTrue: string;
+    thumb: string;
+  };
+  card: {
+    bg: string;
+    border: string;
+    text: string;
+  };
+  sidebar: {
+    border: string;
+  };
+  shadow: typeof SemanticColors.shadow;
+  iconColors: typeof SemanticColors.iconColors;
+  text: {
+    primary: string;
+    icon: string;
+  };
+  static: typeof SemanticColors;
+};
+
+function buildThemeColors(mode: ThemeMode): ThemeColors {
+  return {
+    mode,
+    primary: SemanticColors.primary,
+    info: SemanticColors.info,
+    destructive: SemanticColors.destructive,
+    disabled: SemanticColors.disabled,
+    white: SemanticColors.white,
+    black: SemanticColors.black,
+    placeholder: SemanticColors.placeholder[mode],
+    dialog: {
+      bg: SemanticColors.dialog.bg[mode],
+      border: SemanticColors.dialog.border[mode],
+      text: SemanticColors.dialog.text[mode],
+    },
+    error: {
+      border: SemanticColors.error.border,
+      text: SemanticColors.error.text,
+      bg: SemanticColors.error.bg[mode],
+    },
+    icon: SemanticColors.icon,
+    switch: {
+      trackFalse: SemanticColors.switch.track.false[mode],
+      trackTrue: SemanticColors.switch.track.true[mode],
+      thumb: SemanticColors.switch.thumb,
+    },
+    card: {
+      bg: SemanticColors.card.bg[mode],
+      border: SemanticColors.card.border[mode],
+      text: SemanticColors.card.text[mode],
+    },
+    sidebar: {
+      border: SemanticColors.sidebar.border[mode],
+    },
+    shadow: SemanticColors.shadow,
+    iconColors: SemanticColors.iconColors,
+    text: {
+      primary: SemanticColors.card.text[mode],
+      // Matches useIconColor / text-typography-500
+      icon: mode === "dark" ? "#A3A3A3" : "#687076",
+    },
+    static: SemanticColors,
+  };
+}
+
+const resolvedLight = buildThemeColors("light");
+const resolvedDark = buildThemeColors("dark");
+
+/** Pick a prebuilt color snapshot — no allocation on theme switch. */
+export function resolveSemanticColors(mode: ThemeMode): ThemeColors {
+  return mode === "dark" ? resolvedDark : resolvedLight;
+}
 
 export const Fonts = Platform.select({
   ios: {

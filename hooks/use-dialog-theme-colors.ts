@@ -1,5 +1,5 @@
-import { SemanticColors } from "@/constants/theme";
-import { useTheme } from "@/providers/theme-provider";
+import { useThemeColors } from "@/hooks/use-theme-colors";
+import { useMemo } from "react";
 
 export interface DialogThemeColors {
   bgColor: string;
@@ -12,12 +12,14 @@ export interface DialogThemeColors {
  * Возвращает bgColor, textColor и borderColor в зависимости от текущей темы
  */
 export function useDialogThemeColors(): DialogThemeColors {
-  const { resolvedTheme } = useTheme();
-  const theme = resolvedTheme === "dark" ? "dark" : "light";
+  const colors = useThemeColors();
 
-  return {
-    bgColor: SemanticColors.dialog.bg[theme],
-    textColor: theme === "dark" ? "#E5E5E5" : "#11181C",
-    borderColor: SemanticColors.dialog.border[theme],
-  };
+  return useMemo(
+    () => ({
+      bgColor: colors.dialog.bg,
+      textColor: colors.dialog.text,
+      borderColor: colors.dialog.border,
+    }),
+    [colors],
+  );
 }
