@@ -10,6 +10,7 @@ interface ZonesContainerProps {
   onPageChange?: (page: number) => void;
   search: string;
   onSearchChange: (search: string) => void;
+  onSearchSubmit?: () => void;
   sortBy: "title" | "bar" | "sector" | "createdAt";
   onSortByChange: (sortBy: "title" | "bar" | "sector" | "createdAt") => void;
   sortOrder: "asc" | "desc";
@@ -24,6 +25,7 @@ export function ZonesContainer({
   onPageChange,
   search,
   onSearchChange,
+  onSearchSubmit,
   sortBy,
   onSortByChange,
   sortOrder,
@@ -40,6 +42,7 @@ export function ZonesContainer({
         onPageChange={onPageChange}
         search={search}
         onSearchChange={onSearchChange}
+        onSearchSubmit={onSearchSubmit}
         sortBy={sortBy}
         onSortByChange={onSortByChange}
         sortOrder={sortOrder}

@@ -1,4 +1,4 @@
-import { SEARCH_DEBOUNCE_MS, useDebounce } from "@/hooks/useDebounce";
+import { SEARCH_DEBOUNCE_MS, useFlushableDebounce } from "@/hooks/useDebounce";
 import { getZones } from "@/modules/zones/api/services/queries/getZones";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
 
@@ -19,7 +19,8 @@ export function useZonesQuery({
   sortOrder = "asc",
   enabled = true,
 }: UseZonesQueryParams) {
-  const debouncedSearch = useDebounce(search, SEARCH_DEBOUNCE_MS);
+  const { debounced: debouncedSearch, flush: flushSearch } =
+    useFlushableDebounce(search, SEARCH_DEBOUNCE_MS);
 
   const query = useQuery({
     queryKey: [
@@ -40,5 +41,5 @@ export function useZonesQuery({
     staleTime: 5 * 60 * 1000,
   });
 
-  return { ...query, debouncedSearch };
+  return { ...query, debouncedSearch, flushSearch };
 }

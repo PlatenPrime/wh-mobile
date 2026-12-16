@@ -1,6 +1,7 @@
-import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { movePalletPoses } from "@/modules/pallets/api/services/mutations/movePalletPoses";
 import type { IPallet } from "@/modules/pallets/api/types";
+import { posesKeys } from "@/modules/poses/api/hooks/queryKeys";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 interface UseMovePalletPosesMutationArgs {
   pallet: IPallet;
@@ -15,9 +16,9 @@ export function useMovePalletPosesMutation({
       movePalletPoses(pallet._id, targetPalletId),
     onSuccess: (data, targetPalletId) => {
       // Инвалидируем source pallet
-      queryClient.invalidateQueries({ queryKey: ["poses"] });
-      queryClient.invalidateQueries({
-        queryKey: ["poses", { by: "pallet", palletId: pallet._id }],
+      void queryClient.invalidateQueries({ queryKey: posesKeys.all });
+      void queryClient.invalidateQueries({
+        queryKey: posesKeys.byPallet(pallet._id),
       });
       queryClient.invalidateQueries({
         queryKey: ["pallet", { id: pallet._id }],
@@ -40,8 +41,8 @@ export function useMovePalletPosesMutation({
 
       // Target keys: use returned pallet id when present, else mutation arg
       const targetId = data?._id ?? targetPalletId;
-      queryClient.invalidateQueries({
-        queryKey: ["poses", { by: "pallet", palletId: targetId }],
+      void queryClient.invalidateQueries({
+        queryKey: posesKeys.byPallet(targetId),
       });
       queryClient.invalidateQueries({
         queryKey: ["pallet", { id: targetId }],

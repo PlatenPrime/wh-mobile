@@ -18,6 +18,7 @@ interface ZonesContainerViewProps {
   onPageChange?: (page: number) => void;
   search: string;
   onSearchChange: (search: string) => void;
+  onSearchSubmit?: () => void;
   sortBy: "title" | "bar" | "sector" | "createdAt";
   onSortByChange: (sortBy: "title" | "bar" | "sector" | "createdAt") => void;
   sortOrder: "asc" | "desc";
@@ -32,6 +33,7 @@ export function ZonesContainerView({
   onPageChange,
   search,
   onSearchChange,
+  onSearchSubmit,
   sortBy,
   onSortByChange,
   sortOrder,
@@ -133,6 +135,7 @@ export function ZonesContainerView({
         <ZonesControls
           search={search}
           onSearchChange={onSearchChange}
+          onSearchSubmit={onSearchSubmit}
           sortBy={sortBy}
           onSortByChange={onSortByChange}
           sortOrder={sortOrder}

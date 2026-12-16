@@ -32,6 +32,10 @@ export function UpdateRowForm({
   const isSubmitting = updateMutation.isPending;
 
   const onSubmit = async (data: RowFormValues) => {
+    if (updateMutation.isPending) {
+      return;
+    }
+
     try {
       const updateData: UpdateRowDto = { title: data.title.trim() };
       await updateMutation.mutateAsync({ rowId: row._id, data: updateData });

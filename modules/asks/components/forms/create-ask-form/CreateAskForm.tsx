@@ -1,3 +1,4 @@
+import { useFormDraft } from "@/hooks/use-form-draft";
 import { SEARCH_DEBOUNCE_MS, useDebounce } from "@/hooks/useDebounce";
 import { artsKeys } from "@/modules/arts/api/hooks/queryKeys";
 import { useOneArtQuery } from "@/modules/arts/api/hooks/queries/useOneArtQuery";
@@ -20,6 +21,8 @@ import { useForm } from "react-hook-form";
 import { CreateAskFormView } from "./CreateAskFormView";
 
 const MIN_SEARCH_LENGTH = 3;
+const CREATE_ASK_DRAFT_KEY = "form-draft:create-ask";
+const DRAFT_PERSIST_MS = 300;
 
 interface CreateAskFormProps {
   onSuccess?: () => void;
@@ -52,12 +55,53 @@ export function CreateAskForm({
     formState: { isSubmitting },
   } = form;
   const artikul = watch("artikul");
+  const quant = watch("quant");
+  const com = watch("com");
+  const sklad = watch("sklad");
+
+  const {
+    draft,
+    isReady: isDraftReady,
+    saveDraft,
+    clearDraft,
+  } = useFormDraft<CreateAskFormData>(CREATE_ASK_DRAFT_KEY);
+  const hasHydratedDraftRef = useRef(false);
+
+  useEffect(() => {
+    if (!isDraftReady || hasHydratedDraftRef.current) {
+      return;
+    }
+    hasHydratedDraftRef.current = true;
+    if (!draft) {
+      return;
+    }
+    reset({
+      ...createAskFormDefaultValues,
+      ...draft,
+      artikul: preFilledArtikul || draft.artikul || "",
+    });
+  }, [isDraftReady, draft, reset, preFilledArtikul]);
 
   useEffect(() => {
     if (preFilledArtikul && preFilledArtikul !== artikul) {
       setValue("artikul", preFilledArtikul, { shouldValidate: true });
     }
   }, [preFilledArtikul, setValue, artikul]);
+
+  useEffect(() => {
+    if (!isDraftReady || !hasHydratedDraftRef.current) {
+      return;
+    }
+    const handler = setTimeout(() => {
+      void saveDraft({
+        artikul: artikul ?? "",
+        quant: quant ?? "",
+        com: com ?? "",
+        sklad,
+      });
+    }, DRAFT_PERSIST_MS);
+    return () => clearTimeout(handler);
+  }, [artikul, quant, com, sklad, isDraftReady, saveDraft]);
 
   const createMutation = useCreateAskMutation();
 
@@ -145,6 +189,10 @@ export function CreateAskForm({
   };
 
   const onSubmit = async (data: CreateAskFormData) => {
+    if (createMutation.isPending || isSubmitting) {
+      return;
+    }
+
     if (!user?._id) {
       form.setError("root", {
         message: "Користувач не знайдений. Будь ласка, увійдіть в систему.",
@@ -164,6 +212,7 @@ export function CreateAskForm({
       };
 
       await createMutation.mutateAsync(createData);
+      await clearDraft();
       onSuccess?.();
       reset({
         ...createAskFormDefaultValues,

@@ -1,4 +1,5 @@
 import type { IPallet } from "@/modules/pallets/api/types";
+import { posesKeys } from "@/modules/poses/api/hooks/queryKeys";
 import { createPos } from "@/modules/poses/api/services/mutations/createPos";
 import type { CreatePosDto } from "@/modules/poses/api/types";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -8,9 +9,9 @@ export function useCreatePosMutation(pallet: IPallet) {
   return useMutation({
     mutationFn: (data: CreatePosDto) => createPos(data),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["poses"] });
-      queryClient.invalidateQueries({
-        queryKey: ["poses", { by: "pallet", palletId: pallet._id }],
+      void queryClient.invalidateQueries({ queryKey: posesKeys.all });
+      void queryClient.invalidateQueries({
+        queryKey: posesKeys.byPallet(pallet._id),
       });
       queryClient.invalidateQueries({
         queryKey: ["pallet", { palletId: pallet._id }],

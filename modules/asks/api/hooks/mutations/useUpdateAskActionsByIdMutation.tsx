@@ -1,3 +1,4 @@
+import { asksKeys } from "@/modules/asks/api/hooks/queryKeys";
 import {
   updateAskActionsById,
   type UpdateAskActionsRequest,
@@ -11,9 +12,8 @@ export function useUpdateAskActionsByIdMutation() {
     mutationFn: ({ id, data }: { id: string; data: UpdateAskActionsRequest }) =>
       updateAskActionsById(id, data),
     onSuccess: (_, { id }) => {
-      // Инвалидируем кеш для конкретного ask и списка asks
-      queryClient.invalidateQueries({ queryKey: ["asks", id] });
-      queryClient.invalidateQueries({ queryKey: ["asks"] });
+      void queryClient.invalidateQueries({ queryKey: asksKeys.detail(id) });
+      void queryClient.invalidateQueries({ queryKey: asksKeys.all });
     },
     onError: () => {},
   });

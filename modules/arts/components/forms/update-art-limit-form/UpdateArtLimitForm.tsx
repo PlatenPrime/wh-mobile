@@ -41,6 +41,10 @@ export function UpdateArtLimitForm({
   const isSubmitting = updateMutation.isPending;
 
   const onSubmit = async (data: UpdateArtLimitFormData) => {
+    if (updateMutation.isPending) {
+      return;
+    }
+
     try {
       await updateMutation.mutateAsync({
         id: artData._id,

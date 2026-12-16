@@ -34,6 +34,10 @@ export function UpdateZoneForm({
   const isSubmitting = updateMutation.isPending;
 
   const onSubmit = async (data: UpdateZoneFormValues) => {
+    if (updateMutation.isPending) {
+      return;
+    }
+
     try {
       const updateData: UpdateZoneDto = {};
       if (data.title !== undefined) {

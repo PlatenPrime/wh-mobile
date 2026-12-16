@@ -1,7 +1,8 @@
-import { useQuery } from "@tanstack/react-query";
-import type { GetAsksByDateResponse } from "@/modules/asks/api/types/dto";
-import { getAsksByDate } from "@/modules/asks/api/services/queries/getAsksByDate";
 import { useDebounce } from "@/hooks/useDebounce";
+import { asksKeys } from "@/modules/asks/api/hooks/queryKeys";
+import { getAsksByDate } from "@/modules/asks/api/services/queries/getAsksByDate";
+import type { GetAsksByDateResponse } from "@/modules/asks/api/types/dto";
+import { useQuery } from "@tanstack/react-query";
 
 export interface UseAsksByDateQueryParams {
   date: string;
@@ -15,7 +16,7 @@ export function useAsksByDateQuery({
   const debouncedDate = useDebounce(date, 300);
 
   return useQuery<GetAsksByDateResponse>({
-    queryKey: ["asks", "by-date", { date: debouncedDate }],
+    queryKey: asksKeys.byDate(debouncedDate),
     queryFn: ({ signal }) =>
       getAsksByDate({
         date: debouncedDate,

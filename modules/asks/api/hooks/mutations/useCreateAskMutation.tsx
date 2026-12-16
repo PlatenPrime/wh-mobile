@@ -1,3 +1,4 @@
+import { asksKeys } from "@/modules/asks/api/hooks/queryKeys";
 import {
   createAsk,
   type CreateAskRequest,
@@ -10,10 +11,8 @@ export function useCreateAskMutation() {
   return useMutation({
     mutationFn: (data: CreateAskRequest) => createAsk(data),
     onSuccess: () => {
-      // Инвалидируем кеш для asks, чтобы обновить список
-      queryClient.invalidateQueries({ queryKey: ["asks"] });
-      // Инвалидируем кеш дефицитов, чтобы обновить информацию о существующих заявках
-      queryClient.invalidateQueries({ queryKey: ["defs", "latest"] });
+      void queryClient.invalidateQueries({ queryKey: asksKeys.all });
+      void queryClient.invalidateQueries({ queryKey: ["defs", "latest"] });
     },
     onError: () => {},
   });

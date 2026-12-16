@@ -5,11 +5,13 @@ import {
   ThemedInputSlot,
 } from "@/components/themed";
 import { useIconColor } from "@/hooks/use-icon-color";
-import { ActivityIndicator } from "react-native";
+import { ActivityIndicator, Keyboard } from "react-native";
 
 interface SearchPanelProps {
   search: string;
   onSearchChange: (text: string) => void;
+  /** Flush debounce / commit search immediately (return key). */
+  onSearchSubmit?: () => void;
   placeholder?: string;
   /** True while debounce has not fired yet or the search query is in flight. */
   isPending?: boolean;
@@ -18,6 +20,7 @@ interface SearchPanelProps {
 export function SearchPanel({
   search,
   onSearchChange,
+  onSearchSubmit,
   placeholder = "Пошук артикулів...",
   isPending = false,
 }: SearchPanelProps) {
@@ -41,6 +44,11 @@ export function SearchPanel({
         value={search}
         onChangeText={onSearchChange}
         placeholder={placeholder}
+        returnKeyType="search"
+        onSubmitEditing={() => {
+          onSearchSubmit?.();
+          Keyboard.dismiss();
+        }}
       />
       {isPending ? (
         <ThemedInputSlot>

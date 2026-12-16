@@ -13,13 +13,14 @@ export function ZonesFetcher() {
   >("title");
   const [sortOrder, setSortOrder] = useState<"asc" | "desc">("asc");
 
-  const { data, isLoading, error, refetch, isRefetching } = useZonesQuery({
-    page,
-    limit,
-    search,
-    sortBy,
-    sortOrder,
-  });
+  const { data, isLoading, error, refetch, isRefetching, flushSearch } =
+    useZonesQuery({
+      page,
+      limit,
+      search,
+      sortBy,
+      sortOrder,
+    });
 
   const handlePageChange = (newPage: number) => {
     setPage(newPage);
@@ -59,6 +60,7 @@ export function ZonesFetcher() {
       onPageChange={handlePageChange}
       search={search}
       onSearchChange={handleSearchChange}
+      onSearchSubmit={flushSearch}
       sortBy={sortBy}
       onSortByChange={handleSortByChange}
       sortOrder={sortOrder}

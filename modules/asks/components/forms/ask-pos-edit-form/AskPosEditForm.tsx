@@ -60,6 +60,15 @@ export function AskPosEditForm({
   };
 
   const onSubmit = async (data: AskPosEditFormData) => {
+    if (
+      updatePosMutation.isPending ||
+      pullAskMutation.isPending ||
+      updateAskActionsMutation.isPending ||
+      isSubmitting
+    ) {
+      return;
+    }
+
     if (!user) {
       console.error("User not found");
       return;

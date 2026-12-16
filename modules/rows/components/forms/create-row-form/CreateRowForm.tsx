@@ -27,6 +27,10 @@ export function CreateRowForm({ onSuccess, onCancel }: CreateRowFormProps) {
   const isSubmitting = createMutation.isPending;
 
   const onSubmit = async (data: RowFormValues) => {
+    if (createMutation.isPending) {
+      return;
+    }
+
     try {
       const createData: CreateRowDto = { title: data.title.trim() };
       await createMutation.mutateAsync(createData);

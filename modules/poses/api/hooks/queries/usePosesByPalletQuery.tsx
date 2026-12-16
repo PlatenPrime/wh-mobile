@@ -1,3 +1,4 @@
+import { posesKeys } from "@/modules/poses/api/hooks/queryKeys";
 import {
   getPosesByPalletId,
   type GetPosesByPalletIdParams,
@@ -10,7 +11,7 @@ export function usePosesByPalletQuery(
   params?: GetPosesByPalletIdParams,
 ) {
   return useQuery<IPos[]>({
-    queryKey: ["poses", { by: "pallet", palletId, ...params }],
+    queryKey: posesKeys.byPallet(palletId, params),
     queryFn: ({ signal }) => getPosesByPalletId(palletId, params, signal),
     enabled: !!palletId,
     staleTime: 5 * 60 * 1000,

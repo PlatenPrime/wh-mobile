@@ -1,8 +1,9 @@
 import { ThemedText } from "@/components/themed/themed-text";
 import { ThemedBox, ThemedPressable } from "@/components/themed";
 import { ThemedIcon } from "@/components/themed";
+import { RoleType } from "@/constants/roles";
 import { SemanticColors } from "@/constants/theme";
-import { useIconColor } from "@/hooks/use-icon-color";
+import { useAuth } from "@/modules/auth/api/hooks/useAuth";
 import type { RowDto } from "@/modules/rows/api/types/dto";
 import { DeleteRowDialog } from "@/modules/rows/components/dialogs/delete-row-dialog/DeleteRowDialog";
 import { UpdateRowDialog } from "@/modules/rows/components/dialogs/update-row-dialog/UpdateRowDialog";
@@ -15,6 +16,8 @@ interface RowCardMenuProps {
 }
 
 export function RowCardMenu({ row, onSuccess }: RowCardMenuProps) {
+  const { hasRole } = useAuth();
+  const canDeleteRow = hasRole(RoleType.PRIME);
   const [modalVisible, setModalVisible] = useState(false);
   const [isEditOpen, setIsEditOpen] = useState(false);
   const [isDeleteOpen, setIsDeleteOpen] = useState(false);
@@ -79,22 +82,29 @@ export function RowCardMenu({ row, onSuccess }: RowCardMenuProps) {
                   </ThemedText>
                 </ThemedPressable>
 
-                <ThemedBox className="my-1 h-px bg-outline-200" />
+                {canDeleteRow ? (
+                  <>
+                    <ThemedBox className="my-1 h-px bg-outline-200" />
 
-                <ThemedPressable
-                  onPress={handleDelete}
-                  className="flex-row items-center p-3"
-                >
-                  <ThemedIcon
-                    family="MaterialIcons"
-                    name="delete"
-                    size="md"
-                    color={SemanticColors.error.text}
-                  />
-                  <ThemedText type="default" className="text-sm text-error-600">
-                    Видалити
-                  </ThemedText>
-                </ThemedPressable>
+                    <ThemedPressable
+                      onPress={handleDelete}
+                      className="flex-row items-center p-3"
+                    >
+                      <ThemedIcon
+                        family="MaterialIcons"
+                        name="delete"
+                        size="md"
+                        color={SemanticColors.error.text}
+                      />
+                      <ThemedText
+                        type="default"
+                        className="text-sm text-error-600"
+                      >
+                        Видалити
+                      </ThemedText>
+                    </ThemedPressable>
+                  </>
+                ) : null}
               </ThemedBox>
             </TouchableWithoutFeedback>
           </ThemedBox>
@@ -108,12 +118,14 @@ export function RowCardMenu({ row, onSuccess }: RowCardMenuProps) {
         onSuccess={handleEditSuccess}
       />
 
-      <DeleteRowDialog
-        row={row}
-        open={isDeleteOpen}
-        onOpenChange={setIsDeleteOpen}
-        onSuccess={handleDeleteSuccess}
-      />
+      {canDeleteRow ? (
+        <DeleteRowDialog
+          row={row}
+          open={isDeleteOpen}
+          onOpenChange={setIsDeleteOpen}
+          onSuccess={handleDeleteSuccess}
+        />
+      ) : null}
     </>
   );
 }

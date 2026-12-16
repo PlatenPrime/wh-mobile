@@ -43,6 +43,10 @@ export function UpdatePosForm({
   }, [isDialogOpen, form, pos]);
 
   const onSubmit = async (data: UpdatePosFormData) => {
+    if (updatePosMutation.isPending || isSubmitting) {
+      return;
+    }
+
     try {
       await updatePosMutation.mutateAsync({
         id: pos._id,

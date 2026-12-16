@@ -509,51 +509,51 @@ Scheme `whmobile` из [app.json](app.json): карточка артикула, 
 
 ## Формы
 
-### 79. Количества через `NumericDraftField`
+### DONE: 79. Количества через `NumericDraftField`
 
-Все поля количества, коробок и лимита ведут через [components/shared/numeric-draft-field/NumericDraftField.tsx](components/shared/numeric-draft-field/NumericDraftField.tsx). Сейчас формы заявок, позиций, зон и рядов набирают число по-своему и показывают `ActivityIndicator` копией.
+Все поля количества, коробок и лимита ведут через [components/shared/numeric-draft-field/NumericDraftField.tsx](components/shared/numeric-draft-field/NumericDraftField.tsx). Реализовано в формах заявок, позиций, лимита артикула и зон (`bar`/`sector`); ряды без числовых qty.
 
 Зачем: черновик «пусто, пока не ушёл фокус» не реализован заново в каждой форме.
 
-### 80. Одна схема артикула
+### DONE: 80. Одна схема артикула
 
-Одна Zod-схема `artikul` для заявки и позиции. Сейчас одни и те же две маски скопированы в [create-ask-form/schema.ts](modules/asks/components/forms/create-ask-form/schema.ts) и [create-pos-form/schema.ts](modules/poses/components/forms/create-pos-form/schema.ts). Нормализация кода из шага 18 схемой артикула не подменяется.
+Одна Zod-схема `artikulFieldSchema` в [utils/artikul-schema.ts](utils/artikul-schema.ts) для заявки и позиции. Нормализация кода из шага 18 (`normalizeBar`) схемой артикула не подменяется.
 
 Зачем: смена маски артикула правится один раз и не расходится с поиском по этикетке.
 
-### 81. Тексты ошибок полей на украинском
+### DONE: 81. Тексты ошибок полей на украинском
 
-Сообщения Zod в формах — украинские фразы про поле, не английский текст по умолчанию и не сырой путь поля. Касается артикула, количеств, названия зоны и ряда.
+Сообщения Zod в формах — украинские фразы про поле (в т.ч. «лідируючих» в update-pos). Касается артикула, количеств, названия зоны и ряда.
 
 Зачем: ошибка под полем понятна без знания библиотеки форм.
 
-### 82. Клавиатура под тип поля
+### DONE: 82. Клавиатура под тип поля
 
-Количества — цифровая клавиатура, поиск — `returnKeyType="search"` и отправка в тот же `search` каталога (шаг 17), скролл списка закрывает клавиатуру. Проверить поиск артикулов, зон и перенос позиций.
+Количества — `keyboardType="numeric"` через `NumericDraftField`. Поиск — `returnKeyType="search"` + flush debounce (`useFlushableDebounce`) в [SearchPanel](modules/arts/components/shared/search-panel/SearchPanel.tsx), зонах и переносе позиций; списки — `keyboardDismissMode="on-drag"`.
 
 Зачем: штрихкод и количество набираются без переключения раскладки.
 
-### 83. Запрет повторной отправки
+### DONE: 83. Запрет повторной отправки
 
-Пока мутация в полёте, кнопка сохранения не шлёт второй запрос. Индикатор уже стоит точечно, например в [UpdateArtLimitForm](modules/arts/components/forms/update-art-limit-form/UpdateArtLimitForm.tsx) и формах зон. Провести через все мутации create/update/delete/pull.
+Пока мутация в полёте, кнопка сохранения disabled и `onSubmit`/`confirm` делают early return по `isPending`. Create/update/delete/pull покрыты.
 
 Зачем: двойное нажатие не создаёт две заявки и не снимает товар дважды.
 
-### 84. Черновик заявки и позиции переживает уход с формы
+### DONE: 84. Черновик заявки и позиции переживает уход с формы
 
-Если с формы ушли на другой экран (в т.ч. на сканер каталога шага 20 или будущую камеру у формы) и вернулись, введённые количество, склад и комментарий на месте. Хранить черновик в AsyncStorage на время жизни формы, удалять после успешного submit. В черновике нет токена.
+Черновик create-ask / create-pos в AsyncStorage через [hooks/use-form-draft.ts](hooks/use-form-draft.ts) (ключи `form-draft:create-ask` / `form-draft:create-pos`); очистка после успешного submit. Токена в черновике нет.
 
 Зачем: уход со формы не стирает уже набранную заявку.
 
-### 85. Деструктивное действие называет сущность
+### DONE: 85. Деструктивное действие называет сущность
 
-Текст подтверждения содержит имя: артикул позиции, title паллеты, title ряда, номер заявки. Удаление ряда остаётся на роли не ниже PRIME, как в [doc/backend/entities/stock.md](doc/backend/entities/stock.md). Диалог — общий из шага 76.
+Текст подтверждения содержит имя (artikul позиции/заявки, title паллеты/ряда) через [ConfirmDeleteDialog](components/shared/dialog/confirm-delete-dialog/ConfirmDeleteDialog.tsx). Удаление ряда в [RowCardMenu](modules/rows/components/menus/row-card-menu/RowCardMenu.tsx) только при роли ≥ PRIME.
 
 Зачем: подтверждение без имени слишком легко нажать на соседней строке.
 
-### 86. Оптимистичные правки с откатом
+### DONE: 86. Оптимистичные правки с откатом
 
-Лимит артикула, количество позиции и статус заявки обновляют кэш сразу и откатываются, если сервер ответил ошибкой. Ключи брать из фабрик шага 7, чтобы откат попал и в список, и в карточку.
+Лимит артикула, количество позиции и статус заявки (complete/reject) обновляют кэш в `onMutate` и откатываются в `onError`. Ключи: [artsKeys](modules/arts/api/hooks/queryKeys.ts), [posesKeys](modules/poses/api/hooks/queryKeys.ts), [asksKeys](modules/asks/api/hooks/queryKeys.ts).
 
 Зачем: на нестабильной сети смена видит свой ввод сразу и видит возврат, если сервер его не принял.
 

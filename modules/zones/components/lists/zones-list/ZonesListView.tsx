@@ -40,6 +40,8 @@ export function ZonesListView({
       keyExtractor={(item) => item._id}
       contentContainerClassName={LIST_CONTENT_CLASS}
       showsVerticalScrollIndicator={false}
+      keyboardDismissMode="on-drag"
+      keyboardShouldPersistTaps="handled"
       refreshControl={
         onRefresh ? (
           <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />

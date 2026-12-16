@@ -26,6 +26,10 @@ export function CreateZoneForm({ onSuccess, onCancel }: CreateZoneFormProps) {
   const isSubmitting = createMutation.isPending;
 
   const onSubmit = async (data: CreateZoneFormValues) => {
+    if (createMutation.isPending) {
+      return;
+    }
+
     try {
       const createData: CreateZoneDto = {
         title: data.title.trim(),

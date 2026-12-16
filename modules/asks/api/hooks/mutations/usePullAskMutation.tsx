@@ -1,7 +1,9 @@
+import { asksKeys } from "@/modules/asks/api/hooks/queryKeys";
 import {
   pullAskById,
   type PullAskRequest,
 } from "@/modules/asks/api/services/mutations/pullAskById";
+import { posesKeys } from "@/modules/poses/api/hooks/queryKeys";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 interface UsePullAskMutationParams {
@@ -14,12 +16,12 @@ export function usePullAskMutation({ askId }: UsePullAskMutationParams) {
   return useMutation({
     mutationFn: (data: PullAskRequest) => pullAskById(askId, data),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["asks", askId] });
-      queryClient.invalidateQueries({ queryKey: ["asks", askId, "pull"] });
-      queryClient.invalidateQueries({ queryKey: ["asks"] });
-      queryClient.invalidateQueries({ queryKey: ["asks", "pulls"] });
-      queryClient.invalidateQueries({ queryKey: ["defs", "latest"] });
-      queryClient.invalidateQueries({ queryKey: ["poses"] });
+      void queryClient.invalidateQueries({ queryKey: asksKeys.detail(askId) });
+      void queryClient.invalidateQueries({ queryKey: asksKeys.pull(askId) });
+      void queryClient.invalidateQueries({ queryKey: asksKeys.all });
+      void queryClient.invalidateQueries({ queryKey: asksKeys.pulls() });
+      void queryClient.invalidateQueries({ queryKey: ["defs", "latest"] });
+      void queryClient.invalidateQueries({ queryKey: posesKeys.all });
     },
     onError: () => {},
   });

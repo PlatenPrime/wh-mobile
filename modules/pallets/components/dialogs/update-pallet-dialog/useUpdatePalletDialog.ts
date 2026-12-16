@@ -44,6 +44,10 @@ export function useUpdatePalletDialog({
   const updatePalletMutation = useUpdatePalletMutation(rowId);
 
   const onSubmit = async (data: PalletFormValues) => {
+    if (updatePalletMutation.isPending) {
+      return;
+    }
+
     try {
       const updateData: UpdatePalletDto = {
         title: data.title.trim(),

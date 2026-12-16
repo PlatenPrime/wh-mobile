@@ -39,6 +39,10 @@ export function useCreatePalletDialog({
   const createPalletMutation = useCreatePalletMutation(row._id, row.title);
 
   const onSubmit = async (data: PalletFormValues) => {
+    if (createPalletMutation.isPending) {
+      return;
+    }
+
     try {
       await createPalletMutation.mutateAsync({
         title: data.title.trim(),

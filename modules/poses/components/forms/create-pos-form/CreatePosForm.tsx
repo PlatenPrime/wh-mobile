@@ -1,5 +1,6 @@
 import type { IPallet } from "@/modules/pallets/api/types";
 
+import { useFormDraft } from "@/hooks/use-form-draft";
 import { SEARCH_DEBOUNCE_MS, useDebounce } from "@/hooks/useDebounce";
 import { artsKeys } from "@/modules/arts/api/hooks/queryKeys";
 import { useOneArtQuery } from "@/modules/arts/api/hooks/queries/useOneArtQuery";
@@ -21,6 +22,8 @@ import { useEffect, useRef } from "react";
 import { useForm } from "react-hook-form";
 
 const MIN_SEARCH_LENGTH = 3;
+const CREATE_POS_DRAFT_KEY = "form-draft:create-pos";
+const DRAFT_PERSIST_MS = 300;
 
 interface CreatePosFormProps {
   pallet: IPallet;
@@ -49,6 +52,50 @@ export function CreatePosForm({
     formState: { isSubmitting },
   } = form;
   const artikul = watch("artikul");
+  const quant = watch("quant");
+  const boxes = watch("boxes");
+  const sklad = watch("sklad");
+  const comment = watch("comment");
+  const date = watch("date");
+
+  const {
+    draft,
+    isReady: isDraftReady,
+    saveDraft,
+    clearDraft,
+  } = useFormDraft<CreatePosFormData>(CREATE_POS_DRAFT_KEY);
+  const hasHydratedDraftRef = useRef(false);
+
+  useEffect(() => {
+    if (!isDraftReady || hasHydratedDraftRef.current) {
+      return;
+    }
+    hasHydratedDraftRef.current = true;
+    if (!draft) {
+      return;
+    }
+    reset({
+      ...createPosFormDefaultValues,
+      ...draft,
+    });
+  }, [isDraftReady, draft, reset]);
+
+  useEffect(() => {
+    if (!isDraftReady || !hasHydratedDraftRef.current) {
+      return;
+    }
+    const handler = setTimeout(() => {
+      void saveDraft({
+        artikul: artikul ?? "",
+        quant: typeof quant === "number" ? quant : 0,
+        boxes: typeof boxes === "number" ? boxes : 0,
+        sklad: sklad ?? "pogrebi",
+        date: date ?? "",
+        comment: comment ?? "",
+      });
+    }, DRAFT_PERSIST_MS);
+    return () => clearTimeout(handler);
+  }, [artikul, quant, boxes, sklad, date, comment, isDraftReady, saveDraft]);
 
   const createPosMutation = useCreatePosMutation(pallet);
   const updatePosMutation = useUpdatePosByIdMutation();
@@ -166,6 +213,7 @@ export function CreatePosForm({
             boxes: existingPos.boxes + data.boxes,
           },
         });
+        await clearDraft();
         reset(createPosFormDefaultValues);
         onSuccess?.();
       } else {
@@ -178,6 +226,7 @@ export function CreatePosForm({
           boxes: data.boxes,
           sklad: data.sklad,
         });
+        await clearDraft();
         reset(createPosFormDefaultValues);
         onSuccess?.();
       }

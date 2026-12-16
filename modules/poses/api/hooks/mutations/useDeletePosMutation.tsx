@@ -1,15 +1,16 @@
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { posesKeys } from "@/modules/poses/api/hooks/queryKeys";
 import { deletePos } from "@/modules/poses/api/services/mutations/deletePos";
 import type { IPos } from "@/modules/poses/api/types";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 export function useDeletePosMutation(pos: IPos) {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (id: string) => deletePos(id),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["poses"] });
-      queryClient.invalidateQueries({
-        queryKey: ["poses", { by: "pallet", palletId: pos.pallet }],
+      void queryClient.invalidateQueries({ queryKey: posesKeys.all });
+      void queryClient.invalidateQueries({
+        queryKey: posesKeys.byPallet(pos.pallet),
       });
       queryClient.invalidateQueries({
         queryKey: ["pallet", { palletId: pos.pallet }],

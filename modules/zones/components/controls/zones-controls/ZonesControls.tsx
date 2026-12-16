@@ -16,6 +16,7 @@ import { SemanticColors } from "@/constants/theme";
 interface ZonesControlsProps {
   search: string;
   onSearchChange: (search: string) => void;
+  onSearchSubmit?: () => void;
   sortBy: "title" | "bar" | "sector" | "createdAt";
   onSortByChange: (sortBy: "title" | "bar" | "sector" | "createdAt") => void;
   sortOrder: "asc" | "desc";
@@ -37,6 +38,7 @@ const sortOptions: {
 export function ZonesControls({
   search,
   onSearchChange,
+  onSearchSubmit,
   sortBy,
   onSortByChange,
   sortOrder,
@@ -56,6 +58,7 @@ export function ZonesControls({
           <SearchPanel
             search={search}
             onSearchChange={onSearchChange}
+            onSearchSubmit={onSearchSubmit}
             placeholder="Пошук за назвою..."
           />
         </ThemedBox>

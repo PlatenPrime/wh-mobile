@@ -8,6 +8,7 @@ interface ArtsContainerProps {
   fetchNextPage: () => void;
   search: string;
   onSearchChange: React.Dispatch<React.SetStateAction<string>>;
+  onSearchSubmit?: () => void;
   isSearchPending?: boolean;
   refreshing?: boolean;
   onRefresh?: () => void;
@@ -20,6 +21,7 @@ export function ArtsContainer({
   fetchNextPage,
   search,
   onSearchChange,
+  onSearchSubmit,
   isSearchPending,
   refreshing,
   onRefresh,
@@ -36,6 +38,7 @@ export function ArtsContainer({
       isFetchingNextPage={isFetchingNextPage}
       search={search}
       onSearchChange={onSearchChange}
+      onSearchSubmit={onSearchSubmit}
       isSearchPending={isSearchPending}
       onEndReached={handleEndReached}
       refreshing={refreshing}

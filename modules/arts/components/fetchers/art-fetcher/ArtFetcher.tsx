@@ -1,10 +1,12 @@
 import { EmptyView } from "@/components/empty-view/EmptyView";
 import { ErrorView } from "@/components/error-view/ErrorView";
+import { asksKeys } from "@/modules/asks/api/hooks/queryKeys";
 import { artsKeys } from "@/modules/arts/api/hooks/queryKeys";
 import { useOneArtQuery } from "@/modules/arts/api/hooks/queries/useOneArtQuery";
 import type { ArtDto } from "@/modules/arts/api/types/dto";
 import { ArtContainer } from "@/modules/arts/components/containers/art-container/ArtContainer";
 import { ArtContainerSkeleton } from "@/modules/arts/components/containers/art-container/ArtContainerSkeleton";
+import { posesKeys } from "@/modules/poses/api/hooks/queryKeys";
 import { useQueryClient } from "@tanstack/react-query";
 import { useCallback, useState, type ComponentType } from "react";
 
@@ -41,10 +43,10 @@ export function ArtFetcher({
         queryClient.refetchQueries({ queryKey: artsKeys.detail(artikul) }),
         queryClient.refetchQueries({ queryKey: artsKeys.btrade(artikul) }),
         queryClient.refetchQueries({
-          queryKey: ["poses", { by: "artikul", artikul }],
+          queryKey: posesKeys.byArtikul(artikul),
         }),
         queryClient.refetchQueries({
-          queryKey: ["asks", "by-artikul", { artikul }],
+          queryKey: asksKeys.byArtikul(artikul),
         }),
       ]);
     } finally {

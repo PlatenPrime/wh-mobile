@@ -1,5 +1,6 @@
-import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { deletePalletEmptyPoses } from "@/modules/pallets/api/services/mutations/deletePalletEmptyPoses";
+import { posesKeys } from "@/modules/poses/api/hooks/queryKeys";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 export function useDeletePalletEmptyPosesMutation({
   palletId,
@@ -16,9 +17,9 @@ export function useDeletePalletEmptyPosesMutation({
   return useMutation({
     mutationFn: () => deletePalletEmptyPoses(palletId),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["poses"] });
-      queryClient.invalidateQueries({
-        queryKey: ["poses", { by: "pallet", palletId }],
+      void queryClient.invalidateQueries({ queryKey: posesKeys.all });
+      void queryClient.invalidateQueries({
+        queryKey: posesKeys.byPallet(palletId),
       });
       queryClient.invalidateQueries({
         queryKey: ["pallet", { id: palletId }],

@@ -13,14 +13,14 @@ import {
   ThemedView,
 } from "@/components/themed";
 import { SemanticColors } from "@/constants/theme";
-import { SEARCH_DEBOUNCE_MS, useDebounce } from "@/hooks/useDebounce";
+import { SEARCH_DEBOUNCE_MS, useFlushableDebounce } from "@/hooks/useDebounce";
 import { useIconColor } from "@/hooks/use-icon-color";
 import { useEmptyPalletsQuery } from "@/modules/pallets/api/hooks/queries/useEmptyPalletsQuery";
 import type { IPallet } from "@/modules/pallets/api/types";
 import { useRecentMovePalletTargets } from "@/modules/pallets/hooks/use-recent-move-pallet-targets";
 import { useTheme } from "@/providers/theme-provider";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { ActivityIndicator } from "react-native";
+import { ActivityIndicator, Keyboard } from "react-native";
 
 interface MovePalletPosesFormProps {
   fromPallet: IPallet;
@@ -40,7 +40,8 @@ export function MovePalletPosesForm({
   onSubmitReady,
 }: MovePalletPosesFormProps) {
   const [search, setSearch] = useState("");
-  const debouncedSearch = useDebounce(search, SEARCH_DEBOUNCE_MS);
+  const { debounced: debouncedSearch, flush: flushSearch } =
+    useFlushableDebounce(search, SEARCH_DEBOUNCE_MS);
   const [selectedPalletId, setSelectedPalletId] = useState<string>("");
   const iconColor = useIconColor();
   const { resolvedTheme } = useTheme();
@@ -142,6 +143,11 @@ export function MovePalletPosesForm({
             placeholder="Пошук паллети за назвою"
             placeholderTextColor={placeholder}
             className="text-typography-900"
+            returnKeyType="search"
+            onSubmitEditing={() => {
+              flushSearch();
+              Keyboard.dismiss();
+            }}
           />
         </ThemedInput>
       </ThemedVStack>
@@ -162,7 +168,7 @@ export function MovePalletPosesForm({
             data={filteredPallets}
             keyExtractor={(item) => item._id}
             keyboardShouldPersistTaps="handled"
-            scrollEnabled={false}
+            keyboardDismissMode="on-drag"
             nestedScrollEnabled={true}
             renderItem={({ item }) => {
               const isEmpty = Array.isArray(item.poses)
