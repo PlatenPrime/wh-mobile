@@ -8,7 +8,7 @@ import { BarcodeScanner } from "@/modules/arts/components/barcode-scanner/Barcod
 import { ArtsGrid } from "@/modules/arts/components/lists/arts-grid/ArtsGrid";
 import { SearchPanel } from "@/modules/arts/components/shared/search-panel/SearchPanel";
 import { useCameraPermission } from "@/modules/arts/hooks/use-camera-permission";
-import { normalizeBar } from "@/modules/arts/logic/normalize-bar";
+import { applyScanToSearch } from "@/modules/arts/logic/apply-scan-to-search";
 
 interface ArtsContainerViewProps {
   data: ArtDto[];
@@ -68,10 +68,7 @@ export function ArtsContainerView({
 
   const handleScan = useCallback(
     (raw: string) => {
-      const normalized = normalizeBar(raw);
-      if (normalized.length > 0) {
-        onSearchChange(normalized);
-      }
+      applyScanToSearch(raw, onSearchChange);
       setIsScannerOpen(false);
     },
     [onSearchChange],

@@ -102,7 +102,11 @@ export function HeaderActionsMenu({ trigger }: HeaderActionsMenuProps) {
   if (trigger) {
     return (
       <>
-        <ThemedPressable onPress={() => setModalVisible(true)}>
+        <ThemedPressable
+          onPress={() => setModalVisible(true)}
+          accessibilityRole="button"
+          accessibilityLabel="Додаткові дії"
+        >
           {trigger}
         </ThemedPressable>
         <HeaderActionsModalContent
@@ -119,7 +123,12 @@ export function HeaderActionsMenu({ trigger }: HeaderActionsMenuProps) {
 
   return (
     <>
-      <ThemedPressable onPress={() => setModalVisible(true)} className="p-2">
+      <ThemedPressable
+        onPress={() => setModalVisible(true)}
+        accessibilityRole="button"
+        accessibilityLabel="Додаткові дії"
+        className="p-2"
+      >
         <ThemedIcon
           family="MaterialIcons"
           name="more-vert"

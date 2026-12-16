@@ -1,0 +1,82 @@
+import type { ConfigContext, ExpoConfig } from "expo/config";
+
+import { DEFAULT_SERVER_URL } from "./constants/default-server-url";
+
+export default ({ config }: ConfigContext): ExpoConfig => ({
+  ...config,
+  name: "BTW App",
+  slug: "btw-mobile",
+  version: "3.0.0",
+  orientation: "portrait",
+  icon: "./assets/images/logo-btw.png",
+  scheme: "whmobile",
+  userInterfaceStyle: "automatic",
+  ios: {
+    supportsTablet: true,
+  },
+  android: {
+    adaptiveIcon: {
+      backgroundColor: "#E6F4FE",
+      foregroundImage: "./assets/images/android-icon-foreground.png",
+      backgroundImage: "./assets/images/android-icon-background.png",
+      monochromeImage: "./assets/images/android-icon-monochrome.png",
+    },
+    predictiveBackGestureEnabled: false,
+    package: "com.platenprime.btwmobile",
+    versionCode: 300,
+  },
+  web: {
+    output: "single",
+    favicon: "./assets/images/logo-btw.png",
+  },
+  plugins: [
+    "expo-router",
+    [
+      "expo-splash-screen",
+      {
+        image: "./assets/images/logo-btw.png",
+        imageWidth: 200,
+        resizeMode: "contain",
+        backgroundColor: "#ffffff",
+        dark: {
+          backgroundColor: "#000000",
+        },
+      },
+    ],
+    "expo-font",
+    "expo-image",
+    "expo-secure-store",
+    "expo-status-bar",
+    "expo-web-browser",
+    [
+      "expo-camera",
+      {
+        cameraPermission:
+          "Потрібен доступ до камери для сканування штрихкодів товарів на складі.",
+        microphonePermission: false,
+        recordAudioAndroid: false,
+        barcodeScannerEnabled: true,
+      },
+    ],
+    [
+      "expo-build-properties",
+      {
+        android: {
+          enableMinifyInReleaseBuilds: true,
+          enableShrinkResourcesInReleaseBuilds: true,
+        },
+      },
+    ],
+  ],
+  experiments: {
+    typedRoutes: true,
+    reactCompiler: true,
+  },
+  extra: {
+    router: {},
+    eas: {
+      projectId: "51e775a3-3664-4456-ac58-b768b246f618",
+    },
+    serverUrl: process.env.EXPO_PUBLIC_SERVER_URL?.trim() || DEFAULT_SERVER_URL,
+  },
+});

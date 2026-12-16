@@ -96,6 +96,7 @@ export function UpdateZoneFormView({
               normalize={normalizeDigitsInput}
               placeholder="420502"
               placeholderTextColor={placeholder}
+              accessibilityLabel="Штрих-код зони"
               editable={!isSubmitting}
               error={!!errors.bar}
             />
@@ -131,6 +132,7 @@ export function UpdateZoneFormView({
               normalize={normalizeDigitsInput}
               placeholder="0"
               placeholderTextColor={placeholder}
+              accessibilityLabel="Сектор"
               editable={!isSubmitting}
               error={!!errors.sector}
             />

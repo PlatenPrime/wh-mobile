@@ -17,6 +17,8 @@
 
 ## Arts
 
+Barcode / label lookup goes only through list `search` (`Art.bar`); there is no `arts/bar` client path. Camera scan inserts into the same `search` state as manual input.
+
 | Method | Path                       | Service                                                | Hook                              | queryKey / invalidate                               | Types                             |
 | ------ | -------------------------- | ------------------------------------------------------ | --------------------------------- | --------------------------------------------------- | --------------------------------- |
 | GET    | `arts?page&limit&search&…` | `modules/arts/api/services/queries/getArtsByParams.ts` | `…/useArtsInfiniteQuery.tsx`      | `["arts", "infinite", { limit, search, …filters }]` | `ArtsDto`                         |

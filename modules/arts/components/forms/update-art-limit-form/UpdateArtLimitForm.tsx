@@ -93,6 +93,7 @@ export function UpdateArtLimitForm({
               normalize={normalizeDigitsInput}
               placeholder="Введіть ліміт"
               placeholderTextColor={placeholder}
+              accessibilityLabel="Ліміт артикулу"
               autoFocus
               editable={!isSubmitting}
               error={!!errors.limit}

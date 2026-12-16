@@ -61,6 +61,7 @@ export function UpdatePosFormView({
               normalize={normalizeDigitsInput}
               placeholder="Введіть кількість"
               placeholderTextColor={placeholder}
+              accessibilityLabel="Кількість"
               editable={!isSubmitting}
               error={!!errors.quant}
             />
@@ -89,6 +90,7 @@ export function UpdatePosFormView({
               normalize={normalizeDigitsInput}
               placeholder="Введіть кількість коробок"
               placeholderTextColor={placeholder}
+              accessibilityLabel="Кількість коробок"
               editable={!isSubmitting}
               error={!!errors.boxes}
             />

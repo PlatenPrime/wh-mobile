@@ -9,6 +9,10 @@ export default defineConfig({
   resolve: {
     alias: {
       "@": path.resolve(import.meta.dirname, "."),
+      "expo-constants": path.resolve(
+        import.meta.dirname,
+        "test/mocks/expo-constants.ts",
+      ),
     },
   },
 });

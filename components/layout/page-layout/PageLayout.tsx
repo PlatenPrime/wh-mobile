@@ -5,6 +5,7 @@ import {
 } from "@/components/layout/header";
 import { BREADCRUMB_ROW_HEIGHT } from "@/components/layout/header/Breadcrumbs";
 import type { BreadcrumbItem } from "@/components/layout/header/types";
+import { OfflineBanner } from "@/components/offline-banner";
 import { HeroGradient } from "@/components/shared/hero-gradient";
 import { PageBackground } from "@/components/shared/page-background";
 import { ThemedBox } from "@/components/themed";
@@ -46,6 +47,7 @@ export function PageLayout({
         <PageBackground />
         <Header title={title} breadcrumbs={breadcrumbs} />
         <ThemedBox className="flex-1" style={{ paddingTop: headerHeight }}>
+          <OfflineBanner />
           {useHeroGradient ? (
             <View className="flex-1">
               <HeroGradient />

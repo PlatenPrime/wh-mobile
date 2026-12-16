@@ -39,7 +39,12 @@ export function Header({ title, breadcrumbs }: HeaderProps) {
     >
       <ThemedVStack className="flex-1 justify-center">
         <ThemedHStack className="items-center justify-between px-2 pt-2">
-          <ThemedPressable onPress={toggleSidebar} className="min-w-[40px] p-2">
+          <ThemedPressable
+            onPress={toggleSidebar}
+            accessibilityRole="button"
+            accessibilityLabel="Відкрити меню"
+            className="min-w-[40px] p-2"
+          >
             <ThemedIcon
               family="MaterialIcons"
               name="menu"

@@ -33,7 +33,7 @@ export function ArtBar({ bar }: ArtBarProps) {
         className={`flex-1 text-sm ${hasBar ? "" : "text-typography-500"}`}
         numberOfLines={1}
       >
-        {hasBar ? trimmed : "штрихкод не задан"}
+        {hasBar ? trimmed : "штрихкод не задано"}
       </ThemedText>
     </>
   );
@@ -47,7 +47,8 @@ export function ArtBar({ bar }: ArtBarProps) {
       onLongPress={handleLongPress}
       delayLongPress={400}
       accessibilityRole="button"
-      accessibilityHint="Удерживайте, чтобы скопировать штрихкод"
+      accessibilityLabel={`Штрихкод: ${trimmed}`}
+      accessibilityHint="Утримуйте, щоб скопіювати штрихкод"
       className="flex-row items-center gap-2"
     >
       {content}

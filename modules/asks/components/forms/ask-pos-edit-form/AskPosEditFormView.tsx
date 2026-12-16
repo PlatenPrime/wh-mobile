@@ -58,6 +58,7 @@ interface QuantStepperProps {
   error?: boolean;
   placeholder: string;
   placeholderTextColor: string;
+  accessibilityLabel: string;
 }
 
 function QuantStepper({
@@ -68,6 +69,7 @@ function QuantStepper({
   error,
   placeholder,
   placeholderTextColor,
+  accessibilityLabel,
 }: QuantStepperProps) {
   const step = async (delta: number) => {
     if (disabled) {
@@ -103,6 +105,7 @@ function QuantStepper({
           normalize={normalizeQuantInput}
           placeholder={placeholder}
           placeholderTextColor={placeholderTextColor}
+          accessibilityLabel={accessibilityLabel}
           editable={!disabled}
           error={error}
         />
@@ -226,6 +229,7 @@ export function AskPosEditFormView({
               error={!!errors.removedQuant}
               placeholder="Введіть кількість"
               placeholderTextColor={placeholder}
+              accessibilityLabel="Знято товару"
             />
           )}
         />
@@ -261,6 +265,7 @@ export function AskPosEditFormView({
               allowNegative={allowNegative}
               disabled={isSubmitting}
               error={!!errors.removedBoxes}
+              accessibilityLabel="Знято коробок"
               placeholder="Введіть кількість коробок"
               placeholderTextColor={placeholder}
             />

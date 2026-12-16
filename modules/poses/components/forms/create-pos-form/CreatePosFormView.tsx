@@ -241,6 +241,7 @@ export function CreatePosFormView({
               normalize={normalizeDigitsInput}
               placeholder="Введіть кількість"
               placeholderTextColor={placeholder}
+              accessibilityLabel="Кількість товару"
               editable={!isSubmitting}
               error={!!errors.quant}
             />
@@ -279,6 +280,7 @@ export function CreatePosFormView({
               normalize={normalizeDigitsInput}
               placeholder="Введіть кількість коробок"
               placeholderTextColor={placeholder}
+              accessibilityLabel="Кількість коробок"
               editable={!isSubmitting}
               error={!!errors.boxes}
             />

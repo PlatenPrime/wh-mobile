@@ -187,6 +187,7 @@ export function CreateAskFormView({
               normalize={normalizeDigitsInput}
               placeholder="Введіть кількість"
               placeholderTextColor={placeholder}
+              accessibilityLabel="Кількість"
               editable={!isSubmitting}
               error={!!errors.quant}
             />

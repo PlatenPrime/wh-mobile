@@ -10,9 +10,9 @@
 
 Артикул открывается по бизнес-ключу `artikul` на маршруте [app/(tabs)/arts/[artikul].tsx](<app/(tabs)/arts/[artikul].tsx>). Список ищет текст через `GET arts?search=` в [modules/arts/api/services/queries/getArtsByParams.ts](modules/arts/api/services/queries/getArtsByParams.ts). Поле ввода — [modules/arts/components/shared/search-panel/SearchPanel.tsx](modules/arts/components/shared/search-panel/SearchPanel.tsx). Отдельного эндпоинта и инпута «только штрихкод» нет и не планируется: сервер уже матчит название и `Art.bar` тем же `search`.
 
-В [modules/arts/api/types/dto.ts](modules/arts/api/types/dto.ts) у `ArtDto` есть `artikul`, `nameukr`, `namerus`, строка `zone`, опциональные `bar`, `limit` и `marker`, снимок `btradeStock`. Штрихкод `bar` у зоны — другое поле: число в [modules/zones/api/types/dto.ts](modules/zones/api/types/dto.ts). Сканер камеры в зависимостях не подключён, в [app.json](app.json) нет разрешения камеры. Scheme deep link уже есть: `whmobile`.
+В [modules/arts/api/types/dto.ts](modules/arts/api/types/dto.ts) у `ArtDto` есть `artikul`, `nameukr`, `namerus`, строка `zone`, опциональные `bar`, `limit` и `marker`, снимок `btradeStock`. Штрихкод `bar` у зоны — другое поле: число в [modules/zones/api/types/dto.ts](modules/zones/api/types/dto.ts). Сканер камеры подключён (`expo-camera`, плагин и permission в [app.config.ts](app.config.ts)); у поля поиска каталога — иконка камеры, скан пишет в тот же `search`, что и ручной ввод. Scheme deep link: `whmobile`.
 
-На складе этикетка — самый быстрый ключ к товару. Нужна одна иконка камеры у поля поиска: скан подставляет код в ту же строку, что и ручной ввод.
+На складе этикетка — самый быстрый ключ к товару: одна иконка камеры у поля поиска подставляет код в ту же строку, что и ручной ввод.
 
 Ручной ввод и камера сходятся в один `search`:
 
@@ -607,44 +607,58 @@ Scheme `whmobile` из [app.json](app.json): карточка артикула, 
 
 ## Качество, доступ и выпуск
 
-### 94. Тесты на штрихкод и схему артикула
+### DONE: 94. Тесты на штрихкод и схему артикула
 
 Поднять / расширить Vitest и покрыть: схему артикула из шага 80, нормализацию из шага 18, то что ручной ввод и результат скана пишут в один `search` (шаг 17 / 22). Компонент сканера в этот набор не входит: ему нужен нативный модуль.
 
+Реализовано: `artikul-schema.test.ts`, `normalize-bar.test.ts`; общий путь скана — `applyScanToSearch` в [modules/arts/logic/apply-scan-to-search.ts](modules/arts/logic/apply-scan-to-search.ts) (+ тест); UI сканера вне Vitest.
+
 Зачем: мусор в коде с камеры и расхождение «скан vs поле» ловятся до сборки, а не на паллете.
 
-### 95. Подписи для доступности
+### DONE: 95. Подписи для доступности
 
 У кнопки сканера, вспышки, кнопок шапки и полей количества есть `accessibilityLabel` на украинском. Образец уже на количествах дефицита в [DefCardQuants](modules/defs/components/cards/def-card/components/DefCardQuants.tsx). Иконка без текста не остаётся немой кнопкой.
 
+Реализовано: шапка (`Відкрити меню` / `Додаткові дії`), `NumericDraftField` + формы количеств, `ArtBar` на UA; сканер/вспышка уже были.
+
 Зачем: озвучка и автотесты находят сканер и удаление без привязки к координатам.
 
-### 96. Баннер «нет сети» и повтор
+### DONE: 96. Баннер «нет сети» и повтор
 
 Определять отсутствие сети и показывать полосу с повтором активного запроса. Очередь мутаций офлайн в эту карту не входит: без сети сохранение честно говорит, что не ушло, и предлагает повторить. Рядом с политикой retry из шага 8.
 
+Реализовано: [OfflineBanner](components/offline-banner/OfflineBanner.tsx) в [PageLayout](components/layout/page-layout/PageLayout.tsx); NetInfo → полоса; «Повторити» → `refetchQueries({ type: "active" })`.
+
 Зачем: складской Wi-Fi пропадает в глубине ряда, и это видно сразу, а не как вечный скелет.
 
-### 97. Адрес сервера из конфига сборки
+### DONE: 97. Адрес сервера из конфига сборки
 
 Вынести `SERVER_URL` из [constants/server.ts](constants/server.ts) в extra/env сборки. Сейчас прод `https://btw-wh-s.up.railway.app/api/` зашит в файл, localhost закомментирован рядом. Клиент из шага 1 читает адрес отсюда.
 
+Реализовано: прод один раз в [constants/default-server-url.ts](constants/default-server-url.ts) → [app.config.ts](app.config.ts) `extra.serverUrl` → [constants/server.ts](constants/server.ts). Локальный оверрайд только через `.env` (`EXPO_PUBLIC_SERVER_URL`), шаблон [.env.example](.env.example).
+
 Зачем: смена хоста и локальная отладка не требуют правки исходника и риска закоммитить чужой URL.
 
-### 98. Токен только в SecureStore
+### DONE: 98. Токен только в SecureStore
 
-`auth_token` остаётся в SecureStore, как описано в [doc/backend/overview.md](doc/backend/overview.md). Недавние сканы (шаг 26) и черновики форм (шаг 84) пишут в AsyncStorage только пользовательские поля. Логи шага 10 токен не содержат.
+`auth_token` остаётся в SecureStore, как описано в [doc/backend/overview.md](doc/backend/overview.md). Черновики форм (шаг 84) и прочие recents/prefs пишут в AsyncStorage только пользовательские поля. Логи шага 10 токен не содержат.
+
+Реализовано (аудит): SecureStore в [modules/auth/utils/storage.ts](modules/auth/utils/storage.ts); AsyncStorage без `auth_token`; зафиксировано в секции «Безопасность» [doc/DEVELOPMENT_GUIDE.md](doc/DEVELOPMENT_GUIDE.md).
 
 Зачем: резервная копия устройства и логи не уносят сессию.
 
-### 99. Чеклист выпуска, когда появится камера
+### DONE: 99. Чеклист выпуска, когда появится камера
 
-Камера из шага 19 — новое разрешение, значит новый бинарник EAS, не OTA. Сейчас version `2.2.10`, Android `versionCode` 230 в [app.json](app.json), профили сборки в [eas.json](eas.json), скрипты `ba` и `bap` в [package.json](package.json). Чеклист: поднять version и versionCode, проверить тексты разрешений, пройти скан на устройстве Android, убедиться, что код из камеры попадает в поле поиска каталога и даёт тот же список, что ручной ввод того же кода.
+Камера из шага 19 — новое разрешение, значит новый бинарник EAS, не OTA. Сейчас version `2.2.10`, Android `versionCode` 230 в [app.config.ts](app.config.ts), профили сборки в [eas.json](eas.json), скрипты `ba` и `bap` в [package.json](package.json). Чеклист: поднять version и versionCode, проверить тексты разрешений, пройти скан на устройстве Android, убедиться, что код из камеры попадает в поле поиска каталога и даёт тот же список, что ручной ввод того же кода.
+
+Реализовано: чеклист в [doc/DEVELOPMENT_GUIDE.md](doc/DEVELOPMENT_GUIDE.md) (Android release → «Новое native-разрешение»). Версию в этой задаче не бампали.
 
 Зачем: разрешение камеры не появляется у уже установленной сборки само.
 
-### 100. Документация единого поиска и сканера
+### DONE: 100. Документация единого поиска и сканера
 
 После контракта шага 13 обновить [doc/backend/api/arts.md](doc/backend/api/arts.md), [doc/backend/entities/art.md](doc/backend/entities/art.md), [doc/backend/client-map.md](doc/backend/client-map.md) и короткую страницу в [doc/DEVELOPMENT_GUIDE.md](doc/DEVELOPMENT_GUIDE.md): `GET arts?search=` ищет название, артикул и `Art.bar`; камера только вставляет код в поле поиска; отдельного `arts/bar` нет. В тексте явно отделить `Art.bar` от `Zone.bar`.
+
+Реализовано: секция «Каталог: единый поиск и сканер» в DEVELOPMENT_GUIDE; уточнение в client-map; arts API/entity docs уже соответствовали шагу 13.
 
 Зачем: следующий, кто возьмёт шаги 14–24, не восстанавливает устаревший bar-route по этому списку.

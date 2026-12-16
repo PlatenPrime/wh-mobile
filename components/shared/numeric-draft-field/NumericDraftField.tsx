@@ -9,6 +9,7 @@ interface NumericDraftFieldProps {
   normalize: (text: string) => string;
   placeholder?: string;
   placeholderTextColor?: string;
+  accessibilityLabel?: string;
   editable?: boolean;
   keyboardType?: "numeric" | "number-pad" | "default";
   autoFocus?: boolean;
@@ -29,6 +30,7 @@ export function NumericDraftField({
   normalize,
   placeholder,
   placeholderTextColor,
+  accessibilityLabel,
   editable = true,
   keyboardType = "numeric",
   autoFocus,
@@ -52,6 +54,7 @@ export function NumericDraftField({
       <ThemedInputField
         placeholder={placeholder}
         placeholderTextColor={placeholderTextColor}
+        accessibilityLabel={accessibilityLabel}
         value={displayValue}
         onFocus={() => {
           const focused = filter(value);

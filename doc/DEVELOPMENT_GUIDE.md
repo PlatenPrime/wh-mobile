@@ -1109,26 +1109,39 @@ export function ProtectedRoute({
 
 ### Безопасность
 
-1. **Токены**: Храни токены в `expo-secure-store`, не в `AsyncStorage`
-2. **Валидация**: Всегда валидируй пользовательский ввод через Zod
-3. **Защита роутов**: Используй `ProtectedRoute` для всех приватных страниц
-4. **Проверка прав**: Проверяй права доступа на клиенте и сервере
+1. **Токены**: `auth_token` / `auth_user` только в `expo-secure-store` (`modules/auth/utils/storage.ts`). В `AsyncStorage` — черновики форм, prefs, recents; туда токен не класть.
+2. **Логи**: журнал API (`logApiError`) пишет method / path / status / message — без `Authorization` и тела login.
+3. **Валидация**: Всегда валидируй пользовательский ввод через Zod
+4. **Защита роутов**: Используй `ProtectedRoute` для всех приватных страниц
+5. **Проверка прав**: Проверяй права доступа на клиенте и сервере
+
+---
+
+## Каталог: единый поиск и сканер
+
+`GET arts?search=` ищет по названию, артикулу и **`Art.bar`** (строка штрихкода товара). Отдельного `arts/bar` и query `bar` нет.
+
+- Ручной ввод и камера пишут в один state `search` ([ArtsFetcher](../modules/arts/components/fetchers/arts-fetcher/ArtsFetcher.tsx) → [SearchPanel](../modules/arts/components/shared/search-panel/SearchPanel.tsx)).
+- Скан только нормализует код (`normalizeBar` / `applyScanToSearch`) и вставляет его в поле; отдельного API/маршрута сканер не вызывает.
+- **`Art.bar`** (артикул) ≠ **`Zone.bar`** (числовой штрихкод зоны в API зон).
+
+Адрес API: прод по умолчанию в [constants/default-server-url.ts](../constants/default-server-url.ts) → `extra.serverUrl` в [app.config.ts](../app.config.ts) → [constants/server.ts](../constants/server.ts). Локальный оверрайд — скопировать [.env.example](../.env.example) в `.env` и раскомментировать `EXPO_PUBLIC_SERVER_URL` (localhost). Без `.env` всегда прод.
 
 ---
 
 ## Android release (Google Play)
 
-Managed workflow + EAS. Package: `com.platenprime.btwmobile`. Версии в `app.json` (`version` / `android.versionCode`) и `package.json` (`version`) должны совпадать по semver.
+Managed workflow + EAS. Package: `com.platenprime.btwmobile`. Версии в `app.config.ts` (`version` / `android.versionCode`) и `package.json` (`version`) должны совпадать по semver.
 
 ### Требования
 
 - Node.js ≥ 22
 - EAS CLI (`npm i -g eas-cli` или `npx eas-cli`)
-- Логин: `eas login`, проект уже привязан (`extra.eas.projectId` в `app.json`)
+- Логин: `eas login`, проект уже привязан (`extra.eas.projectId` в `app.config.ts`)
 
 ### Перед сборкой
 
-1. Bump в `app.json`: `expo.version` и `android.versionCode` (versionCode только вверх)
+1. Bump в `app.config.ts`: `version` и `android.versionCode` (versionCode только вверх)
 2. Синхронизируй `package.json` → `version`
 3. Иконки/splash — PNG (`assets/images/icon.png`, `android-icon-*.png`, `splash-icon.png`)
 4. Выровняй deps под SDK 58:
@@ -1138,6 +1151,17 @@ Managed workflow + EAS. Package: `com.platenprime.btwmobile`. Версии в `a
   npx expo-doctor
   npx expo install --fix
 ```
+
+### Новое native-разрешение (камера и дальше)
+
+Новое permission (например камера из `expo-camera`) **не подтягивается OTA** — нужен новый бинарник EAS (`npm run bap` / `npm run ba`), не только JS-обновление.
+
+Чеклист перед таким релизом:
+
+1. Поднять `version` и `android.versionCode` в `app.config.ts` (+ sync `package.json`)
+2. Проверить UA-текст `cameraPermission` в плагине `expo-camera`
+3. На Android-устройстве: скан этикетки → код в поле поиска каталога
+4. Тот же код вручную в поле → тот же список, что после скана
 
 ### Сборка
 
@@ -1149,7 +1173,7 @@ npm run bap
 npm run ba
 ```
 
-Profiles: `preview` → APK, `production` → `app-bundle` (см. `eas.json`).
+Profiles: `preview` → APK, `production` → `app-bundle` (см. `eas.json`). URL API на EAS берётся из `app.config.ts` (прод-дефолт); локальный `.env` в бинарник EAS не попадает.
 
 ### Upload
 
