@@ -1,6 +1,10 @@
 import type { ConfigContext, ExpoConfig } from "expo/config";
 
-import { DEFAULT_SERVER_URL } from "./constants/default-server-url";
+// Plain .js — Expo loads app.config as CJS and cannot resolve sibling .ts imports.
+// eslint-disable-next-line @typescript-eslint/no-require-imports
+const { DEFAULT_SERVER_URL } = require("./constants/default-server-url.js") as {
+  DEFAULT_SERVER_URL: string;
+};
 
 export default ({ config }: ConfigContext): ExpoConfig => ({
   ...config,

@@ -635,7 +635,7 @@ Scheme `whmobile` из [app.json](app.json): карточка артикула, 
 
 Вынести `SERVER_URL` из [constants/server.ts](constants/server.ts) в extra/env сборки. Сейчас прод `https://btw-wh-s.up.railway.app/api/` зашит в файл, localhost закомментирован рядом. Клиент из шага 1 читает адрес отсюда.
 
-Реализовано: прод один раз в [constants/default-server-url.ts](constants/default-server-url.ts) → [app.config.ts](app.config.ts) `extra.serverUrl` → [constants/server.ts](constants/server.ts). Локальный оверрайд только через `.env` (`EXPO_PUBLIC_SERVER_URL`), шаблон [.env.example](.env.example).
+Реализовано: прод один раз в [constants/default-server-url.js](constants/default-server-url.js) (CJS, чтобы `app.config` мог `require`) → [app.config.ts](app.config.ts) `extra.serverUrl` → [constants/server.ts](constants/server.ts). Локальный оверрайд только через `.env` (`EXPO_PUBLIC_SERVER_URL`), шаблон [.env.example](.env.example).
 
 Зачем: смена хоста и локальная отладка не требуют правки исходника и риска закоммитить чужой URL.
 

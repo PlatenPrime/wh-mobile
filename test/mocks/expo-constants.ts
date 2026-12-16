@@ -1,4 +1,4 @@
-import { DEFAULT_SERVER_URL } from "../../constants/default-server-url";
+import { DEFAULT_SERVER_URL } from "../../constants/default-server-url.js";
 
 /** Vitest stub: avoid loading react-native via real `expo-constants`. */
 export default {

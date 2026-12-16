@@ -1125,7 +1125,7 @@ export function ProtectedRoute({
 - Скан только нормализует код (`normalizeBar` / `applyScanToSearch`) и вставляет его в поле; отдельного API/маршрута сканер не вызывает.
 - **`Art.bar`** (артикул) ≠ **`Zone.bar`** (числовой штрихкод зоны в API зон).
 
-Адрес API: прод по умолчанию в [constants/default-server-url.ts](../constants/default-server-url.ts) → `extra.serverUrl` в [app.config.ts](../app.config.ts) → [constants/server.ts](../constants/server.ts). Локальный оверрайд — скопировать [.env.example](../.env.example) в `.env` и раскомментировать `EXPO_PUBLIC_SERVER_URL` (localhost). Без `.env` всегда прод.
+Адрес API: прод по умолчанию в [constants/default-server-url.js](../constants/default-server-url.js) → `extra.serverUrl` в [app.config.ts](../app.config.ts) → [constants/server.ts](../constants/server.ts). Локальный оверрайд — скопировать [.env.example](../.env.example) в `.env` и раскомментировать `EXPO_PUBLIC_SERVER_URL` (localhost). Без `.env` всегда прод. (Файл `.js`, не `.ts`: Expo грузит `app.config` как CJS.)
 
 ---
 

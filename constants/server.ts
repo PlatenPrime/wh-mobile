@@ -1,6 +1,6 @@
 import Constants from "expo-constants";
 
-import { DEFAULT_SERVER_URL } from "@/constants/default-server-url";
+import { DEFAULT_SERVER_URL } from "@/constants/default-server-url.js";
 
 /**
  * API base from Expo config (`extra.serverUrl`).
