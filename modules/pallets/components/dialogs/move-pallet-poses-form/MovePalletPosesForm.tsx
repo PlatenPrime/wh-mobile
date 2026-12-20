@@ -98,15 +98,11 @@ export function MovePalletPosesForm({
   return (
     <ThemedVStack className="gap-4">
       <ThemedVStack className="gap-2">
-        <ThemedText type="default" className="text-sm">
-          Цільова паллета
-        </ThemedText>
+        <ThemedText type="body">Цільова паллета</ThemedText>
 
         {recentTargets.length > 0 ? (
           <ThemedVStack className="gap-1.5">
-            <ThemedText type="default" className="text-xs opacity-70">
-              Останні цілі
-            </ThemedText>
+            <ThemedText type="caption">Останні цілі</ThemedText>
             <ThemedHStack className="flex-wrap gap-2">
               {recentTargets.map((target) => {
                 const isSelected = selectedPalletId === target.id;
@@ -122,10 +118,10 @@ export function MovePalletPosesForm({
                     }`}
                   >
                     <ThemedText
-                      type="default"
-                      className={`text-sm ${
+                      type="bodyStrong"
+                      className={
                         isSelected ? "text-info-700" : "text-typography-900"
-                      }`}
+                      }
                     >
                       {target.title}
                     </ThemedText>
@@ -136,7 +132,7 @@ export function MovePalletPosesForm({
           </ThemedVStack>
         ) : null}
 
-        <ThemedInput className="rounded-lg border border-outline-50 bg-background-50">
+        <ThemedInput className="rounded-2xl border border-outline-50 bg-background-50">
           <ThemedInputField
             value={search}
             onChangeText={setSearch}
@@ -152,14 +148,14 @@ export function MovePalletPosesForm({
         </ThemedInput>
       </ThemedVStack>
 
-      <ThemedBox className="max-h-64 overflow-hidden rounded-lg border border-outline-50">
+      <ThemedBox className="max-h-64 overflow-hidden rounded-2xl border border-outline-50">
         {isLoading ? (
           <ThemedBox className="items-center p-4">
             <ThemedSpinner size="small" color={iconColor} />
           </ThemedBox>
         ) : filteredPallets.length === 0 ? (
           <ThemedBox className="p-4">
-            <ThemedText type="default" className="text-center text-sm">
+            <ThemedText type="body" className="text-center">
               Нічого не знайдено
             </ThemedText>
           </ThemedBox>
@@ -202,10 +198,8 @@ export function MovePalletPosesForm({
                       color={disabled ? SemanticColors.disabled : iconColor}
                     />
                     <ThemedBox className="flex-1">
-                      <ThemedText type="default" className="text-sm">
-                        {item.title}
-                      </ThemedText>
-                      <ThemedText type="default" className="text-xs opacity-70">
+                      <ThemedText type="body">{item.title}</ThemedText>
+                      <ThemedText type="caption">
                         Ряд: {item.rowData?.title}
                       </ThemedText>
                     </ThemedBox>
@@ -214,8 +208,8 @@ export function MovePalletPosesForm({
                     {isEmpty ? (
                       <ThemedView className="rounded bg-success-500 px-2 py-1">
                         <ThemedText
-                          type="default"
-                          className="text-xs text-white"
+                          type="label"
+                          lightColor={SemanticColors.white}
                         >
                           Порожня
                         </ThemedText>
@@ -223,8 +217,8 @@ export function MovePalletPosesForm({
                     ) : (
                       <ThemedView className="rounded bg-error-500 px-2 py-1">
                         <ThemedText
-                          type="default"
-                          className="text-xs text-white"
+                          type="label"
+                          lightColor={SemanticColors.white}
                         >
                           Зайнята
                         </ThemedText>
@@ -247,7 +241,7 @@ export function MovePalletPosesForm({
               className="flex-1"
               disabled={isSubmitting}
             >
-              <ThemedText className="font-semibold">Скасувати</ThemedText>
+              <ThemedText type="button">Скасувати</ThemedText>
             </ThemedButton>
           )}
 
@@ -260,7 +254,7 @@ export function MovePalletPosesForm({
             {isSubmitting ? (
               <ActivityIndicator color={SemanticColors.white} />
             ) : (
-              <ThemedText className="font-semibold text-white">
+              <ThemedText type="button" lightColor={SemanticColors.white}>
                 Підтвердити
               </ThemedText>
             )}

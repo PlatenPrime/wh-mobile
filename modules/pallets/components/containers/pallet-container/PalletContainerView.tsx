@@ -4,6 +4,7 @@ import {
   ThemedHStack,
   ThemedText as ThemedTextButton,
 } from "@/components/themed";
+import { SemanticColors } from "@/constants/theme";
 import type { IPallet } from "@/modules/pallets/api/types";
 import { PalletInfo } from "@/modules/pallets/components/elements/pallet-info";
 import type { GetPosesByPalletIdParams } from "@/modules/poses/api/services/queries/getPosesByPalletId";
@@ -35,10 +36,10 @@ export function PalletContainerView({
           />
           <ThemedButton
             onPress={onCreatePosClick}
-            className="rounded-lg"
+            className="rounded-2xl"
             variant="create"
           >
-            <ThemedTextButton className="text-base font-semibold text-white">
+            <ThemedTextButton type="button" lightColor={SemanticColors.white}>
               Додати позицію
             </ThemedTextButton>
           </ThemedButton>

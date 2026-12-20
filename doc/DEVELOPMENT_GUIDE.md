@@ -256,7 +256,7 @@ export function ArtContainerView({
 **Правила**:
 
 - Используют `fetch` API
-- Получают токен из secure storage
+- Получают токен из auth storage
 - Обрабатывают ошибки и возвращают типизированные данные
 - Поддерживают `AbortSignal` для отмены запросов
 
@@ -1109,7 +1109,7 @@ export function ProtectedRoute({
 
 ### Безопасность
 
-1. **Токены**: `auth_token` / `auth_user` только в `expo-secure-store` (`modules/auth/utils/storage.ts`). В `AsyncStorage` — черновики форм, prefs, recents; туда токен не класть.
+1. **Токены**: `auth_token` / `auth_user` только через `modules/auth/utils/storage.ts`. На iOS/Android — `expo-secure-store`; на Expo web SecureStore недоступен, поэтому тот же слой пишет в `localStorage`. В `AsyncStorage` — черновики форм, prefs, recents; туда токен не класть.
 2. **Логи**: журнал API (`logApiError`) пишет method / path / status / message — без `Authorization` и тела login.
 3. **Валидация**: Всегда валидируй пользовательский ввод через Zod
 4. **Защита роутов**: Используй `ProtectedRoute` для всех приватных страниц

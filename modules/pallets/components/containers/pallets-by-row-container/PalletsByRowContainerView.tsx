@@ -1,7 +1,7 @@
 import { ThemedBox } from "@/components/themed";
 import type { PalletShortDto } from "@/modules/pallets/api/types";
 import { PalletsList } from "@/modules/pallets/components/lists/pallets-list/PalletsList";
-import { ThemedText } from "@/components/themed/themed-text";
+import { PalletsByRowContainerSkeleton } from "./PalletsByRowContainerSkeleton";
 
 interface PalletsByRowContainerViewProps {
   pallets: PalletShortDto[] | undefined;
@@ -19,13 +19,7 @@ export function PalletsByRowContainerView({
   onRefresh,
 }: PalletsByRowContainerViewProps) {
   if (isLoading) {
-    return (
-      <ThemedBox className="flex-1 items-center justify-center py-8">
-        <ThemedText type="default" className="text-center">
-          Завантаження...
-        </ThemedText>
-      </ThemedBox>
-    );
+    return <PalletsByRowContainerSkeleton />;
   }
 
   return (

@@ -1,3 +1,4 @@
+import { ThemeVars } from "@/components/theme-vars/ThemeVars";
 import {
   ThemedBox,
   ThemedButton,
@@ -9,9 +10,8 @@ import { Modal, Pressable, TouchableWithoutFeedback, View } from "react-native";
 
 import { ThemedText } from "@/components/themed/themed-text";
 import { useIconColor } from "@/hooks/use-icon-color";
+import { useThemeColors } from "@/hooks/use-theme-colors";
 import { useState } from "react";
-
-import { SemanticColors } from "@/constants/theme";
 
 interface ZonesControlsProps {
   search: string;
@@ -48,6 +48,7 @@ export function ZonesControls({
 }: ZonesControlsProps) {
   const [sortModalVisible, setSortModalVisible] = useState(false);
   const iconColor = useIconColor();
+  const colors = useThemeColors();
   const currentSortLabel =
     sortOptions.find((opt) => opt.value === sortBy)?.label || "Назва";
 
@@ -79,7 +80,7 @@ export function ZonesControls({
         ) : null}
       </ThemedHStack>
       {permissionMessage ? (
-        <ThemedText type="default" className="text-error-500">
+        <ThemedText type="body" className="text-error-500">
           {permissionMessage}
         </ThemedText>
       ) : null}
@@ -87,7 +88,7 @@ export function ZonesControls({
       <ThemedHStack className="items-center justify-between gap-2">
         <Pressable
           onPress={() => setSortModalVisible(true)}
-          className="flex-1 flex-row items-center gap-2 rounded-lg border border-outline-50 p-3"
+          className="flex-1 flex-row items-center gap-2 rounded-2xl border border-outline-50 p-3"
         >
           <ThemedIcon
             family="MaterialIcons"
@@ -95,7 +96,7 @@ export function ZonesControls({
             size={20}
             color={iconColor}
           />
-          <ThemedText type="default" className="flex-1 text-sm">
+          <ThemedText type="body" className="flex-1">
             Сортування: {currentSortLabel}
           </ThemedText>
           <ThemedIcon
@@ -128,55 +129,53 @@ export function ZonesControls({
         animationType="fade"
         onRequestClose={() => setSortModalVisible(false)}
       >
-        <TouchableWithoutFeedback onPress={() => setSortModalVisible(false)}>
-          <View className="flex-1 items-center justify-center bg-black/50">
-            <TouchableWithoutFeedback>
-              <ThemedBox className="min-w-[250px] rounded-xl border border-outline-50 bg-background-0 p-2 shadow-lg">
-                <ThemedText
-                  type="defaultSemiBold"
-                  className="border-b border-outline-50 p-3 text-sm"
-                >
-                  Виберіть поле для сортування
-                </ThemedText>
-                {sortOptions.map((option) => (
-                  <Pressable
-                    key={option.value}
-                    onPress={() => {
-                      onSortByChange(option.value);
-                      setSortModalVisible(false);
-                    }}
-                    className={`flex-row items-center p-3 ${
-                      sortBy === option.value ? "bg-background-200" : ""
-                    }`}
+        <ThemeVars className="flex-1">
+          <TouchableWithoutFeedback onPress={() => setSortModalVisible(false)}>
+            <View className="flex-1 items-center justify-center bg-black/50">
+              <TouchableWithoutFeedback>
+                <ThemedBox className="min-w-[250px] rounded-2xl border border-info-400/50 bg-background-0 p-2 shadow-glow">
+                  <ThemedText
+                    type="sectionTitle"
+                    className="border-b border-outline-50 p-3"
                   >
-                    <ThemedIcon
-                      family="MaterialIcons"
-                      name={
-                        sortBy === option.value
-                          ? "check"
-                          : "radio-button-unchecked"
-                      }
-                      size={20}
-                      color={
-                        sortBy === option.value
-                          ? SemanticColors.primary
-                          : iconColor
-                      }
-                    />
-                    <ThemedText
-                      type="default"
-                      className={`ml-2 text-sm ${
-                        sortBy === option.value ? "font-semibold" : ""
+                    Виберіть поле для сортування
+                  </ThemedText>
+                  {sortOptions.map((option) => (
+                    <Pressable
+                      key={option.value}
+                      onPress={() => {
+                        onSortByChange(option.value);
+                        setSortModalVisible(false);
+                      }}
+                      className={`flex-row items-center p-3 ${
+                        sortBy === option.value ? "bg-background-200" : ""
                       }`}
                     >
-                      {option.label}
-                    </ThemedText>
-                  </Pressable>
-                ))}
-              </ThemedBox>
-            </TouchableWithoutFeedback>
-          </View>
-        </TouchableWithoutFeedback>
+                      <ThemedIcon
+                        family="MaterialIcons"
+                        name={
+                          sortBy === option.value
+                            ? "check"
+                            : "radio-button-unchecked"
+                        }
+                        size={20}
+                        color={
+                          sortBy === option.value ? colors.primary : iconColor
+                        }
+                      />
+                      <ThemedText
+                        type={sortBy === option.value ? "bodyStrong" : "body"}
+                        className="ml-2"
+                      >
+                        {option.label}
+                      </ThemedText>
+                    </Pressable>
+                  ))}
+                </ThemedBox>
+              </TouchableWithoutFeedback>
+            </View>
+          </TouchableWithoutFeedback>
+        </ThemeVars>
       </Modal>
     </ThemedBox>
   );

@@ -73,9 +73,7 @@ export function UpdateArtLimitForm({
   return (
     <View className="gap-4">
       <View className="gap-2">
-        <ThemedText type="defaultSemiBold" className="text-sm">
-          Ліміт артикулу *
-        </ThemedText>
+        <ThemedText type="label">Ліміт артикулу *</ThemedText>
         <Controller
           control={control}
           name="limit"
@@ -101,15 +99,15 @@ export function UpdateArtLimitForm({
           )}
         />
         {errors.limit && (
-          <ThemedText type="default" className="text-xs text-error-600">
+          <ThemedText type="caption" className="text-error-600">
             {errors.limit.message}
           </ThemedText>
         )}
       </View>
 
       {errors.root && (
-        <ThemedView className="rounded-lg border border-error-500 bg-error-50 p-3">
-          <ThemedText type="default" className="text-xs text-error-700">
+        <ThemedView className="rounded-2xl border border-error-500 bg-error-50 p-3">
+          <ThemedText type="caption" className="text-error-700">
             {errors.root.message}
           </ThemedText>
         </ThemedView>
@@ -117,18 +115,18 @@ export function UpdateArtLimitForm({
 
       <View className="flex-row gap-2">
         <TouchableOpacity
-          className="flex-1 items-center justify-center rounded-lg border border-outline-50 bg-background-0 py-3"
+          className="flex-1 items-center justify-center rounded-2xl border border-outline-50 bg-background-0 py-3"
           onPress={onCancel}
           disabled={isSubmitting}
         >
-          <ThemedText type="defaultSemiBold">Скасувати</ThemedText>
+          <ThemedText type="button">Скасувати</ThemedText>
         </TouchableOpacity>
         <TouchableOpacity
-          className="flex-1 items-center justify-center rounded-lg py-3"
+          className="flex-1 items-center justify-center rounded-2xl py-3"
           style={{
             backgroundColor: isSubmitting
               ? SemanticColors.disabled
-              : SemanticColors.primary,
+              : SemanticColors.primary[theme],
             opacity: isSubmitting ? 0.5 : 1,
           }}
           onPress={() => {
@@ -139,10 +137,7 @@ export function UpdateArtLimitForm({
           {isSubmitting ? (
             <ActivityIndicator color={SemanticColors.white} />
           ) : (
-            <ThemedText
-              type="defaultSemiBold"
-              style={{ color: SemanticColors.white }}
-            >
+            <ThemedText type="button" lightColor={SemanticColors.white}>
               Зберегти
             </ThemedText>
           )}

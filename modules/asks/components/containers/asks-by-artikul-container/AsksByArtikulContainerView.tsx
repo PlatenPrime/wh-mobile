@@ -1,3 +1,4 @@
+import { EmptyView } from "@/components/empty-view/EmptyView";
 import { ThemedText } from "@/components/themed/themed-text";
 import { ThemedVStack } from "@/components/themed/themed-vstack";
 import type { GetAsksByArtikulResponse } from "@/modules/asks/api/types/dto";
@@ -20,14 +21,16 @@ export function AsksByArtikulContainerView({
 
   return (
     <ThemedVStack className="gap-4">
-      <ThemedText type="title" className="text-center text-lg">
+      <ThemedText type="sectionTitle" className="text-center">
         Відкриті запити
       </ThemedText>
 
       {openAsks.length === 0 ? (
-        <ThemedText type="default" className="text-center text-sm opacity-70">
-          Немає відкритих запитів за цим артикулом
-        </ThemedText>
+        <EmptyView
+          compact
+          title="Немає відкритих запитів"
+          message="За цим артикулом відкритих запитів немає"
+        />
       ) : (
         <ThemedVStack className="gap-2">
           {openAsks.map((ask) => (

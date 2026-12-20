@@ -1,6 +1,5 @@
 import { View } from "react-native";
-import { ThemedText } from "@/components/themed/themed-text";
-import { ThemedBox } from "@/components/themed";
+import { EmptyView } from "@/components/empty-view/EmptyView";
 import { LIST_STACK_GAP_CLASS } from "@/constants/list-layout";
 import type { AskDto } from "@/modules/asks/api/types/dto";
 import { AsksListCard } from "@/modules/asks/components/cards/asks-list-card/AsksListCard";
@@ -12,11 +11,11 @@ interface AsksListViewProps {
 export function AsksListView({ asks }: AsksListViewProps) {
   if (asks.length === 0) {
     return (
-      <ThemedBox className="py-8">
-        <ThemedText type="default" className="text-center">
-          Немає запитів для відображення
-        </ThemedText>
-      </ThemedBox>
+      <EmptyView
+        compact
+        title="Немає запитів"
+        message="На цю дату запитів немає"
+      />
     );
   }
 

@@ -40,15 +40,13 @@ export function UpdateRowFormView({
   return (
     <ThemedBox className="gap-4">
       <ThemedBox className="gap-2">
-        <ThemedText type="defaultSemiBold" className="text-sm">
-          Назва ряду *
-        </ThemedText>
+        <ThemedText type="label">Назва ряду *</ThemedText>
         <Controller
           control={control}
           name="title"
           render={({ field: { onChange, onBlur, value } }) => (
             <ThemedInput
-              className={`rounded-lg border bg-background-0 ${
+              className={`rounded-2xl border bg-background-0 ${
                 errors.title ? "border-error-500" : "border-outline-50"
               }`}
             >
@@ -66,15 +64,15 @@ export function UpdateRowFormView({
           )}
         />
         {errors.title && (
-          <ThemedText type="default" className="text-xs text-error-600">
+          <ThemedText type="caption" className="text-error-600">
             {errors.title.message}
           </ThemedText>
         )}
       </ThemedBox>
 
       {errors.root && (
-        <ThemedView className="rounded-lg border border-error-500 bg-error-50 p-3">
-          <ThemedText type="default" className="text-xs text-error-700">
+        <ThemedView className="rounded-2xl border border-error-500 bg-error-50 p-3">
+          <ThemedText type="caption" className="text-error-700">
             {errors.root.message}
           </ThemedText>
         </ThemedView>
@@ -87,9 +85,7 @@ export function UpdateRowFormView({
           variant="outline"
           className="flex-1"
         >
-          <ThemedTextButton className="font-semibold">
-            Скасувати
-          </ThemedTextButton>
+          <ThemedTextButton type="button">Скасувати</ThemedTextButton>
         </ThemedButton>
         <ThemedButton
           onPress={handleSubmit(onSubmit)}
@@ -100,7 +96,7 @@ export function UpdateRowFormView({
           {isSubmitting ? (
             <ActivityIndicator color={SemanticColors.white} />
           ) : (
-            <ThemedTextButton className="font-semibold text-white">
+            <ThemedTextButton type="button" lightColor={SemanticColors.white}>
               Оновити
             </ThemedTextButton>
           )}

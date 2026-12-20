@@ -6,7 +6,7 @@ export function PosesByArtikulContainerSkeleton() {
       {/* Позиции по складам */}
       <ThemedVStack className="gap-4">
         {/* Погреби */}
-        <ThemedBox className="rounded-lg border border-outline-50 bg-background-0 p-4">
+        <ThemedBox className="rounded-2xl border border-outline-50 bg-background-0 p-4">
           <ThemedVStack className="gap-2">
             <ThemedHStack className="items-center">
               <ThemedBox className="flex-1">
@@ -32,7 +32,7 @@ export function PosesByArtikulContainerSkeleton() {
               {[1, 2, 3].map((i) => (
                 <ThemedBox
                   key={i}
-                  className="rounded-md border border-outline-50 bg-secondary-300"
+                  className="rounded-2xl border border-info-400/45 bg-secondary-300"
                   style={{ height: 40, width: "100%" }}
                 />
               ))}
@@ -41,7 +41,7 @@ export function PosesByArtikulContainerSkeleton() {
         </ThemedBox>
 
         {/* Мережі */}
-        <ThemedBox className="rounded-lg border border-outline-50 bg-background-0 p-4">
+        <ThemedBox className="rounded-2xl border border-outline-50 bg-background-0 p-4">
           <ThemedVStack className="gap-2">
             <ThemedHStack className="items-center">
               <ThemedBox className="flex-1">
@@ -67,7 +67,7 @@ export function PosesByArtikulContainerSkeleton() {
               {[1, 2].map((i) => (
                 <ThemedBox
                   key={i}
-                  className="rounded-md border border-outline-50 bg-secondary-300"
+                  className="rounded-2xl border border-info-400/45 bg-secondary-300"
                   style={{ height: 40, width: "100%" }}
                 />
               ))}

@@ -20,7 +20,9 @@ export function AskCom({ com }: AskComProps) {
         size={16}
         color={iconColor}
       />
-      <ThemedText className="text-sm italic">{com}</ThemedText>
+      <ThemedText type="body" className="italic">
+        {com}
+      </ThemedText>
     </ThemedHStack>
   );
 }

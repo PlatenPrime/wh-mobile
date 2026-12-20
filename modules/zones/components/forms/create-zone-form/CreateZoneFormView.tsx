@@ -41,15 +41,13 @@ export function CreateZoneFormView({
   return (
     <ThemedBox className="gap-4">
       <ThemedBox className="gap-2">
-        <ThemedText type="defaultSemiBold" className="text-sm">
-          Назва зони *
-        </ThemedText>
+        <ThemedText type="label">Назва зони *</ThemedText>
         <Controller
           control={control}
           name="title"
           render={({ field: { onChange, onBlur, value } }) => (
             <ThemedInput
-              className={`rounded-lg border bg-background-0 ${
+              className={`rounded-2xl border bg-background-0 ${
                 errors.title ? "border-error-500" : "border-outline-50"
               }`}
             >
@@ -67,16 +65,14 @@ export function CreateZoneFormView({
           )}
         />
         {errors.title && (
-          <ThemedText type="default" className="text-xs text-error-600">
+          <ThemedText type="caption" className="text-error-600">
             {errors.title.message}
           </ThemedText>
         )}
       </ThemedBox>
 
       <ThemedBox className="gap-2">
-        <ThemedText type="defaultSemiBold" className="text-sm">
-          Штрих-код *
-        </ThemedText>
+        <ThemedText type="label">Штрих-код *</ThemedText>
         <Controller
           control={control}
           name="bar"
@@ -103,16 +99,14 @@ export function CreateZoneFormView({
           )}
         />
         {errors.bar && (
-          <ThemedText type="default" className="text-xs text-error-600">
+          <ThemedText type="caption" className="text-error-600">
             {errors.bar.message}
           </ThemedText>
         )}
       </ThemedBox>
 
       <ThemedBox className="gap-2">
-        <ThemedText type="defaultSemiBold" className="text-sm">
-          Сектор
-        </ThemedText>
+        <ThemedText type="label">Сектор</ThemedText>
         <Controller
           control={control}
           name="sector"
@@ -139,15 +133,15 @@ export function CreateZoneFormView({
           )}
         />
         {errors.sector && (
-          <ThemedText type="default" className="text-xs text-error-600">
+          <ThemedText type="caption" className="text-error-600">
             {errors.sector.message}
           </ThemedText>
         )}
       </ThemedBox>
 
       {errors.root && (
-        <ThemedView className="rounded-lg border border-error-500 bg-error-50 p-3">
-          <ThemedText type="default" className="text-xs text-error-700">
+        <ThemedView className="rounded-2xl border border-error-500 bg-error-50 p-3">
+          <ThemedText type="caption" className="text-error-700">
             {errors.root.message}
           </ThemedText>
         </ThemedView>
@@ -161,7 +155,7 @@ export function CreateZoneFormView({
             variant="outline"
             className="flex-1"
           >
-            <ThemedText className="font-semibold">Скасувати</ThemedText>
+            <ThemedText type="button">Скасувати</ThemedText>
           </ThemedButton>
         )}
         <ThemedButton
@@ -173,7 +167,7 @@ export function CreateZoneFormView({
           {isSubmitting ? (
             <ActivityIndicator color={SemanticColors.white} />
           ) : (
-            <ThemedText className="font-semibold text-white">
+            <ThemedText type="button" lightColor={SemanticColors.white}>
               Створити
             </ThemedText>
           )}

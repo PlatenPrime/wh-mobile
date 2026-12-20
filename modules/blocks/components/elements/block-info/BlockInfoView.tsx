@@ -1,10 +1,6 @@
 import { GlassCard } from "@/components/shared/glass-card";
-import {
-  ThemedBox,
-  ThemedHStack,
-  ThemedText,
-  ThemedVStack,
-} from "@/components/themed";
+import { MetaRow } from "@/components/shared/meta-row";
+import { ThemedBox, ThemedText, ThemedVStack } from "@/components/themed";
 
 interface BlockInfoViewProps {
   title: string;
@@ -20,27 +16,12 @@ export function BlockInfoView({
   return (
     <GlassCard className="p-4">
       <ThemedVStack className="gap-2">
-        <ThemedText type="title" className="text-center text-lg">
+        <ThemedText type="sectionTitle" className="text-center">
           {title}
         </ThemedText>
         <ThemedBox className="gap-1">
-          <ThemedHStack className="items-center justify-start gap-2">
-            <ThemedText type="default" className="text-sm">
-              Порядок:
-            </ThemedText>
-            <ThemedText type="defaultSemiBold" className="text-sm">
-              {order}
-            </ThemedText>
-          </ThemedHStack>
-
-          <ThemedHStack className="items-center justify-start gap-2">
-            <ThemedText type="default" className="text-sm">
-              Сегментів:
-            </ThemedText>
-            <ThemedText type="defaultSemiBold" className="text-sm">
-              {segmentsCount}
-            </ThemedText>
-          </ThemedHStack>
+          <MetaRow label="Порядок" value={order} />
+          <MetaRow label="Сегментів" value={segmentsCount} />
         </ThemedBox>
       </ThemedVStack>
     </GlassCard>

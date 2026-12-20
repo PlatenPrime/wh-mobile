@@ -45,15 +45,21 @@ export function HeaderActionsMenu({ trigger }: HeaderActionsMenuProps) {
     [visibleActions],
   );
 
-  const defaultActions = menuActions.filter(
+  const trailingActions = menuActions.filter(
+    (action) => action.placement === "end",
+  );
+  const groupedActions = menuActions.filter(
+    (action) => action.placement !== "end",
+  );
+  const defaultActions = groupedActions.filter(
     (action) =>
       action.variant !== "destructive" &&
       action.variant !== "super-destructive",
   );
-  const destructiveActions = menuActions.filter(
+  const destructiveActions = groupedActions.filter(
     (action) => action.variant === "destructive",
   );
-  const superDestructiveActions = menuActions.filter(
+  const superDestructiveActions = groupedActions.filter(
     (action) => action.variant === "super-destructive",
   );
 
@@ -113,6 +119,7 @@ export function HeaderActionsMenu({ trigger }: HeaderActionsMenuProps) {
           defaultActions={defaultActions}
           destructiveActions={destructiveActions}
           superDestructiveActions={superDestructiveActions}
+          trailingActions={trailingActions}
           modalVisible={modalVisible}
           setModalVisible={setModalVisible}
         />
@@ -141,6 +148,7 @@ export function HeaderActionsMenu({ trigger }: HeaderActionsMenuProps) {
         defaultActions={defaultActions}
         destructiveActions={destructiveActions}
         superDestructiveActions={superDestructiveActions}
+        trailingActions={trailingActions}
         modalVisible={modalVisible}
         setModalVisible={setModalVisible}
       />

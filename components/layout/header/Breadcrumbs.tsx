@@ -4,7 +4,7 @@ import { Fragment } from "react";
 import { ScrollView } from "react-native";
 import type { BreadcrumbItem } from "./types";
 
-export const BREADCRUMB_ROW_HEIGHT = 24;
+export const BREADCRUMB_ROW_HEIGHT = 28;
 
 interface BreadcrumbsProps {
   items: BreadcrumbItem[];
@@ -38,10 +38,7 @@ export function Breadcrumbs({ items }: BreadcrumbsProps) {
           return (
             <Fragment key={`${item.label}-${index}`}>
               {index > 0 ? (
-                <ThemedText
-                  type="default"
-                  className="text-xs text-typography-500"
-                >
+                <ThemedText type="label" className="text-typography-700">
                   ›
                 </ThemedText>
               ) : null}
@@ -51,8 +48,8 @@ export function Breadcrumbs({ items }: BreadcrumbsProps) {
                   hitSlop={6}
                 >
                   <ThemedText
-                    type="default"
-                    className="text-sm text-typography-500"
+                    type="label"
+                    className="text-info-700"
                     numberOfLines={1}
                   >
                     {item.label}
@@ -60,12 +57,8 @@ export function Breadcrumbs({ items }: BreadcrumbsProps) {
                 </ThemedPressable>
               ) : (
                 <ThemedText
-                  type={isLast ? "defaultSemiBold" : "default"}
-                  className={
-                    isLast
-                      ? "text-sm text-typography-700"
-                      : "text-sm text-typography-500"
-                  }
+                  type="label"
+                  className="text-typography-900"
                   numberOfLines={1}
                 >
                   {item.label}

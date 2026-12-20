@@ -32,7 +32,6 @@ export function HapticTab({
 const styles = StyleSheet.create({
   tab: {
     minHeight: 52,
-    paddingVertical: 6,
     justifyContent: "center",
     alignItems: "center",
   },

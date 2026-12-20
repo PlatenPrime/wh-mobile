@@ -91,7 +91,7 @@ function QuantStepper({
         disabled={disabled}
         accessibilityRole="button"
         accessibilityLabel="Зменшити"
-        className="h-14 w-14 items-center justify-center rounded-lg border border-outline-50 bg-background-50"
+        className="h-14 w-14 items-center justify-center rounded-2xl border border-outline-50 bg-background-50"
         style={{ opacity: disabled ? 0.5 : 1 }}
       >
         <ThemedIcon family="MaterialIcons" name="remove" size={28} />
@@ -116,7 +116,7 @@ function QuantStepper({
         disabled={disabled}
         accessibilityRole="button"
         accessibilityLabel="Збільшити"
-        className="h-14 w-14 items-center justify-center rounded-lg border border-outline-50 bg-background-50"
+        className="h-14 w-14 items-center justify-center rounded-2xl border border-outline-50 bg-background-50"
         style={{ opacity: disabled ? 0.5 : 1 }}
       >
         <ThemedIcon family="MaterialIcons" name="add" size={28} />
@@ -167,35 +167,29 @@ export function AskPosEditFormView({
 
   return (
     <ThemedVStack className="gap-4">
-      <ThemedView className="rounded-lg border border-outline-100 bg-background-0 p-3">
+      <ThemedView className="rounded-2xl border border-outline-100 bg-background-0 p-3">
         <ThemedVStack className="gap-2">
-          <ThemedText type="defaultSemiBold" className="text-sm">
-            Поточні залишки:
-          </ThemedText>
-          <ThemedText type="default" className="text-sm">
-            Товар: {pos.quant} шт.
-          </ThemedText>
-          <ThemedText type="default" className="text-sm">
-            Коробки: {pos.boxes} шт.
-          </ThemedText>
+          <ThemedText type="label">Поточні залишки</ThemedText>
+          <ThemedText type="bodyStrong">Товар: {pos.quant} шт.</ThemedText>
+          <ThemedText type="bodyStrong">Коробки: {pos.boxes} шт.</ThemedText>
         </ThemedVStack>
       </ThemedView>
 
       <ThemedPressable
         onPress={toggleAllowNegative}
         disabled={isSubmitting}
-        className={`rounded-lg border px-3 py-2 ${
+        className={`rounded-2xl border px-3 py-2 ${
           allowNegative
             ? "border-warning-500 bg-warning-50/30"
             : "border-outline-50 bg-background-50"
         }`}
       >
-        <ThemedText type="defaultSemiBold" className="text-sm">
+        <ThemedText type="label">
           {allowNegative
             ? "Режим повернення: увімкнено (від’ємні значення)"
             : "Режим повернення товару (від’ємні значення)"}
         </ThemedText>
-        <ThemedText type="default" className="text-xs opacity-70">
+        <ThemedText type="caption">
           {allowNegative
             ? "Мінус може піти нижче нуля — додавання на палету"
             : "Звичайний мінус не опускає кількість нижче 0"}
@@ -203,9 +197,7 @@ export function AskPosEditFormView({
       </ThemedPressable>
 
       <ThemedBox className="gap-2">
-        <ThemedText type="defaultSemiBold" className="text-sm">
-          Знято товару *
-        </ThemedText>
+        <ThemedText type="label">Знято товару *</ThemedText>
         <Controller
           control={form.control}
           name="removedQuant"
@@ -234,16 +226,14 @@ export function AskPosEditFormView({
           )}
         />
         {errors.removedQuant && (
-          <ThemedText type="default" className="text-xs text-error-600">
+          <ThemedText type="caption" className="text-error-600">
             {errors.removedQuant.message}
           </ThemedText>
         )}
       </ThemedBox>
 
       <ThemedBox className="gap-2">
-        <ThemedText type="defaultSemiBold" className="text-sm">
-          Знято коробок
-        </ThemedText>
+        <ThemedText type="label">Знято коробок</ThemedText>
         <Controller
           control={form.control}
           name="removedBoxes"
@@ -272,14 +262,14 @@ export function AskPosEditFormView({
           )}
         />
         {errors.removedBoxes && (
-          <ThemedText type="default" className="text-xs text-error-600">
+          <ThemedText type="caption" className="text-error-600">
             {errors.removedBoxes.message}
           </ThemedText>
         )}
       </ThemedBox>
 
       <ThemedView
-        className={`rounded-lg border p-3 ${
+        className={`rounded-2xl border p-3 ${
           remainingQuant < 0 || remainingBoxes < 0
             ? "border-error-500 bg-error-50/25"
             : "border-success-500 bg-success-50/25"
@@ -287,35 +277,35 @@ export function AskPosEditFormView({
       >
         <ThemedVStack className="gap-2">
           <ThemedText
-            type="defaultSemiBold"
-            className={`text-sm ${
+            type="bodyStrong"
+            className={
               remainingQuant < 0 || remainingBoxes < 0
                 ? "text-error-700"
                 : "text-success-700"
-            }`}
+            }
           >
             {remainingQuant < 0 || remainingBoxes < 0
               ? "Попередження: Недостатньо товару!"
               : "Залишиться після операції:"}
           </ThemedText>
           <ThemedText
-            type="default"
-            className={`text-sm ${
+            type="body"
+            className={
               remainingQuant < 0 ? "text-error-600" : "text-success-700"
-            }`}
+            }
           >
             Товар: {remainingQuant} шт.
           </ThemedText>
           <ThemedText
-            type="default"
-            className={`text-sm ${
+            type="body"
+            className={
               remainingBoxes < 0 ? "text-error-600" : "text-success-700"
-            }`}
+            }
           >
             Коробки: {remainingBoxes} шт.
           </ThemedText>
           {(remainingQuant < 0 || remainingBoxes < 0) && (
-            <ThemedText type="default" className="text-xs text-error-600">
+            <ThemedText type="caption" className="text-error-600">
               Увага: Не можна зняти більше, ніж є в наявності!
             </ThemedText>
           )}
@@ -323,8 +313,8 @@ export function AskPosEditFormView({
       </ThemedView>
 
       {errors.root && (
-        <ThemedView className="rounded-lg border border-error-500 bg-error-50 p-3">
-          <ThemedText type="default" className="text-xs text-error-700">
+        <ThemedView className="rounded-2xl border border-error-500 bg-error-50 p-3">
+          <ThemedText type="caption" className="text-error-700">
             {errors.root.message}
           </ThemedText>
         </ThemedView>
@@ -338,7 +328,7 @@ export function AskPosEditFormView({
             variant="outline"
             className="flex-1"
           >
-            <ThemedText className="font-semibold">Скасувати</ThemedText>
+            <ThemedText type="button">Скасувати</ThemedText>
           </ThemedButton>
         )}
         <ThemedButton
@@ -349,7 +339,7 @@ export function AskPosEditFormView({
           {isSubmitting ? (
             <ActivityIndicator color={SemanticColors.white} />
           ) : (
-            <ThemedText className="font-semibold text-white">
+            <ThemedText type="button" lightColor={SemanticColors.white}>
               Підтвердити
             </ThemedText>
           )}

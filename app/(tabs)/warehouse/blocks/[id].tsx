@@ -19,11 +19,11 @@ export default function BlockScreen() {
       {!id ? (
         <PageLayout title="Блок не знайдено">
           <View className="flex-1 items-center justify-center">
-            <ThemedText type="default">ID блоку не знайдено</ThemedText>
+            <ThemedText type="body">ID блоку не знайдено</ThemedText>
           </View>
         </PageLayout>
       ) : isLoading ? (
-        <PageLayout title="Завантаження...">
+        <PageLayout title="Блок">
           <BlockFetcher blockId={id} />
         </PageLayout>
       ) : !block ? (

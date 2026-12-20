@@ -41,12 +41,13 @@ export function PosCardView({
 
       <ThemedBox className="flex-row gap-2">
         <ThemedBox className="flex-1">
-          <PosInfoItem icon="warehouse" value={skladName} />
+          <PosInfoItem icon="warehouse" label="Склад" value={skladName} />
         </ThemedBox>
         <ThemedBox className="flex-1">
           <PosInfoItem
             icon="box"
             iconFamily="Feather"
+            label="Коробки"
             value={pos.boxes || 0}
             isError={pos.boxes === 0}
           />
@@ -54,6 +55,7 @@ export function PosCardView({
         <ThemedBox className="flex-1">
           <PosInfoItem
             icon="radio-button-unchecked"
+            label="Кількість"
             value={pos.quant || 0}
             isError={pos.quant === 0}
           />
@@ -63,12 +65,9 @@ export function PosCardView({
       {isEmpty && onRemoveEmpty ? (
         <ThemedPressable
           onPress={onRemoveEmpty}
-          className="mt-2 items-center rounded-md bg-rose-500/15 px-3 py-2"
+          className="mt-2 items-center self-start rounded-2xl border border-error-500/50 bg-error-500/10 px-3 py-1.5"
         >
-          <ThemedText
-            type="default"
-            className="text-sm text-rose-600 dark:text-rose-400"
-          >
+          <ThemedText type="button" className="text-error-600">
             Прибрати порожню
           </ThemedText>
         </ThemedPressable>

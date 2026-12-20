@@ -47,15 +47,11 @@ export function AsksListCardView({ ask }: AsksListCardViewProps) {
                   style={{ width: 20, height: 20, borderRadius: 10 }}
                 />
               ) : null}
-              <ThemedText className="text-sm">
-                {ask.askerData.fullname}
-              </ThemedText>
+              <ThemedText type="body">{ask.askerData.fullname}</ThemedText>
             </View>
           )}
 
-          <ThemedText className="text-sm opacity-70">
-            {formattedDate}
-          </ThemedText>
+          <ThemedText type="caption">{formattedDate}</ThemedText>
         </View>
       </View>
     </ThemedCard>

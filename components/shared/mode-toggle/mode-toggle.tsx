@@ -11,6 +11,7 @@ import {
   ThemedPressable,
   ThemedIcon,
 } from "@/components/themed";
+import { SemanticColors } from "@/constants/theme";
 import { useIconColor } from "@/hooks/use-icon-color";
 import { useTheme } from "@/providers/theme-provider";
 import React, { useCallback, useMemo, useState } from "react";
@@ -30,7 +31,6 @@ const themeOptions: ThemeOption[] = [
 export const ModeToggle = React.memo(function ModeToggle() {
   const { theme, setTheme } = useTheme();
   const [isModalVisible, setIsModalVisible] = useState(false);
-  const [contentHeight, setContentHeight] = useState(0);
   const iconColor = useIconColor();
 
   const iconName = useMemo(() => {
@@ -56,18 +56,11 @@ export const ModeToggle = React.memo(function ModeToggle() {
     setIsModalVisible(false);
   }, []);
 
-  const handleLayout = useCallback(
-    (e: { nativeEvent: { layout: { height: number } } }) => {
-      setContentHeight(e.nativeEvent.layout.height);
-    },
-    [],
-  );
-
   return (
     <>
       <ThemedPressable
         onPress={handleOpenModal}
-        className="flex-row items-center justify-between rounded-lg border border-outline-50 bg-background-0 p-4"
+        className="flex-row items-center justify-between rounded-2xl border border-info-400/45 bg-background-0 p-4"
       >
         <ThemedHStack className="items-center gap-3">
           <ThemedIcon
@@ -76,7 +69,7 @@ export const ModeToggle = React.memo(function ModeToggle() {
             size={24}
             color={iconColor}
           />
-          <ThemedText type="defaultSemiBold">Тема</ThemedText>
+          <ThemedText type="bodyStrong">Тема</ThemedText>
         </ThemedHStack>
         <ThemedIcon
           family="MaterialIcons"
@@ -87,25 +80,13 @@ export const ModeToggle = React.memo(function ModeToggle() {
       </ThemedPressable>
 
       <ThemedModal isOpen={isModalVisible} onClose={handleCloseModal}>
-        <ThemedModalBackdrop />
-        <ThemedModalContent
-          className="w-[280px] rounded-lg border border-outline-50 bg-background-0 p-4"
-          onLayout={handleLayout}
-          style={{
-            position: "absolute",
-            top: "50%",
-            left: "50%",
-            transform: [
-              { translateX: -140 },
-              { translateY: contentHeight > 0 ? -contentHeight / 2 : -50 },
-            ],
-          }}
-        >
+        <ThemedModalBackdrop
+          style={{ backgroundColor: SemanticColors.shadow.backdrop }}
+        />
+        <ThemedModalContent className="mx-4 w-full max-w-sm rounded-2xl border border-info-400/50 bg-background-0 p-4">
           <ThemedModalHeader>
             <ThemedHStack className="w-full items-center justify-between">
-              <ThemedText type="subtitle" className="text-lg">
-                Виберіть тему
-              </ThemedText>
+              <ThemedText type="sectionTitle">Виберіть тему</ThemedText>
               <ThemedModalCloseButton onPress={handleCloseModal}>
                 <ThemedIcon
                   family="Ionicons"
@@ -116,7 +97,7 @@ export const ModeToggle = React.memo(function ModeToggle() {
               </ThemedModalCloseButton>
             </ThemedHStack>
           </ThemedModalHeader>
-          <ThemedModalBody>
+          <ThemedModalBody scrollable={false} className="mb-0 mt-3">
             <ThemedVStack className="gap-2">
               {themeOptions.map((option) => {
                 const isSelected = theme === option.value;
@@ -124,7 +105,7 @@ export const ModeToggle = React.memo(function ModeToggle() {
                   <ThemedPressable
                     key={option.value}
                     onPress={() => handleThemeSelect(option.value)}
-                    className={`flex-row items-center gap-3 rounded-lg p-3 ${
+                    className={`min-h-12 flex-row items-center gap-3 rounded-2xl px-3 py-3 ${
                       isSelected ? "bg-background-200" : "bg-background-50"
                     }`}
                   >
@@ -134,17 +115,17 @@ export const ModeToggle = React.memo(function ModeToggle() {
                       size={22}
                       color={iconColor}
                     />
-                    <ThemedText type="default" className="flex-1">
+                    <ThemedText type="bodyStrong" className="flex-1">
                       {option.label}
                     </ThemedText>
-                    {isSelected && (
+                    {isSelected ? (
                       <ThemedIcon
                         family="MaterialIcons"
                         name="check"
                         size={22}
                         color={iconColor}
                       />
-                    )}
+                    ) : null}
                   </ThemedPressable>
                 );
               })}

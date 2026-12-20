@@ -2,9 +2,9 @@ import { ThemedBox } from "@/components/themed";
 
 export function ArtGridCardSkeleton() {
   return (
-    <ThemedBox className="flex-row items-center rounded-2xl border border-outline-100 bg-background-0 p-3 shadow-hard-2">
+    <ThemedBox className="flex-row items-center rounded-2xl border border-info-400/45 bg-background-0 p-3 shadow-glow">
       <ThemedBox
-        className="rounded-lg bg-secondary-300"
+        className="rounded-2xl bg-secondary-300"
         style={{ height: 60, width: 60 }}
       />
       <ThemedBox className="ml-3 flex-1 gap-2">

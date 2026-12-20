@@ -51,14 +51,6 @@ export function AskHeaderActions({ askData }: AskHeaderActionsProps) {
   const headerActions = useMemo<HeaderAction[]>(
     () => [
       {
-        id: "share-ask-link",
-        label: "Поділитися посиланням",
-        icon: "share",
-        variant: "default",
-        minRole: RoleType.USER,
-        onClick: shareAskLink,
-      },
-      {
         id: "complete-ask",
         label: "Виконати запит",
         icon: "check-circle",
@@ -92,6 +84,15 @@ export function AskHeaderActions({ askData }: AskHeaderActionsProps) {
           confirmLabel: "Видалити",
         },
         onClick: handleDelete,
+      },
+      {
+        id: "share-ask-link",
+        label: "Поділитися посиланням",
+        icon: "share",
+        variant: "default",
+        placement: "end",
+        minRole: RoleType.USER,
+        onClick: shareAskLink,
       },
     ],
     [

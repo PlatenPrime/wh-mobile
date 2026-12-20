@@ -48,9 +48,7 @@ export function DialogActions({
           variant="outline"
           className="flex-1"
         >
-          <ThemedTextButton className="font-semibold">
-            {cancelText}
-          </ThemedTextButton>
+          <ThemedTextButton type="button">{cancelText}</ThemedTextButton>
         </ThemedButton>
       )}
       <ThemedButton
@@ -63,7 +61,7 @@ export function DialogActions({
         {isSubmitting ? (
           <ActivityIndicator color={SemanticColors.white} />
         ) : (
-          <ThemedTextButton className="font-semibold text-white">
+          <ThemedTextButton type="button" lightColor={SemanticColors.white}>
             {submitText}
           </ThemedTextButton>
         )}

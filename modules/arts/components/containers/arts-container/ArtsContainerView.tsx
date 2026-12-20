@@ -104,7 +104,7 @@ export function ArtsContainerView({
           </Pressable>
         </View>
         {permissionMessage ? (
-          <ThemedText type="default" className="text-error-500">
+          <ThemedText type="body" className="text-error-500">
             {permissionMessage}
           </ThemedText>
         ) : null}
@@ -118,7 +118,7 @@ export function ArtsContainerView({
       />
       {isFetchingNextPage && (
         <View className="py-2">
-          <ThemedText type="default" className="text-center">
+          <ThemedText type="body" className="text-center">
             Завантаження...
           </ThemedText>
         </View>

@@ -1,6 +1,5 @@
+import { MetaRow } from "@/components/shared/meta-row";
 import { ThemedHStack } from "@/components/themed";
-import { ThemedIcon } from "@/components/themed";
-import { ThemedText } from "@/components/themed/themed-text";
 import { useIconColor } from "@/hooks/use-icon-color";
 
 interface PalletInfoViewProps {
@@ -16,24 +15,24 @@ export function PalletInfoView({
 
   return (
     <ThemedHStack className="items-center justify-center gap-4">
-      <ThemedHStack className="items-center gap-1">
-        <ThemedIcon
-          family="MaterialIcons"
-          name="description"
-          size={16}
-          color={iconColor}
-        />
-        <ThemedText type="defaultSemiBold" className="text-base">
-          {totalPositions}
-        </ThemedText>
-      </ThemedHStack>
-
-      <ThemedHStack className="items-center gap-1">
-        <ThemedIcon family="Feather" name="box" size={16} color={iconColor} />
-        <ThemedText type="defaultSemiBold" className="text-base">
-          {totalBoxes}
-        </ThemedText>
-      </ThemedHStack>
+      <MetaRow
+        label="Позиції"
+        value={totalPositions}
+        icon={{
+          family: "MaterialIcons",
+          name: "description",
+          color: iconColor,
+        }}
+      />
+      <MetaRow
+        label="Коробки"
+        value={totalBoxes}
+        icon={{
+          family: "Feather",
+          name: "box",
+          color: iconColor,
+        }}
+      />
     </ThemedHStack>
   );
 }

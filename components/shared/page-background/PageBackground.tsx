@@ -6,39 +6,36 @@ import { View } from "react-native";
 const PATTERN_SIZE = 28;
 const DOT_RADIUS = 1.2;
 
-/** Цвета точек: light — тёмные на светлом, dark — светлые на тёмном */
 const DOT_COLORS = {
-  light: "rgba(0, 0, 0, 0.11)",
-  dark: "rgba(255, 255, 255, 0.10)",
+  light: "rgba(17, 84, 212, 0.10)",
+  dark: "rgba(104, 189, 255, 0.12)",
 } as const;
 
-/** Градиент для глубины: диагональный (0,0→1,1) */
 const GRADIENT_LIGHT = [
   "transparent",
-  "rgba(50, 180, 244, 0.09)",
-  "rgba(251, 157, 75, 0.12)",
+  "rgba(47, 137, 254, 0.12)",
+  "rgba(185, 118, 0, 0.06)",
   "transparent",
 ] as const;
 
 const GRADIENT_DARK = [
   "transparent",
-  "rgba(50, 180, 244, 0.11)",
-  "rgba(231, 129, 40, 0.10)",
+  "rgba(47, 137, 254, 0.18)",
+  "rgba(104, 189, 255, 0.10)",
   "transparent",
 ] as const;
 
-/** Второй градиент: перекрёстный (1,0→0,1), мягкий для глубины */
 const GRADIENT_SECONDARY_LIGHT = [
   "transparent",
-  "rgba(251, 157, 75, 0.05)",
-  "rgba(50, 180, 244, 0.04)",
+  "rgba(104, 189, 255, 0.08)",
+  "rgba(17, 84, 212, 0.06)",
   "transparent",
 ] as const;
 
 const GRADIENT_SECONDARY_DARK = [
   "transparent",
-  "rgba(231, 129, 40, 0.05)",
-  "rgba(50, 180, 244, 0.05)",
+  "rgba(185, 118, 0, 0.05)",
+  "rgba(47, 137, 254, 0.12)",
   "transparent",
 ] as const;
 

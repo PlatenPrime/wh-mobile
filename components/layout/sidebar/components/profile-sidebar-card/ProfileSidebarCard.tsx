@@ -1,9 +1,9 @@
-import { ThemedIcon } from "@/components/themed";
+import { ThemedButton, ThemedIcon } from "@/components/themed";
 import { ThemedText } from "@/components/themed/themed-text";
 import { SemanticColors } from "@/constants/theme";
 import { useAuth } from "@/modules/auth/api/hooks/useAuth";
 import React from "react";
-import { Image, TouchableOpacity, View } from "react-native";
+import { Image, View } from "react-native";
 
 interface ProfileSidebarCardProps {
   handleLogout: () => void;
@@ -21,7 +21,7 @@ export function ProfileSidebarCard({
   }
 
   return (
-    <View className="mt-auto border-t border-outline-50 p-4">
+    <View className="mt-auto border-t border-outline-100 p-4">
       <View className="flex-col items-center gap-2">
         {user.photo && (
           <Image
@@ -30,31 +30,23 @@ export function ProfileSidebarCard({
             style={{ width: 96, height: 96, borderRadius: 48 }}
           />
         )}
-        <ThemedText type="defaultSemiBold" className="text-lg">
-          {user.fullname}
-        </ThemedText>
-        <ThemedText type="default" className="text-lg opacity-70">
-          @{user.username}
-        </ThemedText>
-        <TouchableOpacity
+        <ThemedText type="cardTitle">{user.fullname}</ThemedText>
+        <ThemedText type="caption">@{user.username}</ThemedText>
+        <ThemedButton
+          variant="outline"
           onPress={handleLogout}
-          className="mt-2 w-full flex-row items-center justify-center rounded-lg border border-error-500 bg-error-500 p-3"
+          className="mt-2 w-full border-error-500/60"
         >
           <ThemedIcon
             family="MaterialIcons"
             name="logout"
             size={20}
-            lightColor={SemanticColors.white}
-            darkColor={SemanticColors.white}
+            color={SemanticColors.destructive}
           />
-          <ThemedText
-            className="ml-2 font-semibold"
-            lightColor={SemanticColors.white}
-            darkColor={SemanticColors.white}
-          >
+          <ThemedText type="button" className="text-error-600">
             Вийти
           </ThemedText>
-        </TouchableOpacity>
+        </ThemedButton>
       </View>
     </View>
   );

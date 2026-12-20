@@ -30,11 +30,7 @@ export function AskPullPositionCardView({
             size={14}
             color={SemanticColors.iconColors.amber}
           />
-          <ThemedText
-            type="default"
-            className="flex-1 text-xs"
-            numberOfLines={1}
-          >
+          <ThemedText type="bodyStrong" className="flex-1" numberOfLines={1}>
             {zoneLabel}
           </ThemedText>
         </ThemedHStack>
@@ -46,9 +42,7 @@ export function AskPullPositionCardView({
               size={14}
               color={SemanticColors.iconColors.green}
             />
-            <ThemedText type="default" className="text-xs">
-              {plannedQuant}
-            </ThemedText>
+            <ThemedText type="bodyStrong">{plannedQuant}</ThemedText>
           </ThemedHStack>
         ) : null}
       </ThemedHStack>

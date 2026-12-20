@@ -1,9 +1,8 @@
-import { View } from "react-native";
-import { ThemedText } from "@/components/themed/themed-text";
-import { ThemedIcon } from "@/components/themed";
+import { MetaRow } from "@/components/shared/meta-row";
 import type { BtradeArtInfoDto } from "@/modules/arts/api/types/dto";
 import { SemanticColors } from "@/constants/theme";
 import { formatDisplayNumber } from "@/utils/format-display-number";
+import { View } from "react-native";
 
 interface BtradeArtDataContainerViewProps {
   data: BtradeArtInfoDto;
@@ -14,28 +13,24 @@ export function BtradeArtDataContainerView({
 }: BtradeArtDataContainerViewProps) {
   return (
     <View className="gap-2">
-      <View className="flex-row items-center gap-2">
-        <ThemedIcon
-          family="MaterialIcons"
-          name="warehouse"
-          size={16}
-          color={SemanticColors.icon.warehouse}
-        />
-        <ThemedText type="default" className="text-sm">
-          {formatDisplayNumber(data.quantity)}
-        </ThemedText>
-      </View>
-      <View className="flex-row items-center gap-2">
-        <ThemedIcon
-          family="MaterialIcons"
-          name="attach-money"
-          size={16}
-          color={SemanticColors.icon.money}
-        />
-        <ThemedText type="default" className="text-sm">
-          {formatDisplayNumber(data.price, { decimals: true })} грн
-        </ThemedText>
-      </View>
+      <MetaRow
+        label="Залишок"
+        value={formatDisplayNumber(data.quantity)}
+        icon={{
+          family: "MaterialIcons",
+          name: "warehouse",
+          color: SemanticColors.icon.warehouse,
+        }}
+      />
+      <MetaRow
+        label="Ціна"
+        value={`${formatDisplayNumber(data.price, { decimals: true })} грн`}
+        icon={{
+          family: "MaterialIcons",
+          name: "attach-money",
+          color: SemanticColors.icon.money,
+        }}
+      />
     </View>
   );
 }

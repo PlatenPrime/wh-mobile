@@ -1,7 +1,9 @@
+import { MetaRow } from "@/components/shared/meta-row";
 import {
   ThemedBox,
   ThemedCard,
   ThemedHStack,
+  ThemedIcon,
   ThemedPressable,
   ThemedVStack,
 } from "@/components/themed";
@@ -29,8 +31,11 @@ export function PalletCardView({
   isDef,
   onPress,
   menu,
+  iconColor,
   compact = false,
 }: PalletCardViewProps) {
+  const hasBadges = isEmpty || isDef;
+
   return (
     <ThemedPressable
       onPress={onPress}
@@ -39,56 +44,50 @@ export function PalletCardView({
       <ThemedCard
         variant="outlined"
         className={cn(
-          LIST_CARD_PADDING_CLASS,
-          compact && "w-full flex-1",
+          compact ? "w-full flex-1 p-3" : LIST_CARD_PADDING_CLASS,
           isEmpty && "border-rose-500/40",
           isDef && !isEmpty && "border-amber-500/40",
           isDef && isEmpty && "border-rose-500/40",
         )}
       >
-        <ThemedVStack className="gap-2">
-          <ThemedHStack className="items-start justify-between gap-1">
+        <ThemedVStack className="gap-1.5">
+          <ThemedHStack className="items-center justify-between gap-1">
             <ThemedText
-              type={compact ? "defaultSemiBold" : "title"}
-              className={cn(
-                "flex-1",
-                compact ? "text-sm leading-5" : "text-lg",
-              )}
+              type="cardTitle"
+              className="min-w-0 flex-1"
               numberOfLines={compact ? 2 : 1}
             >
               {title}
             </ThemedText>
-            {menu && <View>{menu}</View>}
+            {menu ? <View>{menu}</View> : null}
+            <ThemedIcon
+              family="MaterialIcons"
+              name="chevron-right"
+              size={20}
+              color={iconColor}
+            />
           </ThemedHStack>
 
-          {sector ? (
-            <ThemedText type="default" className="text-xs opacity-70">
-              Сектор: {sector}
-            </ThemedText>
+          {sector ? <MetaRow label="Сектор" value={sector} /> : null}
+
+          {hasBadges ? (
+            <ThemedHStack className="flex-wrap items-center gap-1.5">
+              {isEmpty && (
+                <ThemedBox className="rounded-2xl bg-error-500/15 px-2 py-0.5">
+                  <ThemedText type="label" className="text-error-600">
+                    порожня
+                  </ThemedText>
+                </ThemedBox>
+              )}
+              {isDef && (
+                <ThemedBox className="rounded-2xl bg-warning-500/15 px-2 py-0.5">
+                  <ThemedText type="label" className="text-warning-700">
+                    дефіцит
+                  </ThemedText>
+                </ThemedBox>
+              )}
+            </ThemedHStack>
           ) : null}
-
-          <ThemedHStack className="flex-wrap items-center gap-1.5">
-            {isEmpty && (
-              <ThemedBox className="rounded-md bg-rose-500/15 px-2 py-1">
-                <ThemedText
-                  type="default"
-                  className="text-xs text-rose-600 dark:text-rose-400"
-                >
-                  порожня
-                </ThemedText>
-              </ThemedBox>
-            )}
-            {isDef && (
-              <ThemedBox className="rounded-md bg-amber-500/15 px-2 py-1">
-                <ThemedText
-                  type="default"
-                  className="text-xs text-amber-700 dark:text-amber-400"
-                >
-                  дефіцит
-                </ThemedText>
-              </ThemedBox>
-            )}
-          </ThemedHStack>
         </ThemedVStack>
       </ThemedCard>
     </ThemedPressable>

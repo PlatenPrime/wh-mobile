@@ -1,14 +1,15 @@
+import { FilterChip } from "@/components/shared/filter-chip";
 import { SkladPreferenceToggle } from "@/components/shared/sklad-preference-toggle/SkladPreferenceToggle";
 import {
   ThemedBox,
   ThemedHStack,
   ThemedIcon,
+  ThemedInput,
   ThemedInputField,
-  ThemedPressable,
 } from "@/components/themed";
 import { ThemedText } from "@/components/themed/themed-text";
-import { SemanticColors } from "@/constants/theme";
 import { usePersistedScroll } from "@/hooks/use-persisted-scroll";
+import { useThemeColors } from "@/hooks/use-theme-colors";
 import { useSkladPreference } from "@/hooks/use-sklad-preference";
 import type {
   AskDto,
@@ -17,6 +18,7 @@ import type {
 } from "@/modules/asks/api/types/dto";
 import type { AskStatusFilter } from "@/modules/asks/components/fetchers/asks-fetcher/AsksFetcher";
 import { AsksList } from "@/modules/asks/components/lists/asks-list/AsksList";
+import { ASKS_LIST_CONTENT_CLASS } from "@/constants/list-layout";
 import { formatDate, formatDateForAPI } from "@/modules/asks/utils/format-date";
 import { artikulDigits } from "@/utils/artikul-input";
 import type { ElementRef } from "react";
@@ -86,6 +88,7 @@ export function AsksContainerView({
   const { listRef, onScroll, scrollEventThrottle } =
     usePersistedScroll<ElementRef<typeof ScrollView>>(scrollKey);
   const { preference, setPreference } = useSkladPreference();
+  const colors = useThemeColors();
 
   const filteredAsks = useMemo(() => {
     const artikulQuery = artikulDigits(artikulFilter);
@@ -125,7 +128,7 @@ export function AsksContainerView({
     <ScrollView
       ref={listRef}
       className="flex-1"
-      contentContainerClassName="gap-2 p-2"
+      contentContainerClassName={ASKS_LIST_CONTENT_CLASS}
       onScroll={onScroll}
       scrollEventThrottle={scrollEventThrottle}
       refreshControl={
@@ -142,57 +145,43 @@ export function AsksContainerView({
               family="MaterialIcons"
               name="chevron-left"
               size={32}
-              color={SemanticColors.iconColors.indigo}
+              color={colors.primary}
             />
           </TouchableOpacity>
-          <ThemedText type="title" className="text-lg">
-            {formattedDate}
-          </ThemedText>
+          <ThemedText type="sectionTitle">{formattedDate}</ThemedText>
           <TouchableOpacity onPress={onNextDay}>
             <ThemedIcon
               family="MaterialIcons"
               name="chevron-right"
               size={32}
-              color={SemanticColors.iconColors.indigo}
+              color={colors.primary}
             />
           </TouchableOpacity>
         </ThemedHStack>
         <ThemedBox className="border-b border-outline-50" />
 
         <View className="gap-1">
-          <ThemedText type="default" className="text-xs opacity-70">
-            Артикул
-          </ThemedText>
-          <ThemedInputField
-            value={artikulFilter}
-            onChangeText={onArtikulFilterChange}
-            placeholder="Фільтр за артикулом"
-            keyboardType="number-pad"
-            maxLength={9}
-          />
+          <ThemedText type="label">Артикул</ThemedText>
+          <ThemedInput>
+            <ThemedInputField
+              value={artikulFilter}
+              onChangeText={onArtikulFilterChange}
+              placeholder="Фільтр за артикулом"
+              keyboardType="number-pad"
+              maxLength={9}
+            />
+          </ThemedInput>
         </View>
 
         <View className="flex-row flex-wrap gap-2">
-          {STATUS_FILTERS.map((chip) => {
-            const isActive = statusFilter === chip.value;
-            return (
-              <ThemedPressable
-                key={chip.value}
-                onPress={() => onStatusFilterChange(chip.value)}
-                className={`rounded-md border px-2.5 py-1.5 ${
-                  isActive
-                    ? "border-info-500 bg-info-50/25"
-                    : "border-outline-50 bg-background-50"
-                }`}
-              >
-                <ThemedText
-                  className={`text-xs ${isActive ? "font-semibold" : ""}`}
-                >
-                  {chip.label}
-                </ThemedText>
-              </ThemedPressable>
-            );
-          })}
+          {STATUS_FILTERS.map((chip) => (
+            <FilterChip
+              key={chip.value}
+              label={chip.label}
+              isActive={statusFilter === chip.value}
+              onPress={() => onStatusFilterChange(chip.value)}
+            />
+          ))}
         </View>
 
         <SkladPreferenceToggle
@@ -204,9 +193,7 @@ export function AsksContainerView({
 
         {filteredAsks.length > 0 && (
           <ThemedHStack className="items-center justify-center">
-            <ThemedText type="default" className="text-lg font-semibold">
-              {progressLabel}
-            </ThemedText>
+            <ThemedText type="sectionTitle">{progressLabel}</ThemedText>
           </ThemedHStack>
         )}
       </View>

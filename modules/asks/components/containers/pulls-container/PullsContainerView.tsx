@@ -1,3 +1,4 @@
+import { EmptyView } from "@/components/empty-view/EmptyView";
 import { ThemedText } from "@/components/themed/themed-text";
 import { ThemedHStack, ThemedBox } from "@/components/themed";
 import {
@@ -52,10 +53,7 @@ export function PullsContainerView({
   const listHeader = useMemo(
     () => (
       <ThemedHStack className="mb-2 items-center gap-2">
-        <ThemedText
-          type="defaultSemiBold"
-          className="w-full text-center text-lg"
-        >
+        <ThemedText type="sectionTitle" className="w-full text-center">
           Позиції для зняття
         </ThemedText>
         {isFetching ? <ActivityIndicator size="small" /> : null}
@@ -66,9 +64,11 @@ export function PullsContainerView({
 
   const listEmpty = useMemo(
     () => (
-      <ThemedText type="default" className="py-8 text-center opacity-70">
-        Немає позицій для зняття
-      </ThemedText>
+      <EmptyView
+        compact
+        title="Немає позицій"
+        message="Немає позицій для зняття"
+      />
     ),
     [],
   );

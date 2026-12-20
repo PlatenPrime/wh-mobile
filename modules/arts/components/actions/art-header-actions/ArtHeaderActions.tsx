@@ -31,14 +31,6 @@ export function ArtHeaderActions({ artData }: ArtHeaderActionsProps) {
   const headerActions = useMemo<HeaderAction[]>(
     () => [
       {
-        id: "share-art-link",
-        label: "Поділитися посиланням",
-        icon: "share",
-        variant: "default",
-        minRole: RoleType.USER,
-        onClick: shareArtLink,
-      },
-      {
         id: "update-art-limit",
         label: "Змінити ліміт",
         icon: "edit",
@@ -57,6 +49,15 @@ export function ArtHeaderActions({ artData }: ArtHeaderActionsProps) {
         variant: "default",
         minRole: RoleType.USER,
         onClick: openCreateAskDialog,
+      },
+      {
+        id: "share-art-link",
+        label: "Поділитися посиланням",
+        icon: "share",
+        variant: "default",
+        placement: "end",
+        minRole: RoleType.USER,
+        onClick: shareArtLink,
       },
     ],
     [openCreateAskDialog, openUpdateLimitDialog, shareArtLink],

@@ -43,14 +43,6 @@ export function PalletHeaderActions({ pallet }: PalletHeaderActionsProps) {
   const headerActions = useMemo<HeaderAction[]>(
     () => [
       {
-        id: "share-pallet-link",
-        label: "Поділитися посиланням",
-        icon: "share",
-        variant: "default",
-        minRole: RoleType.USER,
-        onClick: sharePalletLink,
-      },
-      {
         id: "move-pallet-poses",
         label: "Перемістити позиції",
         icon: "swap-horiz",
@@ -104,6 +96,15 @@ export function PalletHeaderActions({ pallet }: PalletHeaderActionsProps) {
           confirmLabel: "Видалити",
         },
         onClick: handleDelete,
+      },
+      {
+        id: "share-pallet-link",
+        label: "Поділитися посиланням",
+        icon: "share",
+        variant: "default",
+        placement: "end",
+        minRole: RoleType.USER,
+        onClick: sharePalletLink,
       },
     ],
     [

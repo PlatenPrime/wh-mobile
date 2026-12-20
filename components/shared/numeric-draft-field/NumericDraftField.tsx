@@ -46,7 +46,7 @@ export function NumericDraftField({
     <ThemedInput
       className={
         className ??
-        `rounded-lg border bg-background-0 ${
+        `rounded-2xl border bg-background-0 ${
           error ? "border-error-500" : "border-outline-50"
         }`
       }

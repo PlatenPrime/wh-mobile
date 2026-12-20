@@ -46,9 +46,7 @@ export function UpdatePosFormView({
   return (
     <ThemedBox className="gap-4">
       <ThemedBox className="gap-2">
-        <ThemedText type="defaultSemiBold" className="text-sm">
-          Кількість *
-        </ThemedText>
+        <ThemedText type="label">Кількість *</ThemedText>
         <Controller
           control={control}
           name="quant"
@@ -68,16 +66,14 @@ export function UpdatePosFormView({
           )}
         />
         {errors.quant && (
-          <ThemedText type="default" className="text-xs text-error-600">
+          <ThemedText type="caption" className="text-error-600">
             {errors.quant.message}
           </ThemedText>
         )}
       </ThemedBox>
 
       <ThemedBox className="gap-2">
-        <ThemedText type="defaultSemiBold" className="text-sm">
-          Коробки *
-        </ThemedText>
+        <ThemedText type="label">Коробки *</ThemedText>
         <Controller
           control={control}
           name="boxes"
@@ -97,16 +93,14 @@ export function UpdatePosFormView({
           )}
         />
         {errors.boxes && (
-          <ThemedText type="default" className="text-xs text-error-600">
+          <ThemedText type="caption" className="text-error-600">
             {errors.boxes.message}
           </ThemedText>
         )}
       </ThemedBox>
 
       <ThemedBox className="gap-2">
-        <ThemedText type="defaultSemiBold" className="text-sm">
-          Склад *
-        </ThemedText>
+        <ThemedText type="label">Склад *</ThemedText>
         <Controller
           control={control}
           name="sklad"
@@ -118,7 +112,7 @@ export function UpdatePosFormView({
                   <ThemedPressable
                     key={key}
                     onPress={() => !isSubmitting && onChange(key)}
-                    className={`flex-row items-center justify-between rounded-lg border p-3 ${
+                    className={`flex-row items-center justify-between rounded-2xl border p-3 ${
                       isSelected
                         ? "border-info-500 bg-info-50"
                         : "border-outline-50 bg-background-0"
@@ -127,7 +121,7 @@ export function UpdatePosFormView({
                     style={{ opacity: isSubmitting ? 0.5 : 1 }}
                   >
                     <ThemedText
-                      type="default"
+                      type="body"
                       className={
                         isSelected ? "text-info-700" : "text-typography-900"
                       }
@@ -142,7 +136,9 @@ export function UpdatePosFormView({
                           : "radio-button-unchecked"
                       }
                       size={20}
-                      color={isSelected ? SemanticColors.info : iconColor}
+                      color={
+                        isSelected ? SemanticColors.info[theme] : iconColor
+                      }
                     />
                   </ThemedPressable>
                 );
@@ -151,15 +147,15 @@ export function UpdatePosFormView({
           )}
         />
         {errors.sklad && (
-          <ThemedText type="default" className="text-xs text-error-600">
+          <ThemedText type="caption" className="text-error-600">
             {errors.sklad.message}
           </ThemedText>
         )}
       </ThemedBox>
 
       {errors.root && (
-        <ThemedView className="rounded-lg border border-error-500 bg-error-50 p-3">
-          <ThemedText type="default" className="text-xs text-error-700">
+        <ThemedView className="rounded-2xl border border-error-500 bg-error-50 p-3">
+          <ThemedText type="caption" className="text-error-700">
             {errors.root.message}
           </ThemedText>
         </ThemedView>
@@ -172,9 +168,7 @@ export function UpdatePosFormView({
           variant="outline"
           className="flex-1"
         >
-          <ThemedTextButton className="font-semibold">
-            Скасувати
-          </ThemedTextButton>
+          <ThemedTextButton type="button">Скасувати</ThemedTextButton>
         </ThemedButton>
         <ThemedButton
           onPress={handleSubmit(onSubmit)}
@@ -185,7 +179,7 @@ export function UpdatePosFormView({
           {isSubmitting ? (
             <ActivityIndicator color={SemanticColors.white} />
           ) : (
-            <ThemedTextButton className="font-semibold text-white">
+            <ThemedTextButton type="button" lightColor={SemanticColors.white}>
               Оновити
             </ThemedTextButton>
           )}

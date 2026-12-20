@@ -5,6 +5,7 @@ import { ThemedText } from "@/components/themed/themed-text";
 import { useRowByIdQuery } from "@/modules/rows/api/hooks/queries/useRowByIdQuery";
 import { RowDetailHeaderActions } from "@/modules/rows/components/actions/row-detail-header-actions";
 import { PalletsByRowFetcher } from "@/modules/pallets/components/fetchers/pallets-by-row-fetcher/PalletsByRowFetcher";
+import { PalletsByRowContainerSkeleton } from "@/modules/pallets/components/containers/pallets-by-row-container/PalletsByRowContainerSkeleton";
 import type { RowDto } from "@/modules/rows/api/types/dto";
 
 interface RowDetailContentProps {
@@ -31,7 +32,7 @@ export default function RowDetailScreen() {
     return (
       <PageLayout title="Ряд не знайдено">
         <View className="flex-1 items-center justify-center">
-          <ThemedText type="default">ID ряду не знайдено</ThemedText>
+          <ThemedText type="body">ID ряду не знайдено</ThemedText>
         </View>
       </PageLayout>
     );
@@ -39,10 +40,8 @@ export default function RowDetailScreen() {
 
   if (isLoading) {
     return (
-      <PageLayout title="Завантаження...">
-        <View className="flex-1 items-center justify-center">
-          <ThemedText type="default">Завантаження...</ThemedText>
-        </View>
+      <PageLayout title="Ряд">
+        <PalletsByRowContainerSkeleton />
       </PageLayout>
     );
   }
@@ -51,7 +50,7 @@ export default function RowDetailScreen() {
     return (
       <PageLayout title="Ряд не знайдено">
         <View className="flex-1 items-center justify-center">
-          <ThemedText type="default">Ряд не знайдено</ThemedText>
+          <ThemedText type="body">Ряд не знайдено</ThemedText>
         </View>
       </PageLayout>
     );

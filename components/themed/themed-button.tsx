@@ -10,7 +10,7 @@ import {
 } from "react-native";
 
 const buttonVariants = tva({
-  base: "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-all disabled:pointer-events-none disabled:opacity-50 web:outline-none web:focus-visible:ring-2 web:focus-visible:ring-ring/50",
+  base: "inline-flex items-center justify-center gap-2 rounded-2xl font-medium transition-all disabled:pointer-events-none disabled:opacity-50 web:outline-none web:focus-visible:ring-2 web:focus-visible:ring-ring/50",
   variants: {
     variant: {
       default:
@@ -32,10 +32,10 @@ const buttonVariants = tva({
         "bg-info-500 text-typography-0 data-[hover=true]:bg-info-600 data-[active=true]:bg-info-700",
     },
     size: {
-      default: "min-h-9 p-2",
-      sm: "min-h-8 p-3 gap-1.5",
-      lg: "min-h-10 p-4",
-      icon: "h-9 w-9",
+      default: "min-h-11 px-4 py-2.5",
+      sm: "min-h-9 px-3 py-2 gap-1.5",
+      lg: "min-h-12 px-5 py-3",
+      icon: "h-11 w-11",
     },
   },
   defaultVariants: {
@@ -106,6 +106,7 @@ export const ThemedButton = React.forwardRef<
     return (
       <Pressable
         ref={ref}
+        accessibilityRole="button"
         className={buttonVariants({ variant, size, class: className })}
         style={combinedStyle}
         {...props}

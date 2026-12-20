@@ -1,11 +1,10 @@
-import { ThemedIcon } from "@/components/themed";
-import { ThemedText } from "@/components/themed/themed-text";
+import { MetaRow } from "@/components/shared/meta-row";
 import { SemanticColors } from "@/constants/theme";
 import type { ArtDto } from "@/modules/arts/api/types/dto";
 import { useZonesQuery } from "@/modules/zones/api/hooks/queries/useZonesQuery";
 import { useRouter } from "expo-router";
 import { useMemo } from "react";
-import { Pressable, View } from "react-native";
+import { Pressable } from "react-native";
 
 interface ArtZoneProps {
   artData: ArtDto;
@@ -22,29 +21,26 @@ export function ArtZone({ artData }: ArtZoneProps) {
     search: zoneTitle,
     enabled: zoneTitle.length > 0,
   });
+  const zones = zonesPage?.data;
 
   const matchedZone = useMemo(() => {
-    if (!zoneTitle || !zonesPage?.data) {
+    if (!zoneTitle || !zones) {
       return undefined;
     }
-    return zonesPage.data.find((zone) => zone.title === zoneTitle);
-  }, [zoneTitle, zonesPage?.data]);
+    return zones.find((zone) => zone.title === zoneTitle);
+  }, [zoneTitle, zones]);
 
   const content = (
-    <View className="flex-row items-center gap-2">
-      <ThemedIcon
-        family="MaterialIcons"
-        name="place"
-        size={16}
-        color={iconColor}
-      />
-      <ThemedText
-        type="default"
-        className={`text-sm ${matchedZone ? "underline" : ""}`}
-      >
-        {artData.zone}
-      </ThemedText>
-    </View>
+    <MetaRow
+      label="Зона"
+      value={artData.zone ?? ""}
+      valueClassName={matchedZone ? "underline" : undefined}
+      icon={{
+        family: "MaterialIcons",
+        name: "place",
+        color: iconColor,
+      }}
+    />
   );
 
   if (!matchedZone) {

@@ -35,7 +35,7 @@ export function BtradeArtDataFetcher({
   if (!artikul) {
     return (
       <ThemedView className="p-3">
-        <ThemedText type="default" className="text-center text-sm opacity-70">
+        <ThemedText type="caption" className="text-center">
           Артикул не передан для завантаження даних
         </ThemedText>
       </ThemedView>

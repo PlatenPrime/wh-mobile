@@ -57,17 +57,14 @@ export const DefCardView = memo(function DefCardView({
           </View>
         </View>
 
-        <View className="flex-row items-start gap-3">
-          <View className="min-w-0 flex-1">
-            <DefCardQuants defItem={defItem} />
-          </View>
-          <View className="min-w-0 flex-1">
-            {defItem.existingAsk ? (
-              <DefCardAskBid ask={defItem.existingAsk} />
-            ) : (
-              <DefAskButton artikul={artikul} />
-            )}
-          </View>
+        <DefCardQuants defItem={defItem} />
+
+        <View className="w-full">
+          {defItem.existingAsk ? (
+            <DefCardAskBid ask={defItem.existingAsk} />
+          ) : (
+            <DefAskButton artikul={artikul} />
+          )}
         </View>
       </View>
     </ThemedCard>

@@ -89,7 +89,7 @@ export function CreatePosFormView({
   const renderArtInfo = () => {
     return (
       <ThemedBox
-        className="rounded-lg border border-outline-50 bg-background-50 p-3"
+        className="rounded-2xl border border-outline-50 bg-background-50 p-3"
         style={{ minHeight: 120 }}
       >
         {artData ? (
@@ -101,14 +101,8 @@ export function CreatePosFormView({
                 style={{ width: 60, height: 60, borderRadius: 8 }}
               />
               <ThemedBox className="flex-1">
-                <ThemedText type="defaultSemiBold" className="text-sm">
-                  {artData.artikul}
-                </ThemedText>
-                <ThemedText
-                  type="default"
-                  className="text-xs opacity-70"
-                  numberOfLines={2}
-                >
+                <ThemedText type="bodyStrong">{artData.artikul}</ThemedText>
+                <ThemedText type="body" numberOfLines={2}>
                   {artData.nameukr ?? artData.artikul}
                 </ThemedText>
               </ThemedBox>
@@ -118,10 +112,7 @@ export function CreatePosFormView({
           </ThemedVStack>
         ) : (
           <ThemedBox className="flex-1 items-center justify-center">
-            <ThemedText
-              type="default"
-              className="text-center text-sm opacity-70"
-            >
+            <ThemedText type="caption" className="text-center">
               Введіть артикул або штрихкод для перегляду
             </ThemedText>
           </ThemedBox>
@@ -135,15 +126,13 @@ export function CreatePosFormView({
       {renderArtInfo()}
 
       <ThemedBox className="gap-2">
-        <ThemedText type="defaultSemiBold" className="text-sm">
-          Артикул / штрихкод *
-        </ThemedText>
+        <ThemedText type="label">Артикул / штрихкод *</ThemedText>
         <Controller
           control={control}
           name="artikul"
           render={({ field: { onChange, onBlur, value } }) => (
             <ThemedInput
-              className={`rounded-lg border bg-background-0 ${
+              className={`rounded-2xl border bg-background-0 ${
                 errors.artikul ? "border-error-500" : "border-outline-50"
               }`}
             >
@@ -172,25 +161,23 @@ export function CreatePosFormView({
           )}
         />
         {errors.artikul && (
-          <ThemedText type="default" className="text-xs text-error-600">
+          <ThemedText type="caption" className="text-error-600">
             {errors.artikul.message}
           </ThemedText>
         )}
         {isArtLoading && (
-          <ThemedText type="default" className="text-xs opacity-70">
-            Пошук артикула...
-          </ThemedText>
+          <ThemedText type="caption">Пошук артикула...</ThemedText>
         )}
         {isSearchEmpty && (
-          <ThemedText type="default" className="text-xs text-error-600">
+          <ThemedText type="caption" className="text-error-600">
             Нічого не знайдено за цим кодом
           </ThemedText>
         )}
         {searchCandidates &&
         searchCandidates.length > 0 &&
         onSelectCandidate ? (
-          <ThemedVStack className="gap-1 rounded-lg border border-outline-50 p-2">
-            <ThemedText type="default" className="mb-1 text-xs opacity-70">
+          <ThemedVStack className="gap-1 rounded-2xl border border-outline-50 p-2">
+            <ThemedText type="caption" className="mb-1">
               Оберіть артикул
             </ThemedText>
             {searchCandidates.map((art) => (
@@ -199,14 +186,8 @@ export function CreatePosFormView({
                 onPress={() => onSelectCandidate(art)}
                 className="rounded-md bg-background-50 px-3 py-2"
               >
-                <ThemedText type="defaultSemiBold" className="text-sm">
-                  {art.artikul}
-                </ThemedText>
-                <ThemedText
-                  type="default"
-                  className="text-xs opacity-70"
-                  numberOfLines={1}
-                >
+                <ThemedText type="bodyStrong">{art.artikul}</ThemedText>
+                <ThemedText type="body" numberOfLines={1}>
                   {art.nameukr ?? art.bar ?? ""}
                 </ThemedText>
               </ThemedPressable>
@@ -216,9 +197,7 @@ export function CreatePosFormView({
       </ThemedBox>
 
       <ThemedBox className="gap-2">
-        <ThemedText type="defaultSemiBold" className="text-sm">
-          Кількість товару *
-        </ThemedText>
+        <ThemedText type="label">Кількість товару *</ThemedText>
         <Controller
           control={control}
           name="quant"
@@ -248,16 +227,14 @@ export function CreatePosFormView({
           )}
         />
         {errors.quant && (
-          <ThemedText type="default" className="text-xs text-error-600">
+          <ThemedText type="caption" className="text-error-600">
             {errors.quant.message}
           </ThemedText>
         )}
       </ThemedBox>
 
       <ThemedBox className="gap-2">
-        <ThemedText type="defaultSemiBold" className="text-sm">
-          Кількість коробок *
-        </ThemedText>
+        <ThemedText type="label">Кількість коробок *</ThemedText>
         <Controller
           control={control}
           name="boxes"
@@ -287,16 +264,14 @@ export function CreatePosFormView({
           )}
         />
         {errors.boxes && (
-          <ThemedText type="default" className="text-xs text-error-600">
+          <ThemedText type="caption" className="text-error-600">
             {errors.boxes.message}
           </ThemedText>
         )}
       </ThemedBox>
 
       <ThemedBox className="gap-2">
-        <ThemedText type="defaultSemiBold" className="text-sm">
-          Склад *
-        </ThemedText>
+        <ThemedText type="label">Склад *</ThemedText>
         <Controller
           control={control}
           name="sklad"
@@ -308,7 +283,7 @@ export function CreatePosFormView({
                   <ThemedPressable
                     key={key}
                     onPress={() => !isSubmitting && onChange(key)}
-                    className={`flex-row items-center justify-between rounded-lg border p-3 ${
+                    className={`flex-row items-center justify-between rounded-2xl border p-3 ${
                       isSelected
                         ? "border-info-500 bg-info-50/25"
                         : "border-outline-50 bg-background-0"
@@ -317,7 +292,7 @@ export function CreatePosFormView({
                     style={{ opacity: isSubmitting ? 0.5 : 1 }}
                   >
                     <ThemedText
-                      type="default"
+                      type="body"
                       className={
                         isSelected ? "text-info-700" : "text-typography-900"
                       }
@@ -332,7 +307,9 @@ export function CreatePosFormView({
                           : "radio-button-unchecked"
                       }
                       size={20}
-                      color={isSelected ? SemanticColors.info : iconColor}
+                      color={
+                        isSelected ? SemanticColors.info[theme] : iconColor
+                      }
                     />
                   </ThemedPressable>
                 );
@@ -341,15 +318,15 @@ export function CreatePosFormView({
           )}
         />
         {errors.sklad && (
-          <ThemedText type="default" className="text-xs text-error-600">
+          <ThemedText type="caption" className="text-error-600">
             {errors.sklad.message}
           </ThemedText>
         )}
       </ThemedBox>
 
       {existingPos && (
-        <ThemedView className="rounded-lg border border-info-500 bg-info-50 p-3">
-          <ThemedText type="default" className="text-xs text-info-700">
+        <ThemedView className="rounded-2xl border border-info-500 bg-info-50 p-3">
+          <ThemedText type="caption" className="text-info-700">
             Такий артикул вже є на палеті. При повній відповідності кількість
             буде об&apos;єднана
           </ThemedText>
@@ -357,8 +334,8 @@ export function CreatePosFormView({
       )}
 
       {errors.root && (
-        <ThemedView className="rounded-lg border border-error-500 bg-error-50 p-3">
-          <ThemedText type="default" className="text-xs text-error-700">
+        <ThemedView className="rounded-2xl border border-error-500 bg-error-50 p-3">
+          <ThemedText type="caption" className="text-error-700">
             {errors.root.message}
           </ThemedText>
         </ThemedView>
@@ -373,7 +350,7 @@ export function CreatePosFormView({
               variant="outline"
               className="flex-1"
             >
-              <ThemedText className="font-semibold">Скасувати</ThemedText>
+              <ThemedText type="button">Скасувати</ThemedText>
             </ThemedButton>
           )}
           <ThemedButton
@@ -385,7 +362,7 @@ export function CreatePosFormView({
             {isSubmitting ? (
               <ActivityIndicator color={SemanticColors.white} />
             ) : (
-              <ThemedText className="font-semibold text-white">
+              <ThemedText type="button" lightColor={SemanticColors.white}>
                 Створити
               </ThemedText>
             )}

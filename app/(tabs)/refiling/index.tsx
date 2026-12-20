@@ -7,30 +7,28 @@ import {
   ThemedText,
   ThemedVStack,
 } from "@/components/themed";
-import { SemanticColors } from "@/constants/theme";
+import { useThemeColors } from "@/hooks/use-theme-colors";
 import { useRouter } from "expo-router";
 import { FadeInDown } from "react-native-reanimated";
 
 export default function RefilingList() {
   const router = useRouter();
+  const colors = useThemeColors();
 
   const navigationItems = [
     {
       title: "Запити",
       icon: "help-outline",
-      iconColor: SemanticColors.iconColors.purple,
       route: "asks",
     },
     {
       title: "Дефіцити",
       icon: "warning",
-      iconColor: SemanticColors.iconColors.rose,
       route: "defs",
     },
     {
       title: "Зняття",
       icon: "arrow-downward",
-      iconColor: SemanticColors.iconColors.green,
       route: "pulls",
     },
   ];
@@ -40,7 +38,7 @@ export default function RefilingList() {
   };
 
   return (
-    <PageLayout title="Поповнення" useHeroGradient>
+    <PageLayout title="Поповнення">
       <ThemedScrollView className="flex-1 px-4">
         <ThemedVStack className="gap-3 px-4 py-4">
           {navigationItems.map((item, index) => (
@@ -59,12 +57,9 @@ export default function RefilingList() {
                   family="MaterialIcons"
                   name={item.icon as any}
                   size={24}
-                  color={item.iconColor}
+                  color={colors.primary}
                 />
-                <ThemedText
-                  type="defaultSemiBold"
-                  className="ml-3 flex-1 text-base"
-                >
+                <ThemedText type="cardTitle" className="ml-3 flex-1">
                   {item.title}
                 </ThemedText>
               </ThemedPressable>

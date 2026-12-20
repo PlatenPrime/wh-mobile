@@ -1,7 +1,7 @@
 import { View } from "react-native";
 import type { IPos } from "@/modules/poses/api/types";
 import { PosesList } from "@/modules/poses/components/lists/poses-list/PosesList";
-import { ThemedText } from "@/components/themed/themed-text";
+import { PosesByPalletContainerSkeleton } from "./PosesByPalletContainerSkeleton";
 
 interface PosesByPalletContainerViewProps {
   poses: IPos[] | undefined;
@@ -17,13 +17,7 @@ export function PosesByPalletContainerView({
   onRefresh,
 }: PosesByPalletContainerViewProps) {
   if (isLoading) {
-    return (
-      <View className="flex-1 items-center justify-center py-8">
-        <ThemedText type="default" className="text-center">
-          Завантаження...
-        </ThemedText>
-      </View>
-    );
+    return <PosesByPalletContainerSkeleton />;
   }
 
   return (

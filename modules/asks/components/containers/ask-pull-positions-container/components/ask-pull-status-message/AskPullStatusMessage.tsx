@@ -43,7 +43,7 @@ export function AskPullStatusMessage({
 
   return (
     <View
-      className="rounded-lg p-2"
+      className="rounded-2xl p-2"
       style={{
         backgroundColor: variant.bgColor,
         borderColor: variant.borderColor,
@@ -56,7 +56,7 @@ export function AskPullStatusMessage({
           size={20}
           color={variant.iconColor}
         />
-        <ThemedText type="default" className="flex-1 text-sm">
+        <ThemedText type="body" className="flex-1">
           {statusMessage.message}
         </ThemedText>
       </ThemedHStack>

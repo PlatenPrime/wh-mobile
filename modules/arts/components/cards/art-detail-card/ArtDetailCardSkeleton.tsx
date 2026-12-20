@@ -3,12 +3,12 @@ import { BtradeArtDataSkeleton } from "@/modules/arts/components/containers/btra
 
 export function ArtDetailCardSkeleton() {
   return (
-    <ThemedBox className="rounded-2xl border border-outline-100 bg-background-0 p-5 shadow-hard-2">
+    <ThemedBox className="rounded-2xl border border-info-400/45 bg-background-0 p-5 shadow-glow">
       <ThemedBox className="gap-3">
         {/* Скелетон для изображения и названия */}
         <ThemedBox className="flex-row items-start gap-3">
           <ThemedBox
-            className="rounded-lg bg-secondary-300"
+            className="rounded-2xl bg-secondary-300"
             style={{ height: 60, width: 60 }}
           />
           <ThemedBox className="flex-1 gap-2">

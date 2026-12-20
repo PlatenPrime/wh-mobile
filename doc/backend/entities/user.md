@@ -34,4 +34,4 @@
 
 ## Клиентское хранение
 
-SecureStore: `auth_token`, `auth_user`. Не путать с React Query — сессия живёт в `AuthProvider`.
+Auth storage: `auth_token`, `auth_user` (`SecureStore` на native, `localStorage` на web). Не путать с React Query — сессия живёт в `AuthProvider`.

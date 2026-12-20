@@ -25,11 +25,11 @@ export default function SegmentScreen() {
       {!segId ? (
         <PageLayout title="Сегмент не знайдено">
           <View className="flex-1 items-center justify-center">
-            <ThemedText type="default">ID сегмента не знайдено</ThemedText>
+            <ThemedText type="body">ID сегмента не знайдено</ThemedText>
           </View>
         </PageLayout>
       ) : isLoading ? (
-        <PageLayout title="Завантаження...">
+        <PageLayout title="Сегмент">
           <SegmentFetcher segId={segId} />
         </PageLayout>
       ) : !segment ? (

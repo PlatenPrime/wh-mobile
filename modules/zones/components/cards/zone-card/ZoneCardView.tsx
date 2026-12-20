@@ -1,3 +1,4 @@
+import { MetaRow } from "@/components/shared/meta-row";
 import { SectorHint } from "@/components/shared/sector-hint/SectorHint";
 import {
   ThemedBox,
@@ -29,16 +30,9 @@ export function ZoneCardView({
       <ThemedHStack className="items-center justify-between">
         <ThemedPressable onPress={onPress} className="flex-1">
           <ThemedBox className="min-w-0 flex-1 gap-2">
-            <ThemedText type="title" className="text-xl">
-              {title}
-            </ThemedText>
+            <ThemedText type="cardTitle">{title}</ThemedText>
             <ThemedBox className="gap-1">
-              <ThemedText
-                type="default"
-                className="text-sm text-typography-500"
-              >
-                Штрихкод зони: {bar}
-              </ThemedText>
+              <MetaRow label="Штрихкод зони" value={bar} />
               <SectorHint sector={sector} />
             </ThemedBox>
           </ThemedBox>

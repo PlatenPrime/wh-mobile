@@ -23,7 +23,7 @@ export function DefAskButton({ artikul }: DefAskButtonProps) {
   return (
     <>
       <ThemedButton variant="outline" onPress={handlePress} className="w-full">
-        <ThemedTextButton className="font-semibold">+ запит</ThemedTextButton>
+        <ThemedTextButton type="button">+ запит</ThemedTextButton>
       </ThemedButton>
 
       <CreateAskDialog

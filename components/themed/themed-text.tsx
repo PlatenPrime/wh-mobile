@@ -1,6 +1,12 @@
 import type { VariantProps } from "@/lib/tv";
 import { isWeb, tva } from "@/lib/tv";
 import { cn } from "@/lib/utils";
+import {
+  FONT_FAMILY,
+  TEXT_ROLE_CLASS,
+  TEXT_ROLE_FONT,
+  type TextRole,
+} from "@/constants/typography";
 import { useTheme } from "@/providers/theme-provider";
 import React from "react";
 import type { TextProps as RNTextProps, TextStyle } from "react-native";
@@ -9,11 +15,11 @@ import { Text as RNText, StyleSheet } from "react-native";
 const TRANSPARENT_BG: TextStyle = { backgroundColor: "transparent" };
 
 const baseStyle = isWeb
-  ? "font-sans tracking-sm my-0 bg-transparent border-0 box-border display-inline list-none margin-0 padding-0 position-relative text-start no-underline whitespace-pre-wrap word-wrap-break-word"
+  ? "tracking-sm my-0 bg-transparent border-0 box-border display-inline list-none margin-0 padding-0 position-relative text-start no-underline whitespace-pre-wrap word-wrap-break-word"
   : "bg-transparent";
 
 const textStyle = tva({
-  base: `text-typography-700 font-body ${baseStyle}`,
+  base: `text-typography-900 ${baseStyle}`,
   variants: {
     isTruncated: {
       true: "web:truncate",
@@ -52,21 +58,11 @@ const textStyle = tva({
   },
 });
 
-// Map type to Tailwind classes with theme tokens
-const typeClasses = {
-  default: "bg-transparent text-base leading-6 text-typography-900",
-  defaultSemiBold:
-    "bg-transparent text-base leading-6 font-semibold text-typography-900",
-  title: "bg-transparent text-3xl font-bold leading-8 text-typography-950",
-  subtitle: "bg-transparent text-xl font-bold text-typography-900",
-  link: "bg-transparent text-base leading-8 text-info-600",
-};
-
 export type ThemedTextProps = RNTextProps &
   VariantProps<typeof textStyle> & {
     lightColor?: string;
     darkColor?: string;
-    type?: "default" | "title" | "defaultSemiBold" | "subtitle" | "link";
+    type?: TextRole;
     className?: string;
     isTruncated?: boolean;
     bold?: boolean;
@@ -89,6 +85,16 @@ export type ThemedTextProps = RNTextProps &
     highlight?: boolean;
   };
 
+function resolveFontFamily(type: TextRole | undefined, bold?: boolean): string {
+  if (bold) {
+    return FONT_FAMILY.bold;
+  }
+  if (type) {
+    return TEXT_ROLE_FONT[type];
+  }
+  return FONT_FAMILY.regular;
+}
+
 const ThemedText = React.forwardRef<
   React.ComponentRef<typeof RNText>,
   ThemedTextProps
@@ -103,7 +109,7 @@ const ThemedText = React.forwardRef<
     bold,
     underline,
     strikeThrough,
-    size = "md",
+    size = "sm",
     sub,
     italic,
     highlight,
@@ -114,7 +120,6 @@ const ThemedText = React.forwardRef<
   const { resolvedTheme } = useTheme();
   const isDark = resolvedTheme === "dark";
 
-  // Используем кастомные цвета только если они предоставлены
   const customStyle =
     lightColor || darkColor
       ? {
@@ -122,11 +127,12 @@ const ThemedText = React.forwardRef<
         }
       : undefined;
 
-  // Apply type classes if type is specified, otherwise use variant props
   let finalClassName = className;
   if (type) {
-    const typeClassName = typeClasses[type] || typeClasses.default;
-    finalClassName = cn(typeClassName, className);
+    finalClassName = cn(
+      TEXT_ROLE_CLASS[type] ?? TEXT_ROLE_CLASS.body,
+      className,
+    );
   } else {
     finalClassName = textStyle({
       isTruncated: isTruncated as boolean,
@@ -145,6 +151,7 @@ const ThemedText = React.forwardRef<
     <RNText
       className={finalClassName}
       style={StyleSheet.flatten([
+        { fontFamily: resolveFontFamily(type, bold) },
         highlight ? null : TRANSPARENT_BG,
         customStyle,
         style,
@@ -158,3 +165,4 @@ const ThemedText = React.forwardRef<
 ThemedText.displayName = "ThemedText";
 
 export { textStyle, ThemedText };
+export type { TextRole };

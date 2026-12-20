@@ -1,7 +1,6 @@
 import { ThemedButton } from "@/components/themed/themed-button";
 import { ThemedText } from "@/components/themed/themed-text";
 import { ThemedView } from "@/components/themed/themed-view";
-import { useTheme } from "@/providers/theme-provider";
 import { ActivityIndicator, TouchableOpacity, View } from "react-native";
 
 export type DeficitFilter = "all" | "critical" | "limited";
@@ -11,13 +10,13 @@ const LEGEND_ITEMS = [
     key: "critical",
     label: "Критичний",
     detail: "на вітрині пусто або мінус",
-    color: "#ef4444",
+    dotClass: "bg-error-500",
   },
   {
     key: "limited",
     label: "В ліміті",
     detail: "на вітрині ще є, але краще поповнити",
-    color: "#eab308",
+    dotClass: "bg-warning-500",
   },
 ] as const;
 
@@ -44,59 +43,34 @@ export function DefsStatsView({
   activeFilter,
   onFilterChange,
 }: DefsStatsViewProps) {
-  const { resolvedTheme } = useTheme();
-  const theme = resolvedTheme === "dark" ? "dark" : "light";
-
-  const getCardStyle = (filter: DeficitFilter) => {
+  const getCardClass = (filter: DeficitFilter) => {
     const isActive = activeFilter === filter;
     if (!isActive) {
-      return {
-        backgroundColor: undefined,
-        borderColor: theme === "dark" ? "#555" : "#aaa",
-      };
+      return "border-outline-100 bg-background-0";
     }
 
     switch (filter) {
       case "all":
-        return {
-          backgroundColor:
-            theme === "dark" ? "rgba(251, 146, 60, 0.2)" : "#fff7ed",
-          borderColor: theme === "dark" ? "#f97316" : "#fdba74",
-          borderWidth: 2,
-        };
+        return "border-primary-500 bg-primary-500/15";
       case "critical":
-        return {
-          backgroundColor:
-            theme === "dark" ? "rgba(239, 68, 68, 0.2)" : "#fef2f2",
-          borderColor: theme === "dark" ? "#ef4444" : "#fca5a5",
-          borderWidth: 2,
-        };
+        return "border-error-500 bg-error-500/15";
       case "limited":
-        return {
-          backgroundColor:
-            theme === "dark" ? "rgba(245, 158, 11, 0.2)" : "#fffbeb",
-          borderColor: theme === "dark" ? "#f59e0b" : "#fcd34d",
-          borderWidth: 2,
-        };
+        return "border-warning-500 bg-warning-500/15";
     }
   };
 
-  const getTextColor = (filter: DeficitFilter) => {
+  const getValueClass = (filter: DeficitFilter) => {
     switch (filter) {
       case "all":
-        return theme === "dark" ? "#fb923c" : "#ea580c";
+        return "text-primary-600";
       case "critical":
-        return theme === "dark" ? "#f87171" : "#dc2626";
+        return "text-error-600";
       case "limited":
-        return theme === "dark" ? "#fbbf24" : "#d97706";
+        return "text-warning-600";
     }
   };
 
   const renderCard = (filter: DeficitFilter, label: string, value: number) => {
-    const isActive = activeFilter === filter;
-    const cardStyle = getCardStyle(filter);
-    const textColor = getTextColor(filter);
-
     return (
       <TouchableOpacity
         key={filter}
@@ -105,16 +79,10 @@ export function DefsStatsView({
         className="flex-1"
       >
         <ThemedView
-          className={`flex-row justify-between rounded-lg border p-2 ${
-            !isActive ? "border-outline-400 bg-background-0" : ""
-          }`}
-          style={cardStyle}
+          className={`flex-row justify-between rounded-2xl border p-2 ${getCardClass(filter)}`}
         >
-          <ThemedText className="text-sm">{label}</ThemedText>
-          <ThemedText
-            className="text-sm font-bold"
-            style={{ color: textColor }}
-          >
+          <ThemedText type="label">{label}</ThemedText>
+          <ThemedText type="bodyStrong" className={getValueClass(filter)}>
             {value}
           </ThemedText>
         </ThemedView>
@@ -126,7 +94,8 @@ export function DefsStatsView({
     <View className="gap-2">
       <View className="flex-row items-center justify-between gap-2">
         <ThemedText
-          className={`min-w-0 flex-1 text-sm ${isStaleSnapshot ? "opacity-90" : "opacity-70"}`}
+          type="caption"
+          className={`min-w-0 flex-1 ${isStaleSnapshot ? "text-warning-600" : ""}`}
         >
           {calculatedAt}
         </ThemedText>
@@ -141,27 +110,18 @@ export function DefsStatsView({
             {isRefreshing ? (
               <ActivityIndicator size="small" />
             ) : (
-              <ThemedText className="text-sm font-semibold">Оновити</ThemedText>
+              <ThemedText type="button">Оновити</ThemedText>
             )}
           </ThemedButton>
         ) : null}
       </View>
 
-      <View className="gap-1 rounded-lg border border-outline-50 bg-background-50 px-2 py-1.5">
+      <View className="gap-1 rounded-2xl border border-outline-100 bg-background-0/80 px-2 py-1.5">
         {LEGEND_ITEMS.map((item) => (
           <View key={item.key} className="flex-row items-center gap-2">
-            <View
-              style={{
-                width: 8,
-                height: 8,
-                borderRadius: 4,
-                backgroundColor: item.color,
-              }}
-            />
-            <ThemedText className="text-xs">
-              <ThemedText className="text-xs font-semibold">
-                {item.label}
-              </ThemedText>
+            <View className={`h-2 w-2 rounded-full ${item.dotClass}`} />
+            <ThemedText type="caption">
+              <ThemedText type="label">{item.label}</ThemedText>
               {" — "}
               {item.detail}
             </ThemedText>

@@ -3,7 +3,15 @@ import {
   DefaultTheme,
   ThemeProvider as NavigationThemeProvider,
 } from "@react-navigation/native";
+import {
+  PlusJakartaSans_400Regular,
+  PlusJakartaSans_500Medium,
+  PlusJakartaSans_600SemiBold,
+  PlusJakartaSans_700Bold,
+  useFonts,
+} from "@expo-google-fonts/plus-jakarta-sans";
 import { Stack } from "expo-router";
+import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
 import { useColorScheme } from "nativewind";
 import { useEffect } from "react";
@@ -18,6 +26,8 @@ import { config } from "@/constants/color-config";
 import "@/global.css";
 import { Providers } from "@/providers/providers";
 import { useTheme } from "@/providers/theme-provider";
+
+void SplashScreen.preventAutoHideAsync();
 
 // Перехватываем и игнорируем предупреждения Reanimated о чтении/записи value во время рендера
 // Эти предупреждения приходят из сторонних библиотек (@gorhom/bottom-sheet, @legendapp/motion)
@@ -89,6 +99,23 @@ function AppContent() {
 }
 
 export default function RootLayout() {
+  const [fontsLoaded, fontError] = useFonts({
+    PlusJakartaSans_400Regular,
+    PlusJakartaSans_500Medium,
+    PlusJakartaSans_600SemiBold,
+    PlusJakartaSans_700Bold,
+  });
+
+  useEffect(() => {
+    if (fontsLoaded || fontError) {
+      void SplashScreen.hideAsync();
+    }
+  }, [fontsLoaded, fontError]);
+
+  if (!fontsLoaded && !fontError) {
+    return null;
+  }
+
   return (
     <Providers>
       <AppContent />

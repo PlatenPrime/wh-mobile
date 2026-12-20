@@ -43,7 +43,7 @@ export function AskEvent({ event, index }: AskEventProps) {
   }
 
   const cardBorder = SemanticColors.card.border[theme];
-  const textIcon = theme === "dark" ? "#A3A3A3" : "#687076";
+  const textIcon = SemanticColors.placeholder[theme];
 
   const iconColor =
     SemanticColors.iconColors[
@@ -78,11 +78,9 @@ export function AskEvent({ event, index }: AskEventProps) {
             size={16}
             color={iconColor}
           />
-          <ThemedText type="default" className="text-sm opacity-70">
-            {formatDateTime(event.date)}
-          </ThemedText>
+          <ThemedText type="caption">{formatDateTime(event.date)}</ThemedText>
         </ThemedHStack>
-        <ThemedText type="default" className="text-sm">
+        <ThemedText type="body">
           {meta.buildDescription(event) ??
             `${event.userData?.fullname ?? "Користувач"} зафіксував подію.`}
         </ThemedText>

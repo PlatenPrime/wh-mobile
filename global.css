@@ -1,3 +1,34 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+html,
+body {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(140 180 220 / 0.85) transparent;
+}
+
+html.dark,
+html.dark body,
+.dark {
+  scrollbar-color: rgb(72 130 190 / 0.9) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: rgb(140 180 220 / 0.85);
+  border-radius: 999px;
+}
+
+.dark *::-webkit-scrollbar-thumb,
+html.dark *::-webkit-scrollbar-thumb {
+  background-color: rgb(72 130 190 / 0.9);
+}

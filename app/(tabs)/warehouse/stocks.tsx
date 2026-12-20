@@ -6,7 +6,7 @@ export default function StocksScreen() {
   return (
     <PageLayout title="Стоки">
       <View className="flex-1 items-center justify-center p-4">
-        <ThemedText type="title">Стоки</ThemedText>
+        <ThemedText type="sectionTitle">Стоки</ThemedText>
       </View>
     </PageLayout>
   );

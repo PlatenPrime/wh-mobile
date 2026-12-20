@@ -3,15 +3,18 @@ import { ThemedHStack } from "@/components/themed";
 
 export function RowCardSkeleton() {
   return (
-    <ThemedBox className="rounded-2xl border border-outline-100 bg-background-0 p-2 shadow-hard-2">
+    <ThemedBox className="rounded-2xl border border-info-400/45 bg-background-0 p-4 shadow-glow">
       <ThemedHStack className="items-center justify-between">
-        <ThemedBox className="min-w-0 flex-1 items-center justify-center">
+        <ThemedBox className="min-w-0 flex-1 gap-1">
           <ThemedBox
             className="rounded bg-secondary-300"
-            style={{ height: 24, width: 120 }}
+            style={{ height: 20, width: 140 }}
+          />
+          <ThemedBox
+            className="rounded bg-secondary-300"
+            style={{ height: 14, width: 72 }}
           />
         </ThemedBox>
-        {/* reserve space for menu button */}
         <ThemedBox
           className="rounded-full bg-secondary-300"
           style={{ height: 24, width: 24 }}

@@ -31,7 +31,7 @@ export function RenderActionItemView({
           className="mr-3"
         />
       )}
-      <ThemedText type="default" className={finalTextColorClass}>
+      <ThemedText type="body" className={finalTextColorClass}>
         {action.label}
       </ThemedText>
     </ThemedPressable>

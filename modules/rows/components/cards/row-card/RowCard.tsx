@@ -20,6 +20,7 @@ export function RowCard({ row }: RowCardProps) {
   return (
     <RowCardView
       title={row.title}
+      palletCount={row.pallets?.length ?? 0}
       onPress={handlePress}
       menu={<RowCardMenu row={row} />}
     />

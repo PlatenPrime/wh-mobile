@@ -29,7 +29,7 @@ export function AskEvents({
         <ThemedVStack className="gap-2">
           {events.length === 0 && (
             <ThemedView className="rounded-md border border-dashed px-3 py-2">
-              <ThemedText type="default" className="text-sm opacity-70">
+              <ThemedText type="caption">
                 Подій ще не було зафіксовано.
               </ThemedText>
             </ThemedView>

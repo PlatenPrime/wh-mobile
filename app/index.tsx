@@ -1,7 +1,9 @@
-import { useEffect } from "react";
-import { useRouter } from "expo-router";
-import { View, ActivityIndicator, Text } from "react-native";
+import { AuthAtmosphere } from "@/components/shared/auth-atmosphere";
+import { ThemedText } from "@/components/themed";
 import { useAuth } from "@/modules/auth/api/hooks/useAuth";
+import { useRouter } from "expo-router";
+import { useEffect } from "react";
+import { ActivityIndicator, View } from "react-native";
 
 export default function IndexScreen() {
   const { user, isLoading, isAuthenticated } = useAuth();
@@ -28,17 +30,23 @@ export default function IndexScreen() {
   // Показываем загрузку во время проверки
   if (isLoading) {
     return (
-      <View className="flex-1 items-center justify-center">
-        <ActivityIndicator size="large" />
-        <Text className="mt-4 text-typography-500">Завантаження...</Text>
-      </View>
+      <AuthAtmosphere>
+        <View className="flex-1 items-center justify-center">
+          <ActivityIndicator size="large" />
+          <ThemedText type="caption" className="mt-4">
+            Завантаження...
+          </ThemedText>
+        </View>
+      </AuthAtmosphere>
     );
   }
 
   // Показываем пустой экран, редирект произойдет через useEffect
   return (
-    <View className="flex-1 items-center justify-center">
-      <ActivityIndicator size="large" />
-    </View>
+    <AuthAtmosphere>
+      <View className="flex-1 items-center justify-center">
+        <ActivityIndicator size="large" />
+      </View>
+    </AuthAtmosphere>
   );
 }

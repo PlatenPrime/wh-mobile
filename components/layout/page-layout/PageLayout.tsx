@@ -9,9 +9,6 @@ import { OfflineBanner } from "@/components/offline-banner";
 import { HeroGradient } from "@/components/shared/hero-gradient";
 import { PageBackground } from "@/components/shared/page-background";
 import { ThemedBox } from "@/components/themed";
-import { ThemedView } from "@/components/themed/themed-view";
-import { useThemeValue } from "@/hooks/use-theme-value";
-import { cn } from "@/lib/utils";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { View } from "react-native";
 
@@ -25,7 +22,7 @@ interface PageLayoutProps {
 export function PageLayout({
   title,
   children,
-  useHeroGradient = false,
+  useHeroGradient = true,
   breadcrumbs,
 }: PageLayoutProps) {
   const insets = useSafeAreaInsets();
@@ -34,16 +31,10 @@ export function PageLayout({
     HEADER_BASE_HEIGHT +
     (hasBreadcrumbs ? BREADCRUMB_ROW_HEIGHT : 0) +
     insets.top;
-  const theme = useThemeValue();
 
   return (
     <HeaderActionsProvider>
-      <ThemedView
-        className={cn(
-          "flex-1",
-          theme === "dark" ? "bg-neutral-950" : "bg-neutral-100",
-        )}
-      >
+      <View className="flex-1 bg-background-50">
         <PageBackground />
         <Header title={title} breadcrumbs={breadcrumbs} />
         <ThemedBox className="flex-1" style={{ paddingTop: headerHeight }}>
@@ -57,7 +48,7 @@ export function PageLayout({
             children
           )}
         </ThemedBox>
-      </ThemedView>
+      </View>
     </HeaderActionsProvider>
   );
 }

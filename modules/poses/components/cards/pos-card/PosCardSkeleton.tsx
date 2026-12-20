@@ -33,7 +33,7 @@ export function PosCardSkeleton() {
       <ThemedBox className="flex-row gap-2">
         <ThemedBox className="flex-1">
           {/* PosInfoItem skeleton: icon + text horizontally */}
-          <ThemedBox className="flex-row items-center justify-center gap-2 rounded-lg bg-background-100 p-1">
+          <ThemedBox className="flex-row items-center justify-center gap-2 rounded-2xl bg-background-100 p-1">
             <ThemedBox
               className="rounded bg-secondary-300"
               style={{ width: 16, height: 16 }}
@@ -46,7 +46,7 @@ export function PosCardSkeleton() {
         </ThemedBox>
         <ThemedBox className="flex-1">
           {/* PosInfoItem skeleton: icon + text horizontally */}
-          <ThemedBox className="flex-row items-center justify-center gap-2 rounded-lg bg-background-100 p-1">
+          <ThemedBox className="flex-row items-center justify-center gap-2 rounded-2xl bg-background-100 p-1">
             <ThemedBox
               className="rounded bg-secondary-300"
               style={{ width: 16, height: 16 }}
@@ -59,7 +59,7 @@ export function PosCardSkeleton() {
         </ThemedBox>
         <ThemedBox className="flex-1">
           {/* PosInfoItem skeleton: icon + text horizontally */}
-          <ThemedBox className="flex-row items-center justify-center gap-2 rounded-lg bg-background-100 p-1">
+          <ThemedBox className="flex-row items-center justify-center gap-2 rounded-2xl bg-background-100 p-1">
             <ThemedBox
               className="rounded bg-secondary-300"
               style={{ width: 16, height: 16 }}

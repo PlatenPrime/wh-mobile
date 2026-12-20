@@ -49,7 +49,7 @@ export function AsksByArtikulFetcher({
   if (asksQuery.data.data.length === 0) {
     return (
       <GlassCard className="p-5">
-        <ThemedText type="default" className="text-center">
+        <ThemedText type="body" className="text-center">
           Для цього артикулу немає запитів
         </ThemedText>
       </GlassCard>

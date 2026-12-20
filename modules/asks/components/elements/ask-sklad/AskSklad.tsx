@@ -21,7 +21,7 @@ export function AskSklad({ sklad }: AskSkladProps) {
         size={16}
         color={iconColor}
       />
-      <ThemedText className="text-sm">
+      <ThemedText type="body">
         {sklads[sklad as keyof ISklads] || sklad}
       </ThemedText>
     </ThemedHStack>

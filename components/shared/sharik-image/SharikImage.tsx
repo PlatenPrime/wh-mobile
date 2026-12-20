@@ -86,7 +86,7 @@ export function SharikImage({
     return (
       <View
         style={containerStyle}
-        className="items-center justify-center bg-secondary-300"
+        className="items-center justify-center bg-secondary-100"
       >
         <Pressable
           accessibilityRole="button"
@@ -94,10 +94,10 @@ export function SharikImage({
           onPress={handleRetry}
           className="items-center gap-1 px-2"
         >
-          <ThemedText type="default" className="text-center text-xs">
+          <ThemedText type="caption" className="text-center">
             Помилка
           </ThemedText>
-          <ThemedText type="link" className="text-center text-xs">
+          <ThemedText type="link" className="text-center">
             Повторити
           </ThemedText>
         </Pressable>
@@ -106,12 +106,12 @@ export function SharikImage({
   }
 
   return (
-    <View style={containerStyle}>
+    <View style={containerStyle} className="bg-secondary-100">
       {isLoading ? (
         <View
           pointerEvents="none"
           style={StyleSheet.absoluteFill}
-          className="rounded-lg bg-secondary-300"
+          className="rounded-2xl bg-secondary-100"
         />
       ) : null}
       <Image

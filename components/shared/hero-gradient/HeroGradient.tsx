@@ -2,19 +2,17 @@ import { useThemeValue } from "@/hooks/use-theme-value";
 import { LinearGradient } from "expo-linear-gradient";
 import { type ViewStyle } from "react-native";
 
-const DEFAULT_HEIGHT = 140;
+const DEFAULT_HEIGHT = 160;
 
-/** Цвета градиента: tertiary-400 → info-400 (light theme) */
 const GRADIENT_LIGHT = [
-  "rgba(251, 157, 75, 0.2)",
-  "rgba(50, 180, 244, 0.12)",
+  "rgba(47, 137, 254, 0.18)",
+  "rgba(104, 189, 255, 0.10)",
   "transparent",
 ] as const;
 
-/** Цвета градиента для dark theme */
 const GRADIENT_DARK = [
-  "rgba(231, 129, 40, 0.15)",
-  "rgba(50, 180, 244, 0.08)",
+  "rgba(47, 137, 254, 0.28)",
+  "rgba(104, 189, 255, 0.12)",
   "transparent",
 ] as const;
 

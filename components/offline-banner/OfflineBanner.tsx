@@ -39,18 +39,16 @@ export function OfflineBanner() {
       accessibilityLabel="Немає мережі"
       className="flex-row items-center justify-between gap-3 border-b border-warning-500/40 bg-warning-500/15 px-3 py-2"
     >
-      <ThemedText type="default" className="min-w-0 flex-1 text-sm">
+      <ThemedText type="body" className="min-w-0 flex-1">
         Немає мережі. Збереження не піде, поки звʼязок не зʼявиться.
       </ThemedText>
       <ThemedPressable
         onPress={handleRetry}
         accessibilityRole="button"
         accessibilityLabel="Повторити"
-        className="rounded-md border border-outline-100 bg-background-0/90 px-3 py-1.5"
+        className="rounded-2xl border border-info-400/45 bg-background-0/90 px-3 py-1.5"
       >
-        <ThemedText type="defaultSemiBold" className="text-sm">
-          Повторити
-        </ThemedText>
+        <ThemedText type="button">Повторити</ThemedText>
       </ThemedPressable>
     </View>
   );

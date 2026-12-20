@@ -40,9 +40,18 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const isLoggingOut = useRef(false);
+  const hasHydratedAuth = useRef(false);
   const router = useRouter();
 
-  // Load token from secure store on mount and validate
+  const persistSession = useCallback(
+    async (nextUser: User, nextToken: string) => {
+      await setItem("auth_token", nextToken);
+      await setItem("auth_user", nextUser);
+    },
+    [],
+  );
+
+  // Load token from auth storage on mount and validate
   useEffect(() => {
     const loadAuthData = async () => {
       const storedToken = await getItem("auth_token");
@@ -62,27 +71,28 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
           setUser(storedUser);
         }
       }
+
+      hasHydratedAuth.current = true;
       setIsLoading(false);
     };
 
-    loadAuthData();
+    void loadAuthData();
   }, []);
 
-  // Save token/user to secure store
+  // Persist session after hydration so the initial null state cannot wipe storage
   useEffect(() => {
     const saveAuthData = async () => {
-      if (isLoggingOut.current) return;
+      if (!hasHydratedAuth.current || isLoggingOut.current) return;
       if (token && user) {
-        await setItem("auth_token", token);
-        await setItem("auth_user", user);
+        await persistSession(user, token);
       } else {
         await removeItem("auth_token");
         await removeItem("auth_user");
       }
     };
 
-    saveAuthData();
-  }, [token, user]);
+    void saveAuthData();
+  }, [token, user, persistSession]);
 
   const login = useCallback(
     async (username: string, password: string) => {
@@ -91,6 +101,7 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
       try {
         const data = await api.login(username, password);
         if (isAuthApiResponse(data)) {
+          await persistSession(data.user, data.token);
           setUser(data.user);
           setToken(data.token);
           // Редирект на tabs после успешного входа
@@ -110,7 +121,7 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
         setIsLoading(false);
       }
     },
-    [router],
+    [persistSession, router],
   );
 
   const register = useCallback(
@@ -152,7 +163,7 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
       await removeItem("auth_token");
       await removeItem("auth_user");
       queryClient.clear();
-      console.log("Logout: cleared auth secure store");
+      console.log("Logout: cleared auth storage");
       router.replace("/login");
     } finally {
       // Unlock 401 coalescing only after session clear finishes.
@@ -181,8 +192,10 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
       try {
         const res = await api.updateUser(user._id, data, token);
         if (isAuthApiResponse(res)) {
+          const nextToken = res.token || token;
+          await persistSession(res.user, nextToken);
           setUser(res.user);
-          setToken(res.token || token);
+          setToken(nextToken);
         } else {
           throw new Error(
             "Невірна відповідь сервера при оновленні користувача",
@@ -198,7 +211,7 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
         setIsLoading(false);
       }
     },
-    [user, token],
+    [persistSession, user, token],
   );
 
   const fetchCurrentUser = useCallback(async () => {
@@ -208,8 +221,10 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
     try {
       const res = await api.getMe(user._id, token);
       if (isAuthApiResponse(res)) {
+        const nextToken = res.token || token;
+        await persistSession(res.user, nextToken);
         setUser(res.user);
-        setToken(res.token || token);
+        setToken(nextToken);
       } else {
         throw new Error("Невірна відповідь сервера при отриманні користувача");
       }
@@ -223,7 +238,7 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
     } finally {
       setIsLoading(false);
     }
-  }, [user, token, logout]);
+  }, [persistSession, user, token, logout]);
 
   /**
    * Проверяет, имеет ли пользователь требуемую роль (с учетом иерархии)

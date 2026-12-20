@@ -31,7 +31,7 @@ export function SegmentsListView({
           <ThemedBox className="p-2">{headerComponent}</ThemedBox>
         )}
         <ThemedBox className="flex-1 items-center justify-center py-8">
-          <ThemedText type="default" className="text-center">
+          <ThemedText type="body" className="text-center">
             Немає сегментів для відображення
           </ThemedText>
         </ThemedBox>

@@ -1,5 +1,6 @@
 import { HapticTab } from "@/components/haptic-tab";
 import { ThemedIcon } from "@/components/themed";
+import { FONT_FAMILY } from "@/constants/typography";
 import { useTabPressHandler } from "@/hooks/use-tab-press-handler";
 import { useThemeColors } from "@/hooks/use-theme-colors";
 import { ProtectedRoute } from "@/modules/auth/components/ProtectedRoute";
@@ -17,43 +18,50 @@ export default function TabLayout() {
   const handleRefilingTabPress = useTabPressHandler("refiling");
 
   const tabBarStyle = useMemo(() => {
-    const paddingBottom = insets.bottom + 14;
-    const minHeight = 56 + insets.bottom;
+    const paddingBottom = Math.max(insets.bottom, 8);
+    const minHeight = 68 + paddingBottom;
 
     return Platform.select({
       ios: {
         position: "absolute" as const,
         backgroundColor: colors.card.bg,
+        borderTopColor: colors.card.border,
         minHeight,
-        paddingTop: 6,
+        paddingTop: 8,
         paddingBottom,
       },
       default: {
         backgroundColor: colors.card.bg,
+        borderTopColor: colors.card.border,
         minHeight,
-        paddingTop: 6,
+        paddingTop: 8,
         paddingBottom,
       },
     });
-  }, [colors.card.bg, insets.bottom]);
+  }, [colors.card.bg, colors.card.border, insets.bottom]);
 
   const screenOptions = useMemo(
     () => ({
-      tabBarInactiveTintColor: colors.card.text,
+      tabBarActiveTintColor: colors.primary,
+      tabBarInactiveTintColor: colors.text.icon,
       tabBarShowLabel: true,
       headerShown: false,
       tabBarButton: HapticTab,
       tabBarStyle,
       tabBarItemStyle: {
         minHeight: 52,
-        paddingVertical: 6,
+        paddingVertical: 0,
       },
       tabBarLabelStyle: {
-        fontSize: 14,
+        fontSize: 12,
+        lineHeight: 16,
+        height: 16,
         marginTop: 2,
+        fontFamily: FONT_FAMILY.medium,
       },
+      tabBarAllowFontScaling: false,
     }),
-    [colors.card.text, tabBarStyle],
+    [colors.primary, colors.text.icon, tabBarStyle],
   );
 
   return (
@@ -64,12 +72,11 @@ export default function TabLayout() {
           options={{
             title: "Головна",
             tabBarLabel: "Головна",
-            tabBarActiveTintColor: colors.iconColors.teal,
             tabBarIcon: ({ color }) => (
               <ThemedIcon
                 family="MaterialIcons"
                 name="home"
-                size={28}
+                size={24}
                 color={typeof color === "string" ? color : undefined}
               />
             ),
@@ -80,12 +87,11 @@ export default function TabLayout() {
           options={{
             title: "Артикули",
             tabBarLabel: "Артикули",
-            tabBarActiveTintColor: colors.iconColors.sky,
             tabBarIcon: ({ color }) => (
               <ThemedIcon
                 family="MaterialIcons"
                 name="article"
-                size={28}
+                size={24}
                 color={typeof color === "string" ? color : undefined}
               />
             ),
@@ -99,12 +105,11 @@ export default function TabLayout() {
           options={{
             title: "Склад",
             tabBarLabel: "Склад",
-            tabBarActiveTintColor: colors.iconColors.yellow,
             tabBarIcon: ({ color }) => (
               <ThemedIcon
                 family="MaterialIcons"
                 name="warehouse"
-                size={28}
+                size={24}
                 color={typeof color === "string" ? color : undefined}
               />
             ),
@@ -118,12 +123,11 @@ export default function TabLayout() {
           options={{
             title: "Поповнення",
             tabBarLabel: "Поповнення",
-            tabBarActiveTintColor: colors.iconColors.purple,
             tabBarIcon: ({ color }) => (
               <ThemedIcon
-                family="AntDesign"
-                name="down-square"
-                size={28}
+                family="MaterialIcons"
+                name="inventory"
+                size={24}
                 color={typeof color === "string" ? color : undefined}
               />
             ),

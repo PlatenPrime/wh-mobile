@@ -9,7 +9,7 @@ import {
   ThemedVStack,
 } from "@/components/themed";
 import { getRoleLabel, ROLE_HIERARCHY, RoleType } from "@/constants/roles";
-import { SemanticColors } from "@/constants/theme";
+import { useThemeColors } from "@/hooks/use-theme-colors";
 import { useAuth } from "@/modules/auth/api/hooks/useAuth";
 import { useRouter } from "expo-router";
 import { useMemo } from "react";
@@ -19,21 +19,18 @@ const WAREHOUSE_NAV_ITEMS = [
   {
     title: "Ряди",
     icon: "view-list",
-    iconColor: SemanticColors.iconColors.teal,
     href: "/(tabs)/warehouse/rows" as const,
     minRole: RoleType.USER,
   },
   {
     title: "Зони",
     icon: "location-on",
-    iconColor: SemanticColors.iconColors.orange,
     href: "/(tabs)/warehouse/zones" as const,
     minRole: RoleType.ADMIN,
   },
   {
     title: "Блоки",
     icon: "view-module",
-    iconColor: SemanticColors.iconColors.yellow,
     href: "/(tabs)/warehouse/blocks" as const,
     minRole: RoleType.ADMIN,
   },
@@ -52,6 +49,7 @@ function getLowestRequiredRole(roles: readonly RoleType[]): RoleType {
 export default function WarehouseList() {
   const router = useRouter();
   const { hasRole } = useAuth();
+  const colors = useThemeColors();
 
   const navigationItems = useMemo(
     () => WAREHOUSE_NAV_ITEMS.filter((item) => hasRole(item.minRole)),
@@ -65,7 +63,7 @@ export default function WarehouseList() {
   );
 
   return (
-    <PageLayout title="Склад" useHeroGradient>
+    <PageLayout title="Склад">
       {navigationItems.length === 0 ? (
         <EmptyView
           title="Немає доступних розділів"
@@ -90,12 +88,9 @@ export default function WarehouseList() {
                     family="MaterialIcons"
                     name={item.icon as any}
                     size={24}
-                    color={item.iconColor}
+                    color={colors.primary}
                   />
-                  <ThemedText
-                    type="defaultSemiBold"
-                    className="ml-3 flex-1 text-base"
-                  >
+                  <ThemedText type="cardTitle" className="ml-3 flex-1">
                     {item.title}
                   </ThemedText>
                 </ThemedPressable>

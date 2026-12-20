@@ -4,11 +4,7 @@ import type { BtradeArtDataContainerProps } from "../../fetchers/btrade-art-data
 
 export function BtradeArtDataContainer({ data }: BtradeArtDataContainerProps) {
   if (!data) {
-    return (
-      <ThemedText type="default" className="text-sm opacity-70">
-        Дані тимчасово недоступні
-      </ThemedText>
-    );
+    return <ThemedText type="caption">Дані тимчасово недоступні</ThemedText>;
   }
 
   return <BtradeArtDataContainerView data={data} />;

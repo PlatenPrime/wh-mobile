@@ -37,7 +37,7 @@ export function SkladPosesListView({
   if (!skladData.poses?.length) {
     return (
       <GlassCard className="p-5">
-        <ThemedText type="default" className="text-center">
+        <ThemedText type="body" className="text-center">
           На складі {title} немає позицій з цим артикулом
         </ThemedText>
       </GlassCard>
@@ -49,7 +49,7 @@ export function SkladPosesListView({
       <ThemedVStack className="gap-2">
         <ThemedHStack className="items-center">
           <ThemedBox className="flex-1">
-            <ThemedText type="defaultSemiBold">{title}</ThemedText>
+            <ThemedText type="bodyStrong">{title}</ThemedText>
           </ThemedBox>
           <ThemedBox className="flex-1 items-center">
             <ThemedHStack className="items-center gap-1">
@@ -59,7 +59,7 @@ export function SkladPosesListView({
                 size={14}
                 color={iconColor}
               />
-              <ThemedText type="default" className="font-semibold">
+              <ThemedText type="bodyStrong">
                 {formatDisplayNumber(skladData.boxes || 0)}
               </ThemedText>
             </ThemedHStack>
@@ -72,7 +72,7 @@ export function SkladPosesListView({
                 size={14}
                 color={iconColor}
               />
-              <ThemedText type="default" className="font-semibold">
+              <ThemedText type="bodyStrong">
                 {formatDisplayNumber(skladData.quant || 0)}
               </ThemedText>
             </ThemedHStack>
@@ -82,9 +82,7 @@ export function SkladPosesListView({
         <ThemedVStack className="gap-4">
           {rowGroups.map((group) => (
             <ThemedVStack key={group.rowTitle} className="gap-2">
-              <ThemedText type="defaultSemiBold" className="text-sm opacity-80">
-                {group.rowTitle}
-              </ThemedText>
+              <ThemedText type="bodyStrong">{group.rowTitle}</ThemedText>
               <ThemedVStack className="gap-4">
                 {group.poses.map((pos) => (
                   <ThemedBox key={pos._id}>

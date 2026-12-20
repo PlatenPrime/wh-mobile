@@ -1,27 +1,17 @@
-import { ThemedText } from "@/components/themed/themed-text";
 import { Image } from "expo-image";
 import { View } from "react-native";
 
+const HERO_ASPECT_RATIO = 1672 / 941;
+
 export function HomeLogoView() {
   return (
-    <View className="items-center gap-4">
+    <View className="w-full overflow-hidden rounded-[20px] border border-info-400/50">
       <Image
-        source={require("@/assets/images/logo-btw.jpg")}
-        style={{ width: 220, height: 220, borderRadius: 12 }}
+        source={require("@/assets/images/hero.webp")}
+        accessibilityLabel="BTrade Warehouse App"
+        style={{ width: "100%", aspectRatio: HERO_ASPECT_RATIO }}
         contentFit="contain"
       />
-      <ThemedText
-        type="title"
-        className="text-center text-3xl font-bold tracking-tight"
-      >
-        BTrade Warehouse App
-      </ThemedText>
-      <ThemedText
-        type="default"
-        className="text-center text-base text-typography-500"
-      >
-        Warehouse Management
-      </ThemedText>
     </View>
   );
 }

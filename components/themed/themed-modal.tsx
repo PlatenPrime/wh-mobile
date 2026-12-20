@@ -9,6 +9,7 @@ import type {
   ModalHeaderProps,
   ModalProps,
 } from "@/components/types/modal";
+import { ThemeVars } from "@/components/theme-vars/ThemeVars";
 import { cn } from "@/lib/utils";
 import { useTheme } from "@/providers/theme-provider";
 import { BlurView } from "expo-blur";
@@ -48,12 +49,14 @@ export function ThemedModal({
       onRequestClose={onClose}
     >
       <ModalContext.Provider value={{ onClose }}>
-        <KeyboardAvoidingView
-          behavior={Platform.OS === "ios" ? "padding" : "height"}
-          className={cn("flex-1 items-center justify-center", className)}
-        >
-          {children}
-        </KeyboardAvoidingView>
+        <ThemeVars className="flex-1">
+          <KeyboardAvoidingView
+            behavior={Platform.OS === "ios" ? "padding" : "height"}
+            className={cn("flex-1 items-center justify-center", className)}
+          >
+            {children}
+          </KeyboardAvoidingView>
+        </ThemeVars>
       </ModalContext.Provider>
     </RNModal>
   );
@@ -109,7 +112,7 @@ export function ThemedModalContent({
   const tint = isDark ? "dark" : "light";
 
   const baseClassName = cn(
-    "rounded-2xl overflow-hidden border border-outline-100/80 shadow-hard-2 p-6",
+    "rounded-2xl overflow-hidden border border-info-400/70 shadow-glow p-6",
     className,
   );
 
@@ -152,8 +155,8 @@ export function ThemedModalContent({
             {
               maxHeight: "90%",
               backgroundColor: isDark
-                ? "rgba(18, 18, 18, 0.9)"
-                : "rgba(255, 255, 255, 0.9)",
+                ? "rgba(12, 23, 40, 0.9)"
+                : "rgba(247, 250, 254, 0.9)",
             },
             style,
           ]}
@@ -171,7 +174,7 @@ export function ThemedModalContent({
         lightColor={lightColor}
         darkColor={darkColor}
         className={cn(
-          "flex flex-col overflow-hidden rounded-md border border-outline-50 bg-background-0 p-6 shadow-hard-2",
+          "flex flex-col overflow-hidden rounded-2xl border border-info-400/45 bg-background-0 p-6 shadow-glow",
           className,
         )}
         style={style}

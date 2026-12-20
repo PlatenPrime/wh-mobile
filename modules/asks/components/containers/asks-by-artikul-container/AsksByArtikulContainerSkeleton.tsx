@@ -11,7 +11,7 @@ export function AsksByArtikulContainerSkeleton() {
         {Array.from({ length: 3 }).map((_, index) => (
           <ThemedBox
             key={index}
-            className="rounded-lg bg-secondary-300"
+            className="rounded-2xl bg-secondary-300"
             style={{ height: 100, width: "100%" }}
           />
         ))}

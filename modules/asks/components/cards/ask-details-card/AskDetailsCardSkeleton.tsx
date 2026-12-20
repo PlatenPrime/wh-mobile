@@ -5,12 +5,12 @@ import { View } from "react-native";
 
 export function AskDetailsCardSkeleton() {
   return (
-    <ThemedView className="rounded-2xl border border-outline-100 bg-background-0 p-3 shadow-hard-2">
+    <ThemedView className="rounded-2xl border border-info-400/45 bg-background-0 p-3 shadow-glow">
       <View className="gap-3">
         <View className="flex-row items-start justify-between">
           <View className="flex-1 flex-row items-start gap-3">
             <ThemedBox
-              className="rounded-lg bg-secondary-300"
+              className="rounded-2xl bg-secondary-300"
               style={{ height: 60, width: 60 }}
             />
             <View className="flex-1 gap-2">

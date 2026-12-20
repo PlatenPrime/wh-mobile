@@ -30,7 +30,7 @@ export function SearchPanel({
     <ThemedInput
       variant="outline"
       size="md"
-      className="rounded-2xl border border-outline-100/80 bg-background-0/85 px-3 shadow-hard-2"
+      className="rounded-2xl border border-info-400/50 bg-background-0/90 px-3 shadow-glow"
     >
       <ThemedInputSlot>
         <ThemedInputIcon

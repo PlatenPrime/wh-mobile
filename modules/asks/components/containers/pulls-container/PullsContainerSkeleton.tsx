@@ -3,7 +3,7 @@ import { View } from "react-native";
 
 function PullsPositionCardSkeleton() {
   return (
-    <View className="gap-2 rounded-lg p-2">
+    <View className="gap-2 rounded-2xl p-2">
       <View className="flex-row items-center justify-between gap-2">
         <ThemedBox
           className="flex-1 rounded bg-secondary-300"
@@ -15,7 +15,7 @@ function PullsPositionCardSkeleton() {
         />
       </View>
       <ThemedBox
-        className="rounded-lg bg-secondary-300"
+        className="rounded-2xl bg-secondary-300"
         style={{ height: 84, width: "100%" }}
       />
       <ThemedBox

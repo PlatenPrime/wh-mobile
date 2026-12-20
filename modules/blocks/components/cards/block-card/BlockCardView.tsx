@@ -1,3 +1,4 @@
+import { MetaRow } from "@/components/shared/meta-row";
 import {
   ThemedBox,
   ThemedCard,
@@ -25,28 +26,13 @@ export function BlockCardView({
       <ThemedPressable onPress={onPress}>
         <ThemedBox className="gap-2">
           <ThemedHStack className="items-center justify-between">
-            <ThemedText type="title" className="flex-1 text-lg">
+            <ThemedText type="cardTitle" className="flex-1">
               {title}
             </ThemedText>
           </ThemedHStack>
           <ThemedBox className="gap-1">
-            <ThemedHStack className="items-center justify-start gap-2">
-              <ThemedText type="default" className="text-sm">
-                Порядок:
-              </ThemedText>
-              <ThemedText type="default" className="text-sm">
-                {order}
-              </ThemedText>
-            </ThemedHStack>
-
-            <ThemedHStack className="items-center justify-start gap-2">
-              <ThemedText type="default" className="text-sm">
-                Сегментів:
-              </ThemedText>
-              <ThemedText type="default" className="text-sm">
-                {segmentsCount}
-              </ThemedText>
-            </ThemedHStack>
+            <MetaRow label="Порядок" value={order} />
+            <MetaRow label="Сегментів" value={segmentsCount} />
           </ThemedBox>
         </ThemedBox>
       </ThemedPressable>

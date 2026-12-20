@@ -6,6 +6,7 @@ import { useIconColor } from "@/hooks/use-icon-color";
 import type { ZoneDto } from "@/modules/zones/api/types/dto";
 import { DeleteZoneDialog } from "@/modules/zones/components/dialogs/delete-zone-dialog/DeleteZoneDialog";
 import { UpdateZoneDialog } from "@/modules/zones/components/dialogs/update-zone-dialog/UpdateZoneDialog";
+import { ThemeVars } from "@/components/theme-vars/ThemeVars";
 import { useState } from "react";
 import { Modal, TouchableWithoutFeedback } from "react-native";
 
@@ -60,45 +61,45 @@ export function ZoneCardMenu({ zone, onSuccess }: ZoneCardMenuProps) {
         animationType="fade"
         onRequestClose={() => setModalVisible(false)}
       >
-        <TouchableWithoutFeedback onPress={() => setModalVisible(false)}>
-          <ThemedBox className="flex-1 items-center justify-center bg-black/50">
-            <TouchableWithoutFeedback>
-              <ThemedBox className="min-w-[200px] rounded-xl border border-outline-50 bg-background-0 p-2 shadow-lg">
-                <ThemedPressable
-                  onPress={handleEdit}
-                  className="flex-row items-center p-3"
-                >
-                  <ThemedIcon
-                    family="MaterialIcons"
-                    name="edit"
-                    size="md"
-                    color={SemanticColors.iconColors.sky}
-                  />
-                  <ThemedText type="default" className="text-sm">
-                    Редагувати
-                  </ThemedText>
-                </ThemedPressable>
+        <ThemeVars className="flex-1">
+          <TouchableWithoutFeedback onPress={() => setModalVisible(false)}>
+            <ThemedBox className="flex-1 items-center justify-center bg-black/50">
+              <TouchableWithoutFeedback>
+                <ThemedBox className="min-w-[200px] rounded-xl border border-outline-50 bg-background-0 p-2 shadow-lg">
+                  <ThemedPressable
+                    onPress={handleEdit}
+                    className="flex-row items-center p-3"
+                  >
+                    <ThemedIcon
+                      family="MaterialIcons"
+                      name="edit"
+                      size="md"
+                      color={SemanticColors.iconColors.sky}
+                    />
+                    <ThemedText type="body">Редагувати</ThemedText>
+                  </ThemedPressable>
 
-                <ThemedBox className="my-1 h-px bg-outline-200" />
+                  <ThemedBox className="my-1 h-px bg-outline-200" />
 
-                <ThemedPressable
-                  onPress={handleDelete}
-                  className="flex-row items-center p-3"
-                >
-                  <ThemedIcon
-                    family="MaterialIcons"
-                    name="delete"
-                    size="md"
-                    color={SemanticColors.iconColors.red}
-                  />
-                  <ThemedText type="default" className="text-sm text-error-600">
-                    Видалити
-                  </ThemedText>
-                </ThemedPressable>
-              </ThemedBox>
-            </TouchableWithoutFeedback>
-          </ThemedBox>
-        </TouchableWithoutFeedback>
+                  <ThemedPressable
+                    onPress={handleDelete}
+                    className="flex-row items-center p-3"
+                  >
+                    <ThemedIcon
+                      family="MaterialIcons"
+                      name="delete"
+                      size="md"
+                      color={SemanticColors.iconColors.red}
+                    />
+                    <ThemedText type="body" className="text-error-600">
+                      Видалити
+                    </ThemedText>
+                  </ThemedPressable>
+                </ThemedBox>
+              </TouchableWithoutFeedback>
+            </ThemedBox>
+          </TouchableWithoutFeedback>
+        </ThemeVars>
       </Modal>
 
       <UpdateZoneDialog

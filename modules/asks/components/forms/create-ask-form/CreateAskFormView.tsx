@@ -65,7 +65,7 @@ export function CreateAskFormView({
     if (!artData) return null;
 
     return (
-      <ThemedBox className="rounded-lg border border-outline-50 bg-background-50 p-3">
+      <ThemedBox className="rounded-2xl border border-outline-50 bg-background-50 p-3">
         <ThemedHStack className="items-center gap-3">
           <SharikImage
             artikul={artikul}
@@ -73,12 +73,8 @@ export function CreateAskFormView({
             style={{ width: 60, height: 60, borderRadius: 8 }}
           />
           <ThemedBox className="flex-1">
-            <ThemedText type="defaultSemiBold" className="text-sm">
-              {artData.nameukr}
-            </ThemedText>
-            <ThemedText type="default" className="text-xs opacity-70">
-              {artikul}
-            </ThemedText>
+            <ThemedText type="bodyStrong">{artData.nameukr}</ThemedText>
+            <ThemedText type="bodyStrong">{artikul}</ThemedText>
           </ThemedBox>
         </ThemedHStack>
       </ThemedBox>
@@ -90,15 +86,13 @@ export function CreateAskFormView({
       {renderArtInfo()}
 
       <ThemedBox className="gap-2">
-        <ThemedText type="defaultSemiBold" className="text-sm">
-          Артикул / штрихкод *
-        </ThemedText>
+        <ThemedText type="label">Артикул / штрихкод *</ThemedText>
         <Controller
           control={control}
           name="artikul"
           render={({ field: { onChange, onBlur, value } }) => (
             <ThemedInput
-              className={`rounded-lg border bg-background-0 ${
+              className={`rounded-2xl border bg-background-0 ${
                 errors.artikul ? "border-error-500" : "border-outline-50"
               }`}
             >
@@ -128,25 +122,23 @@ export function CreateAskFormView({
           )}
         />
         {errors.artikul && (
-          <ThemedText type="default" className="text-xs text-error-600">
+          <ThemedText type="caption" className="text-error-600">
             {errors.artikul.message}
           </ThemedText>
         )}
         {isArtLoading && (
-          <ThemedText type="default" className="text-xs opacity-70">
-            Пошук артикула...
-          </ThemedText>
+          <ThemedText type="caption">Пошук артикула...</ThemedText>
         )}
         {isSearchEmpty && (
-          <ThemedText type="default" className="text-xs text-error-600">
+          <ThemedText type="caption" className="text-error-600">
             Нічого не знайдено за цим кодом
           </ThemedText>
         )}
         {searchCandidates &&
         searchCandidates.length > 0 &&
         onSelectCandidate ? (
-          <ThemedVStack className="gap-1 rounded-lg border border-outline-50 p-2">
-            <ThemedText type="default" className="mb-1 text-xs opacity-70">
+          <ThemedVStack className="gap-1 rounded-2xl border border-outline-50 p-2">
+            <ThemedText type="caption" className="mb-1">
               Оберіть артикул
             </ThemedText>
             {searchCandidates.map((art) => (
@@ -155,14 +147,8 @@ export function CreateAskFormView({
                 onPress={() => onSelectCandidate(art)}
                 className="rounded-md bg-background-50 px-3 py-2"
               >
-                <ThemedText type="defaultSemiBold" className="text-sm">
-                  {art.artikul}
-                </ThemedText>
-                <ThemedText
-                  type="default"
-                  className="text-xs opacity-70"
-                  numberOfLines={1}
-                >
+                <ThemedText type="bodyStrong">{art.artikul}</ThemedText>
+                <ThemedText type="body" numberOfLines={1}>
                   {art.nameukr ?? art.bar ?? ""}
                 </ThemedText>
               </ThemedPressable>
@@ -172,9 +158,7 @@ export function CreateAskFormView({
       </ThemedBox>
 
       <ThemedBox className="gap-2">
-        <ThemedText type="defaultSemiBold" className="text-sm">
-          Кількість
-        </ThemedText>
+        <ThemedText type="label">Кількість</ThemedText>
         <Controller
           control={control}
           name="quant"
@@ -194,22 +178,20 @@ export function CreateAskFormView({
           )}
         />
         {errors.quant && (
-          <ThemedText type="default" className="text-xs text-error-600">
+          <ThemedText type="caption" className="text-error-600">
             {errors.quant.message}
           </ThemedText>
         )}
       </ThemedBox>
 
       <ThemedBox className="gap-2">
-        <ThemedText type="defaultSemiBold" className="text-sm">
-          Коментар
-        </ThemedText>
+        <ThemedText type="label">Коментар</ThemedText>
         <Controller
           control={control}
           name="com"
           render={({ field: { onChange, onBlur, value } }) => (
             <ThemedInput
-              className={`rounded-lg border ${
+              className={`rounded-2xl border ${
                 errors.com ? "border-error-500" : "border-outline-50"
               }`}
             >
@@ -229,16 +211,14 @@ export function CreateAskFormView({
           )}
         />
         {errors.com && (
-          <ThemedText type="default" className="text-xs text-error-600">
+          <ThemedText type="caption" className="text-error-600">
             {errors.com.message}
           </ThemedText>
         )}
       </ThemedBox>
 
       <ThemedBox className="gap-2">
-        <ThemedText type="defaultSemiBold" className="text-sm">
-          Склад
-        </ThemedText>
+        <ThemedText type="label">Склад</ThemedText>
         <Controller
           control={control}
           name="sklad"
@@ -252,7 +232,7 @@ export function CreateAskFormView({
                     onPress={() =>
                       !isSubmitting && onChange(key as "pogrebi" | "merezhi")
                     }
-                    className={`flex-row items-center justify-between rounded-lg border p-3 ${
+                    className={`flex-row items-center justify-between rounded-2xl border p-3 ${
                       isSelected
                         ? "border-info-500 bg-info-50"
                         : "border-outline-50 bg-background-0"
@@ -261,7 +241,7 @@ export function CreateAskFormView({
                     style={{ opacity: isSubmitting ? 0.5 : 1 }}
                   >
                     <ThemedText
-                      type="default"
+                      type="body"
                       className={
                         isSelected ? "text-info-700" : "text-typography-900"
                       }
@@ -276,7 +256,9 @@ export function CreateAskFormView({
                           : "radio-button-unchecked"
                       }
                       size={20}
-                      color={isSelected ? SemanticColors.info : iconColor}
+                      color={
+                        isSelected ? SemanticColors.info[theme] : iconColor
+                      }
                     />
                   </ThemedPressable>
                 );
@@ -285,15 +267,15 @@ export function CreateAskFormView({
           )}
         />
         {errors.sklad && (
-          <ThemedText type="default" className="text-xs text-error-600">
+          <ThemedText type="caption" className="text-error-600">
             {errors.sklad.message}
           </ThemedText>
         )}
       </ThemedBox>
 
       {errors.root && (
-        <ThemedView className="rounded-lg border border-error-500 bg-error-50 p-3">
-          <ThemedText type="default" className="text-xs text-error-700">
+        <ThemedView className="rounded-2xl border border-error-500 bg-error-50 p-3">
+          <ThemedText type="caption" className="text-error-700">
             {errors.root.message}
           </ThemedText>
         </ThemedView>
@@ -307,7 +289,7 @@ export function CreateAskFormView({
             variant="outline"
             className="flex-1"
           >
-            <ThemedText className="font-semibold">Скасувати</ThemedText>
+            <ThemedText type="button">Скасувати</ThemedText>
           </ThemedButton>
         )}
         <ThemedButton
@@ -319,7 +301,7 @@ export function CreateAskFormView({
           {isSubmitting ? (
             <ActivityIndicator color={SemanticColors.white} />
           ) : (
-            <ThemedText className="font-semibold text-white">
+            <ThemedText type="button" lightColor={SemanticColors.white}>
               Створити
             </ThemedText>
           )}

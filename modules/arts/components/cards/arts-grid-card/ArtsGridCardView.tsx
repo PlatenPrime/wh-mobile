@@ -47,14 +47,10 @@ export const ArtsGridCardView = memo(function ArtsGridCardView({
           className="ml-3 flex-1"
         >
           <View>
-            <ThemedText type="defaultSemiBold" className="mb-1 text-base">
+            <ThemedText type="cardTitle" className="mb-1">
               {artikul}
             </ThemedText>
-            <ThemedText
-              type="default"
-              className="mb-1 text-sm text-typography-700"
-              numberOfLines={2}
-            >
+            <ThemedText type="body" className="mb-1" numberOfLines={2}>
               {nameukr}
             </ThemedText>
             <ArtBar bar={bar} />

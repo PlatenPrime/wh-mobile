@@ -1,3 +1,4 @@
+import { AuthAtmosphere } from "@/components/shared/auth-atmosphere";
 import { GlassCard } from "@/components/shared/glass-card";
 import {
   ThemedBox,
@@ -45,109 +46,112 @@ export function LoginFormView({
   const iconColor = useIconColor();
 
   return (
-    <ThemedScrollView
-      contentContainerClassName="flex-1 justify-center items-center p-6"
-      keyboardShouldPersistTaps="handled"
-    >
-      <GlassCard className="w-full max-w-sm gap-4 p-6">
-        <ThemedText className="text-center text-2xl font-semibold text-typography-900">
-          Авторизація
-        </ThemedText>
-
-        {errors.root && (
-          <ThemedBox className="rounded-lg border border-error-300 bg-error-100 p-3">
-            <ThemedText className="text-sm text-error-700">
-              {errors.root.message}
-            </ThemedText>
-          </ThemedBox>
-        )}
-
-        {error && (
-          <ThemedBox className="rounded-lg border border-error-300 bg-error-100 p-3">
-            <ThemedText className="text-sm text-error-700">{error}</ThemedText>
-          </ThemedBox>
-        )}
-
-        <ThemedBox className="gap-2">
-          <ThemedText className="text-lg font-semibold text-typography-700">
-            Логін
+    <AuthAtmosphere>
+      <ThemedScrollView
+        contentContainerClassName="flex-1 justify-center items-center p-6"
+        keyboardShouldPersistTaps="handled"
+      >
+        <GlassCard className="w-full max-w-sm gap-4 p-6">
+          <ThemedText type="caption" className="text-center text-info-500">
+            BTrade Warehouse App
           </ThemedText>
-          <Controller
-            control={control}
-            name="username"
-            render={({ field: { onChange, onBlur, value } }) => (
-              <ThemedInput className="rounded-lg border border-outline-50 bg-background-50">
-                <ThemedInputField
-                  placeholder="Введіть логін"
-                  placeholderTextColor={placeholder}
-                  autoComplete="username"
-                  autoCapitalize="none"
-                  value={value}
-                  onChangeText={onChange}
-                  onBlur={onBlur}
-                  editable={!isLoading}
-                />
-              </ThemedInput>
-            )}
-          />
-          {errors.username && (
-            <ThemedText className="text-sm text-error-600">
-              {errors.username.message}
-            </ThemedText>
+          <ThemedText type="display" className="text-center">
+            Авторизація
+          </ThemedText>
+
+          {errors.root && (
+            <ThemedBox className="rounded-2xl border border-error-300 bg-background-error p-3">
+              <ThemedText type="body" className="text-error-700">
+                {errors.root.message}
+              </ThemedText>
+            </ThemedBox>
           )}
-        </ThemedBox>
 
-        <ThemedBox className="gap-2">
-          <ThemedText className="text-lg font-semibold text-typography-700">
-            Пароль
-          </ThemedText>
-          <Controller
-            control={control}
-            name="password"
-            render={({ field: { onChange, onBlur, value } }) => (
-              <ThemedInput className="rounded-lg border border-outline-50 bg-background-50">
-                <ThemedInputField
-                  placeholder="Введіть пароль"
-                  placeholderTextColor={placeholder}
-                  autoComplete="current-password"
-                  secureTextEntry={!showPassword}
-                  value={value}
-                  onChangeText={onChange}
-                  onBlur={onBlur}
-                  editable={!isLoading}
-                />
-                <ThemedInputSlot onPress={onTogglePassword}>
-                  <ThemedInputIcon
-                    family="FontAwesome5"
-                    name={showPassword ? "eye" : "eye-slash"}
-                    size={22}
-                    color={iconColor}
+          {error && (
+            <ThemedBox className="rounded-2xl border border-error-300 bg-background-error p-3">
+              <ThemedText type="body" className="text-error-700">
+                {error}
+              </ThemedText>
+            </ThemedBox>
+          )}
+
+          <ThemedBox className="gap-2">
+            <ThemedText type="label">Логін</ThemedText>
+            <Controller
+              control={control}
+              name="username"
+              render={({ field: { onChange, onBlur, value } }) => (
+                <ThemedInput>
+                  <ThemedInputField
+                    placeholder="Введіть логін"
+                    placeholderTextColor={placeholder}
+                    autoComplete="username"
+                    autoCapitalize="none"
+                    value={value}
+                    onChangeText={onChange}
+                    onBlur={onBlur}
+                    editable={!isLoading}
                   />
-                </ThemedInputSlot>
-              </ThemedInput>
+                </ThemedInput>
+              )}
+            />
+            {errors.username && (
+              <ThemedText type="caption" className="text-error-600">
+                {errors.username.message}
+              </ThemedText>
             )}
-          />
-          {errors.password && (
-            <ThemedText className="text-sm text-error-600">
-              {errors.password.message}
-            </ThemedText>
-          )}
-        </ThemedBox>
+          </ThemedBox>
 
-        <ThemedButton
-          className="w-full"
-          onPress={handleSubmit(onSubmit)}
-          disabled={isLoading}
-        >
-          {isLoading ? (
-            <ActivityIndicator color={SemanticColors.white} />
-          ) : (
-            <ThemedText className="text-base font-semibold text-white">
-              Вхід
-            </ThemedText>
-          )}
-        </ThemedButton>
-      </GlassCard>
-    </ThemedScrollView>
+          <ThemedBox className="gap-2">
+            <ThemedText type="label">Пароль</ThemedText>
+            <Controller
+              control={control}
+              name="password"
+              render={({ field: { onChange, onBlur, value } }) => (
+                <ThemedInput>
+                  <ThemedInputField
+                    placeholder="Введіть пароль"
+                    placeholderTextColor={placeholder}
+                    autoComplete="current-password"
+                    secureTextEntry={!showPassword}
+                    value={value}
+                    onChangeText={onChange}
+                    onBlur={onBlur}
+                    editable={!isLoading}
+                  />
+                  <ThemedInputSlot onPress={onTogglePassword}>
+                    <ThemedInputIcon
+                      family="FontAwesome5"
+                      name={showPassword ? "eye" : "eye-slash"}
+                      size={22}
+                      color={iconColor}
+                    />
+                  </ThemedInputSlot>
+                </ThemedInput>
+              )}
+            />
+            {errors.password && (
+              <ThemedText type="caption" className="text-error-600">
+                {errors.password.message}
+              </ThemedText>
+            )}
+          </ThemedBox>
+
+          <ThemedButton
+            className="w-full"
+            onPress={handleSubmit(onSubmit)}
+            disabled={isLoading}
+          >
+            {isLoading ? (
+              <ActivityIndicator color={SemanticColors.white} />
+            ) : (
+              <ThemedText type="button" lightColor={SemanticColors.white}>
+                Вхід
+              </ThemedText>
+            )}
+          </ThemedButton>
+        </GlassCard>
+      </ThemedScrollView>
+    </AuthAtmosphere>
   );
 }

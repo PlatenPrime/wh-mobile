@@ -3,7 +3,7 @@ import { ThemedView } from "@/components/themed/themed-view";
 
 export function AskEventsSkeleton() {
   return (
-    <ThemedView className="rounded-2xl border border-outline-100 bg-background-0 p-3 shadow-hard-2">
+    <ThemedView className="rounded-2xl border border-info-400/45 bg-background-0 p-3 shadow-glow">
       <ThemedVStack className="gap-3">
         <ThemedBox
           className="rounded bg-secondary-300"

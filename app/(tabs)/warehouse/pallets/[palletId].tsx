@@ -4,6 +4,7 @@ import { View } from "react-native";
 import { ThemedText } from "@/components/themed/themed-text";
 import { usePalletByIdQuery } from "@/modules/pallets/api/hooks/queries/usePalletByIdQuery";
 import { PalletContainer } from "@/modules/pallets/components/containers/pallet-container";
+import { PosesByPalletContainerSkeleton } from "@/modules/poses/components/containers/poses-by-pallet-container/PosesByPalletContainerSkeleton";
 
 export default function PalletDetailScreen() {
   const params = useLocalSearchParams<{ palletId: string }>();
@@ -17,7 +18,7 @@ export default function PalletDetailScreen() {
     return (
       <PageLayout title="Паллета не знайдено">
         <View className="flex-1 items-center justify-center">
-          <ThemedText type="default">ID палети не знайдено</ThemedText>
+          <ThemedText type="body">ID палети не знайдено</ThemedText>
         </View>
       </PageLayout>
     );
@@ -25,10 +26,8 @@ export default function PalletDetailScreen() {
 
   if (isLoading) {
     return (
-      <PageLayout title="Завантаження...">
-        <View className="flex-1 items-center justify-center">
-          <ThemedText type="default">Завантаження...</ThemedText>
-        </View>
+      <PageLayout title="Палета">
+        <PosesByPalletContainerSkeleton />
       </PageLayout>
     );
   }
@@ -37,7 +36,7 @@ export default function PalletDetailScreen() {
     return (
       <PageLayout title="Паллета не знайдено">
         <View className="flex-1 items-center justify-center">
-          <ThemedText type="default">Паллета не знайдено</ThemedText>
+          <ThemedText type="body">Паллета не знайдено</ThemedText>
         </View>
       </PageLayout>
     );

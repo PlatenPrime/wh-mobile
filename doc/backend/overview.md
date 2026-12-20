@@ -17,7 +17,7 @@ https://btw-wh-s.up.railway.app/api/
 - Журнал сбоев: `logApiError` (`lib/api/api-error-journal.ts`) пишет только method / path / status / message — без `Authorization` и без тела login.
 - Классификация для UI: `classifyApiError` (`lib/api/classify-api-error.ts`) → `forbidden` / `not_found` / `network` / `server` / `timeout` / `unauthorized` / `unknown`.
 - Сетевые сбои `fetch` нормализуются в `ApiError` со `status: 0`.
-- Auth: по умолчанию Bearer из SecureStore если токен есть; `auth: "none"` для login/register; `auth: { token }` для `getMe` / `updateUser`.
+- Auth: по умолчанию Bearer из auth storage если токен есть; `auth: "none"` для login/register; `auth: { token }` для `getMe` / `updateUser`.
 - Опциональный `AbortSignal`; клиентский таймаут по умолчанию 15s (`DEFAULT_API_TIMEOUT_MS` в `http-client`); override через `timeoutMs` (`defs/latest` — 60s).
 - Envelope unwrap: helpers в `lib/api` (`unwrapData`, `unwrapEntity`, `unwrapPaginated`, `unwrapSuccessData`, `unwrapEntityOrData`); сервисы нормализуют тело и возвращают доменные типы. `apiRequest` остаётся transport-only.
 
@@ -26,7 +26,7 @@ https://btw-wh-s.up.railway.app/api/
 ### Получение токена
 
 1. `POST auth/login` или `POST auth/register` → `{ user, token }`.
-2. `AuthProvider` кладёт в SecureStore:
+2. `AuthProvider` кладёт в auth storage (`SecureStore` на native, `localStorage` на web):
    - `auth_token`
    - `auth_user`
 3. На старте: если JWT expired → clear + logout.
@@ -39,11 +39,11 @@ https://btw-wh-s.up.railway.app/api/
 Authorization: Bearer <token>
 ```
 
-| Сервисы               | Поведение                                                           |
-| --------------------- | ------------------------------------------------------------------- |
-| `login`, `register`   | без Bearer                                                          |
-| `getMe`, `updateUser` | token **обязателен** (передаётся аргументом)                        |
-| Остальные             | token из SecureStore; header добавляется **только если** token есть |
+| Сервисы               | Поведение                                                            |
+| --------------------- | -------------------------------------------------------------------- |
+| `login`, `register`   | без Bearer                                                           |
+| `getMe`, `updateUser` | token **обязателен** (передаётся аргументом)                         |
+| Остальные             | token из auth storage; header добавляется **только если** token есть |
 
 HTTP 401 на аутентифицированных запросах: `setUnauthorizedHandler` в `http-client` → `AuthProvider.logout()` + clear React Query. Истёкший JWT также чистится при старте / `fetchCurrentUser`.
 

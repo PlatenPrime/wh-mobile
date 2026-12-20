@@ -1,3 +1,4 @@
+import { SemanticColors } from "@/constants/theme";
 import { useTheme } from "@/providers/theme-provider";
 import { cn } from "@/lib/utils";
 import { BlurView } from "expo-blur";
@@ -5,9 +6,9 @@ import type { EntryOrExitLayoutType } from "react-native-reanimated";
 import Animated from "react-native-reanimated";
 import { Platform, View, type ViewProps, type ViewStyle } from "react-native";
 
-const DEFAULT_INTENSITY = 50;
+const DEFAULT_INTENSITY = 42;
 /** Matches Tailwind `rounded-2xl` — BlurView needs explicit radius for clipping. */
-const CARD_BORDER_RADIUS = 16;
+const CARD_BORDER_RADIUS = 20;
 
 export interface GlassCardViewProps extends ViewProps {
   className?: string;
@@ -16,7 +17,15 @@ export interface GlassCardViewProps extends ViewProps {
 }
 
 const baseCardClassName =
-  "overflow-hidden rounded-2xl border border-outline-100/80 shadow-hard-2";
+  "overflow-hidden rounded-[20px] border border-info-400/70 shadow-glow";
+
+const glowStyle: ViewStyle = {
+  shadowColor: SemanticColors.glow.shadow,
+  shadowOffset: { width: 0, height: 0 },
+  shadowOpacity: 0.45,
+  shadowRadius: 12,
+  elevation: 8,
+};
 
 function GlassCardInner({
   children,
@@ -33,13 +42,11 @@ function GlassCardInner({
     overflow: "hidden",
     borderRadius: CARD_BORDER_RADIUS,
     backgroundColor: isDark
-      ? "rgba(18, 18, 18, 0.55)"
-      : "rgba(255, 255, 255, 0.55)",
+      ? "rgba(12, 23, 40, 0.72)"
+      : "rgba(247, 250, 254, 0.78)",
+    ...glowStyle,
   };
 
-  // Padding/gap from callers (p-4, p-5, …) on inner View —
-  // NativeWind padding on BlurView is ignored on native.
-  // Root a11y / testID stay on the outer shell via ...rest.
   const content = (
     <View className={cn("w-full", className)} style={style}>
       {children}
@@ -52,8 +59,9 @@ function GlassCardInner({
         className={baseCardClassName}
         style={{
           backgroundColor: isDark
-            ? "rgba(18, 18, 18, 0.85)"
-            : "rgba(255, 255, 255, 0.85)",
+            ? "rgba(12, 23, 40, 0.88)"
+            : "rgba(247, 250, 254, 0.9)",
+          ...glowStyle,
         }}
         {...rest}
       >

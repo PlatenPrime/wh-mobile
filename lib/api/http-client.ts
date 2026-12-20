@@ -62,7 +62,7 @@ export interface ApiRequestOptions {
   timeoutMs?: number;
   /**
    * Auth strategy:
-   * - `optional` (default) — Bearer from SecureStore if present
+   * - `optional` (default) — Bearer from auth storage if present
    * - `none` — no Authorization header
    * - `{ token }` — use the given token
    */

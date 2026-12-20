@@ -48,12 +48,7 @@ export const PullsPositionCardView = memo(function PullsPositionCardView({
     <>
       <ThemedCard variant="outlined" className={LIST_CARD_PADDING_CLASS}>
         <ThemedVStack className="gap-2">
-          <ThemedText
-            type="defaultSemiBold"
-            className="text-lg"
-            numberOfLines={1}
-            ellipsizeMode="tail"
-          >
+          <ThemedText type="cardTitle" numberOfLines={1} ellipsizeMode="tail">
             {position.palletTitle}
           </ThemedText>
 
@@ -72,7 +67,7 @@ export const PullsPositionCardView = memo(function PullsPositionCardView({
                 size={16}
                 color={SemanticColors.iconColors.blue}
               />
-              <ThemedText type="default" className="text-sm">
+              <ThemedText type="bodyStrong">
                 {formatDisplayNumber(position.quant)}
               </ThemedText>
             </ThemedHStack>
@@ -85,7 +80,7 @@ export const PullsPositionCardView = memo(function PullsPositionCardView({
                   size={16}
                   color={SemanticColors.iconColors.green}
                 />
-                <ThemedText type="default" className="text-sm">
+                <ThemedText type="bodyStrong">
                   {formatDisplayNumber(position.plannedQuant)}
                 </ThemedText>
               </ThemedHStack>
@@ -99,7 +94,7 @@ export const PullsPositionCardView = memo(function PullsPositionCardView({
                   size={14}
                   color={SemanticColors.iconColors.amber}
                 />
-                <ThemedText type="default" className="text-sm">
+                <ThemedText type="bodyStrong">
                   {formatDisplayNumber(position.askRemainingQuantity)}
                 </ThemedText>
               </ThemedHStack>
@@ -113,7 +108,7 @@ export const PullsPositionCardView = memo(function PullsPositionCardView({
               size="sm"
               className="flex-1 border border-success-500/50 bg-success-500/20"
             >
-              <ThemedTextButton className="text-sm font-semibold text-success-700 dark:text-success-300">
+              <ThemedTextButton type="button" className="text-success-700">
                 Виконати
               </ThemedTextButton>
             </ThemedButton>
@@ -123,7 +118,7 @@ export const PullsPositionCardView = memo(function PullsPositionCardView({
               size="sm"
               className="flex-1 border border-info-500/50 bg-info-500/20"
             >
-              <ThemedTextButton className="text-sm font-semibold text-info-700 dark:text-info-300">
+              <ThemedTextButton type="button" className="text-info-700">
                 Зняти
               </ThemedTextButton>
             </ThemedButton>

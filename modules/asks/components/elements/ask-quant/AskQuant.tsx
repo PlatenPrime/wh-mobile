@@ -21,7 +21,7 @@ export function AskQuant({ quant }: AskQuantProps) {
         size={16}
         color={iconColor}
       />
-      <ThemedText className="text-sm">{formatDisplayNumber(quant)}</ThemedText>
+      <ThemedText type="bodyStrong">{formatDisplayNumber(quant)}</ThemedText>
     </ThemedHStack>
   );
 }

@@ -7,6 +7,7 @@ import { useAuth } from "@/modules/auth/api/hooks/useAuth";
 import type { RowDto } from "@/modules/rows/api/types/dto";
 import { DeleteRowDialog } from "@/modules/rows/components/dialogs/delete-row-dialog/DeleteRowDialog";
 import { UpdateRowDialog } from "@/modules/rows/components/dialogs/update-row-dialog/UpdateRowDialog";
+import { ThemeVars } from "@/components/theme-vars/ThemeVars";
 import { useState } from "react";
 import { Modal, TouchableWithoutFeedback } from "react-native";
 
@@ -63,52 +64,49 @@ export function RowCardMenu({ row, onSuccess }: RowCardMenuProps) {
         animationType="fade"
         onRequestClose={() => setModalVisible(false)}
       >
-        <TouchableWithoutFeedback onPress={() => setModalVisible(false)}>
-          <ThemedBox className="flex-1 items-center justify-center bg-black/50">
-            <TouchableWithoutFeedback>
-              <ThemedBox className="min-w-[200px] rounded-xl border border-outline-50 bg-background-0 p-2 shadow-lg">
-                <ThemedPressable
-                  onPress={handleEdit}
-                  className="flex-row items-center p-3"
-                >
-                  <ThemedIcon
-                    family="MaterialIcons"
-                    name="edit"
-                    size="md"
-                    color={SemanticColors.iconColors.sky}
-                  />
-                  <ThemedText type="default" className="text-sm">
-                    Редагувати
-                  </ThemedText>
-                </ThemedPressable>
+        <ThemeVars className="flex-1">
+          <TouchableWithoutFeedback onPress={() => setModalVisible(false)}>
+            <ThemedBox className="flex-1 items-center justify-center bg-black/50">
+              <TouchableWithoutFeedback>
+                <ThemedBox className="min-w-[200px] rounded-xl border border-outline-50 bg-background-0 p-2 shadow-lg">
+                  <ThemedPressable
+                    onPress={handleEdit}
+                    className="flex-row items-center p-3"
+                  >
+                    <ThemedIcon
+                      family="MaterialIcons"
+                      name="edit"
+                      size="md"
+                      color={SemanticColors.iconColors.sky}
+                    />
+                    <ThemedText type="body">Редагувати</ThemedText>
+                  </ThemedPressable>
 
-                {canDeleteRow ? (
-                  <>
-                    <ThemedBox className="my-1 h-px bg-outline-200" />
+                  {canDeleteRow ? (
+                    <>
+                      <ThemedBox className="my-1 h-px bg-outline-200" />
 
-                    <ThemedPressable
-                      onPress={handleDelete}
-                      className="flex-row items-center p-3"
-                    >
-                      <ThemedIcon
-                        family="MaterialIcons"
-                        name="delete"
-                        size="md"
-                        color={SemanticColors.error.text}
-                      />
-                      <ThemedText
-                        type="default"
-                        className="text-sm text-error-600"
+                      <ThemedPressable
+                        onPress={handleDelete}
+                        className="flex-row items-center p-3"
                       >
-                        Видалити
-                      </ThemedText>
-                    </ThemedPressable>
-                  </>
-                ) : null}
-              </ThemedBox>
-            </TouchableWithoutFeedback>
-          </ThemedBox>
-        </TouchableWithoutFeedback>
+                        <ThemedIcon
+                          family="MaterialIcons"
+                          name="delete"
+                          size="md"
+                          color={SemanticColors.error.text}
+                        />
+                        <ThemedText type="body" className="text-error-600">
+                          Видалити
+                        </ThemedText>
+                      </ThemedPressable>
+                    </>
+                  ) : null}
+                </ThemedBox>
+              </TouchableWithoutFeedback>
+            </ThemedBox>
+          </TouchableWithoutFeedback>
+        </ThemeVars>
       </Modal>
 
       <UpdateRowDialog

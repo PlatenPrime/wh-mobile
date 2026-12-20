@@ -9,20 +9,20 @@ import { useColorScheme } from "@/hooks/use-color-scheme";
 // Используйте Tailwind классы напрямую вместо этого хука
 const themeColors = {
   light: {
-    text: "#11181C", // Tailwind: text-typography-900
-    background: "#ffffff", // Tailwind: bg-background-0
-    tint: "#3477eb",
-    icon: "#687076", // Tailwind: text-typography-500
-    tabIconDefault: "#687076", // Tailwind: text-typography-500
-    tabIconSelected: "#3477eb", // Tailwind: text-primary-600
+    text: "#0C1728",
+    background: "#F7FAFE",
+    tint: "#1154D4",
+    icon: "#567096",
+    tabIconDefault: "#567096",
+    tabIconSelected: "#1154D4",
   },
   dark: {
-    text: "#E5E5E5", // Tailwind: text-typography-700
-    background: "#121212", // Tailwind: bg-background-0
-    tint: "#fff",
-    icon: "#A3A3A3", // Tailwind: text-typography-500
-    tabIconDefault: "#A3A3A3", // Tailwind: text-typography-500
-    tabIconSelected: "#fff", // Tailwind: text-primary-500
+    text: "#E8EEF8",
+    background: "#0C1728",
+    tint: "#2F89FE",
+    icon: "#8CAACE",
+    tabIconDefault: "#8CAACE",
+    tabIconSelected: "#2F89FE",
   },
 } as const;
 

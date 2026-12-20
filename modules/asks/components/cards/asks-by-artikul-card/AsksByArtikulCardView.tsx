@@ -28,9 +28,7 @@ export function AsksByArtikulCardView({ ask }: AsksByArtikulCardViewProps) {
       <ThemedPressable onPress={handlePress}>
         <View className="flex-row items-start justify-between gap-2">
           <View className="flex-1 gap-2">
-            <ThemedText className="text-sm opacity-70">
-              {formattedDate}
-            </ThemedText>
+            <ThemedText type="caption">{formattedDate}</ThemedText>
             {ask.askerData && (
               <View className="flex-row items-center gap-2">
                 {ask.askerData.photo ? (
@@ -39,9 +37,7 @@ export function AsksByArtikulCardView({ ask }: AsksByArtikulCardViewProps) {
                     style={{ width: 20, height: 20, borderRadius: 10 }}
                   />
                 ) : null}
-                <ThemedText className="text-sm">
-                  {ask.askerData.fullname}
-                </ThemedText>
+                <ThemedText type="body">{ask.askerData.fullname}</ThemedText>
               </View>
             )}
           </View>

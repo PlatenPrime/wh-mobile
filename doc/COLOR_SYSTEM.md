@@ -14,7 +14,19 @@
 
 ## Архитектура системы
 
-Система цветов основана на едином источнике истины - **Tailwind токенах**, определенных в `constants/color-config.ts`. Все цвета доступны через CSS переменные и автоматически поддерживают темную и светлую темы.
+Система цветов основана на едином источнике истины - **Tailwind токенах**, определенных в `constants/color-config.ts`. Палитра взята из hero-атмосферы BTrade: navy, электрический синий, cyan glow и ice-поверхности. Все цвета доступны через CSS переменные и автоматически поддерживают темную и светлую темы.
+
+### Бренд-роли
+
+- `primary` — электрический синий (`#1154D4` light / `#2F89FE` dark)
+- `info` — cyan glow (`#209CE6` / `#68BDFF`)
+- `background-50` — canvas страницы (`#E8EEF8` / `#001020`)
+- `background-0` — поверхность карточек (`#F7FAFE` / `#0C1728`)
+- `typography-900` — основной текст (`#0C1728` / `#E8EEF8`)
+- `outline-100` / `outline-200` — кромка карточек и glow-границы
+- `tertiary` / `warning` — складской янтарь, только вторичный акцент
+
+`constants/theme.ts` зеркалит эти hex для RN API (Switch, dialog, tab bar).
 
 ### Структура файлов
 
@@ -125,7 +137,7 @@ function MyComponent() {
   const token = useThemeToken("card.bg"); // 'background-0'
 
   // Получить hex цвет
-  const hex = useThemeTokenHex("primary-500"); // '#333333'
+  const hex = useThemeTokenHex("primary-500"); // '#1154D4'
 
   // Получить цвет с opacity
   const color = useThemeTokenWithOpacity("primary-500", 0.15); // 'rgba(51, 51, 51, 0.15)'
@@ -361,7 +373,7 @@ function NewComponent() {
 - [ ] Не смешиваются `className` и `style` для одного свойства
 - [ ] Для opacity используются утилиты `hexToRgba()` или `getTokenColorWithOpacity()`
 - [ ] `iconColors` используются напрямую из `SemanticColors.iconColors`
-- [ ] Нет хардкодных hex цветов (кроме `iconColors`)
+- [ ] Нет хардкодных hex цветов (кроме токенов в `constants/theme.ts` и `constants/color-config.ts`)
 
 ---
 

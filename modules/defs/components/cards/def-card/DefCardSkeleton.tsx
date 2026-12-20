@@ -4,12 +4,12 @@ import { View } from "react-native";
 
 export function DefCardSkeleton() {
   return (
-    <ThemedView className="rounded-2xl border border-outline-100 bg-background-0 p-2 shadow-hard-2">
+    <ThemedView className="rounded-2xl border border-info-400/45 bg-background-0 p-2 shadow-glow">
       <View className="gap-2">
         <View className="flex-row items-start justify-between">
           <View className="flex-1 gap-2">
             <ThemedBox
-              className="rounded-lg bg-secondary-300"
+              className="rounded-2xl bg-secondary-300"
               style={{ width: 64, height: 64 }}
             />
             <ThemedBox

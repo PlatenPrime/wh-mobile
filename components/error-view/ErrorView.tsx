@@ -1,9 +1,6 @@
-import {
-  ThemedButton,
-  ThemedText as ThemedButtonText,
-} from "@/components/themed";
-import { ThemedText } from "@/components/themed/themed-text";
+import { ThemedButton, ThemedText } from "@/components/themed";
 import { ThemedView } from "@/components/themed/themed-view";
+import { SemanticColors } from "@/constants/theme";
 import { ApiError } from "@/lib/api/api-error";
 import {
   classifyApiError,
@@ -12,7 +9,6 @@ import {
 } from "@/lib/api/classify-api-error";
 import { cn } from "@/lib/utils";
 import { useRouter } from "expo-router";
-import { Text } from "react-native";
 
 export interface ErrorViewProps {
   /** Thrown query/mutation error — classified internally. */
@@ -94,29 +90,23 @@ export function ErrorView({
   return (
     <ThemedView
       className={cn(
-        "items-center justify-center",
+        "items-center justify-center bg-transparent",
         compact ? "p-3" : "flex-1 p-4",
         className,
       )}
     >
       <ThemedText
-        type="defaultSemiBold"
-        className={cn("mb-2 text-center", compact && "text-sm")}
+        type={compact ? "bodyStrong" : "sectionTitle"}
+        className="mb-2 text-center"
       >
         {classified.title}
       </ThemedText>
-      <ThemedText
-        type="default"
-        className={cn(
-          "mb-4 text-center opacity-70",
-          compact ? "text-xs" : "text-sm",
-        )}
-      >
+      <ThemedText type="caption" className="mb-4 text-center">
         {classified.message}
       </ThemedText>
       {showRetry ? (
         <ThemedButton onPress={onRetry} variant="outline">
-          <ThemedButtonText>Повторити</ThemedButtonText>
+          <ThemedText type="button">Повторити</ThemedText>
         </ThemedButton>
       ) : null}
       {showHome ? (
@@ -125,13 +115,12 @@ export function ErrorView({
           variant={showRetry ? "ghost" : "default"}
           className={showRetry ? "mt-2" : undefined}
         >
-          {showRetry ? (
-            <ThemedButtonText>На головну</ThemedButtonText>
-          ) : (
-            <Text className="text-base font-semibold text-white">
-              На головну
-            </Text>
-          )}
+          <ThemedText
+            type="button"
+            lightColor={showRetry ? undefined : SemanticColors.white}
+          >
+            На головну
+          </ThemedText>
         </ThemedButton>
       ) : null}
     </ThemedView>

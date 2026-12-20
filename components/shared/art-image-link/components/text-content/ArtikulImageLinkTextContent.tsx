@@ -1,7 +1,6 @@
-import { ThemedHStack, ThemedIcon } from "@/components/themed";
+import { MetaRow } from "@/components/shared/meta-row";
 import { ThemedText } from "@/components/themed/themed-text";
 import { SemanticColors } from "@/constants/theme";
-import React from "react";
 import { View } from "react-native";
 
 interface ArtikulImageLinkTextContentProps {
@@ -17,30 +16,21 @@ export function ArtikulImageLinkTextContent({
 }: ArtikulImageLinkTextContentProps) {
   return (
     <View style={{ flex: 1, minWidth: 0 }}>
-      <ThemedText type="defaultSemiBold" className="mb-1 text-base">
+      <ThemedText type="cardTitle" className="mb-1">
         {artikul}
       </ThemedText>
-      {nameukr && (
-        <ThemedText type="default" className="text-sm text-typography-700">
-          {nameukr.slice(10)}
-        </ThemedText>
-      )}
+      {nameukr && <ThemedText type="body">{nameukr.slice(10)}</ThemedText>}
       {zone ? (
-        <ThemedHStack className="mt-1 items-center gap-1.5">
-          <ThemedIcon
-            family="MaterialIcons"
-            name="place"
-            size={16}
-            color={SemanticColors.iconColors.amber}
-          />
-          <ThemedText
-            type="default"
-            className="flex-1 text-sm"
-            numberOfLines={1}
-          >
-            {zone}
-          </ThemedText>
-        </ThemedHStack>
+        <MetaRow
+          className="mt-1"
+          value={zone}
+          valueClassName="flex-1"
+          icon={{
+            family: "MaterialIcons",
+            name: "place",
+            color: SemanticColors.iconColors.amber,
+          }}
+        />
       ) : null}
     </View>
   );

@@ -1,4 +1,5 @@
 import { ThemedText } from "@/components/themed/themed-text";
+import { SemanticColors } from "@/constants/theme";
 import { useBtradeArtDataQuery } from "@/modules/arts/api/hooks/queries/useBtradeArtDataQuery";
 import type { DeficitStatus } from "@/modules/defs/logic/get-deficit-status";
 import { usePosesByArtikulQuery } from "@/modules/poses/api/hooks/queries/usePosesByArtikulQuery";
@@ -15,8 +16,8 @@ const STATUS_LABEL: Record<DeficitStatus, string> = {
 };
 
 const STATUS_COLOR: Record<DeficitStatus, string> = {
-  critical: "#ef4444",
-  limited: "#eab308",
+  critical: SemanticColors.status.critical,
+  limited: SemanticColors.status.limited,
 };
 
 /**
@@ -60,9 +61,7 @@ export function ArtDeficitStatus({ artikul, limit }: ArtDeficitStatusProps) {
           backgroundColor: STATUS_COLOR[status],
         }}
       />
-      <ThemedText type="default" className="text-sm">
-        {STATUS_LABEL[status]}
-      </ThemedText>
+      <ThemedText type="bodyStrong">{STATUS_LABEL[status]}</ThemedText>
     </View>
   );
 }

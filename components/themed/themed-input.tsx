@@ -1,3 +1,5 @@
+import { FONT_FAMILY, INPUT_FONT_SIZE } from "@/constants/typography";
+import { SemanticColors } from "@/constants/theme";
 import { tva, type VariantProps } from "@/lib/tv";
 import { cn } from "@/lib/utils";
 import { useTheme } from "@/providers/theme-provider";
@@ -26,18 +28,18 @@ const useInputContext = () => useContext(InputContext);
 
 // Размеры для вариантов
 const sizeStyles = {
-  sm: { height: 36, fontSize: 14, paddingHorizontal: 12 },
-  md: { height: 40, fontSize: 16, paddingHorizontal: 12 },
-  lg: { height: 44, fontSize: 16, paddingHorizontal: 14 },
-  xl: { height: 48, fontSize: 18, paddingHorizontal: 16 },
+  sm: { height: 36, fontSize: INPUT_FONT_SIZE.sm, paddingHorizontal: 12 },
+  md: { height: 44, fontSize: INPUT_FONT_SIZE.md, paddingHorizontal: 12 },
+  lg: { height: 48, fontSize: INPUT_FONT_SIZE.lg, paddingHorizontal: 14 },
+  xl: { height: 52, fontSize: INPUT_FONT_SIZE.xl, paddingHorizontal: 16 },
 };
 
 const inputStyle = tva({
-  base: "flex-row items-center bg-background-50 border-outline-200",
+  base: "flex-row items-center bg-background-0/90 border-info-400/40",
   variants: {
     variant: {
       underlined: "border-0 border-b",
-      outline: "border rounded-lg",
+      outline: "border rounded-2xl",
       rounded: "border rounded-full",
     },
   },
@@ -64,7 +66,7 @@ const getVariantStyles = (variant: InputVariant = "outline") => {
     default:
       return {
         borderWidth: 1,
-        borderRadius: 8,
+        borderRadius: 16,
       };
   }
 };
@@ -155,7 +157,10 @@ export const ThemedInputField = React.forwardRef<
   const size = context?.size || "md";
 
   // Определяем цвет текста (соответствует Tailwind классу text-typography-900 для light и text-typography-700 для dark)
-  const defaultTextColor = resolvedTheme === "dark" ? "#E5E5E5" : "#11181C";
+  const defaultTextColor =
+    resolvedTheme === "dark"
+      ? SemanticColors.card.text.dark
+      : SemanticColors.card.text.light;
   let textColor: string = defaultTextColor;
 
   if (lightTextColor || darkTextColor) {
@@ -172,7 +177,8 @@ export const ThemedInputField = React.forwardRef<
 
   // Определяем цвет placeholder - используем стандартный цвет для placeholder
   const finalPlaceholderColor =
-    placeholderTextColor || (resolvedTheme === "dark" ? "#6b7280" : "#9ca3af");
+    placeholderTextColor ||
+    SemanticColors.placeholder[resolvedTheme === "dark" ? "dark" : "light"];
 
   const sizeStyle = sizeStyles[size];
   const variantPadding = {
@@ -185,9 +191,10 @@ export const ThemedInputField = React.forwardRef<
   const finalStyle: any = {
     flex: 1,
     fontSize: sizeStyle.fontSize,
+    fontFamily: FONT_FAMILY.regular,
     paddingVertical: 0,
     paddingHorizontal: variantPadding,
-    color: textColor, // Цвет применяем напрямую
+    color: textColor,
   };
 
   // Если передан внешний style, объединяем его, но color оставляем нашим

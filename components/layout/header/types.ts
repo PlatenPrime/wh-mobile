@@ -4,6 +4,8 @@ import type { Href } from "expo-router";
 export type HeaderActionVariant =
   "default" | "destructive" | "super-destructive";
 
+export type HeaderActionPlacement = "end";
+
 export interface HeaderActionConfirmation {
   title: string;
   message: string;
@@ -62,6 +64,8 @@ export interface HeaderAction {
   iconColor?: HeaderActionIconColor;
   textColor?: HeaderActionTextColor;
   variant?: HeaderActionVariant;
+  /** Pins the action to the bottom of the header menu, after destructive groups. */
+  placement?: HeaderActionPlacement;
   /** Minimum role required to show this action in the header menu. */
   minRole?: RoleType;
   /** When set, the menu shows a shared confirm dialog before calling onClick. */

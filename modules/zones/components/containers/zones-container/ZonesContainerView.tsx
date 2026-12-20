@@ -120,7 +120,7 @@ export function ZonesContainerView({
   if (isLoading) {
     return (
       <ThemedBox className="flex-1 items-center justify-center py-8">
-        <ThemedText type="default" className="text-center">
+        <ThemedText type="body" className="text-center">
           Завантаження...
         </ThemedText>
       </ThemedBox>
@@ -147,19 +147,21 @@ export function ZonesContainerView({
         />
         {scanMessage ? (
           <ThemedBox className="px-2 pb-1">
-            <ThemedText type="default" className="text-error-500">
+            <ThemedText type="body" className="text-error-500">
               {scanMessage}
             </ThemedText>
           </ThemedBox>
         ) : null}
-        <ZonesList
-          zones={zones}
-          refreshing={refreshing}
-          onRefresh={onRefresh}
-        />
+        <ThemedBox className="min-h-0 flex-1">
+          <ZonesList
+            zones={zones}
+            refreshing={refreshing}
+            onRefresh={onRefresh}
+          />
+        </ThemedBox>
 
         {data && data.totalPages > 1 && (
-          <ThemedBox className="border-t border-outline-50 p-4">
+          <ThemedBox className="shrink-0 border-t border-outline-50 p-4">
             <ThemedHStack className="items-center justify-between gap-2">
               <ThemedButton
                 onPress={() => onPageChange?.(data.page - 1)}
@@ -167,9 +169,9 @@ export function ZonesContainerView({
                 variant="outline"
                 className="flex-1"
               >
-                <ThemedText className="font-semibold">Попередня</ThemedText>
+                <ThemedText type="button">Попередня</ThemedText>
               </ThemedButton>
-              <ThemedText type="default" className="text-sm">
+              <ThemedText type="body">
                 Сторінка {data.page} з {data.totalPages}
               </ThemedText>
               <ThemedButton
@@ -178,7 +180,7 @@ export function ZonesContainerView({
                 variant="outline"
                 className="flex-1"
               >
-                <ThemedText className="font-semibold">Наступна</ThemedText>
+                <ThemedText type="button">Наступна</ThemedText>
               </ThemedButton>
             </ThemedHStack>
           </ThemedBox>

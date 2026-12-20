@@ -38,15 +38,13 @@ export function UpdatePalletFormView({
   return (
     <ThemedBox className="gap-4">
       <ThemedBox className="gap-2">
-        <ThemedText type="defaultSemiBold" className="text-sm">
-          Назва палети *
-        </ThemedText>
+        <ThemedText type="label">Назва палети *</ThemedText>
         <Controller
           control={control}
           name="title"
           render={({ field: { onChange, onBlur, value } }) => (
             <ThemedInput
-              className={`rounded-lg border bg-background-0 ${
+              className={`rounded-2xl border bg-background-0 ${
                 errors.title ? "border-error-500" : "border-outline-50"
               }`}
             >
@@ -64,22 +62,20 @@ export function UpdatePalletFormView({
           )}
         />
         {errors.title && (
-          <ThemedText type="default" className="text-xs text-error-600">
+          <ThemedText type="caption" className="text-error-600">
             {errors.title.message}
           </ThemedText>
         )}
       </ThemedBox>
 
       <ThemedBox className="gap-2">
-        <ThemedText type="defaultSemiBold" className="text-sm">
-          Сектор (опціонально)
-        </ThemedText>
+        <ThemedText type="label">Сектор (опціонально)</ThemedText>
         <Controller
           control={control}
           name="sector"
           render={({ field: { onChange, onBlur, value } }) => (
             <ThemedInput
-              className={`rounded-lg border bg-background-0 ${
+              className={`rounded-2xl border bg-background-0 ${
                 errors.sector ? "border-error-500" : "border-outline-50"
               }`}
             >
@@ -96,16 +92,14 @@ export function UpdatePalletFormView({
           )}
         />
         {errors.sector && (
-          <ThemedText type="default" className="text-xs text-error-600">
+          <ThemedText type="caption" className="text-error-600">
             {errors.sector.message}
           </ThemedText>
         )}
       </ThemedBox>
 
       <ThemedBox className="flex-row items-center justify-between">
-        <ThemedText type="defaultSemiBold" className="text-sm">
-          Аналіз
-        </ThemedText>
+        <ThemedText type="label">Аналіз</ThemedText>
         <Controller
           control={control}
           name="isDef"
@@ -120,8 +114,8 @@ export function UpdatePalletFormView({
       </ThemedBox>
 
       {errors.root && (
-        <ThemedView className="rounded-lg border border-error-500 bg-error-50 p-3">
-          <ThemedText type="default" className="text-xs text-error-700">
+        <ThemedView className="rounded-2xl border border-error-500 bg-error-50 p-3">
+          <ThemedText type="caption" className="text-error-700">
             {errors.root.message}
           </ThemedText>
         </ThemedView>

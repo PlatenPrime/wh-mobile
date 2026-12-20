@@ -6,7 +6,7 @@ import {
   ThemedVStack,
 } from "@/components/themed";
 import type { IconFamily } from "@/components/types";
-import { SemanticColors } from "@/constants/theme";
+import { useThemeColors } from "@/hooks/use-theme-colors";
 import Animated, { FadeInLeft } from "react-native-reanimated";
 import type { QuickAccessTrigger } from "./types";
 
@@ -15,6 +15,8 @@ interface QuickAccessPanelViewProps {
 }
 
 export function QuickAccessPanelView({ triggers }: QuickAccessPanelViewProps) {
+  const colors = useThemeColors();
+
   if (triggers.length === 0) {
     return null;
   }
@@ -22,16 +24,11 @@ export function QuickAccessPanelView({ triggers }: QuickAccessPanelViewProps) {
   return (
     <GlassCard className="p-5">
       <ThemedVStack className="gap-4">
-        <ThemedText
-          type="defaultSemiBold"
-          className="text-center text-lg text-typography-900"
-        >
+        <ThemedText type="sectionTitle" className="text-center">
           Панель швидкого доступу
         </ThemedText>
         <ThemedVStack className="gap-3">
           {triggers.map((trigger, index) => {
-            const colorHex = SemanticColors.iconColors[trigger.color];
-
             return (
               <Animated.View
                 key={trigger.id}
@@ -42,7 +39,7 @@ export function QuickAccessPanelView({ triggers }: QuickAccessPanelViewProps) {
               >
                 <ThemedPressable
                   onPress={trigger.onPress}
-                  className="flex-row items-center rounded-xl bg-transparent p-5"
+                  className="flex-row items-center rounded-2xl border border-info-400/50 bg-background-0/40 p-5"
                 >
                   <ThemedIcon
                     family={
@@ -50,12 +47,9 @@ export function QuickAccessPanelView({ triggers }: QuickAccessPanelViewProps) {
                     }
                     name={trigger.icon}
                     size={24}
-                    color={colorHex}
+                    color={colors.primary}
                   />
-                  <ThemedText
-                    type="defaultSemiBold"
-                    className="ml-3 flex-1 text-base"
-                  >
+                  <ThemedText type="cardTitle" className="ml-3 flex-1">
                     {trigger.title}
                   </ThemedText>
                 </ThemedPressable>

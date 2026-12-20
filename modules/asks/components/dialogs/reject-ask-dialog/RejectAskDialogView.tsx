@@ -33,7 +33,7 @@ export function RejectAskDialogView({
         />
       }
     >
-      <ThemedText type="default" className="text-sm opacity-70">
+      <ThemedText type="caption">
         Ви впевнені, що хочете відмовити на запит "{artikul}"? Ця дія змінить
         статус запиту на "відмовлено".
       </ThemedText>

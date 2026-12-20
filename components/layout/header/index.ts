@@ -9,5 +9,6 @@ export type {
   HeaderAction,
   HeaderActionConfirmation,
   HeaderActionVariant,
+  HeaderActionPlacement,
   HeaderActionIconColor,
 } from "./types";

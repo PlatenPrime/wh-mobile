@@ -20,8 +20,8 @@ export function FormDialog({
   const { resolvedTheme } = useTheme();
   const theme = resolvedTheme === "dark" ? "dark" : "light";
   const bgColor = SemanticColors.dialog.bg[theme];
-  const textColor = theme === "dark" ? "#E5E5E5" : "#11181C";
-  const borderColor = SemanticColors.dialog.border[theme];
+  const textColor = SemanticColors.dialog.text[theme];
+  const borderColor = SemanticColors.glow.border;
 
   return (
     <FormDialogView

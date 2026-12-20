@@ -43,7 +43,7 @@ export function FormDialogView({
         style={{ backgroundColor: SemanticColors.shadow.backdrop }}
       />
       <ThemedModalContent
-        className="mx-4 w-full max-w-md gap-4 rounded-lg border p-6"
+        className="mx-4 w-full max-w-md gap-4 rounded-2xl border p-6 shadow-glow"
         style={{
           backgroundColor: bgColor,
           borderColor: borderColor,
@@ -64,10 +64,7 @@ export function FormDialogView({
       >
         <ThemedModalHeader className="shrink-0 flex-col gap-2">
           <View className="relative flex-row items-center justify-between">
-            <ThemedText
-              type="defaultSemiBold"
-              className="flex-1 text-center text-lg"
-            >
+            <ThemedText type="sectionTitle" className="flex-1 text-center">
               {title}
             </ThemedText>
             <TouchableOpacity

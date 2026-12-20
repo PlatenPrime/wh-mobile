@@ -6,6 +6,7 @@ import {
   ThemedText,
   ThemedVStack,
 } from "@/components/themed";
+import { MetaRow } from "@/components/shared/meta-row";
 import { SectorHint } from "@/components/shared/sector-hint/SectorHint";
 import { LIST_CARD_PADDING_CLASS } from "@/constants/list-layout";
 import { useRouter } from "expo-router";
@@ -64,19 +65,12 @@ export function ZoneBySegmentCardView({
         <ThemedPressable onPress={handlePress}>
           <ThemedBox className="gap-2">
             <ThemedHStack className="items-center justify-between">
-              <ThemedText type="title" className="flex-1 text-center text-lg">
+              <ThemedText type="cardTitle" className="flex-1 text-center">
                 Зона {zoneTitle}
               </ThemedText>
             </ThemedHStack>
             <ThemedBox className="gap-1">
-              <ThemedHStack className="items-center justify-start gap-2">
-                <ThemedText type="default" className="text-sm">
-                  Штрихкод зони:
-                </ThemedText>
-                <ThemedText type="default" className="text-sm">
-                  {bar}
-                </ThemedText>
-              </ThemedHStack>
+              <MetaRow label="Штрихкод зони" value={bar} />
               <SectorHint sector={sector} />
             </ThemedBox>
           </ThemedBox>

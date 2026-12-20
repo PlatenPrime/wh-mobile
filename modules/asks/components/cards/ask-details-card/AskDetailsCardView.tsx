@@ -68,13 +68,11 @@ export function AskDetailsCardView({
                   style={{ width: 24, height: 24, borderRadius: 12 }}
                 />
               ) : null}
-              <ThemedText className="text-sm">{askerData.fullname}</ThemedText>
+              <ThemedText type="body">{askerData.fullname}</ThemedText>
             </View>
           )}
 
-          <ThemedText className="text-sm opacity-70">
-            {formattedDate}
-          </ThemedText>
+          <ThemedText type="caption">{formattedDate}</ThemedText>
         </View>
       </View>
     </GlassCard>

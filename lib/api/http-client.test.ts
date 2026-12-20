@@ -1,5 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import { getItem } from "@/modules/auth/utils/storage";
+
 import { ApiError } from "./api-error";
 import { logApiError } from "./api-error-journal";
 import { DEFAULT_API_TIMEOUT_MS, apiRequest } from "./http-client";
@@ -162,5 +164,36 @@ describe("apiRequest error journal", () => {
       message:
         "Немає з'єднання з мережею. Перевірте інтернет і спробуйте ще раз.",
     });
+  });
+});
+
+describe("apiRequest auth header", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.clearAllMocks();
+  });
+
+  it("sends Bearer token from auth storage", async () => {
+    vi.mocked(getItem).mockResolvedValueOnce("session-token");
+    const fetchMock = vi.fn(
+      async () =>
+        new Response(JSON.stringify({ ok: true }), {
+          status: 200,
+          headers: { "Content-Type": "application/json" },
+        }),
+    );
+    vi.stubGlobal("fetch", fetchMock);
+
+    await apiRequest("arts?page=1");
+
+    expect(getItem).toHaveBeenCalledWith("auth_token");
+    expect(fetchMock).toHaveBeenCalledWith(
+      expect.stringContaining("arts?page=1"),
+      expect.objectContaining({
+        headers: expect.objectContaining({
+          Authorization: "Bearer session-token",
+        }),
+      }),
+    );
   });
 });

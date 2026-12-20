@@ -3,6 +3,7 @@ import * as Haptics from "expo-haptics";
 import { useCallback, useRef, useState } from "react";
 import { Modal, Pressable, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { ThemeVars } from "@/components/theme-vars/ThemeVars";
 import { ThemedIcon } from "@/components/themed";
 import { ThemedText } from "@/components/themed/themed-text";
 import { SemanticColors } from "@/constants/theme";
@@ -46,12 +47,14 @@ export function BarcodeScanner({
       statusBarTranslucent
     >
       {visible ? (
-        <ScannerSession
-          onClose={onClose}
-          onScan={onScan}
-          title={title}
-          hint={hint}
-        />
+        <ThemeVars className="flex-1">
+          <ScannerSession
+            onClose={onClose}
+            onScan={onScan}
+            title={title}
+            hint={hint}
+          />
+        </ThemeVars>
       ) : null}
     </Modal>
   );
@@ -94,7 +97,11 @@ function ScannerSession({ onClose, onScan, title, hint }: ScannerSessionProps) {
     <View className="flex-1 bg-black">
       {mountError ? (
         <View className="flex-1 items-center justify-center px-6">
-          <ThemedText className="text-center text-white">
+          <ThemedText
+            type="body"
+            className="text-center"
+            lightColor={SemanticColors.white}
+          >
             {mountError}
           </ThemedText>
         </View>
@@ -131,8 +138,9 @@ function ScannerSession({ onClose, onScan, title, hint }: ScannerSessionProps) {
             />
           </Pressable>
           <ThemedText
-            type="defaultSemiBold"
-            className="flex-1 text-center text-white"
+            type="bodyStrong"
+            className="flex-1 text-center"
+            lightColor={SemanticColors.white}
             numberOfLines={1}
           >
             {title}
@@ -160,8 +168,16 @@ function ScannerSession({ onClose, onScan, title, hint }: ScannerSessionProps) {
           pointerEvents="none"
           className="flex-1 items-center justify-center gap-4"
         >
-          <View className="h-44 w-4/5 rounded-2xl border-2 border-white" />
-          <ThemedText className="px-8 text-center text-sm text-white">
+          <View
+            className="h-44 w-4/5 rounded-2xl border-2"
+            style={{ borderColor: SemanticColors.glow.border }}
+          />
+          <ThemedText
+            type="bodyStrong"
+            className="px-8 text-center"
+            lightColor={SemanticColors.white}
+            darkColor={SemanticColors.white}
+          >
             {hint}
           </ThemedText>
         </View>

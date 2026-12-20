@@ -1,5 +1,4 @@
-import { ThemedText } from "@/components/themed/themed-text";
-import { ThemedIcon } from "@/components/themed";
+import { MetaRow } from "@/components/shared/meta-row";
 import { SemanticColors } from "@/constants/theme";
 import * as Clipboard from "expo-clipboard";
 import * as Haptics from "expo-haptics";
@@ -21,25 +20,20 @@ export function ArtBar({ bar }: ArtBarProps) {
   };
 
   const content = (
-    <>
-      <ThemedIcon
-        family="MaterialIcons"
-        name="qr-code-2"
-        size={16}
-        color={iconColor}
-      />
-      <ThemedText
-        type="default"
-        className={`flex-1 text-sm ${hasBar ? "" : "text-typography-500"}`}
-        numberOfLines={1}
-      >
-        {hasBar ? trimmed : "штрихкод не задано"}
-      </ThemedText>
-    </>
+    <MetaRow
+      label="Штрихкод"
+      value={hasBar ? trimmed : "не задано"}
+      valueClassName={hasBar ? undefined : "text-typography-500"}
+      icon={{
+        family: "MaterialIcons",
+        name: "qr-code-2",
+        color: iconColor,
+      }}
+    />
   );
 
   if (!hasBar) {
-    return <View className="flex-row items-center gap-2">{content}</View>;
+    return <View>{content}</View>;
   }
 
   return (
@@ -49,7 +43,6 @@ export function ArtBar({ bar }: ArtBarProps) {
       accessibilityRole="button"
       accessibilityLabel={`Штрихкод: ${trimmed}`}
       accessibilityHint="Утримуйте, щоб скопіювати штрихкод"
-      className="flex-row items-center gap-2"
     >
       {content}
     </Pressable>

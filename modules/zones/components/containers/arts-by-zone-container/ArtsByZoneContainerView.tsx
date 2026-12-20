@@ -21,12 +21,12 @@ export function ArtsByZoneContainerView({
 
   return (
     <ThemedVStack className={LIST_STACK_GAP_CLASS}>
-      <ThemedText type="defaultSemiBold" className="text-center text-lg">
+      <ThemedText type="sectionTitle" className="text-center">
         Артикули
       </ThemedText>
       {items.length === 0 ? (
         <ThemedBox className="items-center justify-center py-8">
-          <ThemedText type="default" className="text-center opacity-70">
+          <ThemedText type="caption" className="text-center">
             Немає артикулів
           </ThemedText>
         </ThemedBox>

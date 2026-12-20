@@ -13,9 +13,10 @@ const cardStyle = tva({
   base: baseStyle,
   variants: {
     variant: {
-      default: "rounded-lg bg-background-0",
-      outlined: "rounded-lg border border-outline-100/80 bg-background-0/70",
-      elevated: "rounded-lg bg-background-0 shadow-md",
+      default: "rounded-2xl bg-background-0",
+      outlined:
+        "rounded-2xl border border-info-400/45 bg-background-0/85 shadow-glow",
+      elevated: "rounded-2xl bg-background-0 shadow-md",
       glass: "",
     },
   },

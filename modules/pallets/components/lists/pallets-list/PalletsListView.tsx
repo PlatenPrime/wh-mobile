@@ -24,7 +24,7 @@ export function PalletsListView({
   if (!pallets || pallets.length === 0) {
     return (
       <ThemedBox className="flex-1 items-center justify-center py-8">
-        <ThemedText type="default" className="text-center">
+        <ThemedText type="body" className="text-center">
           Немає паллет для відображення
         </ThemedText>
       </ThemedBox>

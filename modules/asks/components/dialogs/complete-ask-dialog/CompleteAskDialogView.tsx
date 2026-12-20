@@ -35,9 +35,7 @@ export function CompleteAskDialogView({
             variant="outline"
             className="flex-1"
           >
-            <ThemedTextButton className="font-semibold">
-              Скасувати
-            </ThemedTextButton>
+            <ThemedTextButton type="button">Скасувати</ThemedTextButton>
           </ThemedButton>
           <ThemedButton
             onPress={onComplete}
@@ -48,7 +46,7 @@ export function CompleteAskDialogView({
             {isCompleting ? (
               <ActivityIndicator color={SemanticColors.white} />
             ) : (
-              <ThemedTextButton className="font-semibold text-white">
+              <ThemedTextButton type="button" lightColor={SemanticColors.white}>
                 Виконати
               </ThemedTextButton>
             )}
@@ -56,7 +54,7 @@ export function CompleteAskDialogView({
         </View>
       }
     >
-      <ThemedText type="default" className="text-sm opacity-70">
+      <ThemedText type="caption">
         Ви впевнені, що хочете виконати запит &quot;{artikul}&quot;? Ця дія
         змінить статус запиту на &quot;виконано&quot;.
       </ThemedText>

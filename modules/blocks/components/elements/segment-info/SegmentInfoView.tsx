@@ -1,11 +1,7 @@
 import { GlassCard } from "@/components/shared/glass-card";
+import { MetaRow } from "@/components/shared/meta-row";
 import { SectorHint } from "@/components/shared/sector-hint/SectorHint";
-import {
-  ThemedBox,
-  ThemedHStack,
-  ThemedText,
-  ThemedVStack,
-} from "@/components/themed";
+import { ThemedBox, ThemedText, ThemedVStack } from "@/components/themed";
 
 interface SegmentInfoViewProps {
   order: number;
@@ -23,38 +19,14 @@ export function SegmentInfoView({
   return (
     <GlassCard className="p-4">
       <ThemedVStack className="gap-2">
-        <ThemedText type="title" className="text-center text-lg">
+        <ThemedText type="sectionTitle" className="text-center">
           Сегмент {order}
         </ThemedText>
         <ThemedBox className="gap-1">
-          <ThemedHStack className="items-center justify-start gap-2">
-            <ThemedText type="default" className="text-sm">
-              Блок:
-            </ThemedText>
-            <ThemedText type="defaultSemiBold" className="text-sm">
-              {blockTitle}
-            </ThemedText>
-          </ThemedHStack>
-
-          <ThemedHStack className="items-center justify-start gap-2">
-            <ThemedText type="default" className="text-sm">
-              Порядок:
-            </ThemedText>
-            <ThemedText type="defaultSemiBold" className="text-sm">
-              {order}
-            </ThemedText>
-          </ThemedHStack>
-
+          <MetaRow label="Блок" value={blockTitle} />
+          <MetaRow label="Порядок" value={order} />
           <SectorHint sector={sector} />
-
-          <ThemedHStack className="items-center justify-start gap-2">
-            <ThemedText type="default" className="text-sm">
-              Зони:
-            </ThemedText>
-            <ThemedText type="defaultSemiBold" className="text-sm">
-              {zonesCount}
-            </ThemedText>
-          </ThemedHStack>
+          <MetaRow label="Зони" value={zonesCount} />
         </ThemedBox>
       </ThemedVStack>
     </GlassCard>

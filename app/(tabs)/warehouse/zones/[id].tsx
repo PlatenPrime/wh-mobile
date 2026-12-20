@@ -65,19 +65,17 @@ export default function ZoneDetailScreen() {
       {!id ? (
         <PageLayout title="Зона не знайдена" useHeroGradient>
           <View className="flex-1 items-center justify-center">
-            <ThemedText type="default">ID зони не знайдено</ThemedText>
+            <ThemedText type="body">ID зони не знайдено</ThemedText>
           </View>
         </PageLayout>
       ) : isLoading ? (
-        <PageLayout title="Завантаження..." useHeroGradient>
-          <View className="flex-1 items-center justify-center">
-            <ThemedText type="default">Завантаження...</ThemedText>
-          </View>
+        <PageLayout title="Зона" useHeroGradient>
+          <ZoneContainerSkeleton />
         </PageLayout>
       ) : !data ? (
         <PageLayout title="Зона не знайдена" useHeroGradient>
           <View className="flex-1 items-center justify-center">
-            <ThemedText type="default">Зону не знайдено</ThemedText>
+            <ThemedText type="body">Зону не знайдено</ThemedText>
           </View>
         </PageLayout>
       ) : (

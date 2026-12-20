@@ -1,6 +1,8 @@
+import { AuthAtmosphere } from "@/components/shared/auth-atmosphere";
+import { ThemedText } from "@/components/themed";
 import { useEffect } from "react";
 import { useRouter } from "expo-router";
-import { View, ActivityIndicator, Text } from "react-native";
+import { ActivityIndicator, View } from "react-native";
 import { useAuth } from "@/modules/auth/api/hooks/useAuth";
 import { LoginForm } from "@/modules/auth/components/forms/login-form/LoginForm";
 
@@ -22,10 +24,14 @@ export default function LoginScreen() {
   // Show loading indicator while checking auth state
   if (isLoading) {
     return (
-      <View className="flex-1 items-center justify-center">
-        <ActivityIndicator size="large" />
-        <Text className="mt-4 text-typography-500">Завантаження...</Text>
-      </View>
+      <AuthAtmosphere>
+        <View className="flex-1 items-center justify-center">
+          <ActivityIndicator size="large" />
+          <ThemedText type="caption" className="mt-4">
+            Завантаження...
+          </ThemedText>
+        </View>
+      </AuthAtmosphere>
     );
   }
 

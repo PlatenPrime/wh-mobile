@@ -2,7 +2,7 @@
 
 ## Общие принципы
 
-Модальные окна в мобильной части должны визуально соответствовать веб-версии проекта, обеспечивая единообразный пользовательский опыт.
+Модальные окна в мобильной части держат язык glow-карточек BTrade: крупный радиус, cyan-кромка и navy/ice поверхность.
 
 ## Структура модального окна
 
@@ -27,7 +27,7 @@ Modal (isOpen, onClose)
 
 ### Контейнер (ModalContent)
 
-- **Скругление**: `rounded-lg` (8px) - соответствует веб-версии
+- **Скругление**: `rounded-2xl` (16px) — язык glow-карточек BTrade
 - **Отступы**: `p-6` (24px со всех сторон)
 - **Граница**: `border` с цветом из темы (`border-outline-50`)
 - **Тень**: `shadow-lg` (через Platform.select для iOS/Android)
@@ -45,7 +45,7 @@ Modal (isOpen, onClose)
 
 - **Структура**: `flex flex-col gap-2` (вертикальная колонка с промежутком 8px)
 - **Тип текста**: `ThemedText` с `type="defaultSemiBold"`
-- **Размер**: `text-lg` (18px)
+- **Размер**: роль `sectionTitle` (18px)
 - **Центрирование**: `text-center` (по умолчанию, как в веб-версии)
 - **Расположение заголовка и кнопки**: `flex-row justify-between items-center relative`
 
@@ -269,7 +269,7 @@ export function CompleteAskDialogView({
             variant="outline"
             className="flex-1"
           >
-            <ThemedText className="font-semibold">Скасувати</ThemedText>
+            <ThemedText type="button">Скасувати</ThemedText>
           </ThemedButton>
           <ThemedButton
             onPress={onComplete}
@@ -280,7 +280,7 @@ export function CompleteAskDialogView({
             {isCompleting ? (
               <ActivityIndicator color={staticColors.white} />
             ) : (
-              <ThemedText className="font-semibold text-white">
+              <ThemedText type="button" className="text-white">
                 Виконати
               </ThemedText>
             )}

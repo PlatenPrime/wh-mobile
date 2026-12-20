@@ -6,7 +6,7 @@ export default function PalletsScreen() {
   return (
     <PageLayout title="Паллети">
       <View className="flex-1 items-center justify-center p-4">
-        <ThemedText type="title">Паллети</ThemedText>
+        <ThemedText type="sectionTitle">Паллети</ThemedText>
       </View>
     </PageLayout>
   );

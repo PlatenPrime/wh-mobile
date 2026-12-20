@@ -1,8 +1,4 @@
-import {
-  ThemedButton,
-  ThemedText as ThemedButtonText,
-} from "@/components/themed";
-import { ThemedText } from "@/components/themed/themed-text";
+import { ThemedButton, ThemedText } from "@/components/themed";
 import { ThemedView } from "@/components/themed/themed-view";
 import { cn } from "@/lib/utils";
 
@@ -30,30 +26,23 @@ export function EmptyView({
     <ThemedView
       className={cn(
         "items-center justify-center",
-        compact ? "p-3" : "flex-1 p-4",
+        compact
+          ? "mx-1 my-2 rounded-2xl border border-info-400/40 bg-background-0 px-4 py-6"
+          : "flex-1 bg-transparent p-4",
         className,
       )}
     >
-      <ThemedText
-        type="defaultSemiBold"
-        className={cn("mb-2 text-center", compact && "text-sm")}
-      >
+      <ThemedText type="bodyStrong" className="mb-2 text-center">
         {title}
       </ThemedText>
       {message ? (
-        <ThemedText
-          type="default"
-          className={cn(
-            "mb-4 text-center opacity-70",
-            compact ? "text-xs" : "text-sm",
-          )}
-        >
+        <ThemedText type="body" className="mb-4 text-center">
           {message}
         </ThemedText>
       ) : null}
       {onRetry ? (
         <ThemedButton onPress={onRetry} variant="outline">
-          <ThemedButtonText>{retryLabel}</ThemedButtonText>
+          <ThemedText type="button">{retryLabel}</ThemedText>
         </ThemedButton>
       ) : null}
     </ThemedView>

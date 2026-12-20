@@ -20,7 +20,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   },
   android: {
     adaptiveIcon: {
-      backgroundColor: "#E6F4FE",
+      backgroundColor: "#0C1728",
       foregroundImage: "./assets/images/android-icon-foreground.png",
       backgroundImage: "./assets/images/android-icon-background.png",
       monochromeImage: "./assets/images/android-icon-monochrome.png",
@@ -41,9 +41,9 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
         image: "./assets/images/logo-btw.png",
         imageWidth: 200,
         resizeMode: "contain",
-        backgroundColor: "#ffffff",
+        backgroundColor: "#E8EEF8",
         dark: {
-          backgroundColor: "#000000",
+          backgroundColor: "#001020",
         },
       },
     ],

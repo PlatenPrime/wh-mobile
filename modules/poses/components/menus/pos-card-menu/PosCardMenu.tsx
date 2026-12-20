@@ -8,6 +8,7 @@ import type { IPos } from "@/modules/poses/api/types";
 import { UpdatePosDialog } from "@/modules/poses/components/dialogs/update-pos-dialog/UpdatePosDialog";
 import { DeletePosDialog } from "@/modules/poses/components/dialogs/delete-pos-dialog/DeletePosDialog";
 import { SemanticColors } from "@/constants/theme";
+import { ThemeVars } from "@/components/theme-vars/ThemeVars";
 
 interface PosCardMenuProps {
   pos: IPos;
@@ -60,45 +61,45 @@ export function PosCardMenu({ pos, onSuccess }: PosCardMenuProps) {
         animationType="fade"
         onRequestClose={() => setModalVisible(false)}
       >
-        <TouchableWithoutFeedback onPress={() => setModalVisible(false)}>
-          <ThemedBox className="flex-1 items-center justify-center bg-black/50">
-            <TouchableWithoutFeedback>
-              <ThemedBox className="min-w-[200px] rounded-xl border border-outline-50 bg-background-0 p-2 shadow-lg">
-                <ThemedPressable
-                  onPress={handleEdit}
-                  className="flex-row items-center px-4 py-3"
-                >
-                  <ThemedIcon
-                    family="MaterialIcons"
-                    name="edit"
-                    size={20}
-                    color={SemanticColors.iconColors.sky}
-                  />
-                  <ThemedText type="default" className="text-sm">
-                    Редагувати
-                  </ThemedText>
-                </ThemedPressable>
+        <ThemeVars className="flex-1">
+          <TouchableWithoutFeedback onPress={() => setModalVisible(false)}>
+            <ThemedBox className="flex-1 items-center justify-center bg-black/50">
+              <TouchableWithoutFeedback>
+                <ThemedBox className="min-w-[200px] rounded-xl border border-outline-50 bg-background-0 p-2 shadow-lg">
+                  <ThemedPressable
+                    onPress={handleEdit}
+                    className="flex-row items-center px-4 py-3"
+                  >
+                    <ThemedIcon
+                      family="MaterialIcons"
+                      name="edit"
+                      size={20}
+                      color={SemanticColors.iconColors.sky}
+                    />
+                    <ThemedText type="body">Редагувати</ThemedText>
+                  </ThemedPressable>
 
-                <ThemedBox className="my-1 h-px bg-outline-200" />
+                  <ThemedBox className="my-1 h-px bg-outline-200" />
 
-                <ThemedPressable
-                  onPress={handleDelete}
-                  className="flex-row items-center px-4 py-3"
-                >
-                  <ThemedIcon
-                    family="MaterialIcons"
-                    name="delete"
-                    size={20}
-                    color={SemanticColors.error.text}
-                  />
-                  <ThemedText type="default" className="text-sm text-error-600">
-                    Видалити
-                  </ThemedText>
-                </ThemedPressable>
-              </ThemedBox>
-            </TouchableWithoutFeedback>
-          </ThemedBox>
-        </TouchableWithoutFeedback>
+                  <ThemedPressable
+                    onPress={handleDelete}
+                    className="flex-row items-center px-4 py-3"
+                  >
+                    <ThemedIcon
+                      family="MaterialIcons"
+                      name="delete"
+                      size={20}
+                      color={SemanticColors.error.text}
+                    />
+                    <ThemedText type="body" className="text-error-600">
+                      Видалити
+                    </ThemedText>
+                  </ThemedPressable>
+                </ThemedBox>
+              </TouchableWithoutFeedback>
+            </ThemedBox>
+          </TouchableWithoutFeedback>
+        </ThemeVars>
       </Modal>
 
       <UpdatePosDialog

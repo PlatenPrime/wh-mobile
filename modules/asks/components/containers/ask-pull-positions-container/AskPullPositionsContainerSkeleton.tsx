@@ -3,7 +3,7 @@ import { ThemedView } from "@/components/themed/themed-view";
 
 export function AskPullPositionsContainerSkeleton() {
   return (
-    <ThemedView className="rounded-2xl border border-outline-100 bg-background-0 p-4 shadow-hard-2">
+    <ThemedView className="rounded-2xl border border-info-400/45 bg-background-0/85 p-4 shadow-glow">
       <ThemedVStack className="gap-4">
         <ThemedBox
           className="rounded bg-secondary-300"
@@ -13,7 +13,7 @@ export function AskPullPositionsContainerSkeleton() {
           {Array.from({ length: 2 }).map((_, index) => (
             <ThemedBox
               key={index}
-              className="rounded-lg border bg-secondary-300"
+              className="rounded-2xl border bg-secondary-300"
               style={{ height: 80, width: "100%" }}
             />
           ))}
