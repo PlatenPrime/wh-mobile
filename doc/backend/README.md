@@ -23,6 +23,7 @@
 | `rows/*`                | `modules/rows`                            | ряды                               |
 | `pallets/*`             | `modules/pallets`                         | паллеты + move/clear               |
 | `poses/*`               | `modules/poses`                           | позиции                            |
+| `boxes/*`               | `modules/boxes`                           | справочник коробок, скан паллеты   |
 | `defs/latest`           | `modules/defs`                            | живой расчёт дефицитов             |
 | `media/sharik/:artikul` | `modules/arts/constants/art-image-url.ts` | JPEG proxy                         |
 

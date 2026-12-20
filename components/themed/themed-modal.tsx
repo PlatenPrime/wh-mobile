@@ -263,10 +263,7 @@ export function ThemedModalFooter({
     <ThemedView
       lightColor={lightColor}
       darkColor={darkColor}
-      className={cn(
-        "shrink-0 flex-row items-center justify-end gap-2",
-        className,
-      )}
+      className={cn("w-full shrink-0 flex-row items-stretch gap-2", className)}
     >
       {children}
     </ThemedView>

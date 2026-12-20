@@ -78,7 +78,7 @@ export function UpdateRowFormView({
         </ThemedView>
       )}
 
-      <ThemedHStack className="gap-2">
+      <ThemedHStack className="w-full gap-2">
         <ThemedButton
           onPress={onCancel}
           disabled={isSubmitting}

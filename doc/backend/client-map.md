@@ -127,15 +127,29 @@ Types: `modules/pallets/api/types/index.ts` (+ response interfaces в mutation f
 
 ## Poses
 
-| Method | Path                                         | Service                   | Hook                                                | queryKey / invalidate                          | Types                          |
-| ------ | -------------------------------------------- | ------------------------- | --------------------------------------------------- | ---------------------------------------------- | ------------------------------ |
-| GET    | `poses/by-artikul/:artikul`                  | `…/getPosesByArtikul.ts`  | `…/usePosesByArtikulQuery.tsx`                      | `["poses",{ by:"artikul", artikul }]`          | `GetPosesByArtikulResponse`    |
-| GET    | `poses/by-pallet/:palletId?sortBy&sortOrder` | `…/getPosesByPalletId.ts` | `…/usePosesByPalletQuery.tsx`                       | `["poses",{ by:"pallet", palletId, …params }]` | `IPos[]`                       |
-| POST   | `poses`                                      | `…/createPos.ts`          | `…/useCreatePosMutation.tsx`                        | inv: poses, pallet, pallets, row               | `CreatePosDto` → `PosResponse` |
-| PUT    | `poses/:id`                                  | `…/updatePos.ts`          | `useUpdatePosMutation` / `useUpdatePosByIdMutation` | inv: poses (+ pallets/row в ById)              | `UpdatePosDto` → `PosResponse` |
-| DELETE | `poses/:id`                                  | `…/deletePos.ts`          | `…/useDeletePosMutation.tsx`                        | inv: `["poses"]`, pallet, row                  | `DeletePosResponse`            |
+| Method | Path                                         | Service                   | Hook                                                | queryKey / invalidate                          | Types                       |
+| ------ | -------------------------------------------- | ------------------------- | --------------------------------------------------- | ---------------------------------------------- | --------------------------- |
+| GET    | `poses/by-artikul/:artikul`                  | `…/getPosesByArtikul.ts`  | `…/usePosesByArtikulQuery.tsx`                      | `["poses",{ by:"artikul", artikul }]`          | `GetPosesByArtikulResponse` |
+| GET    | `poses/by-pallet/:palletId?sortBy&sortOrder` | `…/getPosesByPalletId.ts` | `…/usePosesByPalletQuery.tsx`                       | `["poses",{ by:"pallet", palletId, …params }]` | `IPos[]`                    |
+| POST   | `poses`                                      | `…/createPos.ts`          | `…/useCreatePosMutation.tsx`                        | inv: poses, pallet, pallets, row               | `CreatePosDto` → `IPos`     |
+| PUT    | `poses/:id`                                  | `…/updatePos.ts`          | `useUpdatePosMutation` / `useUpdatePosByIdMutation` | inv: poses (+ pallets/row в ById)              | `UpdatePosDto` → `IPos`     |
+| DELETE | `poses/:id`                                  | `…/deletePos.ts`          | `…/useDeletePosMutation.tsx`                        | inv: `["poses"]`, pallet, row                  | `DeletePosResponse`         |
 
 Types: `modules/poses/api/types/index.ts`.
+
+---
+
+## Boxes
+
+Скан паллеты грузит полный список один раз и ищет штрихкод локально. `GET boxes/bar/:barcode` клиент не вызывает.
+
+| Method | Path           | Service                                             | Hook                         | queryKey / invalidate | Types                     |
+| ------ | -------------- | --------------------------------------------------- | ---------------------------- | --------------------- | ------------------------- |
+| GET    | `boxes/all`    | `modules/boxes/api/services/queries/getAllBoxes.ts` | `…/useAllBoxesQuery.tsx`     | `["boxes","all"]`     | `BoxDto[]`                |
+| POST   | `boxes`        | `…/mutations/createBox.ts`                          | `…/useCreateBoxMutation.tsx` | inv: `["boxes"]`      | `CreateBoxDto` → `BoxDto` |
+| PATCH  | `boxes/id/:id` | `…/mutations/updateBox.ts`                          | `…/useUpdateBoxMutation.tsx` | inv: `["boxes"]`      | `UpdateBoxDto` → `BoxDto` |
+
+Types: `modules/boxes/api/types/dto.ts`. Keys: `modules/boxes/api/hooks/queryKeys.ts` (`boxesKeys`).
 
 ---
 
@@ -157,5 +171,6 @@ Types: `modules/poses/api/types/index.ts`.
 | blocks/segs        | [api/blocks.md](./api/blocks.md), [api/segs.md](./api/segs.md)                                   | [entities/layout.md](./entities/layout.md) |
 | zones              | [api/zones.md](./api/zones.md)                                                                   | [entities/layout.md](./entities/layout.md) |
 | rows/pallets/poses | [api/rows.md](./api/rows.md), [api/pallets.md](./api/pallets.md), [api/poses.md](./api/poses.md) | [entities/stock.md](./entities/stock.md)   |
+| boxes              | [api/boxes.md](./api/boxes.md)                                                                   | [entities/boxes.md](./entities/boxes.md)   |
 | defs               | [api/defs.md](./api/defs.md)                                                                     | [entities/defs.md](./entities/defs.md)     |
 | media              | [api/media.md](./api/media.md)                                                                   | [entities/media.md](./entities/media.md)   |

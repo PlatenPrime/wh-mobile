@@ -59,17 +59,18 @@ HTTP 401 на аутентифицированных запросах: `setUnaut
 
 Бэкенд **не** унифицирован. Wire-формы ниже; **сервисы** нормализуют их до домена до React Query / UI:
 
-| Wire-паттерн                | Примеры (wire)                                                                                                      | Клиент после unwrap                              |
-| --------------------------- | ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ |
-| Raw array                   | `GET rows` → `RowDto[]`; `GET poses/by-pallet/:id` → `IPos[]`; `GET pallets/empty` → `IPallet[]`                    | `T[]` (без изменений)                            |
-| `{ data }`                  | `GET pallets/:id`, `POST/PUT poses`, часть pallet responses                                                         | `T` (`unwrapData`)                               |
-| `{ exists, message, data }` | `GET arts/artikul/:a`, blocks/segs one/list, `GET defs/latest`                                                      | `T \| null` (`unwrapEntity`; `null` → EmptyView) |
-| Paginated custom            | `GET arts?…` → `{ data, total, page, totalPages }`                                                                  | `PaginatedList<T>` (`unwrapPaginated`)           |
-| Paginated standard          | `GET zones?…` → `{ message, data, pagination: { … } }`                                                              | тот же `PaginatedList<T>` (flatten)              |
-| Stats + list                | `GET asks/by-date`, `asks/by-artikul` → `{ message, data, count, … }`                                               | meta без `message`                               |
-| Nested data                 | `GET asks/pulls` → `{ message, data: { positionsBySector } }`; `GET asks/:id/pull` → `{ data: GetAskPullResponse }` | внутренний payload                               |
-| Message only                | многие DELETE → `{ message }`                                                                                       | `void`                                           |
-| Auth pair                   | login/me/update → `{ user, token? }`                                                                                | без изменений (AuthProvider)                     |
+| Wire-паттерн                | Примеры (wire)                                                                                                      | Клиент после unwrap                               |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
+| Raw array                   | `GET rows` → `RowDto[]`; `GET poses/by-pallet/:id` → `IPos[]`; `GET pallets/empty` → `IPallet[]`                    | `T[]` (без изменений)                             |
+| Raw object                  | `POST poses` → `IPos`; `PUT poses/:id` → `IPos`                                                                     | `T` (`unwrapSuccessData`; принимает и `{ data }`) |
+| `{ data }`                  | `GET pallets/:id`, часть pallet responses                                                                           | `T` (`unwrapData`)                                |
+| `{ exists, message, data }` | `GET arts/artikul/:a`, blocks/segs one/list, `GET defs/latest`                                                      | `T \| null` (`unwrapEntity`; `null` → EmptyView)  |
+| Paginated custom            | `GET arts?…` → `{ data, total, page, totalPages }`                                                                  | `PaginatedList<T>` (`unwrapPaginated`)            |
+| Paginated standard          | `GET zones?…` → `{ message, data, pagination: { … } }`                                                              | тот же `PaginatedList<T>` (flatten)               |
+| Stats + list                | `GET asks/by-date`, `asks/by-artikul` → `{ message, data, count, … }`                                               | meta без `message`                                |
+| Nested data                 | `GET asks/pulls` → `{ message, data: { positionsBySector } }`; `GET asks/:id/pull` → `{ data: GetAskPullResponse }` | внутренний payload                                |
+| Message only                | многие DELETE → `{ message }`                                                                                       | `void`                                            |
+| Auth pair                   | login/me/update → `{ user, token? }`                                                                                | без изменений (AuthProvider)                      |
 
 Fetchers: `null` / пустой ресурс → `EmptyView`; transport/`ApiError` → `ErrorView`.
 

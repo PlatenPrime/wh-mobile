@@ -1,5 +1,5 @@
 import { apiRequest } from "@/lib/api/http-client";
-import { unwrapData } from "@/lib/api/unwrap-data";
+import { unwrapSuccessData } from "@/lib/api/unwrap-success-data";
 import type { IPos, UpdatePosDto } from "@/modules/poses/api/types";
 
 export const updatePos = async (
@@ -13,5 +13,6 @@ export const updatePos = async (
     signal,
     errorMessage: "Failed to update pos",
   });
-  return unwrapData<IPos>(response);
+  // Live PUT /poses/:id returns the raw IPos; keep { data } as a fallback.
+  return unwrapSuccessData<IPos>(response);
 };

@@ -9,17 +9,17 @@ import { formatDisplayNumber } from "@/utils/format-display-number";
 interface PosInfoItemProps {
   icon: string;
   value: string | number;
-  label?: string;
   isError?: boolean;
   iconFamily?: IconFamily;
+  accessibilityLabel?: string;
 }
 
 export function PosInfoItem({
   icon,
   value,
-  label,
   isError,
   iconFamily = "MaterialIcons",
+  accessibilityLabel,
 }: PosInfoItemProps) {
   const iconColor = useIconColor();
   const displayValue =
@@ -27,30 +27,28 @@ export function PosInfoItem({
 
   return (
     <ThemedBox
-      className={`items-center justify-center gap-0.5 rounded-2xl px-1 py-1.5 ${
+      accessibilityLabel={
+        accessibilityLabel
+          ? `${accessibilityLabel}: ${displayValue}`
+          : undefined
+      }
+      className={`flex-row items-center justify-center gap-1 rounded-2xl px-1 py-1.5 ${
         isError ? "bg-error-50" : "bg-background-100/50"
       }`}
     >
-      {label ? (
-        <ThemedText type="label" numberOfLines={1}>
-          {label}
-        </ThemedText>
-      ) : null}
-      <ThemedBox className="flex-row items-center justify-center gap-1">
-        <ThemedIcon
-          family={iconFamily}
-          name={icon}
-          size="sm"
-          color={isError ? SemanticColors.destructive : iconColor}
-        />
-        <ThemedText
-          type="bodyStrong"
-          className={isError ? "text-error-600" : undefined}
-          numberOfLines={1}
-        >
-          {displayValue}
-        </ThemedText>
-      </ThemedBox>
+      <ThemedIcon
+        family={iconFamily}
+        name={icon}
+        size="sm"
+        color={isError ? SemanticColors.destructive : iconColor}
+      />
+      <ThemedText
+        type="bodyStrong"
+        className={isError ? "text-error-600" : undefined}
+        numberOfLines={1}
+      >
+        {displayValue}
+      </ThemedText>
     </ThemedBox>
   );
 }

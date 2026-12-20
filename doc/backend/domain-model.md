@@ -14,6 +14,8 @@ flowchart TB
   end
   Art -.zone_string.-> Zone
   Pos -.artikul.-> Art
+  Box -.artikul.-> Art
+  Box -.scan_template.-> Pos
   User --> Ask
   Ask -.pull.-> Pallet
   Defs -.limits_and_def_poses.-> Art
@@ -45,7 +47,8 @@ flowchart TB
 
 | Термин                 | Значение                                                                                        |
 | ---------------------- | ----------------------------------------------------------------------------------------------- |
-| **artikul**            | Строковый код товара Btrade. Связь Pos/Ask/Art/Media — по строке, не по ObjectId Art.           |
+| **artikul**            | Строковый код товара Btrade. Связь Pos/Ask/Art/Box/Media — по строке, не по ObjectId Art.       |
+| **Box**                | Справочник упаковки: `artikul`, `barcodes[]`, `quants[]`. Не путать с числом `Pos.boxes`.       |
 | **Art.zone**           | **Строка** (название/код зоны хранения), не обязательно ObjectId Zone. Не путать с entity Zone. |
 | **sklad**              | Склад: `"pogrebi"` \| `"merezhi"` (asks/poses).                                                 |
 | **pull**               | Фиксация снятия товара по заявке с конкретной паллеты (`PATCH asks/:id/pull`).                  |
@@ -59,8 +62,9 @@ flowchart TB
 ## Связи, важные для UI
 
 1. **Pos.artikul → Art.artikul** — карточка товара, лимит, картинка, btrade info.
-2. **Art.zone (string) ↔ Zone.title / layout** — отображение зоны артикула; pulls обогащают `artZone`.
-3. **Ask → pull → Pallet/Pos** — планирование снятия (`asks/:id/pull`, `asks/pulls`).
-4. **Defs** читает def-позиции pogrebi + лимиты Art + открытые Ask (`existingAsk`) + остатки sharik (на бэке).
+2. **Box.artikul → Art.artikul** — скан штрихкода коробки подставляет артикул и `quants` при создании позиции.
+3. **Art.zone (string) ↔ Zone.title / layout** — отображение зоны артикула; pulls обогащают `artZone`.
+4. **Ask → pull → Pallet/Pos** — планирование снятия (`asks/:id/pull`, `asks/pulls`).
+5. **Defs** читает def-позиции pogrebi + лимиты Art + открытые Ask (`existingAsk`) + остатки sharik (на бэке).
 
 Подробные поля: [entities/](./entities/).

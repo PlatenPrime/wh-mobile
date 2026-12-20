@@ -1,5 +1,5 @@
 import { apiRequest } from "@/lib/api/http-client";
-import { unwrapData } from "@/lib/api/unwrap-data";
+import { unwrapSuccessData } from "@/lib/api/unwrap-success-data";
 import type { CreatePosDto, IPos } from "@/modules/poses/api/types";
 
 export const createPos = async (
@@ -12,5 +12,6 @@ export const createPos = async (
     signal,
     errorMessage: "Failed to create pos",
   });
-  return unwrapData<IPos>(response);
+  // Live POST /poses returns the raw IPos; keep { data } as a fallback.
+  return unwrapSuccessData<IPos>(response);
 };

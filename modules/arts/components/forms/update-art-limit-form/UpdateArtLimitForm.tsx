@@ -113,7 +113,7 @@ export function UpdateArtLimitForm({
         </ThemedView>
       )}
 
-      <View className="flex-row gap-2">
+      <View className="w-full flex-row gap-2">
         <TouchableOpacity
           className="flex-1 items-center justify-center rounded-2xl border border-outline-50 bg-background-0 py-3"
           onPress={onCancel}

@@ -40,7 +40,7 @@ export function DialogActions({
   };
 
   return (
-    <ThemedHStack className={`gap-2 ${className || ""}`}>
+    <ThemedHStack className={`w-full gap-2 ${className || ""}`}>
       {onCancel && (
         <ThemedButton
           onPress={onCancel}

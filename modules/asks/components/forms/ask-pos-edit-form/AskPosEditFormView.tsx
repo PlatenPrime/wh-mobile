@@ -320,7 +320,7 @@ export function AskPosEditFormView({
         </ThemedView>
       )}
 
-      <ThemedHStack className="gap-2">
+      <ThemedHStack className="w-full gap-2">
         {onCancel && (
           <ThemedButton
             onPress={onCancel}

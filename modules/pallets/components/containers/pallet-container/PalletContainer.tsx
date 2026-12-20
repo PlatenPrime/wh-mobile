@@ -2,6 +2,7 @@ import type { IPallet } from "@/modules/pallets/api/types";
 import { PalletHeaderActions } from "@/modules/pallets/components/actions/pallet-header-actions";
 import type { GetPosesByPalletIdParams } from "@/modules/poses/api/services/queries/getPosesByPalletId";
 import { CreatePosDialog } from "@/modules/poses/components/dialogs/create-pos-dialog/CreatePosDialog";
+import { useRouter } from "expo-router";
 import { useState } from "react";
 import { PalletContainerView } from "./PalletContainerView";
 
@@ -19,6 +20,7 @@ export function PalletContainer({
     sortOrder: "desc",
   });
 
+  const router = useRouter();
   const [createPosDialogOpen, setCreatePosDialogOpen] = useState(false);
 
   const handlePosCreated = () => {
@@ -34,6 +36,12 @@ export function PalletContainer({
         sortParams={sortParams}
         onSortParamsChange={setSortParams}
         onCreatePosClick={() => setCreatePosDialogOpen(true)}
+        onScanBoxesClick={() =>
+          router.push({
+            pathname: "/(tabs)/warehouse/pallets/[palletId]/scan",
+            params: { palletId: pallet._id },
+          })
+        }
       />
       <CreatePosDialog
         pallet={pallet}

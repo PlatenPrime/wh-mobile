@@ -30,13 +30,13 @@ Entity: [entities/stock.md](../entities/stock.md). Types: `modules/poses/api/typ
 
 ### POST `poses`
 
-|                      |                                                                                                                     |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| **Min role**         | ≥ EDITOR                                                                                                            |
-| **Request**          | Body: `CreatePosDto` (`palletId`, `rowId`, `artikul`, `quant`, `boxes`, опц. `nameukr`, `date`, `sklad`, `comment`) |
-| **Response 201/200** | `PosResponse`: `{ data: IPos }`                                                                                     |
-| **Errors**           | 400, 401, 403, 500                                                                                                  |
-| **Mobile**           | `createPos.ts` · `useCreatePosMutation` · Inv: poses, pallet, pallets, row                                          |
+|                  |                                                                                                                     |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------- |
+| **Min role**     | ≥ EDITOR                                                                                                            |
+| **Request**      | Body: `CreatePosDto` (`palletId`, `rowId`, `artikul`, `quant`, `boxes`, опц. `nameukr`, `date`, `sklad`, `comment`) |
+| **Response 201** | **Raw** `IPos`. Клиент принимает и `{ data: IPos }` (`unwrapSuccessData`)                                           |
+| **Errors**       | 400, 401, 403, 500                                                                                                  |
+| **Mobile**       | `createPos.ts` · `useCreatePosMutation` · Inv: poses, pallet, pallets, row                                          |
 
 ---
 
@@ -46,7 +46,7 @@ Entity: [entities/stock.md](../entities/stock.md). Types: `modules/poses/api/typ
 | ---------------- | -------------------------------------------------------------------------------------------------------- |
 | **Min role**     | ≥ ADMIN                                                                                                  |
 | **Request**      | Path: `id` · Body: `UpdatePosDto` (`Partial<CreatePosDto>`)                                              |
-| **Response 200** | `PosResponse`: `{ data: IPos }`                                                                          |
+| **Response 200** | **Raw** `IPos`. Клиент принимает и `{ data: IPos }` (`unwrapSuccessData`)                                |
 | **Errors**       | 400, 401, 403, 404, 500                                                                                  |
 | **Mobile**       | `updatePos.ts` · `useUpdatePosMutation` / `useUpdatePosByIdMutation` · Inv: poses (+ pallets/row в ById) |
 

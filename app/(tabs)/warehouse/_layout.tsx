@@ -20,7 +20,11 @@ export default function WarehouseLayout() {
       <Stack.Screen name="pallets" options={{ headerShown: false }} />
       {/* Маршрут pallets/[palletId] используется для детального просмотра паллеты через структуру Ряди */}
       <Stack.Screen
-        name="pallets/[palletId]"
+        name="pallets/[palletId]/index"
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name="pallets/[palletId]/scan"
         options={{ headerShown: false }}
       />
     </Stack>

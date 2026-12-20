@@ -63,20 +63,26 @@ export function FormDialogView({
         }}
       >
         <ThemedModalHeader className="shrink-0 flex-col gap-2">
-          <View className="relative flex-row items-center justify-between">
-            <ThemedText type="sectionTitle" className="flex-1 text-center">
+          <View className="w-full flex-row items-center">
+            <View className="h-10 w-10" />
+            <ThemedText
+              type="sectionTitle"
+              className="min-w-0 flex-1 px-1 text-center"
+              numberOfLines={2}
+            >
               {title}
             </ThemedText>
             <TouchableOpacity
               onPress={onClose}
-              className="absolute right-4 top-4"
+              accessibilityRole="button"
+              accessibilityLabel="Закрити"
+              className="h-10 w-10 items-center justify-center"
               activeOpacity={0.7}
-              style={{ opacity: 0.7 }}
             >
               <ThemedIcon
                 family="MaterialIcons"
                 name="close"
-                size={16}
+                size={24}
                 lightColor={textColor}
                 darkColor={textColor}
               />

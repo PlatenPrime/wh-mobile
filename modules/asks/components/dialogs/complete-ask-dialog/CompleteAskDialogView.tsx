@@ -28,7 +28,7 @@ export function CompleteAskDialogView({
       onClose={onCancel}
       title={`Виконати запит "${artikul}"?`}
       footer={
-        <View className="flex-row gap-2">
+        <View className="w-full flex-row gap-2">
           <ThemedButton
             onPress={onCancel}
             disabled={isCompleting}

@@ -54,22 +54,22 @@
 
 ## IPos
 
-| Поле                        | Тип                       | Смысл                |
-| --------------------------- | ------------------------- | -------------------- |
-| `_id`                       | string                    | ObjectId             |
-| `pallet` / `row`            | string                    | ObjectIds            |
-| `palletData`                | `{ _id, title, sector? }` | кэш                  |
-| `rowData`                   | `{ _id, title }`          | кэш                  |
-| `palletTitle` / `rowTitle`  | string                    | дубли кэша           |
-| `artikul`                   | string                    | → Art                |
-| `nameukr?`                  | string                    | название             |
-| `quant`                     | number                    | количество           |
-| `boxes`                     | number                    | коробки              |
-| `date?`                     | string                    | дата партии/учёта    |
-| `sklad`                     | string                    | склад                |
-| `comment`                   | string                    | комментарий          |
-| `limit?`                    | number                    | иногда прокидывается |
-| `createdAt?` / `updatedAt?` | string                    | ISO                  |
+| Поле                        | Тип                       | Смысл                                     |
+| --------------------------- | ------------------------- | ----------------------------------------- |
+| `_id`                       | string                    | ObjectId                                  |
+| `pallet` / `row`            | string                    | ObjectIds                                 |
+| `palletData`                | `{ _id, title, sector? }` | кэш                                       |
+| `rowData`                   | `{ _id, title }`          | кэш                                       |
+| `palletTitle` / `rowTitle`  | string                    | дубли кэша                                |
+| `artikul`                   | string                    | → Art                                     |
+| `nameukr?`                  | string                    | название                                  |
+| `quant`                     | number                    | количество                                |
+| `boxes`                     | number                    | число коробок на позиции; не документ Box |
+| `date?`                     | string                    | дата партии/учёта                         |
+| `sklad`                     | string                    | склад                                     |
+| `comment`                   | string                    | комментарий                               |
+| `limit?`                    | number                    | иногда прокидывается                      |
+| `createdAt?` / `updatedAt?` | string                    | ISO                                       |
 
 ### CreatePosDto / UpdatePosDto
 
@@ -91,3 +91,5 @@ Update: `Partial<CreatePosDto>`.
 ## Связи
 
 Row 1—* Pallet 1—* Pos; Pos.artikul → Art; Pallet.isDef → вход defs.
+
+`Pos.boxes` — счётчик упаковок на позиции. Справочник штрихкодов и допустимых количеств — сущность [Box](./boxes.md). Скан коробки подставляет `artikul` и `quant`; само число `Pos.boxes` задаёт пользователь (на сканере по умолчанию 1).

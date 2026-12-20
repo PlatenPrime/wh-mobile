@@ -233,7 +233,7 @@ export function MovePalletPosesForm({
       </ThemedBox>
 
       {!hideActions && (
-        <ThemedHStack className="gap-3">
+        <ThemedHStack className="w-full gap-3">
           {onCancel && (
             <ThemedButton
               variant="outline"

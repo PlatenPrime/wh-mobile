@@ -111,3 +111,16 @@
 | POST   | `/`                    | JWT  | ≥ EDITOR |
 | PUT    | `/:id`                 | JWT  | ≥ ADMIN  |
 | DELETE | `/:id`                 | JWT  | ≥ ADMIN  |
+
+## `/api/boxes`
+
+| Метод  | Путь                | Auth | Доступ   |
+| ------ | ------------------- | ---- | -------- |
+| GET    | `/`                 | JWT  | ≥ USER   |
+| GET    | `/all`              | JWT  | ≥ USER   |
+| GET    | `/id/:id`           | JWT  | ≥ USER   |
+| GET    | `/bar/:barcode`     | JWT  | ≥ USER   |
+| GET    | `/artikul/:artikul` | JWT  | ≥ USER   |
+| POST   | `/`                 | JWT  | ≥ EDITOR |
+| PATCH  | `/id/:id`           | JWT  | ≥ EDITOR |
+| DELETE | `/id/:id`           | JWT  | ≥ ADMIN  |

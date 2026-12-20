@@ -101,21 +101,6 @@ export function Header({ title, breadcrumbs }: HeaderProps) {
           </ThemedBox>
 
           <ThemedHStack className="min-w-[40px] items-center justify-end">
-            {showBack ? (
-              <ThemedPressable
-                onPress={toggleSidebar}
-                accessibilityRole="button"
-                accessibilityLabel="Відкрити меню"
-                className="p-2"
-              >
-                <ThemedIcon
-                  family="MaterialIcons"
-                  name="menu"
-                  size={24}
-                  color={iconColor}
-                />
-              </ThemedPressable>
-            ) : null}
             <HeaderActionsMenu />
           </ThemedHStack>
         </ThemedHStack>

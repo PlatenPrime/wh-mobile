@@ -2,13 +2,16 @@ import {
   ThemedBox,
   ThemedButton,
   ThemedHStack,
+  ThemedIcon,
   ThemedText as ThemedTextButton,
 } from "@/components/themed";
 import { SemanticColors } from "@/constants/theme";
+import { useIconColor } from "@/hooks/use-icon-color";
 import type { IPallet } from "@/modules/pallets/api/types";
 import { PalletInfo } from "@/modules/pallets/components/elements/pallet-info";
 import type { GetPosesByPalletIdParams } from "@/modules/poses/api/services/queries/getPosesByPalletId";
 import { PosesByPalletFetcher } from "@/modules/poses/components/fetchers/poses-by-pallet-fetcher/PosesByPalletFetcher";
+import { Pressable } from "react-native";
 import { PalletSortControls } from "./components/PalletSortControls";
 
 interface PalletContainerViewProps {
@@ -17,6 +20,7 @@ interface PalletContainerViewProps {
   sortParams: GetPosesByPalletIdParams;
   onSortParamsChange: (params: GetPosesByPalletIdParams) => void;
   onCreatePosClick: () => void;
+  onScanBoxesClick: () => void;
 }
 
 export function PalletContainerView({
@@ -25,7 +29,10 @@ export function PalletContainerView({
   sortParams,
   onSortParamsChange,
   onCreatePosClick,
+  onScanBoxesClick,
 }: PalletContainerViewProps) {
+  const iconColor = useIconColor();
+
   return (
     <ThemedBox className="flex-1">
       <ThemedBox className="gap-4 p-4">
@@ -34,15 +41,30 @@ export function PalletContainerView({
             sortParams={sortParams}
             onSortParamsChange={onSortParamsChange}
           />
-          <ThemedButton
-            onPress={onCreatePosClick}
-            className="rounded-2xl"
-            variant="create"
-          >
-            <ThemedTextButton type="button" lightColor={SemanticColors.white}>
-              Додати позицію
-            </ThemedTextButton>
-          </ThemedButton>
+          <ThemedHStack className="items-center gap-2">
+            <ThemedButton
+              onPress={onCreatePosClick}
+              className="rounded-2xl"
+              variant="create"
+            >
+              <ThemedTextButton type="button" lightColor={SemanticColors.white}>
+                Додати позицію
+              </ThemedTextButton>
+            </ThemedButton>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Сканувати коробку"
+              onPress={onScanBoxesClick}
+              className="h-12 w-12 items-center justify-center rounded-2xl border border-outline-100/80 bg-background-0/85"
+            >
+              <ThemedIcon
+                family="MaterialIcons"
+                name="photo-camera"
+                size={22}
+                color={iconColor}
+              />
+            </Pressable>
+          </ThemedHStack>
           <PalletInfo pallet={pallet} />
         </ThemedHStack>
       </ThemedBox>

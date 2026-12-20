@@ -342,7 +342,7 @@ export function CreatePosFormView({
       )}
 
       {!hideActions && (
-        <ThemedHStack className="gap-2">
+        <ThemedHStack className="w-full gap-2">
           {onCancel && (
             <ThemedButton
               onPress={onCancel}

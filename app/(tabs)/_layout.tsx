@@ -60,6 +60,7 @@ export default function TabLayout() {
         fontFamily: FONT_FAMILY.medium,
       },
       tabBarAllowFontScaling: false,
+      tabBarHideOnKeyboard: true,
     }),
     [colors.primary, colors.text.icon, tabBarStyle],
   );

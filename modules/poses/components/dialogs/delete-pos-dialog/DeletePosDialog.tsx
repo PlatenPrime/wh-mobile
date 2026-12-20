@@ -8,7 +8,6 @@ interface DeletePosDialogProps {
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
   onSuccess?: () => void;
-  emptyPos?: boolean;
 }
 
 export function DeletePosDialog({
@@ -16,7 +15,6 @@ export function DeletePosDialog({
   open: controlledOpen,
   onOpenChange,
   onSuccess,
-  emptyPos = false,
 }: DeletePosDialogProps) {
   const [internalOpen, setInternalOpen] = useState(false);
 
@@ -45,7 +43,6 @@ export function DeletePosDialog({
       onClose={handleCancel}
       onDelete={handleDeleteAndClose}
       isDeleting={isDeleting}
-      emptyPos={emptyPos}
     />
   );
 }
