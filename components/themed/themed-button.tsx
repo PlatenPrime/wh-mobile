@@ -76,12 +76,14 @@ export const ThemedButton = React.forwardRef<
       darkColor,
       style,
       children,
+      disabled,
       ...props
     },
     ref,
   ) => {
     const { resolvedTheme } = useTheme();
     const isDark = resolvedTheme === "dark";
+    const isDisabled = disabled === true;
 
     // Используем кастомные цвета только если они предоставлены
     const customStyle =
@@ -110,6 +112,8 @@ export const ThemedButton = React.forwardRef<
         className={buttonVariants({ variant, size, class: className })}
         style={combinedStyle}
         {...props}
+        disabled={isDisabled}
+        pointerEvents={isDisabled ? "none" : "auto"}
       >
         {children}
       </Pressable>

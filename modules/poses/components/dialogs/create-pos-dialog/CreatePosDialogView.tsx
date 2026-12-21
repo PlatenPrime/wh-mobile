@@ -21,7 +21,13 @@ export function CreatePosDialogView({
       onClose={onClose}
       title="Створити нову позицію"
     >
-      <CreatePosForm pallet={pallet} onSuccess={onSuccess} onCancel={onClose} />
+      {visible ? (
+        <CreatePosForm
+          pallet={pallet}
+          onSuccess={onSuccess}
+          onCancel={onClose}
+        />
+      ) : null}
     </FormDialog>
   );
 }

@@ -10,7 +10,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   ...config,
   name: "BTW App",
   slug: "btw-mobile",
-  version: "3.0.0",
+  version: "3.0.1",
   orientation: "portrait",
   icon: "./assets/images/logo-btw.png",
   scheme: "whmobile",
@@ -20,14 +20,14 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   },
   android: {
     adaptiveIcon: {
-      backgroundColor: "#0C1728",
+      backgroundColor: "#6D94B3",
       foregroundImage: "./assets/images/android-icon-foreground.png",
       backgroundImage: "./assets/images/android-icon-background.png",
       monochromeImage: "./assets/images/android-icon-monochrome.png",
     },
     predictiveBackGestureEnabled: false,
     package: "com.platenprime.btwmobile",
-    versionCode: 300,
+    versionCode: 301,
   },
   web: {
     output: "single",

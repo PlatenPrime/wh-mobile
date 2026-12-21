@@ -23,13 +23,12 @@ import { useTheme } from "@/providers/theme-provider";
 import { formatArtikulInput, isCompleteArtikul } from "@/utils/artikul-input";
 import { filterDigitsInput, normalizeDigitsInput } from "@/utils/quant-input";
 import type { UseFormReturn } from "react-hook-form";
-import { Controller } from "react-hook-form";
+import { Controller, useFormState, useWatch } from "react-hook-form";
 import { ActivityIndicator } from "react-native";
 import type { CreatePosFormData } from "./schema";
 
 interface CreatePosFormViewProps {
   form: UseFormReturn<CreatePosFormData>;
-  artikul: string;
   onArtikulChange: (value: string) => void;
   onQuantChange: (value: string) => void;
   onBoxesChange: (value: string) => void;
@@ -37,17 +36,27 @@ interface CreatePosFormViewProps {
   isArtLoading: boolean;
   artData?: ArtDto;
   existingPos?: IPos;
-  searchCandidates?: ArtDto[];
-  isSearchEmpty?: boolean;
-  onSelectCandidate?: (art: ArtDto) => void;
   onSubmit: (data: CreatePosFormData) => void;
   onCancel?: () => void;
   hideActions?: boolean;
 }
 
+function canSubmitCreatePos(values: {
+  artikul?: string;
+  quant?: number;
+  boxes?: number;
+  sklad?: string;
+}): boolean {
+  const artikulResolved = isCompleteArtikul(values.artikul ?? "");
+  const quantValid = typeof values.quant === "number" && values.quant > 0;
+  const boxesValid = typeof values.boxes === "number" && values.boxes > 0;
+  const skladValid = Boolean(values.sklad && values.sklad.length > 0);
+
+  return artikulResolved && quantValid && boxesValid && skladValid;
+}
+
 export function CreatePosFormView({
   form,
-  artikul,
   onArtikulChange,
   onQuantChange,
   onBoxesChange,
@@ -55,36 +64,19 @@ export function CreatePosFormView({
   isArtLoading,
   artData,
   existingPos,
-  searchCandidates,
-  isSearchEmpty = false,
-  onSelectCandidate,
   onSubmit,
   onCancel,
   hideActions = false,
 }: CreatePosFormViewProps) {
-  const {
-    control,
-    handleSubmit,
-    watch,
-    formState: { errors },
-  } = form;
+  const { control, handleSubmit } = form;
+  const { errors } = useFormState({ control });
+  const watchedValues = useWatch({ control });
 
   const iconColor = useIconColor();
   const { resolvedTheme } = useTheme();
   const theme = resolvedTheme === "dark" ? "dark" : "light";
   const placeholder = SemanticColors.placeholder[theme];
-  const watchedValues = watch();
-
-  // Same rule as createPosFormSchema.artikul refine — keep button in sync with submit.
-  const artikulResolved = isCompleteArtikul(artikul);
-  const quantValid =
-    typeof watchedValues.quant === "number" && watchedValues.quant > 0;
-  const boxesValid =
-    typeof watchedValues.boxes === "number" && watchedValues.boxes > 0;
-  const skladValid = watchedValues.sklad && watchedValues.sklad.length > 0;
-
-  const canSubmit =
-    artikulResolved && quantValid && boxesValid && Boolean(skladValid);
+  const canSubmit = canSubmitCreatePos(watchedValues);
 
   const renderArtInfo = () => {
     return (
@@ -113,7 +105,7 @@ export function CreatePosFormView({
         ) : (
           <ThemedBox className="flex-1 items-center justify-center">
             <ThemedText type="caption" className="text-center">
-              Введіть артикул або штрихкод для перегляду
+              Введіть артикул для перегляду
             </ThemedText>
           </ThemedBox>
         )}
@@ -126,7 +118,7 @@ export function CreatePosFormView({
       {renderArtInfo()}
 
       <ThemedBox className="gap-2">
-        <ThemedText type="label">Артикул / штрихкод *</ThemedText>
+        <ThemedText type="label">Артикул *</ThemedText>
         <Controller
           control={control}
           name="artikul"
@@ -150,7 +142,7 @@ export function CreatePosFormView({
                   }
                   onBlur();
                 }}
-                placeholder="1111-1111 або штрихкод"
+                placeholder="1111-1111"
                 placeholderTextColor={placeholder}
                 editable={!isSubmitting}
                 autoCapitalize="none"
@@ -168,32 +160,6 @@ export function CreatePosFormView({
         {isArtLoading && (
           <ThemedText type="caption">Пошук артикула...</ThemedText>
         )}
-        {isSearchEmpty && (
-          <ThemedText type="caption" className="text-error-600">
-            Нічого не знайдено за цим кодом
-          </ThemedText>
-        )}
-        {searchCandidates &&
-        searchCandidates.length > 0 &&
-        onSelectCandidate ? (
-          <ThemedVStack className="gap-1 rounded-2xl border border-outline-50 p-2">
-            <ThemedText type="caption" className="mb-1">
-              Оберіть артикул
-            </ThemedText>
-            {searchCandidates.map((art) => (
-              <ThemedPressable
-                key={art._id ?? art.artikul}
-                onPress={() => onSelectCandidate(art)}
-                className="rounded-md bg-background-50 px-3 py-2"
-              >
-                <ThemedText type="bodyStrong">{art.artikul}</ThemedText>
-                <ThemedText type="body" numberOfLines={1}>
-                  {art.nameukr ?? art.bar ?? ""}
-                </ThemedText>
-              </ThemedPressable>
-            ))}
-          </ThemedVStack>
-        ) : null}
       </ThemedBox>
 
       <ThemedBox className="gap-2">
@@ -354,7 +320,10 @@ export function CreatePosFormView({
             </ThemedButton>
           )}
           <ThemedButton
-            onPress={handleSubmit(onSubmit)}
+            key={`submit-${isSubmitting || !canSubmit}`}
+            onPress={() => {
+              void handleSubmit(onSubmit)();
+            }}
             disabled={isSubmitting || !canSubmit}
             variant="create"
             className="flex-1"

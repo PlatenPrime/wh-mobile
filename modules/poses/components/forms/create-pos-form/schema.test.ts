@@ -25,7 +25,7 @@ describe("createPosFormSchema artikul", () => {
     ).toBe(false);
   });
 
-  it("rejects barcode draft until search resolves to a complete artikul", () => {
+  it("rejects a barcode-like value that is not a complete artikul", () => {
     const result = createPosFormSchema.safeParse({
       ...baseValid,
       artikul: "4820001234567",
@@ -37,8 +37,13 @@ describe("createPosFormSchema artikul", () => {
   });
 
   it("rejects incomplete artikul", () => {
-    expect(
-      createPosFormSchema.safeParse({ ...baseValid, artikul: "1234" }).success,
-    ).toBe(false);
+    const result = createPosFormSchema.safeParse({
+      ...baseValid,
+      artikul: "1234",
+    });
+    expect(result.success).toBe(false);
+    if (!result.success) {
+      expect(result.error.issues[0]?.message).toBe(ARTIKUL_INCOMPLETE_MESSAGE);
+    }
   });
 });

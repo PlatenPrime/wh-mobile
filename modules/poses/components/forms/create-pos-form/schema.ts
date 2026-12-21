@@ -1,17 +1,17 @@
-import {
-  ARTIKUL_INCOMPLETE_MESSAGE,
-  artikulFieldSchema,
-} from "@/utils/artikul-schema";
+import { isCompleteArtikul } from "@/utils/artikul-input";
 import { z } from "zod";
 
-export { ARTIKUL_INCOMPLETE_MESSAGE };
+export const ARTIKUL_INCOMPLETE_MESSAGE = "Введіть повний артикул";
 
 /**
- * Field accepts free-form draft while typing/searching; submit is valid only
- * when the value resolves to a complete artikul (8 digits / ЦЦЦЦ-ЦЦЦЦ).
+ * Submit is valid only when the value is a complete artikul
+ * (8 digits / ЦЦЦЦ-ЦЦЦЦ). Catalog presence is not required.
  */
 export const createPosFormSchema = z.object({
-  artikul: artikulFieldSchema,
+  artikul: z
+    .string()
+    .min(1, "Артикул є обов'язковим")
+    .refine((value) => isCompleteArtikul(value), ARTIKUL_INCOMPLETE_MESSAGE),
   quant: z.number().min(1, "Кількість товару повинна бути більше 0"),
   boxes: z.number().min(1, "Кількість коробок повинна бути більше 0"),
   sklad: z.string().min(1, "Склад є обов'язковим"),
