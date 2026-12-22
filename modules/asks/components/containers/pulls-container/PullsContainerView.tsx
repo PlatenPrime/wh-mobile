@@ -53,9 +53,6 @@ export function PullsContainerView({
   const listHeader = useMemo(
     () => (
       <ThemedHStack className="mb-2 items-center gap-2">
-        <ThemedText type="sectionTitle" className="w-full text-center">
-          Позиції для зняття
-        </ThemedText>
         {isFetching ? <ActivityIndicator size="small" /> : null}
       </ThemedHStack>
     ),

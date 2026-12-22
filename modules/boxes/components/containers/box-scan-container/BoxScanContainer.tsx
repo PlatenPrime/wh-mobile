@@ -1,9 +1,5 @@
-import { SEARCH_DEBOUNCE_MS, useDebounce } from "@/hooks/useDebounce";
 import { classifyApiError } from "@/lib/api/classify-api-error";
-import { artsKeys } from "@/modules/arts/api/hooks/queryKeys";
 import { useOneArtQuery } from "@/modules/arts/api/hooks/queries/useOneArtQuery";
-import { getArtsByParams } from "@/modules/arts/api/services/queries/getArtsByParams";
-import type { ArtDto } from "@/modules/arts/api/types/dto";
 import { normalizeBar } from "@/modules/arts/logic/normalize-bar";
 import { useCameraPermission } from "@/modules/arts/hooks/use-camera-permission";
 import { useCreateBoxMutation } from "@/modules/boxes/api/hooks/mutations/useCreateBoxMutation";
@@ -18,13 +14,10 @@ import type { IPallet } from "@/modules/pallets/api/types";
 import { useCreatePosMutation } from "@/modules/poses/api/hooks/mutations/useCreatePosMutation";
 import { useUpdatePosByIdMutation } from "@/modules/poses/api/hooks/mutations/useUpdatePosByIdMutation";
 import { formatArtikulInput, isCompleteArtikul } from "@/utils/artikul-input";
-import { useQuery } from "@tanstack/react-query";
 import { useRouter } from "expo-router";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { BoxScanContainerView } from "./BoxScanContainerView";
 import type { BoxScanSession } from "./box-scan-session";
-
-const MIN_SEARCH_LENGTH = 3;
 
 interface BoxScanContainerProps {
   pallet: IPallet;
@@ -63,7 +56,6 @@ export function BoxScanContainer({
   const [createBoxQuantDraft, setCreateBoxQuantDraft] = useState("");
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const lastAutoResolvedRef = useRef<string | null>(null);
 
   const createBoxMutation = useCreateBoxMutation();
   const updateBoxMutation = useUpdateBoxMutation();
@@ -100,7 +92,6 @@ export function BoxScanContainer({
     setNewQuantDraft("");
     setCreateBoxQuantDraft("");
     setErrorMessage(null);
-    lastAutoResolvedRef.current = null;
     setScanSessionId((current) => current + 1);
   }, []);
 
@@ -150,39 +141,14 @@ export function BoxScanContainer({
 
   const artQuery = useOneArtQuery(selectedArtikul);
   const artData = artQuery.data ?? undefined;
-
-  const normalizedDraft = normalizeBar(artSearch);
-  const debouncedSearch = useDebounce(normalizedDraft, SEARCH_DEBOUNCE_MS);
-  const shouldSearchArts =
+  const shouldFetchByArtikul = Boolean(selectedArtikul);
+  const isArtLoading = artQuery.isPending && shouldFetchByArtikul;
+  const isSearchEmpty =
     session.status === "unknown" &&
-    !isCompleteArtikul(artSearch) &&
-    debouncedSearch.length >= MIN_SEARCH_LENGTH;
-
-  const artsSearchQuery = useQuery({
-    queryKey: [
-      ...artsKeys.all,
-      "box-scan-resolve",
-      { search: debouncedSearch },
-    ],
-    queryFn: ({ signal }) =>
-      getArtsByParams({
-        page: 1,
-        limit: 10,
-        search: debouncedSearch,
-        signal,
-      }),
-    enabled: shouldSearchArts,
-  });
-
-  const searchCandidates: ArtDto[] = shouldSearchArts
-    ? (artsSearchQuery.data?.data ?? [])
-    : [];
-  const isSearchLoading = shouldSearchArts && artsSearchQuery.isFetching;
-  const hasSearchSettled =
-    shouldSearchArts &&
-    !artsSearchQuery.isFetching &&
-    artsSearchQuery.isFetched;
-  const isSearchEmpty = hasSearchSettled && searchCandidates.length === 0;
+    shouldFetchByArtikul &&
+    artQuery.isFetched &&
+    !artQuery.isFetching &&
+    !artData;
 
   const applyArtikul = useCallback(
     (artikulValue: string) => {
@@ -215,35 +181,8 @@ export function BoxScanContainer({
     [boxes, session],
   );
 
-  useEffect(() => {
-    if (!shouldSearchArts || artsSearchQuery.isFetching) {
-      return;
-    }
-    if (searchCandidates.length !== 1) {
-      return;
-    }
-    const only = searchCandidates[0];
-    const formatted = formatArtikulInput(only.artikul);
-    if (lastAutoResolvedRef.current === formatted) {
-      return;
-    }
-    lastAutoResolvedRef.current = formatted;
-    applyArtikul(formatted);
-  }, [
-    applyArtikul,
-    artsSearchQuery.isFetching,
-    searchCandidates,
-    shouldSearchArts,
-  ]);
-
   const handleArtSearchChange = (value: string) => {
-    lastAutoResolvedRef.current = null;
     setArtSearch(value);
-  };
-
-  const handleSelectCandidate = (art: ArtDto) => {
-    lastAutoResolvedRef.current = formatArtikulInput(art.artikul);
-    applyArtikul(art.artikul);
   };
 
   const handleConfirmArtSearch = () => {
@@ -411,12 +350,7 @@ export function BoxScanContainer({
       session={session}
       artSearch={artSearch}
       artData={artData}
-      isArtLoading={
-        (Boolean(selectedArtikul) && artQuery.isPending) || isSearchLoading
-      }
-      searchCandidates={
-        searchCandidates.length > 1 ? searchCandidates : undefined
-      }
+      isArtLoading={isArtLoading}
       isSearchEmpty={isSearchEmpty}
       selectedQuant={selectedQuant}
       boxesCount={boxesCount}
@@ -432,7 +366,6 @@ export function BoxScanContainer({
       onClose={() => router.back()}
       onScan={handleScan}
       onArtSearchChange={handleArtSearchChange}
-      onSelectCandidate={handleSelectCandidate}
       onConfirmArtSearch={handleConfirmArtSearch}
       onConfirmLink={() => {
         void handleConfirmLink();

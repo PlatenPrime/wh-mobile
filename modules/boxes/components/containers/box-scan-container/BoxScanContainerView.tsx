@@ -40,7 +40,6 @@ interface BoxScanContainerViewProps {
   artSearch: string;
   artData?: ArtDto;
   isArtLoading: boolean;
-  searchCandidates?: ArtDto[];
   isSearchEmpty: boolean;
   selectedQuant: number | null;
   boxesCount: number;
@@ -56,7 +55,6 @@ interface BoxScanContainerViewProps {
   onClose: () => void;
   onScan: (raw: string) => void;
   onArtSearchChange: (value: string) => void;
-  onSelectCandidate: (art: ArtDto) => void;
   onConfirmArtSearch: () => void;
   onConfirmLink: () => void;
   onCreateBoxQuantChange: (value: string) => void;
@@ -82,7 +80,6 @@ export function BoxScanContainerView({
   artSearch,
   artData,
   isArtLoading,
-  searchCandidates,
   isSearchEmpty,
   selectedQuant,
   boxesCount,
@@ -98,7 +95,6 @@ export function BoxScanContainerView({
   onClose,
   onScan,
   onArtSearchChange,
-  onSelectCandidate,
   onConfirmArtSearch,
   onConfirmLink,
   onCreateBoxQuantChange,
@@ -120,7 +116,7 @@ export function BoxScanContainerView({
 
   return (
     <View className="flex-1 bg-background-0" style={{ paddingTop: insets.top }}>
-      <View className="flex-1" collapsable={false}>
+      <View className="flex-[1]" collapsable={false}>
         {isCameraReady ? (
           <BoxScanCamera
             scanSessionId={scanSessionId}
@@ -145,7 +141,7 @@ export function BoxScanContainerView({
       </View>
 
       <ThemedBox
-        className="flex-1 border-t border-outline-50 bg-background-0"
+        className="flex-[3] border-t border-outline-50 bg-background-0"
         style={{ paddingBottom: keyboardHeight > 0 ? 0 : insets.bottom }}
       >
         <ThemedScrollView
@@ -188,13 +184,13 @@ export function BoxScanContainerView({
                 Невідомий штрихкод: {session.barcode}
               </ThemedText>
               <ThemedText type="caption">
-                Знайдіть артикул, щоб привʼязати цей код до коробки.
+                Введіть повний артикул, щоб привʼязати цей код до коробки.
               </ThemedText>
               <ThemedInput className="rounded-2xl border border-outline-50 bg-background-0">
                 <ThemedInputField
                   value={artSearch}
                   onChangeText={onArtSearchChange}
-                  placeholder="1111-1111 або штрихкод"
+                  placeholder="1111-1111"
                   placeholderTextColor={placeholder}
                   autoCapitalize="none"
                   autoCorrect={false}
@@ -204,23 +200,12 @@ export function BoxScanContainerView({
               {isArtLoading ? (
                 <ThemedText type="caption">Пошук артикула...</ThemedText>
               ) : null}
+              {artData ? <ArtSummary artData={artData} /> : null}
               {isSearchEmpty ? (
                 <ThemedText type="caption" className="text-error-600">
                   Нічого не знайдено за цим кодом
                 </ThemedText>
               ) : null}
-              {searchCandidates?.map((art) => (
-                <ThemedPressable
-                  key={art._id ?? art.artikul}
-                  onPress={() => onSelectCandidate(art)}
-                  className="rounded-md bg-background-50 px-3 py-2"
-                >
-                  <ThemedText type="bodyStrong">{art.artikul}</ThemedText>
-                  <ThemedText type="body" numberOfLines={1}>
-                    {art.nameukr ?? art.bar ?? ""}
-                  </ThemedText>
-                </ThemedPressable>
-              ))}
               <ThemedHStack className="gap-2">
                 <ThemedButton
                   onPress={onCancelSession}
@@ -231,6 +216,7 @@ export function BoxScanContainerView({
                   <ThemedText type="button">Скасувати</ThemedText>
                 </ThemedButton>
                 <ThemedButton
+                  key={`confirm-art-${isBusy || !isCompleteArtikul(artSearch)}`}
                   onPress={onConfirmArtSearch}
                   variant="confirm"
                   className="flex-1"
@@ -433,6 +419,7 @@ export function BoxScanContainerView({
                   <ThemedText type="button">Скасувати</ThemedText>
                 </ThemedButton>
                 <ThemedButton
+                  key={`create-pos-${!canCreatePos}`}
                   onPress={onCreatePos}
                   variant="create"
                   className="flex-1"

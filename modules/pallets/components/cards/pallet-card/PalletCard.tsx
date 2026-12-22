@@ -1,4 +1,3 @@
-import { useIconColor } from "@/hooks/use-icon-color";
 import type { PalletShortDto } from "@/modules/pallets/api/types";
 import { PalletCardMenu } from "@/modules/pallets/components/menus/pallet-card-menu/PalletCardMenu";
 import { useRouter } from "expo-router";
@@ -16,7 +15,6 @@ export function PalletCard({
   compact = false,
 }: PalletCardProps) {
   const router = useRouter();
-  const iconColor = useIconColor();
 
   const handlePress = () => {
     router.push({
@@ -40,12 +38,10 @@ export function PalletCard({
   return (
     <PalletCardView
       title={pallet.title}
-      sector={pallet.sector}
       isEmpty={isEmpty}
       isDef={Boolean(pallet.isDef)}
       onPress={handlePress}
       menu={menu}
-      iconColor={iconColor}
       compact={compact}
     />
   );

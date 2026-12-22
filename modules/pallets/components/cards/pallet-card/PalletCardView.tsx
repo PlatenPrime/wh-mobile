@@ -1,9 +1,7 @@
-import { MetaRow } from "@/components/shared/meta-row";
 import {
   ThemedBox,
   ThemedCard,
   ThemedHStack,
-  ThemedIcon,
   ThemedPressable,
   ThemedVStack,
 } from "@/components/themed";
@@ -14,24 +12,20 @@ import { View } from "react-native";
 
 interface PalletCardViewProps {
   title: string;
-  sector?: string;
   isEmpty: boolean;
   isDef: boolean;
   onPress: () => void;
   menu?: React.ReactNode;
-  iconColor: string;
   /** Compact cell for row grid (2 columns). */
   compact?: boolean;
 }
 
 export function PalletCardView({
   title,
-  sector,
   isEmpty,
   isDef,
   onPress,
   menu,
-  iconColor,
   compact = false,
 }: PalletCardViewProps) {
   const hasBadges = isEmpty || isDef;
@@ -59,35 +53,26 @@ export function PalletCardView({
             >
               {title}
             </ThemedText>
+            {hasBadges ? (
+              <ThemedHStack className="items-center justify-end gap-1.5">
+                {isEmpty && (
+                  <ThemedBox className="rounded-2xl bg-error-500/15 px-2 py-0.5">
+                    <ThemedText type="label" className="text-error-600">
+                      порожня
+                    </ThemedText>
+                  </ThemedBox>
+                )}
+                {isDef && (
+                  <ThemedBox className="rounded-2xl bg-warning-500/15 px-2 py-0.5">
+                    <ThemedText type="label" className="text-warning-700">
+                      аналіз
+                    </ThemedText>
+                  </ThemedBox>
+                )}
+              </ThemedHStack>
+            ) : null}
             {menu ? <View>{menu}</View> : null}
-            <ThemedIcon
-              family="MaterialIcons"
-              name="chevron-right"
-              size={20}
-              color={iconColor}
-            />
           </ThemedHStack>
-
-          {sector ? <MetaRow label="Сектор" value={sector} /> : null}
-
-          {hasBadges ? (
-            <ThemedHStack className="flex-wrap items-center gap-1.5">
-              {isEmpty && (
-                <ThemedBox className="rounded-2xl bg-error-500/15 px-2 py-0.5">
-                  <ThemedText type="label" className="text-error-600">
-                    порожня
-                  </ThemedText>
-                </ThemedBox>
-              )}
-              {isDef && (
-                <ThemedBox className="rounded-2xl bg-warning-500/15 px-2 py-0.5">
-                  <ThemedText type="label" className="text-warning-700">
-                    дефіцит
-                  </ThemedText>
-                </ThemedBox>
-              )}
-            </ThemedHStack>
-          ) : null}
         </ThemedVStack>
       </ThemedCard>
     </ThemedPressable>

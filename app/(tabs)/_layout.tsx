@@ -5,7 +5,7 @@ import { useTabPressHandler } from "@/hooks/use-tab-press-handler";
 import { useThemeColors } from "@/hooks/use-theme-colors";
 import { ProtectedRoute } from "@/modules/auth/components/ProtectedRoute";
 import { Tabs } from "expo-router";
-import React, { useMemo } from "react";
+import { useMemo } from "react";
 import { Platform } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 

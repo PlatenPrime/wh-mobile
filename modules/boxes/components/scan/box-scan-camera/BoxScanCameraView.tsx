@@ -48,7 +48,7 @@ export function BoxScanCameraView({
       )}
 
       <View pointerEvents="box-none" className="absolute inset-0">
-        <View className="flex-row items-center justify-between px-3 py-2">
+        <View className="flex-row items-center justify-between px-3 py-1">
           <Pressable
             accessibilityRole="button"
             accessibilityLabel="Закрити сканер"
@@ -93,19 +93,19 @@ export function BoxScanCameraView({
 
         <View
           pointerEvents="none"
-          className="flex-1 items-center justify-center gap-3"
+          className="flex-1 items-center justify-center gap-1"
         >
           <View
-            className="h-28 w-4/5 rounded-2xl border-2"
+            className="h-16 w-4/5 rounded-2xl border-2"
             style={{ borderColor: SemanticColors.glow.border }}
           />
           <ThemedText
-            type="bodyStrong"
+            type="caption"
             className="px-6 text-center"
             lightColor={SemanticColors.white}
             darkColor={SemanticColors.white}
           >
-            Наведіть рамку на штрихкод коробки
+            Наведіть рамку на штрихкод
           </ThemedText>
         </View>
       </View>

@@ -36,15 +36,11 @@ export function PalletContainerView({
   return (
     <ThemedBox className="flex-1">
       <ThemedBox className="gap-4 p-4">
-        <ThemedHStack className="flex-wrap items-center justify-between gap-4">
-          <PalletSortControls
-            sortParams={sortParams}
-            onSortParamsChange={onSortParamsChange}
-          />
-          <ThemedHStack className="items-center gap-2">
+        <ThemedHStack>
+          <ThemedHStack className="w-full items-center justify-between gap-2">
             <ThemedButton
               onPress={onCreatePosClick}
-              className="rounded-2xl"
+              className="flex-1 rounded-2xl"
               variant="create"
             >
               <ThemedTextButton type="button" lightColor={SemanticColors.white}>
@@ -55,7 +51,7 @@ export function PalletContainerView({
               accessibilityRole="button"
               accessibilityLabel="Сканувати коробку"
               onPress={onScanBoxesClick}
-              className="h-12 w-12 items-center justify-center rounded-2xl border border-outline-100/80 bg-background-0/85"
+              className="h-12 w-12 flex-1 items-center justify-center rounded-2xl border border-outline-100/80 bg-background-0/85"
             >
               <ThemedIcon
                 family="MaterialIcons"
@@ -65,6 +61,12 @@ export function PalletContainerView({
               />
             </Pressable>
           </ThemedHStack>
+        </ThemedHStack>
+        <ThemedHStack className="items-center justify-between gap-4">
+          <PalletSortControls
+            sortParams={sortParams}
+            onSortParamsChange={onSortParamsChange}
+          />
           <PalletInfo pallet={pallet} />
         </ThemedHStack>
       </ThemedBox>
