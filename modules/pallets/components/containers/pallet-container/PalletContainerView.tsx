@@ -51,7 +51,7 @@ export function PalletContainerView({
               accessibilityRole="button"
               accessibilityLabel="Сканувати коробку"
               onPress={onScanBoxesClick}
-              className="h-12 w-12 flex-1 items-center justify-center rounded-2xl border border-outline-100/80 bg-background-0/85"
+              className="h-12 flex-1 items-center justify-center rounded-2xl border border-outline-100/80 bg-background-0/85"
             >
               <ThemedIcon
                 family="MaterialIcons"
