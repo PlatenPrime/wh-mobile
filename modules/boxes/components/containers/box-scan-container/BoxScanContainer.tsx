@@ -1,6 +1,7 @@
 import { classifyApiError } from "@/lib/api/classify-api-error";
 import { useOneArtQuery } from "@/modules/arts/api/hooks/queries/useOneArtQuery";
 import { normalizeBar } from "@/modules/arts/logic/normalize-bar";
+import { resolveArtPreview } from "@/modules/arts/logic/resolve-art-preview";
 import { useCameraPermission } from "@/modules/arts/hooks/use-camera-permission";
 import { useCreateBoxMutation } from "@/modules/boxes/api/hooks/mutations/useCreateBoxMutation";
 import { useUpdateBoxMutation } from "@/modules/boxes/api/hooks/mutations/useUpdateBoxMutation";
@@ -14,6 +15,7 @@ import type { IPallet } from "@/modules/pallets/api/types";
 import { useCreatePosMutation } from "@/modules/poses/api/hooks/mutations/useCreatePosMutation";
 import { useUpdatePosByIdMutation } from "@/modules/poses/api/hooks/mutations/useUpdatePosByIdMutation";
 import { formatArtikulInput, isCompleteArtikul } from "@/utils/artikul-input";
+import { multiplyQuant } from "@/utils/quant-multiply";
 import { useRouter } from "expo-router";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { BoxScanContainerView } from "./BoxScanContainerView";
@@ -53,6 +55,7 @@ export function BoxScanContainer({
   const [boxesCount, setBoxesCount] = useState(1);
   const [sklad, setSklad] = useState("pogrebi");
   const [newQuantDraft, setNewQuantDraft] = useState("");
+  const [isAddQuantFormOpen, setIsAddQuantFormOpen] = useState(false);
   const [createBoxQuantDraft, setCreateBoxQuantDraft] = useState("");
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -83,22 +86,32 @@ export function BoxScanContainer({
     };
   }, [ensurePermission]);
 
-  const resetScanSession = useCallback(() => {
-    setSession({ status: "idle" });
+  const clearScanDrafts = useCallback(() => {
     setArtSearch("");
     setSelectedQuant(null);
     setBoxesCount(1);
     setSklad("pogrebi");
     setNewQuantDraft("");
+    setIsAddQuantFormOpen(false);
     setCreateBoxQuantDraft("");
+  }, []);
+
+  const resetScanSession = useCallback(() => {
+    setSession({ status: "idle" });
+    clearScanDrafts();
     setErrorMessage(null);
     setScanSessionId((current) => current + 1);
-  }, []);
+  }, [clearScanDrafts]);
 
   const openReadySession = useCallback((barcode: string, box: BoxDto) => {
     setSession({ status: "ready", barcode, box });
+    setArtSearch("");
     setSelectedQuant(defaultQuant(box));
+    setBoxesCount(1);
+    setSklad("pogrebi");
     setNewQuantDraft("");
+    setIsAddQuantFormOpen(false);
+    setCreateBoxQuantDraft("");
     setErrorMessage(null);
   }, []);
 
@@ -115,6 +128,7 @@ export function BoxScanContainer({
 
       setStatusMessage(null);
       setErrorMessage(null);
+      clearScanDrafts();
 
       const matched = findBoxByBarcode(boxes, barcode);
       if (matched) {
@@ -123,9 +137,8 @@ export function BoxScanContainer({
       }
 
       setSession({ status: "unknown", barcode });
-      setArtSearch("");
     },
-    [boxes, isBoxesLoading, openReadySession, session.status],
+    [boxes, clearScanDrafts, isBoxesLoading, openReadySession, session.status],
   );
 
   const selectedArtikul =
@@ -140,15 +153,21 @@ export function BoxScanContainer({
         : undefined;
 
   const artQuery = useOneArtQuery(selectedArtikul);
-  const artData = artQuery.data ?? undefined;
+  const artData = resolveArtPreview(
+    artQuery.data,
+    selectedArtikul,
+    artQuery.isPlaceholderData,
+  );
   const shouldFetchByArtikul = Boolean(selectedArtikul);
-  const isArtLoading = artQuery.isPending && shouldFetchByArtikul;
+  const isArtLoading =
+    shouldFetchByArtikul && (artQuery.isPending || artQuery.isFetching);
   const isSearchEmpty =
     session.status === "unknown" &&
     shouldFetchByArtikul &&
     artQuery.isFetched &&
     !artQuery.isFetching &&
-    !artData;
+    !artQuery.isPlaceholderData &&
+    artQuery.data === null;
 
   const applyArtikul = useCallback(
     (artikulValue: string) => {
@@ -264,6 +283,7 @@ export function BoxScanContainer({
       setSession({ status: "ready", barcode: session.barcode, box: updated });
       setSelectedQuant(quant);
       setNewQuantDraft("");
+      setIsAddQuantFormOpen(false);
       setErrorMessage(null);
     } catch (error) {
       setErrorMessage(
@@ -281,17 +301,18 @@ export function BoxScanContainer({
     );
   }, [pallet.poses, session, sklad]);
 
+  const totalQuant =
+    selectedQuant === null ? null : multiplyQuant(selectedQuant, boxesCount);
+
   const canCreatePos =
     session.status === "ready" &&
-    selectedQuant !== null &&
-    selectedQuant > 0 &&
-    boxesCount > 0 &&
+    totalQuant !== null &&
     sklad.length > 0 &&
     !isMutatingPos &&
     !isMutatingBox;
 
   const handleCreatePos = async () => {
-    if (!canCreatePos || session.status !== "ready" || selectedQuant === null) {
+    if (!canCreatePos || session.status !== "ready" || totalQuant === null) {
       return;
     }
 
@@ -300,7 +321,7 @@ export function BoxScanContainer({
         await updatePosMutation.mutateAsync({
           id: existingPos._id,
           data: {
-            quant: existingPos.quant + selectedQuant,
+            quant: existingPos.quant + totalQuant,
             boxes: existingPos.boxes + boxesCount,
           },
         });
@@ -309,8 +330,11 @@ export function BoxScanContainer({
           palletId: pallet._id,
           rowId: pallet.row,
           artikul: session.box.artikul,
-          nameukr: artData?.nameukr,
-          quant: selectedQuant,
+          nameukr:
+            artData?.artikul === session.box.artikul
+              ? artData.nameukr
+              : undefined,
+          quant: totalQuant,
           boxes: boxesCount,
           sklad,
         });
@@ -323,6 +347,15 @@ export function BoxScanContainer({
         mutationErrorMessage(error, "Не вдалося створити позицію"),
       );
     }
+  };
+
+  const handleToggleAddQuantForm = () => {
+    if (isAddQuantFormOpen) {
+      setIsAddQuantFormOpen(false);
+      setNewQuantDraft("");
+      return;
+    }
+    setIsAddQuantFormOpen(true);
   };
 
   const handleBoxesCountChange = (value: string) => {
@@ -356,6 +389,7 @@ export function BoxScanContainer({
       boxesCount={boxesCount}
       sklad={sklad}
       newQuantDraft={newQuantDraft}
+      isAddQuantFormOpen={isAddQuantFormOpen}
       createBoxQuantDraft={createBoxQuantDraft}
       existingPos={existingPos}
       statusMessage={statusMessage}
@@ -376,6 +410,7 @@ export function BoxScanContainer({
       }}
       onSelectQuant={setSelectedQuant}
       onNewQuantDraftChange={setNewQuantDraft}
+      onToggleAddQuantForm={handleToggleAddQuantForm}
       onAddQuant={() => {
         void handleAddQuant();
       }}

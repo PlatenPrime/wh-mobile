@@ -10,7 +10,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   ...config,
   name: "BTW App",
   slug: "btw-mobile",
-  version: "3.0.2",
+  version: "3.0.3",
   orientation: "portrait",
   icon: "./assets/images/logo-btw.png",
   scheme: "whmobile",
@@ -27,7 +27,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     },
     predictiveBackGestureEnabled: false,
     package: "com.platenprime.btwmobile",
-    versionCode: 302,
+    versionCode: 303,
   },
   web: {
     output: "single",

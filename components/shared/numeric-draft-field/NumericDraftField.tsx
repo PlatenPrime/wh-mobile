@@ -39,6 +39,19 @@ export function NumericDraftField({
   className,
 }: NumericDraftFieldProps) {
   const [draft, setDraft] = useState<string | null>(null);
+  const [prevValue, setPrevValue] = useState(value);
+
+  // Keep the focused draft in sync when a sibling control rewrites value
+  // (for example the `*` multiply button next to quantity).
+  if (value !== prevValue) {
+    setPrevValue(value);
+    if (draft !== null) {
+      const next = filter(value);
+      if (draft !== next) {
+        setDraft(next);
+      }
+    }
+  }
 
   const displayValue = draft !== null ? draft : value;
 
@@ -70,9 +83,16 @@ export function NumericDraftField({
         }}
         onBlur={() => {
           const raw = draft ?? value;
-          const normalized = normalize(raw);
           setDraft(null);
-          onChange(normalized);
+
+          // A sibling control (multiply button) may already have replaced the
+          // parent value. Do not overwrite it with a stale normalized draft.
+          if (value !== raw && value !== filter(raw)) {
+            onBlur?.();
+            return;
+          }
+
+          onChange(normalize(raw));
           onBlur?.();
         }}
         keyboardType={keyboardType}

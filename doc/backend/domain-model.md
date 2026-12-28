@@ -62,7 +62,7 @@ flowchart TB
 ## Связи, важные для UI
 
 1. **Pos.artikul → Art.artikul** — карточка товара, лимит, картинка, btrade info.
-2. **Box.artikul → Art.artikul** — скан штрихкода коробки подставляет артикул и `quants` при создании позиции.
+2. **Box.artikul → Art.artikul** — скан штрихкода коробки подставляет артикул и `quants` (штук в коробке); `Pos.quant` = выбранный quant × число коробок.
 3. **Art.zone (string) ↔ Zone.title / layout** — отображение зоны артикула; pulls обогащают `artZone`.
 4. **Ask → pull → Pallet/Pos** — планирование снятия (`asks/:id/pull`, `asks/pulls`).
 5. **Defs** читает def-позиции pogrebi + лимиты Art + открытые Ask (`existingAsk`) + остатки sharik (на бэке).

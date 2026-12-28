@@ -1,0 +1,12 @@
+---
+description: Check UI only when the user explicitly asks for it
+alwaysApply: true
+---
+
+# UI checks only on request
+
+Do not open the browser, emulator, Expo web, screenshots, or click through screens to verify UI unless the user explicitly asks for a UI check in the current request.
+
+The user verifies UI themselves on a phone. After code changes, finish with formatting, typecheck, lint, and tests as required by other rules. Mention what was not visually verified only if it matters for the handoff.
+
+Examples of explicit requests: "проверь UI", "открой в браузере", "проверь экран скана".

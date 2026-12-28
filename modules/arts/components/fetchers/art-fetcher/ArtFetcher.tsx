@@ -4,6 +4,7 @@ import { asksKeys } from "@/modules/asks/api/hooks/queryKeys";
 import { artsKeys } from "@/modules/arts/api/hooks/queryKeys";
 import { useOneArtQuery } from "@/modules/arts/api/hooks/queries/useOneArtQuery";
 import type { ArtDto } from "@/modules/arts/api/types/dto";
+import { resolveArtPreview } from "@/modules/arts/logic/resolve-art-preview";
 import { ArtContainer } from "@/modules/arts/components/containers/art-container/ArtContainer";
 import { ArtContainerSkeleton } from "@/modules/arts/components/containers/art-container/ArtContainerSkeleton";
 import { posesKeys } from "@/modules/poses/api/hooks/queryKeys";
@@ -29,12 +30,14 @@ export function ArtFetcher({
   const [isManualRefreshing, setIsManualRefreshing] = useState(false);
 
   const {
-    data: artData,
+    data: artQueryData,
     isLoading,
     error,
     refetch,
     isRefetching,
+    isPlaceholderData,
   } = useOneArtQuery(artikul);
+  const artData = resolveArtPreview(artQueryData, artikul, isPlaceholderData);
 
   const handleRefresh = useCallback(async () => {
     setIsManualRefreshing(true);

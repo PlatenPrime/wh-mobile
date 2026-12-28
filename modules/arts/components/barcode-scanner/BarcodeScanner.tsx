@@ -1,13 +1,15 @@
 import { CameraView, type BarcodeScanningResult } from "expo-camera";
 import * as Haptics from "expo-haptics";
 import { useCallback, useRef, useState } from "react";
-import { Modal, Pressable, View } from "react-native";
+import { Modal, PixelRatio, Pressable, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { ThemeVars } from "@/components/theme-vars/ThemeVars";
 import { ThemedIcon } from "@/components/themed";
 import { ThemedText } from "@/components/themed/themed-text";
 import { SemanticColors } from "@/constants/theme";
 import { BARCODE_SCANNER_SETTINGS } from "@/modules/arts/components/barcode-scanner/barcode-scan-formats";
+import { useScanFrameLayout } from "@/modules/arts/hooks/use-scan-frame-layout";
+import { isBarcodeInsideScanFrame } from "@/modules/arts/logic/is-barcode-inside-scan-frame";
 import { shouldAcceptScan } from "@/modules/arts/logic/should-accept-scan";
 
 interface BarcodeScannerProps {
@@ -66,10 +68,23 @@ function ScannerSession({ onClose, onScan, title, hint }: ScannerSessionProps) {
   const [mountError, setMountError] = useState<string | null>(null);
   const lastAcceptedRef = useRef<string | null>(null);
   const hasDeliveredRef = useRef(false);
+  const { layoutRef, onPreviewLayout, onFrameLayout } = useScanFrameLayout();
 
   const handleBarcodeScanned = useCallback(
     (result: BarcodeScanningResult) => {
       if (hasDeliveredRef.current) {
+        return;
+      }
+
+      const layout = layoutRef.current;
+      if (
+        !isBarcodeInsideScanFrame(
+          result,
+          layout?.frame ?? null,
+          layout?.preview ?? null,
+          PixelRatio.get(),
+        )
+      ) {
         return;
       }
 
@@ -82,7 +97,7 @@ function ScannerSession({ onClose, onScan, title, hint }: ScannerSessionProps) {
       void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
       onScan(result.data);
     },
-    [onScan],
+    [layoutRef, onScan],
   );
 
   const handleToggleTorch = useCallback(() => {
@@ -94,7 +109,11 @@ function ScannerSession({ onClose, onScan, title, hint }: ScannerSessionProps) {
   }, []);
 
   return (
-    <View className="flex-1 bg-black">
+    <View
+      collapsable={false}
+      className="flex-1 bg-black"
+      onLayout={onPreviewLayout}
+    >
       {mountError ? (
         <View className="flex-1 items-center justify-center px-6">
           <ThemedText
@@ -117,11 +136,14 @@ function ScannerSession({ onClose, onScan, title, hint }: ScannerSessionProps) {
       )}
 
       <View
+        collapsable={false}
         pointerEvents="box-none"
         className="absolute inset-0"
-        style={{ paddingTop: insets.top, paddingBottom: insets.bottom }}
       >
-        <View className="flex-row items-center justify-between px-3 py-2">
+        <View
+          className="absolute left-0 right-0 top-0 z-10 flex-row items-center justify-between px-3 py-2"
+          style={{ paddingTop: insets.top }}
+        >
           <Pressable
             accessibilityRole="button"
             accessibilityLabel="Закрити сканер"
@@ -165,22 +187,20 @@ function ScannerSession({ onClose, onScan, title, hint }: ScannerSessionProps) {
         </View>
 
         <View
+          collapsable={false}
           pointerEvents="none"
-          className="flex-1 items-center justify-center gap-4"
+          onLayout={onFrameLayout}
+          className="absolute left-[10%] right-[10%] top-[30%] h-52 rounded-2xl border-2"
+          style={{ borderColor: SemanticColors.glow.border }}
+        />
+        <ThemedText
+          type="bodyStrong"
+          className="absolute left-0 right-0 top-[30%] mt-56 px-8 text-center"
+          lightColor={SemanticColors.white}
+          darkColor={SemanticColors.white}
         >
-          <View
-            className="h-44 w-4/5 rounded-2xl border-2"
-            style={{ borderColor: SemanticColors.glow.border }}
-          />
-          <ThemedText
-            type="bodyStrong"
-            className="px-8 text-center"
-            lightColor={SemanticColors.white}
-            darkColor={SemanticColors.white}
-          >
-            {hint}
-          </ThemedText>
-        </View>
+          {hint}
+        </ThemedText>
       </View>
     </View>
   );

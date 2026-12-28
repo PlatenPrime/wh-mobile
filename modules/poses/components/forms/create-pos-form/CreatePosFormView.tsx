@@ -5,6 +5,7 @@ import {
   ThemedIcon,
   ThemedInput,
   ThemedInputField,
+  ThemedInputSlot,
   ThemedPressable,
   ThemedText,
   ThemedView,
@@ -21,7 +22,12 @@ import type { ArtDto } from "@/modules/arts/api/types/dto";
 import type { IPos } from "@/modules/poses/api/types";
 import { useTheme } from "@/providers/theme-provider";
 import { formatArtikulInput, isCompleteArtikul } from "@/utils/artikul-input";
+import { formatDisplayNumber } from "@/utils/format-display-number";
 import { filterDigitsInput, normalizeDigitsInput } from "@/utils/quant-input";
+import {
+  filterQuantMultiplyInput,
+  parseQuantExpression,
+} from "@/utils/quant-multiply";
 import type { UseFormReturn } from "react-hook-form";
 import { Controller, useFormState, useWatch } from "react-hook-form";
 import { ActivityIndicator } from "react-native";
@@ -29,8 +35,12 @@ import type { CreatePosFormData } from "./schema";
 
 interface CreatePosFormViewProps {
   form: UseFormReturn<CreatePosFormData>;
+  quantDraft: string;
+  isQuantReady: boolean;
   onArtikulChange: (value: string) => void;
   onQuantChange: (value: string) => void;
+  onQuantBlur: () => void;
+  onInsertMultiply: () => void;
   onBoxesChange: (value: string) => void;
   isSubmitting: boolean;
   isArtLoading: boolean;
@@ -41,24 +51,42 @@ interface CreatePosFormViewProps {
   hideActions?: boolean;
 }
 
-function canSubmitCreatePos(values: {
-  artikul?: string;
-  quant?: number;
-  boxes?: number;
-  sklad?: string;
-}): boolean {
+function canSubmitCreatePos(
+  values: {
+    artikul?: string;
+    quant?: number;
+    boxes?: number;
+    sklad?: string;
+  },
+  isQuantReady: boolean,
+): boolean {
   const artikulResolved = isCompleteArtikul(values.artikul ?? "");
   const quantValid = typeof values.quant === "number" && values.quant > 0;
   const boxesValid = typeof values.boxes === "number" && values.boxes > 0;
   const skladValid = Boolean(values.sklad && values.sklad.length > 0);
 
-  return artikulResolved && quantValid && boxesValid && skladValid;
+  return (
+    artikulResolved && isQuantReady && quantValid && boxesValid && skladValid
+  );
+}
+
+function multiplyHint(quantDraft: string): string | null {
+  const parsed = parseQuantExpression(quantDraft);
+  if (parsed.status !== "multiply") {
+    return null;
+  }
+
+  return `Буде записано: ${formatDisplayNumber(parsed.quant)} (${formatDisplayNumber(parsed.left)} × ${formatDisplayNumber(parsed.right)})`;
 }
 
 export function CreatePosFormView({
   form,
+  quantDraft,
+  isQuantReady,
   onArtikulChange,
   onQuantChange,
+  onQuantBlur,
+  onInsertMultiply,
   onBoxesChange,
   isSubmitting,
   isArtLoading,
@@ -76,7 +104,8 @@ export function CreatePosFormView({
   const { resolvedTheme } = useTheme();
   const theme = resolvedTheme === "dark" ? "dark" : "light";
   const placeholder = SemanticColors.placeholder[theme];
-  const canSubmit = canSubmitCreatePos(watchedValues);
+  const canSubmit = canSubmitCreatePos(watchedValues, isQuantReady);
+  const quantMultiplyHint = multiplyHint(quantDraft);
 
   const renderArtInfo = () => {
     return (
@@ -164,34 +193,39 @@ export function CreatePosFormView({
 
       <ThemedBox className="gap-2">
         <ThemedText type="label">Кількість товару *</ThemedText>
-        <Controller
-          control={control}
-          name="quant"
-          render={({ field: { onChange, onBlur, value } }) => (
-            <NumericDraftField
-              value={value === 0 ? "" : value.toString()}
-              onChange={(next) => {
-                onQuantChange(next);
-                if (next === "" || next === "-") {
-                  onChange(0);
-                  return;
-                }
-                const numValue = Number.parseInt(next, 10);
-                if (!Number.isNaN(numValue)) {
-                  onChange(numValue);
-                }
-              }}
-              onBlur={onBlur}
-              filter={filterDigitsInput}
-              normalize={normalizeDigitsInput}
-              placeholder="Введіть кількість"
-              placeholderTextColor={placeholder}
-              accessibilityLabel="Кількість товару"
-              editable={!isSubmitting}
-              error={!!errors.quant}
-            />
-          )}
-        />
+        <ThemedInput
+          className={`rounded-2xl border bg-background-0 ${
+            errors.quant ? "border-error-500" : "border-outline-50"
+          }`}
+        >
+          <ThemedInputField
+            value={quantDraft}
+            onChangeText={(text) => {
+              onQuantChange(filterQuantMultiplyInput(text));
+            }}
+            onBlur={onQuantBlur}
+            placeholder="Введіть кількість"
+            placeholderTextColor={placeholder}
+            accessibilityLabel="Кількість товару"
+            editable={!isSubmitting}
+            keyboardType="numeric"
+            className="text-typography-900"
+          />
+          <ThemedInputSlot
+            onPress={onInsertMultiply}
+            disabled={isSubmitting}
+            accessibilityRole="button"
+            accessibilityLabel="Помножити кількість"
+            hitSlop={8}
+          >
+            <ThemedText type="bodyStrong">*</ThemedText>
+          </ThemedInputSlot>
+        </ThemedInput>
+        {quantMultiplyHint ? (
+          <ThemedText type="caption" className="text-info-700">
+            {quantMultiplyHint}
+          </ThemedText>
+        ) : null}
         {errors.quant && (
           <ThemedText type="caption" className="text-error-600">
             {errors.quant.message}

@@ -6,6 +6,7 @@ interface FilterChipProps {
   isActive: boolean;
   onPress: () => void;
   className?: string;
+  textStyle?: string;
 }
 
 export function FilterChip({
@@ -13,6 +14,7 @@ export function FilterChip({
   isActive,
   onPress,
   className,
+  textStyle,
 }: FilterChipProps) {
   return (
     <ThemedPressable
@@ -27,7 +29,7 @@ export function FilterChip({
     >
       <ThemedText
         type="label"
-        className={isActive ? undefined : "text-typography-500"}
+        className={cn(isActive ? undefined : "text-typography-500", textStyle)}
       >
         {label}
       </ThemedText>

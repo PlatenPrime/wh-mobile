@@ -5,6 +5,7 @@ import { useOneArtQuery } from "@/modules/arts/api/hooks/queries/useOneArtQuery"
 import { getArtsByParams } from "@/modules/arts/api/services/queries/getArtsByParams";
 import type { ArtDto } from "@/modules/arts/api/types/dto";
 import { normalizeBar } from "@/modules/arts/logic/normalize-bar";
+import { resolveArtPreview } from "@/modules/arts/logic/resolve-art-preview";
 import { useCreateAskMutation } from "@/modules/asks/api/hooks/mutations/useCreateAskMutation";
 import type { CreateAskRequest } from "@/modules/asks/api/services/mutations/createAsk";
 import {
@@ -110,8 +111,13 @@ export function CreateAskForm({
     ? formatArtikulInput(artikul)
     : undefined;
   const artQuery = useOneArtQuery(searchArtikul);
-  const artData = artQuery.data ?? undefined;
-  const isArtLoading = artQuery.isPending && shouldFetchByArtikul;
+  const artData = resolveArtPreview(
+    artQuery.data,
+    searchArtikul,
+    artQuery.isPlaceholderData,
+  );
+  const isArtLoading =
+    shouldFetchByArtikul && (artQuery.isPending || artQuery.isFetching);
 
   const normalizedDraft = normalizeBar(artikul);
   const debouncedSearch = useDebounce(normalizedDraft, SEARCH_DEBOUNCE_MS);

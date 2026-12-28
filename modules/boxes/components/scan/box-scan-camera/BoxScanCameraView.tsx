@@ -1,4 +1,5 @@
 import { CameraView, type BarcodeScanningResult } from "expo-camera";
+import type { LayoutChangeEvent } from "react-native";
 import { Pressable, View } from "react-native";
 import { ThemedIcon } from "@/components/themed";
 import { ThemedText } from "@/components/themed/themed-text";
@@ -13,6 +14,8 @@ interface BoxScanCameraViewProps {
   onToggleTorch: () => void;
   onBarcodeScanned: (result: BarcodeScanningResult) => void;
   onMountError: () => void;
+  onPreviewLayout: (event: LayoutChangeEvent) => void;
+  onFrameLayout: (event: LayoutChangeEvent) => void;
 }
 
 export function BoxScanCameraView({
@@ -23,9 +26,15 @@ export function BoxScanCameraView({
   onToggleTorch,
   onBarcodeScanned,
   onMountError,
+  onPreviewLayout,
+  onFrameLayout,
 }: BoxScanCameraViewProps) {
   return (
-    <View className="flex-1 bg-black">
+    <View
+      collapsable={false}
+      className="flex-1 bg-black"
+      onLayout={onPreviewLayout}
+    >
       {mountError ? (
         <View className="flex-1 items-center justify-center px-6">
           <ThemedText
@@ -47,8 +56,12 @@ export function BoxScanCameraView({
         />
       )}
 
-      <View pointerEvents="box-none" className="absolute inset-0">
-        <View className="flex-row items-center justify-between px-3 py-1">
+      <View
+        collapsable={false}
+        pointerEvents="box-none"
+        className="absolute inset-0"
+      >
+        <View className="absolute left-0 right-0 top-0 z-10 flex-row items-center justify-between px-3 py-1">
           <Pressable
             accessibilityRole="button"
             accessibilityLabel="Закрити сканер"
@@ -92,22 +105,20 @@ export function BoxScanCameraView({
         </View>
 
         <View
+          collapsable={false}
           pointerEvents="none"
-          className="flex-1 items-center justify-center gap-1"
+          onLayout={onFrameLayout}
+          className="absolute bottom-8 left-[8%] right-[8%] top-14 rounded-2xl border-2"
+          style={{ borderColor: SemanticColors.glow.border }}
+        />
+        <ThemedText
+          type="caption"
+          className="absolute bottom-2 left-0 right-0 px-6 text-center"
+          lightColor={SemanticColors.white}
+          darkColor={SemanticColors.white}
         >
-          <View
-            className="h-16 w-4/5 rounded-2xl border-2"
-            style={{ borderColor: SemanticColors.glow.border }}
-          />
-          <ThemedText
-            type="caption"
-            className="px-6 text-center"
-            lightColor={SemanticColors.white}
-            darkColor={SemanticColors.white}
-          >
-            Наведіть рамку на штрихкод
-          </ThemedText>
-        </View>
+          Наведіть рамку на штрихкод
+        </ThemedText>
       </View>
     </View>
   );

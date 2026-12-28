@@ -12,5 +12,8 @@ export function useOneArtQuery(artikul?: string) {
     },
     enabled: !!artikul,
     staleTime: 5 * 60 * 1000, // 5 минут
+    // Art identity lookup must not reuse another artikul's card after reset
+    // or when the next box barcode is unknown.
+    placeholderData: () => undefined,
   });
 }
